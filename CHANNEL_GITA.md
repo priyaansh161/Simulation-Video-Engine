@@ -75,3 +75,10 @@ Topic and direction (owner) → research and fact check → concept, beats and v
 
 ## 9. Lessons learned
 *(Add after every video: what worked, retention drops, title/thumbnail results.)*
+
+### Video 001: What If Every Jump Took You Twice as High? (published 2026-11-28, https://youtu.be/d9LUIG6sFhY)
+- Owner feedback: jump-and-return felt slow, so turning it into a climb (platform to platform) fixed the dead air. Silent stretches over ~3 s get a labelled fast-forward.
+- Owner extended the concept beyond Earth (Moon → planets → nebula) for length and curiosity. Keep escalating; don't loop back.
+- Custom thumbnails need a phone-verified channel (youtube.com/verify). The API returns 403 until then.
+- containsSyntheticMedia must be confirmed with videos.update after upload (insert didn't echo it).
+- Cost: building the whole engine in one long Opus session was expensive. Follow WORKFLOW.md (fresh session, Sonnet, reuse the engine).

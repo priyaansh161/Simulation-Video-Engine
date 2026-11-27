@@ -8,7 +8,7 @@ metadata.json:
    "publishAt": "2026-12-05T14:30:00Z" (optional, schedules the video),
    "containsSyntheticMedia": true}
 
-Hard rule (CLAUDE.md): never uploads as public. The owner makes videos public in YouTube Studio.
+Default is PRIVATE. --public only when the owner explicitly approved that specific video (CLAUDE.md).
 """
 import argparse
 import json
@@ -20,8 +20,8 @@ from googleapiclient.http import MediaFileUpload
 from youtube_auth import get_credentials
 
 
-def build_body(meta: dict) -> dict:
-    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+def build_body(meta: dict, public: bool = False) -> dict:
+    status = {"privacyStatus": "public" if public else "private", "selfDeclaredMadeForKids": False,
               "containsSyntheticMedia": bool(meta.get("containsSyntheticMedia", True))}
     if meta.get("publishAt"):
         status["publishAt"] = meta["publishAt"]  # scheduled: stays private until then
@@ -44,10 +44,11 @@ def main():
     ap.add_argument("metadata")
     ap.add_argument("--thumbnail")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--public", action="store_true", help="ONLY when the owner explicitly approved this specific video going public")
     a = ap.parse_args()
 
     meta = json.loads(Path(a.metadata).read_text(encoding="utf-8"))
-    body = build_body(meta)
+    body = build_body(meta, a.public)
     video = Path(a.video)
     print("Awkward Scale Studio: upload plan")
     print(f"  channel       : Awkward Scale (owner's own channel, OAuth)")
@@ -73,8 +74,14 @@ def main():
     vid = resp["id"]
     print(f"\n[OK] Uploaded as {body['status']['privacyStatus'].upper()}: https://studio.youtube.com/video/{vid}/edit")
     if a.thumbnail:
-        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(a.thumbnail)).execute()
-        print("[OK] Thumbnail set")
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(a.thumbnail)).execute()
+            print("[OK] Thumbnail set")
+        except Exception as e:  # channel not phone-verified yet
+            print(f"[WARN] Thumbnail not set ({str(e)[:120]}). Verify the channel at youtube.com/verify, then set it in Studio.")
+    # make sure the AI disclosure sticks (insert does not always echo it)
+    yt.videos().update(part="status", body={"id": vid, "status": {**body["status"]}}).execute()
+    print("[OK] Status confirmed (visibility + AI disclosure)")
 
 
 if __name__ == "__main__":

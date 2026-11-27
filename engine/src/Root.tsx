@@ -8,6 +8,7 @@ import { Act1 } from "./videos/v001/Act1";
 import { ACT1 } from "./videos/v001/timeline";
 import { Act2, ACT2 } from "./videos/v001/Act2";
 import { V001Open, V001Space, V001Ending, OPEN, SPACE, ENDING } from "./videos/v001/ActSpace";
+import { Outro, OUTRO_SECONDS } from "./kit/Outro";
 import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
@@ -21,5 +22,6 @@ export const Root: React.FC = () => (
     <Composition id="V001-Open" component={V001Open} durationInFrames={Math.ceil(OPEN.duration * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V001-Space" component={V001Space} durationInFrames={Math.ceil(SPACE.duration * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V001-Ending" component={V001Ending} durationInFrames={Math.ceil(ENDING.duration * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V001-Outro" component={Outro} durationInFrames={OUTRO_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
   </>
 );

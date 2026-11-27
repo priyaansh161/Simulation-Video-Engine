@@ -1,0 +1,36 @@
+# Awkward Scale: efficient video workflow (read this first)
+
+Goal: publish many videos without burning the weekly Claude quota. The owner asked for this after video 001 used about 55% of a 5-hour window.
+
+## What costs tokens (biggest first)
+1. **Conversation length.** The whole session is re-processed on every step. Long sessions are the #1 cost.
+2. **Images:** screenshots, test frames, contact sheets.
+3. **Writing large code files** from scratch.
+4. **Long tool outputs** (render logs, big listings).
+
+**Rendering itself costs nothing** (it's the laptop's CPU). Waiting on a background render costs nothing either.
+
+## Rules
+- **One fresh session per video.** Everything needed is in files: CHANNEL_GITA.md, brand/STYLE_GUIDE.md, engine/README.md, this file, and `videos/001-twice-as-high/` as the worked example. Don't continue old sessions.
+- **Default model: Sonnet.** Use Opus only for a genuinely hard design or debugging problem.
+- **Reuse the engine.** Copy and adapt an existing act (`engine/src/videos/v001/*.tsx`) rather than writing new systems. New reusable parts go in `engine/src/kit/` or `engine/src/three/`.
+- **Check visuals sparingly:** one contact sheet per act at 0.4 scale (`remotion still --scale=0.4`, stitched with PIL), and only for new kinds of shots. No full-size frame reads unless something's broken.
+- **Keep command output short:** `--log=error`, `| tail -3`, grep only what's needed.
+- **Plan in text first.** Storyboard + script approved by the owner before any building, so nothing is rebuilt.
+- **Batch** independent commands and edits into one step.
+- **Render in the background** (`run_in_background`) and do the next task meanwhile.
+
+## Pipeline per video (proven on 001)
+1. Topic/direction from the owner → `videos/NNN-slug/` with `numbers.py` (all figures computed), `STORYBOARD.md`, `SCRIPT.md` (`**VO:**` lines). Get approval.
+2. Narration: `python scripts/narrate.py videos/NNN/SCRIPT.md vNNN --final` (Creator key, George voice, per-line files + word timings). Re-do a single line with `--only L012`.
+3. Sound effects: `python scripts/sfx.py name "prompt" --seconds N --final`. Music: `python scripts/music.py name "prompt" SECONDS --final`.
+4. Build acts with `engine/src/videos/v001/seq.ts` (shots laid out from narration lengths) and the kits. Mixamo clips via `Actor.tsx` (`REMY_CLIPS`).
+5. Render each act to `engine/out/`, then join and mix music/levels with FFmpeg (see `scripts/assemble.py`).
+6. Thumbnail (a 3D frame plus PIL text), `metadata.json` (title, chapters, sources, AI note) → `python scripts/youtube_upload.py video.mp4 metadata.json --thumbnail thumb.png` (**private by default**; `--public` only when the owner explicitly says so for that video).
+7. Add lessons to CHANNEL_GITA.md §9. Commit and push.
+
+## Rules that never change
+- India maps: official boundaries only (`engine/src/data/world_ind.json`).
+- Final audio must use the Creator workspace (`--final`); the free key is for tests only.
+- Every video ends with `engine/src/kit/Outro.tsx`.
+- Pacing: give beats room; no dead silences over ~3 s (compress with a labelled fast-forward).
