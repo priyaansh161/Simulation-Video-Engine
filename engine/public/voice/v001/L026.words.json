@@ -1,0 +1,65 @@
+{
+ "duration": 4.7,
+ "words": [
+  {
+   "w": "The",
+   "start": 0.023,
+   "end": 0.151
+  },
+  {
+   "w": "landing",
+   "start": 0.221,
+   "end": 0.557
+  },
+  {
+   "w": "releases",
+   "start": 0.615,
+   "end": 0.998
+  },
+  {
+   "w": "as",
+   "start": 1.057,
+   "end": 1.126
+  },
+  {
+   "w": "much",
+   "start": 1.196,
+   "end": 1.393
+  },
+  {
+   "w": "energy",
+   "start": 1.451,
+   "end": 1.811
+  },
+  {
+   "w": "as",
+   "start": 1.881,
+   "end": 1.985
+  },
+  {
+   "w": "nearly",
+   "start": 2.055,
+   "end": 2.299
+  },
+  {
+   "w": "twenty",
+   "start": 2.357,
+   "end": 2.67
+  },
+  {
+   "w": "thousand",
+   "start": 2.717,
+   "end": 3.088
+  },
+  {
+   "w": "car",
+   "start": 3.17,
+   "end": 3.39
+  },
+  {
+   "w": "crashes",
+   "start": 3.448,
+   "end": 4.087
+  }
+ ]
+}

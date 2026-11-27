@@ -1,0 +1,60 @@
+{
+ "duration": 5.17,
+ "words": [
+  {
+   "w": "Jump",
+   "start": 0.046,
+   "end": 0.279
+  },
+  {
+   "w": "twelve",
+   "start": 0.337,
+   "end": 0.836
+  },
+  {
+   "w": "one",
+   "start": 1.393,
+   "end": 1.591
+  },
+  {
+   "w": "kilometre",
+   "start": 1.649,
+   "end": 2.287
+  },
+  {
+   "w": "Higher",
+   "start": 2.531,
+   "end": 2.81
+  },
+  {
+   "w": "than",
+   "start": 2.844,
+   "end": 2.961
+  },
+  {
+   "w": "the",
+   "start": 2.995,
+   "end": 3.065
+  },
+  {
+   "w": "tallest",
+   "start": 3.111,
+   "end": 3.448
+  },
+  {
+   "w": "building",
+   "start": 3.506,
+   "end": 3.831
+  },
+  {
+   "w": "on",
+   "start": 3.878,
+   "end": 3.947
+  },
+  {
+   "w": "Earth",
+   "start": 4.029,
+   "end": 4.505
+  }
+ ]
+}

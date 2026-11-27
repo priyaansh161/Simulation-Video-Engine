@@ -1,0 +1,55 @@
+{
+ "duration": 4.61,
+ "words": [
+  {
+   "w": "This",
+   "start": 0.035,
+   "end": 0.267
+  },
+  {
+   "w": "is",
+   "start": 0.325,
+   "end": 0.406
+  },
+  {
+   "w": "the",
+   "start": 0.453,
+   "end": 0.534
+  },
+  {
+   "w": "Orion",
+   "start": 0.604,
+   "end": 1.022
+  },
+  {
+   "w": "Nebula",
+   "start": 1.103,
+   "end": 1.73
+  },
+  {
+   "w": "Thirteen",
+   "start": 1.939,
+   "end": 2.415
+  },
+  {
+   "w": "hundred",
+   "start": 2.485,
+   "end": 2.798
+  },
+  {
+   "w": "light-years",
+   "start": 2.856,
+   "end": 3.32
+  },
+  {
+   "w": "from",
+   "start": 3.355,
+   "end": 3.506
+  },
+  {
+   "w": "home",
+   "start": 3.576,
+   "end": 4.04
+  }
+ ]
+}

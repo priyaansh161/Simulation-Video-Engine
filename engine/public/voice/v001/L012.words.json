@@ -1,0 +1,135 @@
+{
+ "duration": 9.53,
+ "words": [
+  {
+   "w": "Jump",
+   "start": 0.023,
+   "end": 0.244
+  },
+  {
+   "w": "eleven",
+   "start": 0.313,
+   "end": 0.697
+  },
+  {
+   "w": "over",
+   "start": 1.138,
+   "end": 1.382
+  },
+  {
+   "w": "five",
+   "start": 1.451,
+   "end": 1.695
+  },
+  {
+   "w": "hundred",
+   "start": 1.73,
+   "end": 1.997
+  },
+  {
+   "w": "metres",
+   "start": 2.055,
+   "end": 2.612
+  },
+  {
+   "w": "You've",
+   "start": 2.856,
+   "end": 3.065
+  },
+  {
+   "w": "cleared",
+   "start": 3.088,
+   "end": 3.332
+  },
+  {
+   "w": "the",
+   "start": 3.367,
+   "end": 3.437
+  },
+  {
+   "w": "Eiffel",
+   "start": 3.506,
+   "end": 3.785
+  },
+  {
+   "w": "Tower",
+   "start": 3.855,
+   "end": 4.145
+  },
+  {
+   "w": "by",
+   "start": 4.203,
+   "end": 4.331
+  },
+  {
+   "w": "a",
+   "start": 4.377,
+   "end": 4.412
+  },
+  {
+   "w": "comfortable",
+   "start": 4.47,
+   "end": 4.923
+  },
+  {
+   "w": "margin",
+   "start": 4.969,
+   "end": 5.538
+  },
+  {
+   "w": "and",
+   "start": 5.689,
+   "end": 5.828
+  },
+  {
+   "w": "take-off",
+   "start": 5.886,
+   "end": 6.281
+  },
+  {
+   "w": "is",
+   "start": 6.339,
+   "end": 6.42
+  },
+  {
+   "w": "now",
+   "start": 6.49,
+   "end": 6.653
+  },
+  {
+   "w": "three",
+   "start": 6.734,
+   "end": 6.966
+  },
+  {
+   "w": "hundred",
+   "start": 7.001,
+   "end": 7.256
+  },
+  {
+   "w": "and",
+   "start": 7.291,
+   "end": 7.361
+  },
+  {
+   "w": "sixty",
+   "start": 7.419,
+   "end": 7.744
+  },
+  {
+   "w": "kilometres",
+   "start": 7.802,
+   "end": 8.301
+  },
+  {
+   "w": "an",
+   "start": 8.348,
+   "end": 8.417
+  },
+  {
+   "w": "hour",
+   "start": 8.464,
+   "end": 8.928
+  }
+ ]
+}

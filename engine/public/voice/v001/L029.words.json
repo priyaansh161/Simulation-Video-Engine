@@ -1,0 +1,85 @@
+{
+ "duration": 6.0,
+ "words": [
+  {
+   "w": "Below",
+   "start": 0.046,
+   "end": 0.325
+  },
+  {
+   "w": "you",
+   "start": 0.383,
+   "end": 0.522
+  },
+  {
+   "w": "India",
+   "start": 0.546,
+   "end": 0.94
+  },
+  {
+   "w": "one",
+   "start": 1.231,
+   "end": 1.428
+  },
+  {
+   "w": "point",
+   "start": 1.486,
+   "end": 1.718
+  },
+  {
+   "w": "four",
+   "start": 1.8,
+   "end": 2.009
+  },
+  {
+   "w": "six",
+   "start": 2.078,
+   "end": 2.31
+  },
+  {
+   "w": "billion",
+   "start": 2.38,
+   "end": 2.728
+  },
+  {
+   "w": "people",
+   "start": 2.798,
+   "end": 3.309
+  },
+  {
+   "w": "Every",
+   "start": 3.553,
+   "end": 3.796
+  },
+  {
+   "w": "one",
+   "start": 3.855,
+   "end": 3.982
+  },
+  {
+   "w": "of",
+   "start": 4.017,
+   "end": 4.063
+  },
+  {
+   "w": "them",
+   "start": 4.11,
+   "end": 4.249
+  },
+  {
+   "w": "now",
+   "start": 4.331,
+   "end": 4.493
+  },
+  {
+   "w": "behind",
+   "start": 4.574,
+   "end": 4.888
+  },
+  {
+   "w": "you",
+   "start": 4.957,
+   "end": 5.224
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "duration": 7.58,
+ "words": [
+  {
+   "w": "Three",
+   "start": 0.023,
+   "end": 0.418
+  },
+  {
+   "w": "everything",
+   "start": 0.604,
+   "end": 0.975
+  },
+  {
+   "w": "else",
+   "start": 1.033,
+   "end": 1.231
+  },
+  {
+   "w": "is",
+   "start": 1.277,
+   "end": 1.358
+  },
+  {
+   "w": "real",
+   "start": 1.428,
+   "end": 1.66
+  },
+  {
+   "w": "physics",
+   "start": 1.718,
+   "end": 2.287
+  },
+  {
+   "w": "Real",
+   "start": 2.531,
+   "end": 2.798
+  },
+  {
+   "w": "gravity",
+   "start": 2.856,
+   "end": 3.483
+  },
+  {
+   "w": "real",
+   "start": 3.599,
+   "end": 3.831
+  },
+  {
+   "w": "distances",
+   "start": 3.901,
+   "end": 4.656
+  },
+  {
+   "w": "and",
+   "start": 4.83,
+   "end": 4.969
+  },
+  {
+   "w": "eventually",
+   "start": 5.039,
+   "end": 5.735
+  },
+  {
+   "w": "Einstein",
+   "start": 6.06,
+   "end": 6.803
+  }
+ ]
+}

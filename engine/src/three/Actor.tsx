@@ -1,0 +1,88 @@
+// Generalised Mixamo actor: any set of clips, deterministic times, optional hip-height lock (for mid-air).
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
+import { useThree } from "@react-three/fiber";
+import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
+import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
+import { continueRender, delayRender, staticFile } from "remotion";
+
+const cache = new Map<string, Promise<THREE.Group>>();
+const load = (f: string) => { if (!cache.has(f)) cache.set(f, new FBXLoader().loadAsync(staticFile(f))); return cache.get(f)!; };
+
+export const REMY_CLIPS = {
+  idle: "models/remy_idle.fbx", jog: "models/remy_jog.fbx", run: "models/remy_running.fbx", stumble: "models/remy_stumble.fbx",
+  jumpA: "models/remy_jump_a.fbx", jumpB: "models/remy_jump_b.fbx", jumpDown: "models/remy_jump_down.fbx",
+  laying: "models/remy_laying.fbx", lookAround: "models/remy_look_around.fbx", standUp: "models/remy_stand_up.fbx",
+} as const;
+export type ClipName = keyof typeof REMY_CLIPS;
+
+/** One active pose: a clip at a normalised time 0..1 (or loop seconds), with a weight. */
+export type Pose = { clip: ClipName; t: number; normalized?: boolean; weight?: number };
+
+export const Actor: React.FC<{
+  poses: Pose[];
+  position: THREE.Vector3Tuple;
+  rotation?: THREE.Vector3Tuple;
+  lockHipY?: boolean; // keep the hips at standing height (clip's own vertical motion removed), e.g. mid-air
+  height?: number;
+  emissive?: number;
+}> = ({ poses, position, rotation = [0, Math.PI, 0], lockHipY = false, height = 1.75, emissive = 0 }) => {
+  const names = Object.keys(REMY_CLIPS) as ClipName[];
+  const [groups, setGroups] = useState<THREE.Group[] | null>(null);
+  const [handle] = useState(() => delayRender("Loading Remy clips", { timeoutInMilliseconds: 180000 }));
+  const released = useRef(false);
+  const advance = useThree((s) => s.advance);
+  useEffect(() => { Promise.all(names.map((n) => load(REMY_CLIPS[n]))).then(setGroups); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const rig = useMemo(() => {
+    if (!groups) return null;
+    const model = SkeletonUtils.clone(groups[0]) as THREE.Group;
+    const box = new THREE.Box3().setFromObject(model);
+    model.scale.setScalar(height / Math.max(1e-6, box.max.y - box.min.y));
+    const mats: THREE.MeshStandardMaterial[] = [];
+    let hips: THREE.Bone | null = null;
+    model.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) { m.frustumCulled = false; (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => mats.push(x as THREE.MeshStandardMaterial)); }
+      if ((o as THREE.Bone).isBone && o.name.endsWith("Hips")) hips = o as THREE.Bone;
+    });
+    const mixer = new THREE.AnimationMixer(model);
+    const actions = {} as Record<ClipName, THREE.AnimationAction>;
+    const durs = {} as Record<ClipName, number>;
+    names.forEach((n, i) => {
+      const src = groups[i].animations.find((a) => a.duration > 0 && a.tracks.length > 0)!.clone();
+      for (const tr of src.tracks) if (tr.name.endsWith("Hips.position")) { // remove horizontal root motion
+        const v = tr.values, x0 = v[0], z0 = v[2];
+        for (let k = 0; k < v.length; k += 3) { v[k] = x0; v[k + 2] = z0; }
+      }
+      const a = mixer.clipAction(src); a.play(); a.setEffectiveWeight(0);
+      actions[n] = a; durs[n] = src.duration;
+    });
+    // standing hip height from idle, for lockHipY
+    actions.idle.setEffectiveWeight(1); actions.idle.time = 0; mixer.update(0);
+    const standY = hips ? (hips as THREE.Bone).position.y : 0;
+    actions.idle.setEffectiveWeight(0);
+    return { model, mixer, actions, durs, mats, hips: hips as THREE.Bone | null, standY };
+  }, [groups, height]);
+
+  useEffect(() => { if (rig && !released.current) requestAnimationFrame(() => { advance(performance.now()); released.current = true; continueRender(handle); }); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rig]);
+  if (!rig) return null;
+
+  const total = poses.reduce((s, p) => s + (p.weight ?? 1), 0) || 1;
+  for (const n of names) rig.actions[n].setEffectiveWeight(0);
+  for (const p of poses) {
+    const a = rig.actions[p.clip], d = rig.durs[p.clip];
+    a.setEffectiveWeight((p.weight ?? 1) / total);
+    a.time = p.normalized ? Math.min(d - 1e-3, Math.max(0, p.t * d)) : ((p.t % d) + d) % d;
+  }
+  rig.mixer.update(0);
+  if (lockHipY && rig.hips) rig.hips.position.y = rig.standY;
+  rig.mats.forEach((m) => { m.emissive?.set("#7fe9ff"); m.emissiveIntensity = emissive; });
+  return (
+    <group position={position} rotation={rotation}>
+      <primitive object={rig.model} />
+    </group>
+  );
+};

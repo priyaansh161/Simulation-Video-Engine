@@ -1,0 +1,60 @@
+{
+ "duration": 4.28,
+ "words": [
+  {
+   "w": "Thirteen",
+   "start": 0.023,
+   "end": 0.464
+  },
+  {
+   "w": "hundred",
+   "start": 0.522,
+   "end": 0.813
+  },
+  {
+   "w": "and",
+   "start": 0.848,
+   "end": 0.917
+  },
+  {
+   "w": "forty-four",
+   "start": 0.987,
+   "end": 1.521
+  },
+  {
+   "w": "years",
+   "start": 1.591,
+   "end": 1.858
+  },
+  {
+   "w": "on",
+   "start": 1.916,
+   "end": 2.009
+  },
+  {
+   "w": "Earth",
+   "start": 2.078,
+   "end": 2.426
+  },
+  {
+   "w": "Fifteen",
+   "start": 2.577,
+   "end": 3.03
+  },
+  {
+   "w": "days",
+   "start": 3.088,
+   "end": 3.344
+  },
+  {
+   "w": "for",
+   "start": 3.402,
+   "end": 3.541
+  },
+  {
+   "w": "you",
+   "start": 3.611,
+   "end": 3.936
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "duration": 2.19,
+ "words": [
+  {
+   "w": "The",
+   "start": 0.046,
+   "end": 0.163
+  },
+  {
+   "w": "pigeon",
+   "start": 0.209,
+   "end": 0.522
+  },
+  {
+   "w": "still",
+   "start": 0.592,
+   "end": 0.813
+  },
+  {
+   "w": "isn't",
+   "start": 0.859,
+   "end": 1.068
+  },
+  {
+   "w": "impressed",
+   "start": 1.115,
+   "end": 1.811
+  }
+ ]
+}

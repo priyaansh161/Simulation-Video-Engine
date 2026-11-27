@@ -1,0 +1,150 @@
+{
+ "duration": 11.99,
+ "words": [
+  {
+   "w": "Eighteen",
+   "start": 0.046,
+   "end": 0.43
+  },
+  {
+   "w": "kilometres",
+   "start": 0.488,
+   "end": 0.975
+  },
+  {
+   "w": "per",
+   "start": 1.022,
+   "end": 1.138
+  },
+  {
+   "w": "second",
+   "start": 1.173,
+   "end": 1.718
+  },
+  {
+   "w": "Mars",
+   "start": 2.101,
+   "end": 2.438
+  },
+  {
+   "w": "is",
+   "start": 2.485,
+   "end": 2.566
+  },
+  {
+   "w": "on",
+   "start": 2.624,
+   "end": 2.694
+  },
+  {
+   "w": "average",
+   "start": 2.752,
+   "end": 3.111
+  },
+  {
+   "w": "two",
+   "start": 3.146,
+   "end": 3.309
+  },
+  {
+   "w": "hundred",
+   "start": 3.379,
+   "end": 3.634
+  },
+  {
+   "w": "and",
+   "start": 3.669,
+   "end": 3.738
+  },
+  {
+   "w": "twenty-five",
+   "start": 3.785,
+   "end": 4.389
+  },
+  {
+   "w": "million",
+   "start": 4.435,
+   "end": 4.714
+  },
+  {
+   "w": "kilometres",
+   "start": 4.772,
+   "end": 5.224
+  },
+  {
+   "w": "away",
+   "start": 5.259,
+   "end": 5.828
+  },
+  {
+   "w": "That",
+   "start": 6.211,
+   "end": 6.42
+  },
+  {
+   "w": "takes",
+   "start": 6.467,
+   "end": 6.734
+  },
+  {
+   "w": "about",
+   "start": 6.769,
+   "end": 6.989
+  },
+  {
+   "w": "five",
+   "start": 7.059,
+   "end": 7.338
+  },
+  {
+   "w": "months",
+   "start": 7.372,
+   "end": 7.918
+  },
+  {
+   "w": "You",
+   "start": 8.522,
+   "end": 8.661
+  },
+  {
+   "w": "land",
+   "start": 8.731,
+   "end": 8.951
+  },
+  {
+   "w": "on",
+   "start": 9.009,
+   "end": 9.079
+  },
+  {
+   "w": "a",
+   "start": 9.125,
+   "end": 9.149
+  },
+  {
+   "w": "red",
+   "start": 9.23,
+   "end": 9.532
+  },
+  {
+   "w": "dusty",
+   "start": 9.613,
+   "end": 10.054
+  },
+  {
+   "w": "very",
+   "start": 10.089,
+   "end": 10.321
+  },
+  {
+   "w": "quiet",
+   "start": 10.379,
+   "end": 10.693
+  },
+  {
+   "w": "planet",
+   "start": 10.751,
+   "end": 11.297
+  }
+ ]
+}
