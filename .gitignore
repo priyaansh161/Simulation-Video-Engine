@@ -1,0 +1,26 @@
+# ── Secrets: NEVER commit ─────────────────────────────
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*token*.json
+client_secret*.json
+
+# ── Generated / heavy (rebuildable) ──────────────────
+node_modules/
+engine/out/
+out/
+engine/data_raw/
+*.mp4
+*.mov
+__pycache__/
+*.pyc
+
+# ── Separate repo (published website: priyaansh161/awkward-scale-site) ──
+site/
+
+# ── OS / editor ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

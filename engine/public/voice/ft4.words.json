@@ -1,0 +1,25 @@
+{
+ "duration": 1.74,
+ "words": [
+  {
+   "w": "Faster",
+   "start": 0.035,
+   "end": 0.406
+  },
+  {
+   "w": "than",
+   "start": 0.441,
+   "end": 0.569
+  },
+  {
+   "w": "a",
+   "start": 0.615,
+   "end": 0.65
+  },
+  {
+   "w": "cheetah",
+   "start": 0.708,
+   "end": 1.196
+  }
+ ]
+}

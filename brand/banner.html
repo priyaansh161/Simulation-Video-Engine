@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Awkward Scale banner</title>
+<style>
+  html,body{margin:0;width:2560px;height:1440px;overflow:hidden;background:#0c3167}
+  .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(1400px 900px at 30% 20%, #1683c3 0%, rgba(22,131,195,0) 70%),
+      radial-gradient(1200px 800px at 80% 90%, #0b2a5e 0%, rgba(11,42,94,0) 70%),
+      linear-gradient(160deg, #136fb0 0%, #0d4a8c 45%, #0b2f68 100%);}
+  svg.fx{position:absolute;inset:0}
+  .safe{position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;gap:48px;justify-content:center}
+  .logo{width:300px;height:300px;border-radius:50%;flex:none;overflow:hidden;
+        box-shadow:0 0 0 6px rgba(160,240,255,.55),0 0 60px 10px rgba(120,220,255,.45),0 0 140px 30px rgba(200,140,255,.25)}
+  .logo img{width:100%;height:100%;display:block}
+  .words{display:flex;flex-direction:column;gap:6px;font-family:"Segoe UI Black","Segoe UI",system-ui,sans-serif}
+  .name{font-weight:900;font-size:112px;line-height:1.05;letter-spacing:5px;color:#f4fbff;white-space:nowrap;
+        text-shadow:0 0 24px rgba(140,230,255,.55),0 6px 0 rgba(6,26,60,.55)}
+  .name .s{display:inline-block;transform:rotate(-7deg) translate(18px,-10px);color:#bff6ff;
+        text-shadow:0 0 18px #7fe9ff,0 0 48px rgba(240,150,230,.75),0 6px 0 rgba(6,26,60,.55)}
+  .tag{font-family:"Segoe UI",system-ui,sans-serif;font-weight:600;font-size:40px;color:#d6ecff;letter-spacing:1px;margin-top:16px}
+  .tag b{color:#ffd9f2;font-weight:700}
+  .pill{margin-top:22px;align-self:flex-start;font:700 30px "Segoe UI",sans-serif;color:#0b2f68;background:#c9f6ff;
+        padding:10px 26px;border-radius:999px;box-shadow:0 0 30px rgba(140,240,255,.6);letter-spacing:2px}
+</style></head><body>
+<div class="bg"></div>
+<svg class="fx" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+    <linearGradient id="o1" x1="0" x2="1"><stop offset="0" stop-color="#7fe9ff" stop-opacity="0"/><stop offset=".5" stop-color="#bff6ff"/><stop offset="1" stop-color="#e6a7ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="o2" x1="0" x2="1"><stop offset="0" stop-color="#f3a4d8" stop-opacity="0"/><stop offset=".5" stop-color="#f7c6ec"/><stop offset="1" stop-color="#7fe9ff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <!-- big sweeping orbits across the whole banner (decorative, cropped on phones) -->
+  <g fill="none" filter="url(#glow)" opacity=".85">
+    <ellipse cx="1280" cy="720" rx="1350" ry="250" transform="rotate(-9 1280 720)" stroke="url(#o1)" stroke-width="6"/>
+    <ellipse cx="1280" cy="720" rx="1250" ry="330" transform="rotate(12 1280 720)" stroke="url(#o2)" stroke-width="4"/>
+    <ellipse cx="1280" cy="720" rx="1500" ry="180" transform="rotate(3 1280 720)" stroke="url(#o1)" stroke-width="3" opacity=".6"/>
+  </g>
+  <!-- electrons riding the orbits -->
+  <g filter="url(#glow)">
+    <circle cx="260" cy="905" r="12" fill="#c9f6ff"/><circle cx="2330" cy="520" r="10" fill="#f7c6ec"/>
+    <circle cx="2210" cy="1010" r="9" fill="#bff6ff"/><circle cx="420" cy="420" r="8" fill="#e6a7ff"/>
+  </g>
+  <!-- soft light blooms -->
+  <circle cx="700" cy="720" r="260" fill="#9eeeff" opacity=".18" filter="url(#soft)"/>
+  <circle cx="2150" cy="300" r="300" fill="#d59bff" opacity=".05" filter="url(#soft)"/>
+  <!-- tiny scale ticks along the bottom: the "measurement" motif -->
+  <g stroke="#bff6ff" opacity=".22">
+    <line x1="0" y1="1380" x2="2560" y2="1380" stroke-width="2"/>
+    <g stroke-width="2"><path d="M0 1380v-14M40 1380v-14M80 1380v-14M120 1380v-14M160 1380v-28"/></g>
+  </g>
+  <rect width="2560" height="1440" filter="url(#grain)"/>
+</svg>
+<script>
+  // ruler ticks along the bottom edge, spacing grows (scale getting awkward)
+  const g=document.querySelector('svg.fx g[stroke="#bff6ff"] g'); let d='', x=0, step=14, i=0;
+  while(x<2560){ d+=`M${x.toFixed(1)} 1380v${i%5===0?-30:-14}`; x+=step; step*=1.018; i++; }
+  g.querySelector('path').setAttribute('d', d);
+</script>
+<div class="safe">
+  <div class="logo"><img src="final/profile_picture_800.png" alt=""></div>
+  <div class="words">
+    <div class="name">AWKWARD <span class="s">SCALE</span></div>
+    <div class="tag">Reality, pushed until it gets <b>awkward</b>.</div>
+    <div class="pill">NEW VIDEOS EVERY WEEK</div>
+  </div>
+</div>
+</body></html>

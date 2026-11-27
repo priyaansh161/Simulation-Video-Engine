@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Awkward Scale Studio: User flow</title>
+<style>
+body{margin:0;background:#fff;font-family:"Segoe UI",system-ui,sans-serif;color:#111;width:1400px}
+h1{font-size:30px;margin:28px 40px 4px} .sub{margin:0 40px 24px;color:#555}
+.row{display:flex;align-items:stretch;gap:0;margin:0 40px 34px}
+.step{flex:1;border:2px solid #333;border-radius:10px;padding:14px 14px 16px;background:#fff;min-height:150px}
+.step.g{border-color:#c0392b;background:#fdf2f2}
+.step.o{border-color:#c98a00;background:#fff8e6}
+.n{font-weight:800;font-size:14px;color:#666}
+.t{font-weight:700;font-size:16px;margin:4px 0 6px}
+.d{font-size:13px;line-height:1.45;color:#333}
+.arr{width:36px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#333}
+h2{margin:0 40px 12px;font-size:20px}
+.legend{margin:0 40px 30px;font-size:13px;color:#444}
+</style></head><body>
+<h1>Awkward Scale Studio: User flow</h1>
+<p class="sub">Only one user exists: the owner of the Awkward Scale channel. Shown: first-time authorisation, publishing a video, reading analytics, revoking access.</p>
+
+<h2>A. First-time authorisation (once)</h2>
+<div class="row">
+  <div class="step o"><div class="n">A1</div><div class="t">Owner runs youtube_auth.py</div><div class="d">Local command on the owner's PC.</div></div><div class="arr">→</div>
+  <div class="step g"><div class="n">A2</div><div class="t">Google sign-in opens in browser</div><div class="d">Owner signs in with the channel's Google account.</div></div><div class="arr">→</div>
+  <div class="step g"><div class="n">A3</div><div class="t">Consent screen</div><div class="d">Shows app name, privacy policy and terms links, and 3 scopes. Owner clicks Continue.</div></div><div class="arr">→</div>
+  <div class="step o"><div class="n">A4</div><div class="t">Token stored locally</div><div class="d">Saved in the local secrets/ folder. Never transmitted elsewhere.</div></div>
+</div>
+
+<h2>B. Publishing a finished video</h2>
+<div class="row">
+  <div class="step"><div class="n">B1</div><div class="t">Video produced locally</div><div class="d">video.mp4, thumbnail.png, metadata.json (title, description, AI disclosure).</div></div><div class="arr">→</div>
+  <div class="step o"><div class="n">B2</div><div class="t">Owner runs youtube_upload.py</div><div class="d">Optional --dry-run prints the plan first.</div></div><div class="arr">→</div>
+  <div class="step g"><div class="n">B3</div><div class="t">videos.insert + thumbnails.set</div><div class="d">Uploaded as PRIVATE (or scheduled). containsSyntheticMedia set honestly.</div></div><div class="arr">→</div>
+  <div class="step"><div class="n">B4</div><div class="t">Owner reviews in YouTube Studio</div><div class="d">Owner watches the video and manually sets it Public.</div></div>
+</div>
+
+<h2>C. Reading channel analytics</h2>
+<div class="row">
+  <div class="step o"><div class="n">C1</div><div class="t">Owner runs analytics report</div><div class="d">48 h and 7 days after a release.</div></div><div class="arr">→</div>
+  <div class="step g"><div class="n">C2</div><div class="t">reports.query (channel==MINE)</div><div class="d">Views, watch time, audience retention for the owner's own channel.</div></div><div class="arr">→</div>
+  <div class="step"><div class="n">C3</div><div class="t">Notes for next video</div><div class="d">Lessons written locally. Raw analytics refreshed or deleted within 30 days.</div></div>
+</div>
+
+<h2>D. Revoking access</h2>
+<div class="row">
+  <div class="step g"><div class="n">D1</div><div class="t">myaccount.google.com/permissions</div><div class="d">Owner removes "Awkward Scale Studio".</div></div><div class="arr">→</div>
+  <div class="step o"><div class="n">D2</div><div class="t">Local data deleted</div><div class="d">Token and stored analytics deleted within 7 days. API calls stop working.</div></div>
+</div>
+<p class="legend">Orange = local tool on the owner's PC · Red = Google/YouTube · White = owner action or file</p>
+</body></html>

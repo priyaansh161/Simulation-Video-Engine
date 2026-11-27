@@ -1,0 +1,81 @@
+"""Upload a finished Awkward Scale video to the channel as PRIVATE (or scheduled).
+
+Usage:
+  python youtube_upload.py <video.mp4> <metadata.json> [--thumbnail thumb.png] [--dry-run]
+
+metadata.json:
+  {"title": "...", "description": "...", "tags": ["..."], "categoryId": "27",
+   "publishAt": "2026-12-05T14:30:00Z" (optional, schedules the video),
+   "containsSyntheticMedia": true}
+
+Hard rule (CLAUDE.md): never uploads as public. The owner makes videos public in YouTube Studio.
+"""
+import argparse
+import json
+from pathlib import Path
+
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+from youtube_auth import get_credentials
+
+
+def build_body(meta: dict) -> dict:
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+              "containsSyntheticMedia": bool(meta.get("containsSyntheticMedia", True))}
+    if meta.get("publishAt"):
+        status["publishAt"] = meta["publishAt"]  # scheduled: stays private until then
+    return {
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta.get("description", "")[:5000],
+            "tags": meta.get("tags", []),
+            "categoryId": str(meta.get("categoryId", "27")),  # 27 = Education
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
+        },
+        "status": status,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video")
+    ap.add_argument("metadata")
+    ap.add_argument("--thumbnail")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    meta = json.loads(Path(a.metadata).read_text(encoding="utf-8"))
+    body = build_body(meta)
+    video = Path(a.video)
+    print("Awkward Scale Studio: upload plan")
+    print(f"  channel       : Awkward Scale (owner's own channel, OAuth)")
+    print(f"  file          : {video.name} ({video.stat().st_size / 1e6:.1f} MB)" if video.exists() else f"  file          : {video.name}")
+    print(f"  title         : {body['snippet']['title']}")
+    print(f"  visibility    : {body['status']['privacyStatus']}"
+          + (f" (scheduled {body['status']['publishAt']})" if 'publishAt' in body['status'] else ""))
+    print(f"  AI disclosure : containsSyntheticMedia={body['status']['containsSyntheticMedia']}")
+    print(f"  thumbnail     : {a.thumbnail or '(none)'}")
+    print("  endpoints     : videos.insert" + (", thumbnails.set" if a.thumbnail else ""))
+    if a.dry_run:
+        print("\nDRY RUN: nothing uploaded.")
+        return
+
+    yt = build("youtube", "v3", credentials=get_credentials())
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True))
+    resp = None
+    while resp is None:
+        prog, resp = req.next_chunk()
+        if prog:
+            print(f"  uploading... {int(prog.progress() * 100)}%")
+    vid = resp["id"]
+    print(f"\n[OK] Uploaded as {body['status']['privacyStatus'].upper()}: https://studio.youtube.com/video/{vid}/edit")
+    if a.thumbnail:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(a.thumbnail)).execute()
+        print("[OK] Thumbnail set")
+
+
+if __name__ == "__main__":
+    main()

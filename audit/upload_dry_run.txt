@@ -1,0 +1,10 @@
+Awkward Scale Studio: upload plan
+  channel       : Awkward Scale (owner's own channel, OAuth)
+  file          : episode_001.mp4
+  title         : What If the Moon Were Half as Far Away? (sample)
+  visibility    : private (scheduled 2026-12-05T14:30:00Z)
+  AI disclosure : containsSyntheticMedia=True
+  thumbnail     : ../audit/thumb.png
+  endpoints     : videos.insert, thumbnails.set
+
+DRY RUN: nothing uploaded.

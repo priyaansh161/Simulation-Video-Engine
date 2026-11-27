@@ -1,0 +1,25 @@
+{
+ "duration": 1.97,
+ "words": [
+  {
+   "w": "Faster",
+   "start": 0.058,
+   "end": 0.395
+  },
+  {
+   "w": "than",
+   "start": 0.43,
+   "end": 0.546
+  },
+  {
+   "w": "Usain",
+   "start": 0.627,
+   "end": 0.94
+  },
+  {
+   "w": "Bolt",
+   "start": 1.01,
+   "end": 1.393
+  }
+ ]
+}

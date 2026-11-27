@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset=utf-8><title>Awkward Scale Studio: complete upload script</title>
+<style>body{font-family:'Segoe UI',sans-serif;margin:28px} h1{font-size:22px} h2{font-size:16px;margin:22px 0 6px;color:#333}
+pre{font-family:Consolas,monospace;font-size:10.5px;line-height:1.4;background:#f6f8fa;border:1px solid #ddd;padding:12px;white-space:pre-wrap}
+p{font-size:13px}</style></head><body>
+<h1>Awkward Scale Studio: complete, working upload script</h1>
+<p>Google Cloud project awkward-scale (#91837150717). Single-user desktop tool for the owner of youtube.com/@awkwardscale.
+Run: <code>python youtube_upload.py video.mp4 metadata.json --thumbnail thumb.png</code>.
+Uploads are always created as <b>private</b> (or scheduled with publishAt); the owner publishes manually in YouTube Studio.
+OAuth tokens are stored locally in secrets/ and never transmitted elsewhere. No secrets are included in this document.</p>
+<h2>scripts/youtube_upload.py</h2><pre>&quot;&quot;&quot;Upload a finished Awkward Scale video to the channel as PRIVATE (or scheduled).
+
+Usage:
+  python youtube_upload.py &lt;video.mp4&gt; &lt;metadata.json&gt; [--thumbnail thumb.png] [--dry-run]
+
+metadata.json:
+  {&quot;title&quot;: &quot;...&quot;, &quot;description&quot;: &quot;...&quot;, &quot;tags&quot;: [&quot;...&quot;], &quot;categoryId&quot;: &quot;27&quot;,
+   &quot;publishAt&quot;: &quot;2026-12-05T14:30:00Z&quot; (optional, schedules the video),
+   &quot;containsSyntheticMedia&quot;: true}
+
+Hard rule (CLAUDE.md): never uploads as public. The owner makes videos public in YouTube Studio.
+&quot;&quot;&quot;
+import argparse
+import json
+from pathlib import Path
+
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+from youtube_auth import get_credentials
+
+
+def build_body(meta: dict) -&gt; dict:
+    status = {&quot;privacyStatus&quot;: &quot;private&quot;, &quot;selfDeclaredMadeForKids&quot;: False,
+              &quot;containsSyntheticMedia&quot;: bool(meta.get(&quot;containsSyntheticMedia&quot;, True))}
+    if meta.get(&quot;publishAt&quot;):
+        status[&quot;publishAt&quot;] = meta[&quot;publishAt&quot;]  # scheduled: stays private until then
+    return {
+        &quot;snippet&quot;: {
+            &quot;title&quot;: meta[&quot;title&quot;][:100],
+            &quot;description&quot;: meta.get(&quot;description&quot;, &quot;&quot;)[:5000],
+            &quot;tags&quot;: meta.get(&quot;tags&quot;, []),
+            &quot;categoryId&quot;: str(meta.get(&quot;categoryId&quot;, &quot;27&quot;)),  # 27 = Education
+            &quot;defaultLanguage&quot;: &quot;en&quot;,
+            &quot;defaultAudioLanguage&quot;: &quot;en&quot;,
+        },
+        &quot;status&quot;: status,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;video&quot;)
+    ap.add_argument(&quot;metadata&quot;)
+    ap.add_argument(&quot;--thumbnail&quot;)
+    ap.add_argument(&quot;--dry-run&quot;, action=&quot;store_true&quot;)
+    a = ap.parse_args()
+
+    meta = json.loads(Path(a.metadata).read_text(encoding=&quot;utf-8&quot;))
+    body = build_body(meta)
+    video = Path(a.video)
+    print(&quot;Awkward Scale Studio: upload plan&quot;)
+    print(f&quot;  channel       : Awkward Scale (owner&#x27;s own channel, OAuth)&quot;)
+    print(f&quot;  file          : {video.name} ({video.stat().st_size / 1e6:.1f} MB)&quot; if video.exists() else f&quot;  file          : {video.name}&quot;)
+    print(f&quot;  title         : {body[&#x27;snippet&#x27;][&#x27;title&#x27;]}&quot;)
+    print(f&quot;  visibility    : {body[&#x27;status&#x27;][&#x27;privacyStatus&#x27;]}&quot;
+          + (f&quot; (scheduled {body[&#x27;status&#x27;][&#x27;publishAt&#x27;]})&quot; if &#x27;publishAt&#x27; in body[&#x27;status&#x27;] else &quot;&quot;))
+    print(f&quot;  AI disclosure : containsSyntheticMedia={body[&#x27;status&#x27;][&#x27;containsSyntheticMedia&#x27;]}&quot;)
+    print(f&quot;  thumbnail     : {a.thumbnail or &#x27;(none)&#x27;}&quot;)
+    print(&quot;  endpoints     : videos.insert&quot; + (&quot;, thumbnails.set&quot; if a.thumbnail else &quot;&quot;))
+    if a.dry_run:
+        print(&quot;\nDRY RUN: nothing uploaded.&quot;)
+        return
+
+    yt = build(&quot;youtube&quot;, &quot;v3&quot;, credentials=get_credentials())
+    req = yt.videos().insert(part=&quot;snippet,status&quot;, body=body,
+                             media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True))
+    resp = None
+    while resp is None:
+        prog, resp = req.next_chunk()
+        if prog:
+            print(f&quot;  uploading... {int(prog.progress() * 100)}%&quot;)
+    vid = resp[&quot;id&quot;]
+    print(f&quot;\n[OK] Uploaded as {body[&#x27;status&#x27;][&#x27;privacyStatus&#x27;].upper()}: https://studio.youtube.com/video/{vid}/edit&quot;)
+    if a.thumbnail:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(a.thumbnail)).execute()
+        print(&quot;[OK] Thumbnail set&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre><h2>scripts/youtube_auth.py</h2><pre>&quot;&quot;&quot;Sign in to YouTube once and check access to the channel and its analytics.
+
+First run opens your browser: sign in with the Awkward Scale channel&#x27;s account and click Allow.
+The token is saved to secrets/youtube_token.json (never printed).
+&quot;&quot;&quot;
+import datetime as dt
+
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from googleapiclient.discovery import build
+
+from env import ROOT
+
+SCOPES = [
+    &quot;https://www.googleapis.com/auth/youtube.upload&quot;,
+    &quot;https://www.googleapis.com/auth/youtube&quot;,
+    &quot;https://www.googleapis.com/auth/yt-analytics.readonly&quot;,
+]
+SECRETS = ROOT / &quot;secrets&quot;
+TOKEN = SECRETS / &quot;youtube_token.json&quot;
+
+
+def get_credentials() -&gt; Credentials:
+    creds = None
+    if TOKEN.exists():
+        creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+    if creds and creds.valid:
+        return creds
+    if creds and creds.expired and creds.refresh_token:
+        try:
+            creds.refresh(Request())
+        except Exception:
+            creds = None
+    if not creds or not creds.valid:
+        flow = InstalledAppFlow.from_client_secrets_file(str(SECRETS / &quot;client_secret.json&quot;), SCOPES)
+        creds = flow.run_local_server(port=0, prompt=&quot;consent&quot;, open_browser=True)
+    TOKEN.write_text(creds.to_json(), encoding=&quot;utf-8&quot;)
+    return creds
+
+
+if __name__ == &quot;__main__&quot;:
+    creds = get_credentials()
+    yt = build(&quot;youtube&quot;, &quot;v3&quot;, credentials=creds)
+    ch = yt.channels().list(part=&quot;snippet,statistics,status&quot;, mine=True).execute()
+    items = ch.get(&quot;items&quot;, [])
+    if not items:
+        raise SystemExit(&quot;[FAIL] Signed in, but this Google account has no YouTube channel. &quot;
+                         &quot;Re-run and pick the account (or brand account) that owns Awkward Scale.&quot;)
+    c = items[0]
+    s = c[&quot;statistics&quot;]
+    print(f&quot;[OK]   YouTube Data API: channel &#x27;{c[&#x27;snippet&#x27;][&#x27;title&#x27;]}&#x27; &quot;
+          f&quot;| subscribers {s.get(&#x27;subscriberCount&#x27;)} | videos {s.get(&#x27;videoCount&#x27;)} | views {s.get(&#x27;viewCount&#x27;)}&quot;)
+
+    ya = build(&quot;youtubeAnalytics&quot;, &quot;v2&quot;, credentials=creds)
+    end = dt.date.today()
+    rep = ya.reports().query(ids=&quot;channel==MINE&quot;, startDate=str(end - dt.timedelta(days=28)),
+                             endDate=str(end), metrics=&quot;views,estimatedMinutesWatched&quot;).execute()
+    print(f&quot;[OK]   YouTube Analytics API: last 28 days -&gt; {rep.get(&#x27;rows&#x27;) or &#x27;no data yet (new channel)&#x27;}&quot;)
+    print(&quot;\nRESULT: ALL GOOD. Token saved in secrets/ (not shown).&quot;)
+</pre><h2>scripts/env.py</h2><pre>&quot;&quot;&quot;Load keys from the project&#x27;s .env file without printing them.&quot;&quot;&quot;
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_env() -&gt; dict:
+    env = {}
+    path = ROOT / &quot;.env&quot;
+    if not path.exists():
+        return env
+    for line in path.read_text(encoding=&quot;utf-8-sig&quot;).splitlines():
+        line = line.strip()
+        if not line or line.startswith(&quot;#&quot;) or &quot;=&quot; not in line:
+            continue
+        k, v = line.split(&quot;=&quot;, 1)
+        env[k.strip()] = v.strip().strip(&#x27;&quot;&#x27;).strip(&quot;&#x27;&quot;)
+    return env
+
+
+def mask(value: str) -&gt; str:
+    if not value:
+        return &quot;(empty)&quot;
+    return f&quot;set ({len(value)} chars, ends ...{value[-3:]})&quot;
+</pre></body></html>
