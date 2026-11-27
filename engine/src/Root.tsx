@@ -6,6 +6,7 @@ import { FinalSample, FINAL_DURATION_S } from "./videos/FinalSample";
 import { ClipInfo } from "./videos/ClipInfo";
 import { Act1 } from "./videos/v001/Act1";
 import { ACT1 } from "./videos/v001/timeline";
+import { Act2, ACT2 } from "./videos/v001/Act2";
 import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
@@ -15,5 +16,6 @@ export const Root: React.FC = () => (
     <Composition id="FinalSample" component={FinalSample} durationInFrames={Math.ceil(FINAL_DURATION_S * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="ClipInfo" component={ClipInfo} durationInFrames={1} fps={FPS} width={1280} height={720} />
     <Composition id="V001-Act1" component={Act1} durationInFrames={Math.ceil(ACT1.duration * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V001-Act2" component={Act2} durationInFrames={Math.ceil(ACT2.duration * FPS)} fps={FPS} width={1920} height={1080} />
   </>
 );
