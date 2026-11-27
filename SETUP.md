@@ -25,6 +25,17 @@ Do these steps in order. After each step, check it off and tell Claude "done wit
 **Rule for every key:** paste it into the `.env` file in this folder, never into the chat.
 First time only: make a copy of `.env.example` in this folder and name it `.env`.
 
+## Backup and restore on a new computer
+- **Code and assets:** private repo https://github.com/priyaansh161/awkward-scale. **Website:** https://github.com/priyaansh161/awkward-scale-site
+- **NOT in git (on purpose):** `.env` (API keys) and `secrets/` (YouTube OAuth client and token). Keep a copy in a password manager.
+- Restore steps:
+  1. `git clone https://github.com/priyaansh161/awkward-scale.git`
+  2. Copy `.env` and `secrets/client_secret.json` back in, or recreate them with the steps below.
+  3. `cd engine && npm install` (then `npm approve-scripts esbuild` if npm asks)
+  4. `pip install google-auth-oauthlib google-api-python-client pillow`
+  5. `python scripts/youtube_auth.py` to sign in to YouTube again
+  6. Install FFmpeg: `winget install Gyan.FFmpeg`
+
 ---
 
 ## Step 1: ElevenLabs (voiceover). You're already on this page.
