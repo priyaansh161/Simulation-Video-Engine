@@ -1,5 +1,5 @@
-// Video 001, Act 1 timeline: every beat's start, its narration placement and the jump physics.
-// All times are in seconds from the start of Act 1. Change pacing here, not inside scenes.
+// Video 001, Act 1 timeline: Remy CLIMBS. Each jump rises h_n above its launch platform and lands on the next one.
+// All times in seconds from the start of Act 1. Change pacing here, not in the scene.
 import { at, endOf, type VoiceTrack } from "../../lib/voice";
 import L004 from "../../../public/voice/v001/L004.words.json";
 import L005 from "../../../public/voice/v001/L005.words.json";
@@ -18,104 +18,113 @@ export const VO: Record<string, VoiceTrack> = { L004, L005, L006, L007, L008, L0
 export const G = 9.81;
 export const heightOf = (n: number) => 0.5 * Math.pow(2, n - 1);
 export const takeoffSpeed = (n: number) => Math.sqrt(2 * G * heightOf(n));
-export const flightTime = (n: number) => (2 * takeoffSpeed(n)) / G;
+
+/** Platforms Remy stands on, in order. top = standing height (m). Positions are in the 3D scene. */
+export type Platform = { key: string; pos: [number, number, number]; label?: string };
+export const PLATFORMS: Platform[] = [
+  { key: "ground", pos: [0, 0, 0] },
+  { key: "stool", pos: [0.9, 0.45, -1.4] },
+  { key: "planter", pos: [2.2, 0.9, -3.4] },
+  { key: "car", pos: [4.2, 1.47, -6.5], label: "PARKED CAR · 1.5 m" },
+  { key: "bus", pos: [2.0, 4.34, -15], label: "DOUBLE-DECKER BUS · 4.4 m" },
+  { key: "house", pos: [-6, 8, -28], label: "TWO-STOREY HOUSE · 8 m" },
+  { key: "apartment", pos: [-14, 20, -50], label: "APARTMENT BLOCK · 20 m" },
+  { key: "office", pos: [-3, 32, -82], label: "10 FLOORS UP · 32 m" },
+  { key: "tower", pos: [12, 90, -130], label: "TOWER · 90 m" },
+  { key: "qutub", pos: [-26, 72.5, -205], label: "QUTUB MINAR · 72.5 m" },
+  { key: "skyscraper", pos: [36, 300, -290], label: "SKYSCRAPER · 300 m" },
+  { key: "eiffel", pos: [-62, 278, -445], label: "EIFFEL TOWER · 330 m" },
+  { key: "burj", pos: [72, 828, -700], label: "BURJ KHALIFA · 828 m" },
+];
+
+/** Real flight time from platform n-1 to platform n for jump n. */
+export function flightTime(n: number) {
+  const v0 = takeoffSpeed(n), y0 = PLATFORMS[n - 1].pos[1], y1 = PLATFORMS[n].pos[1];
+  return (v0 + Math.sqrt(v0 * v0 - 2 * G * (y1 - y0))) / G;
+}
+
+// Jump animation (remy_jump_a.fbx, measured): crouch 0→0.50 s, airborne 0.50→1.07 s (apex pose 0.73), landing 1.07→1.70 s.
+export const CLIP = { takeoff: 0.5, apex: 0.73, touchdown: 1.07, settled: 1.7 };
+const PRE = CLIP.takeoff; // crouch plays at real speed
+const LANDING = CLIP.settled - CLIP.touchdown;
+const MAX_SILENT_AIR = 2.6; // silent stretches never longer than this on screen (fast-forward beyond, labelled)
 
 export type Line = { id: string; start: number };
-export type JumpBeat = {
-  kind: "jump";
-  n: number;
-  start: number; // beat start
-  takeoff: number; // absolute time of leaving the ground
-  land: number; // absolute time of touching down
-  end: number;
-  speed: number; // playback compression of the air time (1 = real time)
-  compare?: string; // what this jump is compared with
-};
+export type JumpBeat = { kind: "jump"; n: number; start: number; takeoff: number; land: number; end: number; speed: number; airReal: number };
 export type IntroBeat = { kind: "intro"; start: number; end: number };
 export type Beat = JumpBeat | IntroBeat;
-
-const PRE = 0.8; // crouch before take-off
-const LAND = 1.1; // landing recovery
 
 const lines: Line[] = [];
 const beats: Beat[] = [];
 let t = 0;
 
-// ── Intro: the rules, Remy on the plaza ──
-{
+{ // Intro: the rules
   const s = t;
   lines.push({ id: "L004", start: s + 1.2 });
   const l5 = s + 1.2 + L004.duration + 0.7;
   lines.push({ id: "L005", start: l5 });
-  t = l5 + L005.duration + 0.8;
+  t = l5 + L005.duration + 0.6;
   beats.push({ kind: "intro", start: s, end: t });
 }
 
-/** A narrated jump: the line starts at the beat; take-off happens right after `afterWord` is spoken. */
-function narratedJump(n: number, lineId: string, afterWord: string, opts: { follow?: { id: string; gap: number }; compare?: string; speed?: number; tail?: number } = {}) {
+function push(n: number, s: number, takeoff: number, screenAir: number, end?: number) {
+  const airReal = flightTime(n);
+  const speed = Math.max(1, airReal / screenAir);
+  const land = takeoff + airReal / speed;
+  const e = Math.max(end ?? 0, land + LANDING + 0.15);
+  beats.push({ kind: "jump", n, start: s, takeoff, land, end: e, speed, airReal });
+  t = e;
+}
+/** Narrated jump: take-off right after `afterWord`; air time is real unless the line is much shorter. */
+function narrated(n: number, id: string, afterWord: string, gapAfter = 0.5) {
   const s = t;
-  lines.push({ id: lineId, start: s + 0.3 });
-  const takeoff = Math.max(s + PRE, s + 0.3 + endOf(VO[lineId], afterWord) + 0.15);
-  const speed = opts.speed ?? 1;
-  const land = takeoff + flightTime(n) / speed;
-  let end = Math.max(land + LAND, s + 0.3 + VO[lineId].duration) + (opts.tail ?? 0.8);
-  if (opts.follow) {
-    const fs = Math.max(land + 0.25, s + 0.3 + VO[lineId].duration + opts.follow.gap);
-    lines.push({ id: opts.follow.id, start: fs });
-    end = Math.max(end, fs + VO[opts.follow.id].duration + 0.9);
-  }
-  beats.push({ kind: "jump", n, start: s, takeoff, land, end, speed, compare: opts.compare });
-  t = end;
+  lines.push({ id, start: s + 0.15 });
+  const takeoff = Math.max(s + PRE, s + 0.15 + endOf(VO[id], afterWord) + 0.1);
+  const lineEnd = s + 0.15 + VO[id].duration;
+  const screenAir = Math.max(Math.min(flightTime(n), MAX_SILENT_AIR), lineEnd - takeoff + gapAfter - LANDING);
+  push(n, s, takeoff, screenAir, lineEnd + gapAfter);
 }
-/** A silent jump between narrated ones (music only). */
-function silentJump(n: number, speed = 1, compare?: string) {
-  const s = t, takeoff = s + PRE, land = takeoff + flightTime(n) / speed, end = land + LAND + 0.3;
-  beats.push({ kind: "jump", n, start: s, takeoff, land, end, speed, compare });
-  t = end;
-}
+function silent(n: number) { const s = t; push(n, s, s + PRE, MAX_SILENT_AIR); }
 
-// ── Jumps ──
-{ // Jump 1: "Jump one." … hop … "Half a metre… pigeon is not impressed."
+{ // Jump 1: "Jump one." … hop onto the stool … "Half a metre. … not impressed."
   const s = t;
-  lines.push({ id: "L006", start: s + 0.2 });
-  const takeoff = s + 0.2 + L006.duration + 0.35;
+  lines.push({ id: "L006", start: s + 0.15 });
+  const takeoff = s + 0.15 + L006.duration + 0.15;
   const land = takeoff + flightTime(1);
-  lines.push({ id: "L007", start: land + 0.4 });
-  const end = land + 0.4 + L007.duration + 0.9;
-  beats.push({ kind: "jump", n: 1, start: s, takeoff, land, end, speed: 1, compare: "pigeon" });
-  t = end;
+  lines.push({ id: "L007", start: land + 0.35 });
+  beats.push({ kind: "jump", n: 1, start: s, takeoff, land, end: land + 0.35 + L007.duration + 0.4, speed: 1, airReal: flightTime(1) });
+  t = land + 0.35 + L007.duration + 0.4;
 }
-silentJump(2, 1, "pigeon");
-narratedJump(3, "L008", "metres", { compare: "car" });
-narratedJump(4, "L009", "metres", { compare: "bus" });
-silentJump(5, 1, "house");
-silentJump(6, 1, "house");
-narratedJump(7, "L010", "metres", { compare: "office" });
-silentJump(8, 1.6);
-narratedJump(9, "L011", "metres", { compare: "qutub" });
-silentJump(10, 3);
-narratedJump(11, "L012", "metres", { compare: "eiffel", tail: 0.4 });
-{ // Jump 12: line during ascent, the doubling explainer during the hang, the landing line on impact
+silent(2);
+narrated(3, "L008", "metres");
+narrated(4, "L009", "metres");
+silent(5);
+silent(6);
+narrated(7, "L010", "metres");
+silent(8);
+narrated(9, "L011", "metres");
+silent(10);
+narrated(11, "L012", "metres", 0.3);
+{ // Jump 12: line on the way up, doubling explainer during the hang (real time), landing line on the Burj spire
   const n = 12, s = t;
-  lines.push({ id: "L013", start: s + 0.3 });
-  const takeoff = s + 0.3 + endOf(L013, "kilometre") + 0.2;
+  lines.push({ id: "L013", start: s + 0.15 });
+  const takeoff = s + 0.15 + endOf(L013, "kilometre") + 0.1;
   const land = takeoff + flightTime(n);
-  lines.push({ id: "L014", start: takeoff + 7.5 });
-  lines.push({ id: "L015", start: land + 0.35 });
-  const end = land + 0.35 + L015.duration + 1.4;
-  beats.push({ kind: "jump", n, start: s, takeoff, land, end, speed: 1, compare: "burj" });
+  lines.push({ id: "L014", start: takeoff + 6.5 });
+  lines.push({ id: "L015", start: land + 0.3 });
+  const end = land + 0.3 + L015.duration + 1.0;
+  beats.push({ kind: "jump", n, start: s, takeoff, land, end, speed: 1, airReal: flightTime(n) });
   t = end;
 }
 
 export const ACT1 = { beats, lines, duration: t };
-export const EXPLAINER = { start: lines.find((l) => l.id === "L014")!.start, word: (w: string) => lines.find((l) => l.id === "L014")!.start + at(L014, w) };
+const l14 = lines.find((l) => l.id === "L014")!.start;
+export const EXPLAINER = { start: l14, word: (w: string) => l14 + at(L014, w) };
 export const RULE_TIMES = {
   one: lines[0].start + at(L004, "One"),
   two: lines[0].start + at(L004, "Two"),
   three: lines[1].start + at(L005, "Three"),
 };
-
-/** The beat active at time t, plus local info. */
 export function beatAt(time: number): Beat {
   return beats.find((b) => time >= b.start && time < b.end) ?? beats[beats.length - 1];
 }

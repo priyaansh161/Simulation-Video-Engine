@@ -36,7 +36,7 @@ Format: **VO** = what the narrator says. *[Visual]* = what's on screen (not spok
 **VO:** Half a metre. That's an ordinary human jump. The pigeon is not impressed.
 
 *[Jump 3: over a parked car.]*
-**VO:** Jump three: two metres. You clear a parked car. In the air for just over a second.
+**VO:** Jump three: two metres. You land on the roof of a parked car. In the air for just over a second.
 
 *[Jump 4: over a double-decker bus; passengers' heads turn.]*
 **VO:** Jump four: four metres. That's a bus. The passengers would like a word.
@@ -58,7 +58,7 @@ Format: **VO** = what the narrator says. *[Visual]* = what's on screen (not spok
 *[Small explainer: a bar chart where each bar is twice the last; the bars quickly leave the frame.]*
 **VO:** Notice something. Each jump is only twice the last one. But twelve doublings later, you're two thousand times higher than where you started. That's the thing about doubling: it looks slow… right up until it isn't.
 *[Landing: a crack in the road, a car alarm.]*
-**VO:** And the landing hits like five cars slamming into a wall at once. Rule two says you're fine. The road is not.
+**VO:** And you land on the very tip of the Burj Khalifa. It hits like two cars slamming into a wall. Rule two says you're fine. The spire is not.
 
 ---
 

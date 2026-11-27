@@ -21,7 +21,9 @@ export const ClipInfo: React.FC = () => {
           for (let i = 0; i < hip.values.length; i += 3) { yMin = Math.min(yMin, hip.values[i + 1]); yMax = Math.max(yMax, hip.values[i + 1]); }
           z0 = hip.values[2]; z1 = hip.values[hip.values.length - 1];
         }
-        out[f] = { dur: +clip.duration.toFixed(2), hipY: [+yMin.toFixed(1), +yMax.toFixed(1)], hipZtravel: +(z1 - z0).toFixed(1) };
+        const curve: string[] = [];
+        if (hip && f.startsWith("jump")) for (let i = 0; i < hip.times.length; i += 2) curve.push(`${hip.times[i].toFixed(2)}:${hip.values[i * 3 + 1].toFixed(0)}`);
+        out[f] = { dur: +clip.duration.toFixed(2), hipY: [+yMin.toFixed(1), +yMax.toFixed(1)], hipZtravel: +(z1 - z0).toFixed(1), curve: curve.join(" ") };
       }
       console.log("CLIPINFO " + JSON.stringify(out));
       setTxt(JSON.stringify(out));

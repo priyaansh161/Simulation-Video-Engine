@@ -96,7 +96,7 @@ export const EiffelTower: React.FC<{ position: THREE.Vector3Tuple }> = ({ positi
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), top.clone().sub(base).normalize());
     return (
       <mesh key={`${sx}${sz}`} position={mid.toArray()} quaternion={q}>
-        <cylinderGeometry args={[2.2, 7.5, len, 4, 12, true]} /><meshStandardMaterial color={col} wireframe roughness={0.8} />
+        <cylinderGeometry args={[3.2, 9, len, 4, 1, true]} /><meshStandardMaterial color={col} roughness={0.8} side={2} flatShading />
       </mesh>
     );
   };
@@ -106,7 +106,8 @@ export const EiffelTower: React.FC<{ position: THREE.Vector3Tuple }> = ({ positi
       {[[57, 60, 6], [115, 38, 5], [276, 9, 4]].map(([y, w, h], i) => (
         <mesh key={i} position={[0, y, 0]}><boxGeometry args={[w, h, w]} /><M c={col} /></mesh>
       ))}
-      <mesh position={[0, 160, 0]}><cylinderGeometry args={[8, 24, 120, 4, 8, true]} /><meshStandardMaterial color={col} wireframe /></mesh>
+      <mesh position={[0, 160, 0]}><cylinderGeometry args={[7, 20, 120, 4, 1, true]} /><meshStandardMaterial color={col} side={2} flatShading /></mesh>
+      <mesh position={[0, 30, 0]} rotation={[0, Math.PI / 4, 0]}><torusGeometry args={[52, 3, 6, 4, Math.PI]} /><meshStandardMaterial color={col} flatShading /></mesh>
       <mesh position={[0, 303, 0]}><cylinderGeometry args={[0.6, 3, 54, 6]} /><M c={col} /></mesh>
     </group>
   );
@@ -133,7 +134,7 @@ export const BurjKhalifa: React.FC<{ position: THREE.Vector3Tuple }> = ({ positi
 };
 
 /** Thousands of low-res blocks to fill the view from high up. Deterministic. */
-export const FarCity: React.FC<{ radius?: number; count?: number; day?: boolean }> = ({ radius = 2600, count = 2600, day = true }) => {
+export const FarCity: React.FC<{ radius?: number; count?: number; day?: boolean; avoid?: [number, number, number][] }> = ({ radius = 2600, count = 2600, day = true, avoid = [] }) => {
   const ref = useRef<THREE.InstancedMesh>(null!);
   const d = useMemo(() => new THREE.Object3D(), []);
   useLayoutEffect(() => {
@@ -141,7 +142,7 @@ export const FarCity: React.FC<{ radius?: number; count?: number; day?: boolean 
     for (let i = 0; i < count; i++) {
       const a = random(`fc${i}a`) * Math.PI * 2, r = 120 + Math.sqrt(random(`fc${i}r`)) * radius;
       const x = Math.cos(a) * r, z = Math.sin(a) * r;
-      if (Math.abs(x) < 30) { d.scale.setScalar(0); }
+      if (Math.abs(x) < 30 || avoid.some(([ax, az, ar]) => Math.hypot(x - ax, z - az) < ar)) { d.scale.setScalar(0); }
       else {
         const h = 10 + Math.pow(random(`fc${i}h`), 2.2) * 120, w = 14 + random(`fc${i}w`) * 22;
         d.position.set(x, h / 2, z); d.scale.set(w, h, w * (0.7 + random(`fc${i}d`) * 0.6));
@@ -149,7 +150,7 @@ export const FarCity: React.FC<{ radius?: number; count?: number; day?: boolean 
       d.updateMatrix(); ref.current.setMatrixAt(i, d.matrix);
     }
     ref.current.instanceMatrix.needsUpdate = true;
-  }, [count, radius, d]);
+  }, [count, radius, d, avoid]);
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, count]} frustumCulled={false}>
       <boxGeometry args={[1, 1, 1]} />
@@ -177,3 +178,30 @@ export const SkyDome: React.FC<{ top?: string; horizon?: string; radius?: number
   }, [top, horizon, radius]);
   return <mesh geometry={geo}><meshBasicMaterial vertexColors side={THREE.BackSide} fog={false} depthWrite={false} /></mesh>;
 };
+
+/** Plain building block used as a landing platform (top at `h`), optional lit windows. */
+export const Block: React.FC<{ position: [number, number, number]; w: number; d: number; h: number; color?: string }> = ({ position, w, d, h, color = "#a9bdd6" }) => (
+  <group position={position}>
+    <mesh position={[0, h / 2, 0]}><boxGeometry args={[w, h, d]} /><meshStandardMaterial color={color} roughness={0.75} flatShading /></mesh>
+    <mesh position={[0, h + 0.15, 0]}><boxGeometry args={[w + 0.4, 0.3, d + 0.4]} /><meshStandardMaterial color="#8696ab" roughness={0.9} /></mesh>
+    {Array.from({ length: Math.max(1, Math.floor(h / 3.2)) }, (_, i) => (
+      <mesh key={i} position={[0, 1.8 + i * 3.2, d / 2 + 0.02]}><planeGeometry args={[w * 0.85, 1.1]} /><meshStandardMaterial color="#5f7fa6" metalness={0.5} roughness={0.2} /></mesh>
+    ))}
+  </group>
+);
+
+export const Stool: React.FC<{ position: [number, number, number] }> = ({ position }) => (
+  <group position={position}>
+    <mesh position={[0, 0.42, 0]}><cylinderGeometry args={[0.22, 0.22, 0.06, 16]} /><meshStandardMaterial color="#c8873f" roughness={0.6} /></mesh>
+    {[0, 1, 2].map((i) => { const a = (i / 3) * Math.PI * 2; return (
+      <mesh key={i} position={[Math.cos(a) * 0.15, 0.2, Math.sin(a) * 0.15]}><cylinderGeometry args={[0.025, 0.025, 0.4, 6]} /><meshStandardMaterial color="#8a5a2b" /></mesh>
+    ); })}
+  </group>
+);
+
+export const Planter: React.FC<{ position: [number, number, number] }> = ({ position }) => (
+  <group position={position}>
+    <mesh position={[0, 0.45, 0]}><boxGeometry args={[1.6, 0.9, 1.0]} /><meshStandardMaterial color="#b9b2a5" roughness={0.95} /></mesh>
+    <mesh position={[0, 1.05, 0]}><sphereGeometry args={[0.55, 10, 8]} /><meshStandardMaterial color="#5f9a5a" roughness={0.9} flatShading /></mesh>
+  </group>
+);
