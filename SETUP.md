@@ -3,7 +3,8 @@
 ## Status (2026-11-27)
 | Service | Status | Test script |
 |---|---|---|
-| ElevenLabs | ✅ connected (free plan, so upgrade to Creator before monetized videos) | `scripts/check_elevenlabs.py` |
+| ElevenLabs (tests) | ✅ `ELEVENLABS_API_KEY`: own free workspace. Tests only, not licensed for uploads | `scripts/check_elevenlabs.py` |
+| ElevenLabs (final) | ✅ `ELEVENLABS_API_KEY_PROD`: shared **Creator** workspace (commercial). Use `--final` in voice.py / sfx.py for anything uploaded | n/a |
 | YouTube Data + Analytics | ✅ connected, app **In production** (long-lived sign-in). Uploads stay Private until the Google audit | `scripts/youtube_auth.py` |
 | Pixabay | ✅ connected | `scripts/check_stock.py` |
 | Sketchfab | ✅ connected | `scripts/check_stock.py` |
