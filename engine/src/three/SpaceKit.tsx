@@ -119,7 +119,6 @@ export const Star: React.FC<{ position: Vec3; radius: number; color: string }> =
 export const Comet: React.FC<{ position: Vec3; size: number; seed: string }> = ({ position, size, seed }) => (
   <group position={position}>
     <mesh scale={[1, 0.75 + random(seed) * 0.3, 0.85]}><icosahedronGeometry args={[size, 1]} /><meshStandardMaterial color="#c9d4de" roughness={1} flatShading /></mesh>
-    <mesh position={[-size * 6, 0, 0]} rotation={[0, 0, Math.PI / 2]}><coneGeometry args={[size * 1.6, size * 12, 16, 1, true]} /><meshBasicMaterial color="#bff6ff" transparent opacity={0.08} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>
   </group>
 );
 
