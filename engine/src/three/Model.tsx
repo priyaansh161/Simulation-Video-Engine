@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
 import { useThree } from "@react-three/fiber";
 import { continueRender, delayRender, staticFile } from "remotion";
+import { restyle, type Look } from "../kit/Style";
 import { MODELS, type ModelName } from "./models";
 
 const cache = new Map<string, Promise<THREE.Group>>();
@@ -18,8 +19,8 @@ export const topOf = (base: number, name: ModelName, height?: number) => base + 
 function packParent(root: THREE.Object3D) { let n = root; while (n.children.length === 1) n = n.children[0]; return n; }
 
 export const Model: React.FC<{
-  name: ModelName; position?: THREE.Vector3Tuple; height?: number; yaw?: number; tint?: string; emissive?: number; scaleXZ?: number;
-}> = ({ name, position = [0, 0, 0], height, yaw = 0, tint, emissive = 0, scaleXZ = 1 }) => {
+  name: ModelName; position?: THREE.Vector3Tuple; height?: number; yaw?: number; tint?: string; emissive?: number; scaleXZ?: number; look?: Look;
+}> = ({ name, position = [0, 0, 0], height, yaw = 0, tint, emissive = 0, scaleXZ = 1, look }) => {
   const def = MODELS[name] as { file: string; h: number; pick?: number[]; yaw?: number };
   const [src, setSrc] = useState<THREE.Group | null>(null);
   const [handle] = useState(() => delayRender(`model ${name}`, { timeoutInMilliseconds: 120000 }));
@@ -52,8 +53,9 @@ export const Model: React.FC<{
       }) as THREE.Material[];
       if (Array.isArray(m.material) && m.material.length === 1) m.material = m.material[0];
     });
+    if (look) restyle(root, look);
     return wrap;
-  }, [src, name, height, tint, emissive, scaleXZ]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [src, name, height, tint, emissive, scaleXZ, look]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!obj) return null;
   return <group position={position} rotation={[0, yaw + (def.yaw ?? 0), 0]}><primitive object={obj} /></group>;
 };

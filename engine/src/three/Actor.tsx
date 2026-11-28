@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
+import { restyle, type Look } from "../kit/Style";
 import { continueRender, delayRender, staticFile } from "remotion";
 
 const cache = new Map<string, Promise<THREE.Group>>();
@@ -28,7 +29,9 @@ export const Actor: React.FC<{
   emissive?: number;
   /** Plant the lowest foot exactly on `position.y` (the platform's real top). Default: on whenever the hips are not locked (i.e. not mid-air). */
   groundLock?: boolean;
-}> = ({ poses, position, rotation = [0, Math.PI, 0], lockHipY = false, height = 1.75, emissive = 0, groundLock }) => {
+  /** Art style: turns Remy into a faceless mannequin in the chosen look. */
+  look?: Look;
+}> = ({ poses, position, rotation = [0, Math.PI, 0], lockHipY = false, height = 1.75, emissive = 0, groundLock, look }) => {
   const names = Object.keys(REMY_CLIPS) as ClipName[];
   const [groups, setGroups] = useState<THREE.Group[] | null>(null);
   const [handle] = useState(() => delayRender("Loading Remy clips", { timeoutInMilliseconds: 180000 }));
@@ -42,6 +45,7 @@ export const Actor: React.FC<{
     const model = SkeletonUtils.clone(groups[0]) as THREE.Group;
     const box = new THREE.Box3().setFromObject(model);
     model.scale.setScalar(height / Math.max(1e-6, box.max.y - box.min.y));
+    if (look) restyle(model, look, true);
     const mats: THREE.MeshStandardMaterial[] = [];
     let hips: THREE.Bone | null = null;
     const feet: THREE.Object3D[] = [];
@@ -70,7 +74,7 @@ export const Actor: React.FC<{
     const restFoot = lowFoot(); // lowest foot joint height when standing on the floor (sole offset)
     actions.idle.setEffectiveWeight(0);
     return { model, mixer, actions, durs, mats, hips: hips as THREE.Bone | null, standY, lowFoot, restFoot };
-  }, [groups, height]);
+  }, [groups, height, look]);
 
   useEffect(() => { if (rig && !released.current) requestAnimationFrame(() => { advance(performance.now()); released.current = true; continueRender(handle); }); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rig]);

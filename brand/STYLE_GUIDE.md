@@ -48,3 +48,13 @@ Backgrounds are always **gradients** (light top-left → dark bottom-right), nev
 - **Wordmark:** "AWKWARD" straight plus "SCALE" tilted −7° with a cyan/pink glow
 - **Motif:** orbit ellipses, plus ruler ticks whose spacing grows (the scale getting awkward)
 - **Outro (mandatory in every video):** `engine/src/kit/Outro.tsx`, 5 s: logo with orbiting rings, "AWKWARD" + tilted "SCALE", the sound sting, and "New videos every week". The owner asked for it as the channel's running theme.
+
+## Channel look (chosen 2026-11-28): FLAT LOW-POLY, "toy diorama"
+Reference: the "What If the Sun Moved One Kilometer Closer" video. Simple shapes, but the colour and light carry it.
+- Shapes can be crude (blocky mannequin, cone grass tufts, blob trees). Never spend polygons on detail.
+- Colour: saturated hues, lightness quantised into 5 bands (`kit/Style.ts flatColor`), no photo textures, no greys snapped from palette.
+- Light: one low warm sun with real shadows (`<ThreeCanvas shadows>`), strong sky/hemisphere fill so shadows stay readable, bright sky gradient with haze/fog, visible sun disc + light bloom.
+- Ground: saturated green with spiky grass tufts (`kit/Tufts.tsx`); the world always has ground.
+- Character: faceless mannequin (`<Actor look="flat">`). Every model: `<Model look="flat">`.
+- HUD: minimal, big numbers, serif-style, always-on corners (see HudV2).
+Known tuning: models whose source colour is odd (e.g. the red pine) need a `tint` override.
