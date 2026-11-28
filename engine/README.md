@@ -110,3 +110,8 @@ export const Scene = () => <PovScene def={DEF} world="street" opts={{ sweeps: [{
 - Sound cues (`povCues`): footsteps while running, take-off, landing by energy, boom.
 - Body: optional flat feet/legs (`body` prop, boxes only) so look-down shots have something to see.
 Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 before an impact and decays to 0, crater numbers). Visual check: `remotion render Pov-hit out/t.mp4 --frames=262-308 --scale=0.3` then an ffmpeg tile sheet. Water/fluids: NOT supported (possible later feature; keep scenes cheap for a Ryzen 5).
+
+### Worlds must be full (owner rule) + look-around + layout preview
+- No empty spaces: every world keeps props in view (street: bus stops, benches, lamps on both sides every 30 m, parked cars, bins, hydrants, mailboxes, signs, trees, houses, pigeons; roof: tanks, vents, solar panels, helipad; moon: lander, rover, flag, rocks, craters). Grass only on grass (`GrassTufts` skips road/sidewalk).
+- `opts.looks = [{ at, yaw, pitch }, ...]` = head-turn keyframes for "stand and look around". `PovScene overlay={(sim, t) => ...}` draws the HUD on top.
+- Layout preview: `Pov-layout` (annotated zones) and `Pov-tour` (street, roof, moon with HUD, tags and caption zone), source `videos/PovTour.tsx`. This is the standard layout for every video: metric columns top-left/top-right, tags below them (y 560), caption line above the bottom 150 px, bottom 150 px empty.

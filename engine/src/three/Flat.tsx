@@ -207,6 +207,61 @@ const burjOf = (pad: boolean): Prim => ({ tint }) => {
   );
 };
 
+const SignPost: Prim = ({ tint }) => (
+  <group>
+    <Cyl p={[0, 1.1, 0]} r={0.04} h={2.2} c={PAL.dark} seg={6} />
+    <Cyl p={[0, 2.2, 0.06]} r={0.32} h={0.05} c={tint ?? PAL.red} seg={8} rot={[Math.PI / 2, 0, 0]} />
+  </group>
+);
+const Mailbox: Prim = ({ tint }) => (
+  <group>
+    <Box p={[0, 0.5, 0]} s={[0.1, 1, 0.1]} c={PAL.dark} />
+    <Box p={[0, 1.1, 0]} s={[0.4, 0.3, 0.55]} c={tint ?? PAL.blue} />
+  </group>
+);
+const WaterTank: Prim = ({ tint }) => (
+  <group>
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i) => <Box key={i} p={[x * 1.2, 1.2, z * 1.2]} s={[0.2, 2.4, 0.2]} c={PAL.dark} />)}
+    <Cyl p={[0, 3.4, 0]} r={1.8} h={2} c={tint ?? PAL.tan} seg={8} />
+    <Cone p={[0, 4.9, 0]} r={1.9} h={1} c={PAL.dark} seg={8} />
+  </group>
+);
+const Vent: Prim = ({ tint }) => (
+  <group>
+    <Box p={[0, 0.5, 0]} s={[2.2, 1, 1.6]} c={tint ?? PAL.grey} />
+    <Cyl p={[-0.5, 1.1, 0]} r={0.45} h={0.2} c={PAL.dark} seg={8} /><Cyl p={[0.5, 1.1, 0]} r={0.45} h={0.2} c={PAL.dark} seg={8} />
+  </group>
+);
+const Solar: Prim = ({ tint }) => (
+  <group>
+    <Box p={[0, 0.6, 0]} s={[3, 0.1, 1.6]} c={tint ?? PAL.navy} r={[-0.5, 0, 0]} />
+    <Box p={[0, 0.3, 0.6]} s={[0.15, 0.6, 0.15]} c={PAL.dark} /><Box p={[0, 0.15, -0.5]} s={[0.15, 0.3, 0.15]} c={PAL.dark} />
+  </group>
+);
+const Flag: Prim = ({ tint }) => (
+  <group>
+    <Cyl p={[0, 1.2, 0]} r={0.03} h={2.4} c={PAL.white} seg={6} />
+    <Box p={[0.5, 2.0, 0]} s={[1, 0.6, 0.03]} c={tint ?? PAL.orange} />
+  </group>
+);
+const Lander: Prim = ({ tint }) => (
+  <group>
+    <Box p={[0, 2.2, 0]} s={[2.6, 1.8, 2.6]} c={tint ?? PAL.concrete} />
+    <Cyl p={[0, 3.5, 0]} r={1.1} h={0.8} c={PAL.yellow} seg={8} />
+    <Box p={[0, 1.2, 1.35]} s={[1, 0.15, 0.4]} c={PAL.dark} />
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i) => <Box key={i} p={[x * 1.7, 0.9, z * 1.7]} s={[0.12, 1.9, 0.12]} c={PAL.steel} r={[z * 0.35, 0, -x * 0.35]} />)}
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i) => <Cyl key={i} p={[x * 2.2, 0.05, z * 2.2]} r={0.4} h={0.1} c={PAL.steel} seg={8} />)}
+  </group>
+);
+const Rover: Prim = ({ tint }) => (
+  <group>
+    <Box p={[0, 0.8, 0]} s={[2.4, 0.5, 1.4]} c={tint ?? PAL.white} />
+    <Box p={[0.5, 1.4, 0]} s={[0.7, 0.7, 0.7]} c={PAL.glass} />
+    <Cyl p={[-0.9, 2.0, 0]} r={0.6} r2={0.05} h={0.5} c={PAL.concrete} seg={8} rot={[0.6, 0, 0.3]} />
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i) => <Cyl key={i} p={[x * 0.9, 0.38, z * 0.85]} r={0.38} h={0.3} c={PAL.black} seg={8} rot={[Math.PI / 2, 0, 0]} />)}
+  </group>
+);
+
 const Stool: Prim = ({ tint }) => <Cyl p={[0, 0.225, 0]} r={0.26} r2={0.3} h={0.45} c={tint ?? PAL.tan} seg={8} />;
 const Planter: Prim = ({ tint }) => (
   <group>
@@ -236,7 +291,7 @@ export const PRIMS: Record<string, Prim> = {
   pine: pineOf(3), pine2: pineOf(4), coconut: Coconut, leaf: roundTree(2, PAL.brown, 7), birch: roundTree(1, PAL.white, 8), birch2: roundTree(3, PAL.white, 8),
   bmw: carOf("bmw"), saratoga: carOf("saratoga"), pickup: carOf("pickup"), sports: carOf("sports"), bus: BusPrim,
   lamp: lampOf(false), lamp2: lampOf(true), bench: Bench, hydrant: Hydrant, trashcan: Trashcan, busStop: BusStop,
-  stool: Stool, planter: Planter,
+  stool: Stool, planter: Planter, signPost: SignPost, mailbox: Mailbox, waterTank: WaterTank, vent: Vent, solar: Solar, flag: Flag, lander: Lander, rover: Rover,
   rockA: rockOf(0), rockB: rockOf(1), rockC: rockOf(2), rockD: rockOf(3), rockE: rockOf(4),
   qutub: Qutub, eiffel: Eiffel, burj: burjOf(true), burjOpen: burjOf(false),
   asianTower: buildingOf(0.45, PAL.teal), nyB1: buildingOf(0.5, PAL.sandstone), nyB2: buildingOf(0.5, PAL.tan), nyB3: buildingOf(0.45, PAL.grey), nyB4: buildingOf(0.55, PAL.blue), nightA: buildingOf(0.4, PAL.navy),

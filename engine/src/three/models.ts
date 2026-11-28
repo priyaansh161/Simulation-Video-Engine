@@ -23,6 +23,9 @@ export const MODELS = {
   lamp: { file: f("prop_lamp"), h: 6, kind: "prop" }, lamp2: { file: f("prop_lamp2"), h: 6, kind: "prop" },
   bench: { file: f("prop_bench"), h: 0.9, kind: "prop" }, hydrant: { file: f("prop_hydrant"), h: 0.8, kind: "prop" },
   trashcan: { file: f("prop_trashcan"), h: 1.0, kind: "prop" }, busStop: { file: f("prop_busstop"), h: 2.8, kind: "prop" },
+  signPost: { file: f("prop_bench"), h: 2.5, kind: "prop" }, mailbox: { file: f("prop_bench"), h: 1.3, kind: "prop" }, waterTank: { file: f("prop_bench"), h: 5.4, kind: "prop" },
+  vent: { file: f("prop_bench"), h: 1.2, kind: "prop" }, solar: { file: f("prop_bench"), h: 1.0, kind: "prop" }, flag: { file: f("prop_bench"), h: 2.4, kind: "prop" },
+  lander: { file: f("prop_bench"), h: 3.9, kind: "prop" }, rover: { file: f("prop_bench"), h: 2.4, kind: "prop" },
   stool: { file: f("prop_bench"), h: 0.45, kind: "prop" }, planter: { file: f("prop_bench"), h: 1.4, kind: "prop" },
   // rocks (Moon / Mars scatter): children 13..16 of the forest pack, plus a stylised rock pack
   rockA: { file: f("treepack_forest"), h: 1, pick: [13], kind: "rock" }, rockB: { file: f("treepack_forest"), h: 1, pick: [14], kind: "rock" },

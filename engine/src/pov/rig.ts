@@ -29,7 +29,16 @@ export function playerAt(sim: Baked, t: number): PovState {
 }
 
 export type Sweep = { from: number; to: number; preset: "side" | "horizon" | "orbit" | "chase"; radius?: number; height?: number; spin?: number };
-export type PovOpts = { eye?: number; baseFov?: number; fovKick?: number; bob?: number; sweeps?: Sweep[]; lookDown?: boolean; shake?: number };
+export type PovOpts = { eye?: number; baseFov?: number; fovKick?: number; bob?: number; sweeps?: Sweep[]; lookDown?: boolean; shake?: number; looks?: Look[] };
+/** Head-turn keyframes (radians relative to the heading): the head eases between them. Use to "stand and look around". */
+export type Look = { at: number; yaw?: number; pitch?: number };
+function lookAt(keys: Look[] | undefined, t: number): [number, number] {
+  if (!keys || !keys.length) return [0, 0];
+  const ks = [...keys].sort((a, b) => a.at - b.at);
+  if (t <= ks[0].at) return [ks[0].yaw ?? 0, ks[0].pitch ?? 0];
+  for (let i = 1; i < ks.length; i++) if (t <= ks[i].at) { const a = ks[i - 1], b = ks[i], u = smooth((t - a.at) / (b.at - a.at)); return [lerp(a.yaw ?? 0, b.yaw ?? 0, u), lerp(a.pitch ?? 0, b.pitch ?? 0, u)]; }
+  const l = ks[ks.length - 1]; return [l.yaw ?? 0, l.pitch ?? 0];
+}
 export type PovCam = { pos: V3; look: V3; fov: number; roll: number; shakeLevel: number };
 
 export function povCamera(sim: Baked, t: number, o: PovOpts = {}): PovCam {
@@ -55,7 +64,8 @@ export function povCamera(sim: Baked, t: number, o: PovOpts = {}): PovCam {
     const amp = (e.kind === "land" ? Math.min(0.4, 0.06 * impactScale(e.E)) : 0.12) * (o.shake ?? 1), life = e.kind === "land" ? 0.9 : 1.3;
     const so = shakeOffset(k, amp, life); sx += so[0]; sy += so[1]; sz += so[2]; roll += so[0] * 0.18; level = Math.max(level, amp * (1 - k / life));
   }
-  const yaw = st.heading;
+  const [ly, lp] = lookAt(o.looks, t); pitch += lp;
+  const yaw = st.heading + ly;
   const dir = (y: number, p: number): V3 => [Math.sin(y) * Math.cos(p), Math.sin(p), -Math.cos(y) * Math.cos(p)];
   const eye: V3 = [st.p[0] + right[0] * bobX + sx, st.p[1] + eyeH + bobY + sy, st.p[2] + right[2] * bobX + sz];
   const d0 = dir(yaw, pitch);
