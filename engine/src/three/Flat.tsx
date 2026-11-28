@@ -194,15 +194,15 @@ const Eiffel: Prim = ({ tint }) => {
     </group>
   );
 };
-const Burj: Prim = ({ tint }) => {
+const burjOf = (pad: boolean): Prim => ({ tint }) => {
   // Y-plan stepped tower: wide base tapering in 12 setbacks to a slim shaft, then a thin spire ending in a small pad.
   const col = tint ?? PAL.steel, N = 12, TH = 50;
   return (
     <group>
       {Array.from({ length: N }, (_, i) => { const w = 54 * Math.pow(0.84, i), y0 = i * TH; return [0, 1, 2].map((k) => (
         <Box key={`${i}${k}`} p={[0, y0 + TH / 2, 0]} s={[w * 0.4, TH, w]} c={i % 2 ? col : PAL.glass} r={[0, (k * Math.PI * 2) / 3, 0]} />)); })}
-      <Cyl p={[0, N * TH + (828 - N * TH) / 2 - 1, 0]} r={4} r2={1.2} h={828 - N * TH} c={PAL.concrete} seg={6} />
-      <Cyl p={[0, 827.5, 0]} r={2.2} h={1} c={PAL.concrete} seg={8} />
+      <Cyl p={[0, N * TH + (826 - N * TH) / 2, 0]} r={4} r2={1.2} h={826 - N * TH} c={PAL.concrete} seg={6} />
+      {pad && <Cyl p={[0, 827, 0]} r={5} h={2} c={PAL.concrete} seg={8} />}
     </group>
   );
 };
@@ -238,6 +238,6 @@ export const PRIMS: Record<string, Prim> = {
   lamp: lampOf(false), lamp2: lampOf(true), bench: Bench, hydrant: Hydrant, trashcan: Trashcan, busStop: BusStop,
   stool: Stool, planter: Planter,
   rockA: rockOf(0), rockB: rockOf(1), rockC: rockOf(2), rockD: rockOf(3), rockE: rockOf(4),
-  qutub: Qutub, eiffel: Eiffel, burj: Burj,
+  qutub: Qutub, eiffel: Eiffel, burj: burjOf(true), burjOpen: burjOf(false),
   asianTower: buildingOf(0.45, PAL.teal), nyB1: buildingOf(0.5, PAL.sandstone), nyB2: buildingOf(0.5, PAL.tan), nyB3: buildingOf(0.45, PAL.grey), nyB4: buildingOf(0.55, PAL.blue), nightA: buildingOf(0.4, PAL.navy),
 };

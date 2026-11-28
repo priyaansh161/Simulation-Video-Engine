@@ -51,3 +51,5 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 - **Impacts:** every landing gets `<Impact energyJ=...>` (and `<MachCone>` for sonic booms). Impact = visible effect + world shake.
 - **Shake the world, not the character:** `<WorldShake>` around the environment, `<Actor>` outside it. No camera-position or CSS shake on shots where the actor is in frame.
 - Landmarks are coded, so there is no model-scale guessing: `topOf()`/natural height = landing surface.
+- **Physics:** don't hand-code landings. Declare mass + speed in a `SceneDef` (`engine/src/physics/`), use `usePhysics` + `<PhysicsImpacts>`; README has the recipe.
+- **HUD safe area:** nothing in the bottom 150 px (YouTube player bar). Extra tags/charts at or below y = 560, never over the two top columns.

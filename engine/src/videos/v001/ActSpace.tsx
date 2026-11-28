@@ -271,7 +271,7 @@ const SpaceSlice: React.FC<{ part: ReturnType<typeof slice> }> = ({ part }) => {
       {k === "clocks" && <Clocks lt={lt} />}
 
       {k !== "open_title" && <MetricHud metrics={METRICS} t={t} opacity={Math.min(fadeIn, fadeOut)} />}
-      <div style={{ position: "absolute", right: 50, top: 250, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
+      <div style={{ position: "absolute", right: 50, top: 560, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
         {info?.place && <Tag text={info.place} at={shot.start + 0.4} until={shot.start + shot.dur - 0.3} />}
         {info?.skip && <Tag text={`⏩ ${info.skip}`} at={shot.start + 0.2} until={shot.start + 3.5} tone="pink" />}
         {info?.tags?.map((g) => <Tag key={g.text} text={g.text} at={shot.start + g.at} until={shot.start + shot.dur - 0.3} tone={g.tone} />)}
@@ -332,7 +332,7 @@ const Clocks: React.FC<{ lt: number }> = ({ lt }) => {
     </div>
   );
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, bottom: 150, display: "flex", justifyContent: "center", gap: 160, opacity: op }}>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 170, display: "flex", justifyContent: "center", gap: 160, opacity: op }}>
       {face("YOUR CLOCK", lt * 30, C.cyanCore)}
       {face("EARTH'S CLOCK", lt * 30 * (1 + Math.pow(lt, 2) * 0.6), C.pinkLight)}
     </div>

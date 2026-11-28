@@ -78,3 +78,17 @@ Proof composition: `src/videos/V2Proof.tsx` (city jumps -> Moon -> planet lineup
 | Impacts | `src/three/Impact.tsx` | `<Impact origin k energyJ/>` (flash, double shockwave ring, dust, debris, persistent crater + cracks, scaled by `impactScale(J)`), `<MachCone origin dir k/>` for sonic booms. `k` = seconds since contact. Preview: `remotion still ImpactSample --frame=N`. |
 | World shake | `Impact.tsx WorldShake` | Shake the environment, NEVER the camera, the frame (CSS) or the Actor: wrap ground/buildings/props in `<WorldShake k amp>` and keep `<Actor>` outside it. |
 | Rig switch | `Actor.tsx RIG`, `timeline.ts CLIP_BY_RIG` | `RIG = "remy" \| "mannequin"`. Mannequin swap steps are in the comment above `REMY_CLIPS` (Mixamo Y Bot, 10 FBX files named `mannequin_<stem>.fbx` in `public/models/`, then measure `CLIP` with `ClipInfo`). |
+
+## Shared physics layer (`src/physics/`, engine v3)
+One layer for every video: **Rapier (WASM) rigid bodies + energy-driven impacts + a deformable landing surface**, flat low-poly look. Not per-video physics.
+- **Deterministic:** `simulate()` bakes every body's transform per frame from frame 0 with a fixed 1/120 s step and seeded RNG, cached by `SceneDef.key`. Render tabs all get identical frames (checked: same frame rendered twice is byte-identical). Bump `key` when you change the definition.
+- **How a video uses it** (see `videos/v001/Act2.tsx`, `PHYS`):
+  1. Declare a `SceneDef`: `duration`, `ground: { top, radius }` (the surface bodies land on; debris beyond `radius` falls off), optional `bodies` (`id, shape box|ball, pos, vel, mass, spawnAt`) and `impacts` (`id, at, pos, mass, speed, maxRadius`).
+  2. In the scene: `const sim = usePhysics(PHYS)` (holds the render until baked), then `<PhysicsImpacts sim={sim} t={t} slab={{ radius, thickness }} />` inside the group placed at the contact surface. For your own bodies: `<PhysBodies sim t />` or `bodyAt(sim, index, t)`.
+  3. You get for free: flash + shockwave rings + dust (`Impact`), debris chunks tumbling and bouncing (Rapier), a crater + rim + cracks bowl cut into the deck (`DeformableSlab`, top displaced at the contact point, overlapping craters take the deepest). Wrap the environment (not the actor) in `<WorldShake k amp>` using the latest impact's `k`.
+- **Energy scaling** (`craterOf(E)` in `sim.ts`, E = 1/2 m v²): crater radius ~ E^0.25 (soft-capped at `maxRadius`, so it always fits the surface), depth 15-40% of radius, debris count 4-48, debris speed and shockwave size by log E. About 1 kJ (5 ft hop) = dust puff, no crater; about 20 kJ (50 ft fall) = shallow dent + a few chunks; about 3 GJ (Burj landing) = full crater at the surface limit + 40+ chunks.
+- To land on a deformable roof, use a model without its own deck and a `DeformableSlab` as the roof: `burjOpen` + slab radius 5 (the `burj` model has a plain deck for scenes without craters).
+- Not built yet (optional later): ragdoll for hard falls, breakable objects, terrain-scale deformation beyond one slab.
+
+## HUD safe area (player bar)
+`MetricHud` stacks metrics in two columns at the top-left and top-right (2 big cards, extra metrics under them); nothing in the bottom 150 px (`PLAYER_SAFE_BOTTOM`). Tags, charts and labels go below `HUD_FREE_TOP` (560 px) and above the bottom 150 px.

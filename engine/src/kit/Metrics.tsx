@@ -30,6 +30,10 @@ export function coverageGaps(all: Metric[], duration: number, min = 3, step = 0.
 const card: React.CSSProperties = { background: "rgba(6,18,40,0.62)", border: `2px solid ${C.cyan}44`, borderRadius: 18, backdropFilter: "blur(6px)", boxShadow: `0 0 34px ${C.cyan}1f` };
 const lab: React.CSSProperties = { fontFamily: FONT.body, fontWeight: 700, fontSize: 16, letterSpacing: 4, color: C.textDim, opacity: 0.8 };
 
+/** Top of the free area under the HUD columns: place tags/labels at or below this (px). Bottom 150 px is the YouTube player bar. */
+export const HUD_FREE_TOP = 560;
+export const PLAYER_SAFE_BOTTOM = 150;
+
 export const MetricHud: React.FC<{ metrics: Metric[]; t: number; min?: number; opacity?: number }> = ({ metrics, t, min = 3, opacity = 1 }) => {
   const act = activeMetrics(metrics, t, min);
   const big = act.slice(0, 2), rest = act.slice(2);
@@ -45,18 +49,21 @@ export const MetricHud: React.FC<{ metrics: Metric[]; t: number; min?: number; o
           {m.sub?.(t) && <div style={{ fontFamily: FONT.mono, fontSize: 19, color: C.cyan, marginTop: 8, maxWidth: 440 }}>{m.sub(t)}</div>}
         </div>
       ))}
-      <div style={{ position: "absolute", left: 50, right: 50, bottom: 40, display: "flex", gap: 16 }}>
-        {rest.map((m) => (
-          <div key={m.id} style={{ ...card, flex: 1, padding: "12px 20px", borderColor: m.hot?.(t) ? `${C.danger}88` : undefined }}>
-            <div style={{ ...lab, fontSize: 15 }}>{m.label}</div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 4 }}>
-              <span style={{ fontFamily: FONT.mono, fontWeight: 700, fontSize: 40, lineHeight: 1, color: m.hot?.(t) ? C.danger : C.text, textShadow: glow(m.hot?.(t) ? C.danger : C.cyan, 0.7), fontVariantNumeric: "tabular-nums" }}>{m.value(t)}</span>
-              {m.unit && <span style={{ fontFamily: FONT.title, fontSize: 20, color: m.hot?.(t) ? C.danger : C.cyan }}>{m.unit}</span>}
+      {/* Player-bar safe area: NOTHING in the bottom ~150 px. Extra metrics stack in two columns under the two big cards. */}
+      {[0, 1].map((col) => (
+        <div key={col} style={{ position: "absolute", top: 210, ...(col ? { right: 50, alignItems: "flex-end" } : { left: 50 }), display: "flex", flexDirection: "column", gap: 10 }}>
+          {rest.filter((_, i) => i % 2 === col).map((m) => (
+            <div key={m.id} style={{ ...card, minWidth: 300, padding: "10px 18px", textAlign: col ? "right" : "left", borderColor: m.hot?.(t) ? `${C.danger}88` : undefined }}>
+              <div style={{ ...lab, fontSize: 14, letterSpacing: 3 }}>{m.label}</div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 2, justifyContent: col ? "flex-end" : "flex-start" }}>
+                <span style={{ fontFamily: FONT.mono, fontWeight: 700, fontSize: 34, lineHeight: 1, color: m.hot?.(t) ? C.danger : C.text, textShadow: glow(m.hot?.(t) ? C.danger : C.cyan, 0.7), fontVariantNumeric: "tabular-nums" }}>{m.value(t)}</span>
+                {m.unit && <span style={{ fontFamily: FONT.title, fontSize: 18, color: m.hot?.(t) ? C.danger : C.cyan }}>{m.unit}</span>}
+              </div>
+              {m.sub?.(t) && <div style={{ fontFamily: FONT.mono, fontSize: 13, color: C.textDim, marginTop: 3 }}>{m.sub(t)}</div>}
             </div>
-            {m.sub?.(t) && <div style={{ fontFamily: FONT.mono, fontSize: 14, color: C.textDim, marginTop: 4 }}>{m.sub(t)}</div>}
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      ))}
     </div>
   );
 };

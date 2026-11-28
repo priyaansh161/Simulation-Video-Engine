@@ -18,6 +18,7 @@ export const MODELS = {
   nightA: { file: f("bldpack_night"), h: 80, pick: [0], kind: "building" },
   // landmarks (flat-restyled; height = real height)
   qutub: { file: f("lm_qutub"), h: 72.5, kind: "building" }, eiffel: { file: f("lm_eiffel"), h: 330, kind: "building" }, burj: { file: f("lm_burj"), h: 828, kind: "building" },
+  burjOpen: { file: f("lm_burj"), h: 828, kind: "building" }, // no deck: shaft ends 2 m below the top so a <DeformableSlab> is the roof
   // street furniture
   lamp: { file: f("prop_lamp"), h: 6, kind: "prop" }, lamp2: { file: f("prop_lamp2"), h: 6, kind: "prop" },
   bench: { file: f("prop_bench"), h: 0.9, kind: "prop" }, hydrant: { file: f("prop_hydrant"), h: 0.8, kind: "prop" },

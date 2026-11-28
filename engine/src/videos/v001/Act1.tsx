@@ -208,11 +208,11 @@ export const Act1: React.FC = () => {
 
       <MetricHud metrics={METRICS} t={t} />
       {b && PLATFORMS[b.n].label && (
-        <div style={{ position: "absolute", left: 60, top: 250 }}>
+        <div style={{ position: "absolute", left: 60, top: 560 }}>
           <Tag text={`LANDING ON: ${PLATFORMS[b.n].label}`} at={b.takeoff + 0.15} until={b.end - 0.1} tone={b.n === 9 ? "pink" : "cyan"} />
         </div>
       )}
-      <div style={{ position: "absolute", left: 60, top: 250, display: "flex", flexDirection: "column", gap: 18 }}>
+      <div style={{ position: "absolute", left: 60, top: 560, display: "flex", flexDirection: "column", gap: 18 }}>
         <Tag text="RULE 1 · EVERY JUMP = 2× THE ENERGY" at={RULE_TIMES.one} until={ACT1.beats[0].end - 0.3} />
         <Tag text="RULE 2 · YOU CAN'T BE HURT" at={RULE_TIMES.two} until={ACT1.beats[0].end - 0.3} tone="pink" />
         <Tag text="RULE 3 · EVERYTHING ELSE IS REAL PHYSICS" at={RULE_TIMES.three} until={ACT1.beats[0].end - 0.3} />
@@ -232,9 +232,9 @@ const DoublingChart: React.FC<{ t: number }> = ({ t }) => {
   if (t < s - 0.2 || t > end + 0.6) return null;
   const op = interpolate(t, [s - 0.2, s + 0.4, end, end + 0.6], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const shown = Math.floor(interpolate(t, [s + 1, EXPLAINER.word("thousand")], [1, 12], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-  const H = 520, base = 820;
+  const H = 400, base = 800;
   return (
-    <div style={{ position: "absolute", left: 1040, top: base - H - 90, width: 760, height: H + 150, opacity: op,
+    <div style={{ position: "absolute", left: 610, top: base - H - 90, width: 700, height: H + 150, opacity: op,
       background: "rgba(7,26,58,0.62)", borderRadius: 24, border: `2px solid ${C.cyan}55`, padding: 28 }}>
       <div style={{ fontFamily: FONT.title, fontSize: 30, letterSpacing: 3, color: C.text }}>EACH JUMP = 2× THE LAST</div>
       <div style={{ position: "absolute", left: 40, right: 40, bottom: 60, height: H - 40, display: "flex", alignItems: "flex-end", gap: 10 }}>

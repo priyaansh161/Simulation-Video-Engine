@@ -13,7 +13,9 @@ import { Model } from "../../three/Model";
 import { AerialCity } from "../../kit/AerialCity";
 import { Airliner, CloudLayer, Earth, FrameKick, ISS, Paraglider, Stars, WeatherBalloon, faceLatLon } from "../../three/SpaceKit";
 import { PostFX } from "../../three/PostFX";
-import { Impact, MachCone, WorldShake, impactScale } from "../../three/Impact";
+import { MachCone, WorldShake, impactScale } from "../../three/Impact";
+import { PhysicsImpacts, usePhysics } from "../../physics/Physics";
+import type { SceneDef } from "../../physics/sim";
 import { MetricHud, coverageGaps, type Metric } from "../../kit/Metrics";
 import { fmtSpeed } from "../../kit/HudV2";
 import { SoundBed, blipCue, boomCue, impactCue, takeoffCue, type Cue } from "../../kit/SoundBed";
@@ -85,6 +87,15 @@ const CUES: Cue[] = [
   }),
   { src: "sfx/v001_land_huge.mp3", at: ACT2.shots.find((x) => x.key === "land")!.start, vol: 0.9 },
 ];
+// Shared physics layer: each landing on the Burj deck is declared as mass + speed; the sim bakes debris, the deck gets a crater.
+const MASS_KG = 75;
+const PHYS: SceneDef = {
+  key: `act2-v3-${ACT2.duration.toFixed(2)}`, duration: ACT2.duration, ground: { top: 0, radius: 5 },
+  impacts: [
+    ...ACT2.shots.filter((s) => JUMP[s.key] && JUMP[s.key] >= 14).map((s) => ({ id: `j${JUMP[s.key]}`, at: s.start + s.dur, pos: [0, 0, 0] as [number, number, number], mass: MASS_KG, speed: takeoff(JUMP[s.key]), maxRadius: 3.2, color: "#9aa7b4" })),
+    { id: "land", at: ACT2.shots.find((x) => x.key === "land")!.start + 0.8, pos: [0, 0, 0] as [number, number, number], mass: MASS_KG, speed: takeoff(24) * 1.6, maxRadius: 3.2, color: "#9aa7b4" },
+  ],
+};
 const J18 = ACT2.shots.find((x) => x.key === "j18")!.start;
 
 export const Act2: React.FC = () => {
@@ -130,8 +141,9 @@ export const Act2: React.FC = () => {
   }
   camPos[1] += 9 * lowK; look = [look[0], look[1] - 4 * lowK, look[2]];
   // Impact (visual + world shake): the big landing, or the previous jump's landing at the start of this shot (the drop ends where the shot ends).
-  const landE = (m: number) => 0.5 * MASS * takeoff(m) ** 2;
-  const hit = key === "land" ? { k: lt - 0.8, E: landE(24) } : JUMP[key] && n >= 14 ? { k: lt, E: landE(n - 1) } : { k: -1, E: 0 };
+  const sim = usePhysics(PHYS);
+  const last = sim ? sim.impacts.filter((i) => i.def.at <= t).pop() : undefined;
+  const hit = last ? { k: t - last.def.at, E: last.E } : { k: -1, E: 0 };
   const shakeAmp = Math.min(0.5, 0.05 * impactScale(hit.E) * (camD / 6.5)); // scaled by camera distance so it reads the same on screen
   const boomK = JUMP[key] && n >= 15 ? lt - 0.55 : -1;
 
@@ -164,7 +176,7 @@ export const Act2: React.FC = () => {
         {showGroundDetail && (
           <group position={[0, -alt, 0]}>
             <AerialCity opacity={1 - smooth((alt - 25000) / 30000)} />
-            <Model look="flat" name="burj" height={850} position={[0, -22, 0]} />
+            <Model look="flat" name="burjOpen" height={850} position={[0, -22, 0]} />
             <CloudLayer y={3000} radius={12000} size={1100} opacity={0.75} />
           </group>
         )}
@@ -185,8 +197,8 @@ export const Act2: React.FC = () => {
           </mesh>
         ))}
         {key === "j21" && <ISS position={[-2400 + lt * 260, -alt + 420000, -900]} rotY={0.3} scale={4} />}
+        {showGroundDetail && sim && <group position={[0, -above, 0]}><PhysicsImpacts sim={sim} t={t} slab={{ radius: 5, thickness: 2 }} /></group>}
         </WorldShake>
-        <Impact origin={[0, 0, 0]} k={hit.k} energyJ={hit.E} color="#9aa7b4" life={key === "land" ? 3.2 : 2.2} persist={key === "land" || n >= 20} />
         <MachCone origin={[0, 0.9, 0]} dir={[0, 1, 0]} k={boomK} size={1 + (n - 15) * 0.08} />
 
         <Actor poses={poses} position={[0, 0, 0]} rotation={[0, 0.6, 0]} lockHipY={airborne} look="flat" />
@@ -194,7 +206,7 @@ export const Act2: React.FC = () => {
       </ThreeCanvas>
 
       <MetricHud metrics={METRICS} t={t} />
-      <div style={{ position: "absolute", right: 50, top: 250, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
+      <div style={{ position: "absolute", right: 50, top: 560, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
         {key === "j13" && <Tag text="PARAGLIDERS · ~2.5 km" at={shot.start + 1.5} until={shot.start + shot.dur - 0.8} />}
         {key === "j14" && <Tag text="CLOUD LAYER · ~3 km" at={shot.start + 1.5} until={shot.start + shot.dur - 0.8} />}
         {key === "j15" && <Tag text="MOUNT EVEREST · 8,849 m" at={shot.start + 1.5} until={shot.start + shot.dur - 0.8} tone="pink" />}

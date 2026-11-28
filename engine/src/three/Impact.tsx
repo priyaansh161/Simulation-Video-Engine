@@ -35,7 +35,7 @@ const BasicMat: React.FC<{ c: string; o: number }> = ({ c, o }) => <meshBasicMat
  * Parts: flash, double shockwave ring, dust puffs, debris chunks, persistent crater + cracks (big hits only).
  * `color` = surface/debris tint, `persist` keeps crater/cracks after the transient parts end.
  */
-export const Impact: React.FC<{ origin: THREE.Vector3Tuple; k: number; energyJ: number; color?: string; persist?: boolean; life?: number }> = ({ origin, k, energyJ, color = PAL.grey, persist = true, life = 2.4 }) => {
+export const Impact: React.FC<{ origin: THREE.Vector3Tuple; k: number; energyJ: number; color?: string; persist?: boolean; life?: number; debris?: boolean }> = ({ origin, k, energyJ, color = PAL.grey, persist = true, life = 2.4, debris = true }) => {
   if (k < 0) return null;
   const s = impactScale(energyJ), big = s > 1.4;
   const live = k < life, f = Math.min(1, k / life);
@@ -60,7 +60,7 @@ export const Impact: React.FC<{ origin: THREE.Vector3Tuple; k: number; energyJ: 
             </mesh>;
           })}
           {/* debris chunks, ballistic */}
-          {Array.from({ length: big ? 30 : 14 }, (_, i) => {
+          {debris && Array.from({ length: big ? 30 : 14 }, (_, i) => {
             const a = random(`dba${i}`) * 6.283, sp = (1.5 + random(`dbs${i}`) * 3) * (0.6 + 0.2 * s), vy = (2.5 + random(`dbv${i}`) * 4) * (0.7 + 0.15 * s), sz = 0.05 + random(`dbz${i}`) * 0.12;
             const y = vy * k - 0.5 * 9 * k * k; if (y < 0 && k > 0.2) return null;
             return <mesh key={i} position={[Math.cos(a) * sp * k, Math.max(0, y) + 0.1, Math.sin(a) * sp * k]} rotation={[k * (3 + i), k * (2 + i * 0.3), 0]} scale={Math.max(0, 1 - Math.max(0, k - life * 0.7) / (life * 0.3)) * sz * (1 + 0.5 * s)} castShadow material={flatMat(i % 3 ? color : PAL.dark)}>
