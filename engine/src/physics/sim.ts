@@ -11,7 +11,19 @@ export type BodyDef = {
 };
 /** A body hitting a surface: mass (kg) at speed (m/s) at contact time `at` (s) and place `pos`. Energy = 1/2 m v^2 drives everything. */
 export type ImpactDef = { id: string; at: number; pos: V3; mass: number; speed: number; maxRadius?: number; color?: string };
+/** First-person player (a capsule-like ball driven by commands). heading 0 = looking down -z; forward = (sin h, 0, -cos h). */
+export type Cmd =
+  | { at: number; kind: "run"; speed: number; heading?: number; accel?: number }
+  | { at: number; kind: "stop"; brake?: number }
+  | { at: number; kind: "jump"; vy: number; vfwd?: number }
+  | { at: number; kind: "launch"; vel: V3 };
+export type PlayerDef = { start: V3; heading?: number; mass?: number; radius?: number; restitution?: number; cmds: Cmd[]; craterMax?: number; craterColor?: string };
+export type Surface = { id: string; pos: V3; size: V3 }; // fixed box (platform / roof); pos = centre
+export type PlayerEvent = { kind: "land" | "takeoff" | "boom" | "skid"; at: number; pos: V3; speed: number; E: number };
+export const PLAYER_STRIDE = 10; // x y z vx vy vz grounded dist heading slide
+export type BakedPlayer = { frames: number; data: Float32Array; events: PlayerEvent[]; radius: number; mass: number };
 export type SceneDef = {
+  player?: PlayerDef; surfaces?: Surface[];
   key: string;                 // cache key: change it when the definition changes
   duration: number; fps?: number; gravity?: number;
   ground?: { top: number; radius: number }; // flat landing surface (the deck/roof/ground); debris beyond `radius` falls off
@@ -39,7 +51,7 @@ export function craterOf(E: number, maxRadius = 8): Crater {
 
 export type BakedBody = { def: BodyDef; spawnFrame: number; frames: number; data: Float32Array }; // 7 floats/frame: x y z qx qy qz qw
 export type ImpactInfo = { def: ImpactDef; E: number; crater: Crater };
-export type Baked = { fps: number; bodies: BakedBody[]; impacts: ImpactInfo[] };
+export type Baked = { fps: number; bodies: BakedBody[]; impacts: ImpactInfo[]; player?: BakedPlayer };
 
 function rng(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -73,11 +85,10 @@ async function run(def: SceneDef): Promise<Baked> {
   const fps = def.fps ?? 30, sub = Math.max(1, Math.round(120 / fps)), dt = 1 / (fps * sub), total = Math.ceil(def.duration * fps);
   const world = new RAPIER.World({ x: 0, y: -(def.gravity ?? 9.81), z: 0 });
   world.timestep = dt;
-  if (def.ground) {
-    const g = def.ground;
-    world.createCollider(RAPIER.ColliderDesc.cuboid(g.radius, 1, g.radius).setTranslation(0, g.top - 1, 0).setFriction(0.8).setRestitution(0.2));
-  }
-  const impacts: ImpactInfo[] = (def.impacts ?? []).map((d) => { const E = impactEnergy(d.mass, d.speed); return { def: d, E, crater: craterOf(E, d.maxRadius) }; });
+  addStatics(world, def);
+  const player = def.player ? bakePlayer(def) : undefined;
+  const landed: ImpactDef[] = player ? player.events.filter((e) => e.kind === "land" && e.E >= 300).map((e, i) => ({ id: `land${i}`, at: e.at, pos: e.pos, mass: player.mass, speed: e.speed, maxRadius: def.player!.craterMax ?? 4, color: def.player!.craterColor })) : [];
+  const impacts: ImpactInfo[] = [...(def.impacts ?? []), ...landed].map((d) => { const E = impactEnergy(d.mass, d.speed); return { def: d, E, crater: craterOf(E, d.maxRadius) }; });
   const all: BodyDef[] = [...(def.bodies ?? []), ...impacts.flatMap((i) => debrisFor(i.def, i.crater))].sort((a, b) => (a.spawnAt ?? 0) - (b.spawnAt ?? 0) || (a.id < b.id ? -1 : 1));
   const baked: BakedBody[] = all.map((d) => { const frames = Math.min(total, Math.ceil((d.life ?? def.duration) * fps)); return { def: d, spawnFrame: Math.round((d.spawnAt ?? 0) * fps), frames, data: new Float32Array(frames * 7) }; });
   const live: { b: BakedBody; rb: RAPIER.RigidBody }[] = [];
@@ -87,7 +98,7 @@ async function run(def: SceneDef): Promise<Baked> {
       const b = baked[next++], d = b.def;
       const rb = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(...d.pos).setLinvel(...(d.vel ?? [0, 0, 0])).setAngvel({ x: (d.angVel ?? [0, 0, 0])[0], y: (d.angVel ?? [0, 0, 0])[1], z: (d.angVel ?? [0, 0, 0])[2] }).setCcdEnabled(true));
       const cd = d.shape.kind === "box" ? RAPIER.ColliderDesc.cuboid(d.shape.size[0] / 2, d.shape.size[1] / 2, d.shape.size[2] / 2) : RAPIER.ColliderDesc.ball(d.shape.r);
-      world.createCollider(cd.setMass(d.mass).setRestitution(d.restitution ?? 0.3).setFriction(d.friction ?? 0.6), rb);
+      world.createCollider(cd.setMass(d.mass).setRestitution(d.restitution ?? 0.3).setRestitutionCombineRule(RAPIER.CoefficientCombineRule.Max).setFriction(d.friction ?? 0.6), rb);
       live.push({ b, rb });
     }
     for (let i = live.length - 1; i >= 0; i--) {
@@ -99,5 +110,56 @@ async function run(def: SceneDef): Promise<Baked> {
     for (let s = 0; s < sub; s++) world.step();
   }
   world.free();
-  return { fps, bodies: baked, impacts };
+  return { fps, bodies: baked, impacts, player };
+}
+
+function addStatics(world: RAPIER.World, def: SceneDef) {
+  const g = def.ground ?? { top: 0, radius: 20000 };
+  world.createCollider(RAPIER.ColliderDesc.cuboid(g.radius, 1, g.radius).setTranslation(0, g.top - 1, 0).setFriction(0.8).setRestitution(0));
+  for (const sf of def.surfaces ?? []) world.createCollider(RAPIER.ColliderDesc.cuboid(sf.size[0] / 2, sf.size[1] / 2, sf.size[2] / 2).setTranslation(...sf.pos).setFriction(0.8).setRestitution(0));
+}
+
+/** Bake the first-person player: commands -> motion with real contacts. Events (land / takeoff / boom / skid) come out of the physics. */
+function bakePlayer(def: SceneDef): BakedPlayer {
+  const pd = def.player!, fps = def.fps ?? 30, sub = Math.max(1, Math.round(120 / fps)), dt = 1 / (fps * sub), total = Math.ceil(def.duration * fps);
+  const r = pd.radius ?? 0.4, mass = pd.mass ?? 75, MACH = 343;
+  const world = new RAPIER.World({ x: 0, y: -(def.gravity ?? 9.81), z: 0 });
+  world.timestep = dt; addStatics(world, def);
+  const rb = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(...pd.start).setCcdEnabled(true).lockRotations());
+  world.createCollider(RAPIER.ColliderDesc.ball(r).setMass(mass).setFriction(0).setRestitution(pd.restitution ?? 0).setRestitutionCombineRule(RAPIER.CoefficientCombineRule.Max), rb);
+  const data = new Float32Array(total * PLAYER_STRIDE), events: PlayerEvent[] = [];
+  const cmds = [...pd.cmds].sort((a, b) => a.at - b.at);
+  let ci = 0, heading = pd.heading ?? 0, target = 0, accel = 25, brake = 18, dist = 0, grounded = false, slide = false, boomed = false, tAbs = 0;
+  const isGrounded = () => { const p = rb.translation(), hit = world.castRay(new RAPIER.Ray({ x: p.x, y: p.y, z: p.z }, { x: 0, y: -1, z: 0 }), r + 0.3, true, undefined, undefined, undefined, rb); return !!hit && hit.timeOfImpact <= r + 0.07; };
+  const pos = (): V3 => { const p = rb.translation(); return [p.x, p.y - r, p.z]; };
+  for (let f = 0; f < total; f++) {
+    const t = f / fps;
+    while (ci < cmds.length && cmds[ci].at <= t + 1e-9) {
+      const c = cmds[ci++], v = rb.linvel();
+      if (c.kind === "run") { target = c.speed; heading = c.heading ?? heading; accel = c.accel ?? 25; }
+      else if (c.kind === "stop") { target = 0; brake = c.brake ?? 18; }
+      else if (c.kind === "jump") { const fw = [Math.sin(heading), -Math.cos(heading)]; rb.setLinvel({ x: v.x + fw[0] * (c.vfwd ?? 0), y: c.vy, z: v.z + fw[1] * (c.vfwd ?? 0) }, true); }
+      else rb.setLinvel({ x: c.vel[0], y: c.vel[1], z: c.vel[2] }, true);
+    }
+    const p = rb.translation(), v = rb.linvel(), sp = Math.hypot(v.x, v.y, v.z);
+    data.set([p.x, p.y, p.z, v.x, v.y, v.z, grounded ? 1 : 0, dist, heading, slide ? 1 : 0], f * PLAYER_STRIDE);
+    for (let s = 0; s < sub; s++) {
+      tAbs = f / fps + (s * dt);
+      const v0 = rb.linvel(), gr = isGrounded();
+      if (gr && !grounded && v0.y < -1.0) { const E = 0.5 * mass * v0.y * v0.y; events.push({ kind: "land", at: tAbs, pos: pos(), speed: Math.abs(v0.y), E }); }
+      if (!gr && grounded && v0.y > 1.0) events.push({ kind: "takeoff", at: tAbs, pos: pos(), speed: v0.y, E: 0.5 * mass * v0.y * v0.y });
+      grounded = gr;
+      const spd = Math.hypot(v0.x, v0.y, v0.z);
+      if (!boomed && spd >= MACH) { boomed = true; events.push({ kind: "boom", at: tAbs, pos: pos(), speed: spd, E: 0.5 * mass * spd * spd }); } else if (boomed && spd < MACH * 0.95) boomed = false;
+      if (grounded) { // run control on the ground: accelerate toward target velocity, brake otherwise
+        const tv = [Math.sin(heading) * target, -Math.cos(heading) * target], dx = tv[0] - v0.x, dz = tv[1] - v0.z, d = Math.hypot(dx, dz), a = (target > 0 ? accel : brake) * dt;
+        const k = d > a ? a / d : 1, nvx = v0.x + dx * k, nvz = v0.z + dz * k, hs = Math.hypot(nvx, nvz);
+        const was = slide; slide = target === 0 && hs > 2.5; if (slide && !was) events.push({ kind: "skid", at: tAbs, pos: pos(), speed: hs, E: 0 });
+        rb.setLinvel({ x: nvx, y: v0.y, z: nvz }, true); dist += hs * dt;
+      } else slide = false;
+      world.step();
+    }
+  }
+  world.free();
+  return { frames: total, data, events, radius: r, mass };
 }

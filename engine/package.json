@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "pov:check": "esbuild scripts_pov_check.ts --bundle --platform=node --format=cjs --jsx=automatic --outfile=out/pov_check.cjs --log-level=error && node out/pov_check.cjs",
     "studio": "remotion studio",
     "render": "remotion render",
     "typecheck": "tsc --noEmit"

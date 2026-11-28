@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { PovHit, PovMoon, PovRoof, PovStreet } from "./videos/PovSamples";
 import { ImpactSample } from "./videos/ImpactSample";
 import { EngineDemo, DEMO_DURATION_S } from "./videos/EngineDemo";
 import { SpeedTest3D, SPEED3D_DURATION_S } from "./videos/SpeedTest3D";
@@ -27,6 +28,10 @@ export const Root: React.FC = () => (
     <Composition id="Style-clay" component={StyleSample} defaultProps={{ look: "clay" as const }} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="Style-blueprint" component={StyleSample} defaultProps={{ look: "blueprint" as const }} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="ImpactSample" component={ImpactSample} durationInFrames={90} fps={FPS} width={1920} height={1080} />
+    <Composition id="Pov-street" component={PovStreet} durationInFrames={360} fps={FPS} width={1920} height={1080} />
+    <Composition id="Pov-hit" component={PovHit} durationInFrames={360} fps={FPS} width={1920} height={1080} />
+    <Composition id="Pov-roof" component={PovRoof} durationInFrames={240} fps={FPS} width={1920} height={1080} />
+    <Composition id="Pov-moon" component={PovMoon} durationInFrames={360} fps={FPS} width={1920} height={1080} />
     <Composition id="LandmarkCheck" component={LandmarkCheck} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="ClipInfo" component={ClipInfo} durationInFrames={1} fps={FPS} width={1280} height={720} />
     <Composition id="V001-Act1" component={Act1} durationInFrames={Math.ceil(ACT1.duration * FPS)} fps={FPS} width={1920} height={1080} />

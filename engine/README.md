@@ -92,3 +92,21 @@ One layer for every video: **Rapier (WASM) rigid bodies + energy-driven impacts 
 
 ## HUD safe area (player bar)
 `MetricHud` stacks metrics in two columns at the top-left and top-right (2 big cards, extra metrics under them); nothing in the bottom 150 px (`PLAYER_SAFE_BOTTOM`). Tags, charts and labels go below `HUD_FREE_TOP` (560 px) and above the bottom 150 px.
+
+## POV scenes (engine v3, replaces the character/mannequin plan)
+Videos are first-person. No Remy, no Mixamo, no clips (the `Actor` code stays only for old video 001). A scene = a short description:
+```tsx
+const DEF: SceneDef = { key: "my-scene-1", duration: 20, player: { start: [0, 0.45, 0], cmds: [
+  { at: 0.3, kind: "run", speed: 7 }, { at: 3, kind: "jump", vy: 6.5, vfwd: 2 }, { at: 5, kind: "stop" },
+  { at: 6.5, kind: "launch", vel: [0, 330, -120] } ] } };           // cmds: run | stop | jump | launch
+export const Scene = () => <PovScene def={DEF} world="street" opts={{ sweeps: [{ from: 8, to: 11, preset: "orbit" }] }} />;
+```
+`world`: `street` | `roof` | `moon` (`pov/Worlds.tsx`; add a world = lights + sky + scenery + ground layers). `surfaces` = fixed boxes to jump onto, `ground` = walkable area (leave the edge and you fall), `gravity` per world. Bump `key` after editing a def. Examples/regression: `videos/PovSamples.tsx` (`Pov-street`, `Pov-roof`, `Pov-moon`, `Pov-hit`).
+**Automatic from the physics (energy = 1/2 m v², nothing to wire):**
+- Camera: first-person at the baked position, head bob + sway while running, FOV widens with speed, look-down at take-off and landing, cinematic sweeps (`side`, `chase`, `orbit`, `horizon`) blended in/out, impact shake on the CAMERA only (the player, world and debris are never shaken).
+- Landing: small = dust puff + thud; hard = crater cut into the ground (hole + `DeformableSlab`), debris bodies, shockwave rings, brief flash + vignette, camera shake. Bounce: `player.restitution`.
+- Speed: wind streaks above ~12 m/s, FOV kick, screen-edge streak. Sonic boom at Mach 1: condensation cone + flash + boom sound. Skid: dust trail while braking.
+- Altitude (`pov/rig.ts atmosphere/overlayAt`): sky colour and fog thin out, stars fade in, frost vignette in the cold, orange heat glow at re-entry speeds.
+- Sound cues (`povCues`): footsteps while running, take-off, landing by energy, boom.
+- Body: optional flat feet/legs (`body` prop, boxes only) so look-down shots have something to see.
+Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 before an impact and decays to 0, crater numbers). Visual check: `remotion render Pov-hit out/t.mp4 --frames=262-308 --scale=0.3` then an ffmpeg tile sheet. Water/fluids: NOT supported (possible later feature; keep scenes cheap for a Ryzen 5).
