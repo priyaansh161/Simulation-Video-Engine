@@ -34,20 +34,8 @@ export const Bus: React.FC<{ position: THREE.Vector3Tuple; rotY?: number }> = ({
   </group>
 );
 
-/** A pigeon, deliberately unimpressed. headTilt in radians. */
-export const Pigeon: React.FC<{ position: THREE.Vector3Tuple; headTilt?: number; rotY?: number }> = ({ position, headTilt = 0, rotY = 0 }) => (
-  <group position={position} rotation={[0, rotY, 0]} scale={0.32}>
-    <mesh position={[0, 0.45, 0]} scale={[1.3, 0.85, 0.8]}><sphereGeometry args={[0.4, 12, 10]} /><M c="#8a93a3" /></mesh>
-    <group position={[0.42, 0.85, 0]} rotation={[0, 0, headTilt]}>
-      <mesh><sphereGeometry args={[0.2, 12, 10]} /><M c="#6f7a8c" /></mesh>
-      <mesh position={[0.2, -0.02, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.05, 0.16, 6]} /><M c="#e9b44c" /></mesh>
-      <mesh position={[0.12, 0.05, 0.12]}><sphereGeometry args={[0.035, 6, 6]} /><meshBasicMaterial color="#ff7a3a" /></mesh>
-    </group>
-    <mesh position={[0.3, 0.62, 0]} scale={[0.6, 0.5, 0.75]}><sphereGeometry args={[0.3, 10, 8]} /><M c="#4f8f7e" m={0.5} r={0.3} /></mesh>
-    <mesh position={[-0.55, 0.42, 0]} rotation={[0, 0, 0.5]}><boxGeometry args={[0.5, 0.08, 0.35]} /><M c="#5c6575" /></mesh>
-    {[0.12, -0.12].map((z) => <mesh key={z} position={[0.05, 0.1, z]}><cylinderGeometry args={[0.03, 0.03, 0.25, 5]} /><M c="#d9776a" /></mesh>)}
-  </group>
-);
+/** Pigeon: flat box build (see Flat.tsx). */
+export { FlatPigeon as Pigeon } from "./Flat";
 
 /** Two-storey house (8 m to ridge). */
 export const House: React.FC<{ position: THREE.Vector3Tuple }> = ({ position }) => (

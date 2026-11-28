@@ -58,3 +58,6 @@ Reference: the "What If the Sun Moved One Kilometer Closer" video. Simple shapes
 - Character: faceless mannequin (`<Actor look="flat">`). Every model: `<Model look="flat">`.
 - HUD: minimal, big numbers, serif-style, always-on corners (see HudV2).
 Known tuning: models whose source colour is odd (e.g. the red pine) need a `tint` override.
+
+### Object rule (engine v3, binding)
+Every object follows the same construction rule: faceted primitives only (boxes, <= 8-sided cylinders/cones, low icosahedra), flat colours from `three/Flat.tsx PAL`, no textures, no bevels/grilles/relief, no smooth spheres. Cars are boxes, the pigeon is boxes, trees are cones/icosahedra. Only the character is a rigged mannequin. Impacts are flat too: faceted rings, box debris, low-poly dust blobs, dark crater with box cracks.

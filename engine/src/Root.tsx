@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { ImpactSample } from "./videos/ImpactSample";
 import { EngineDemo, DEMO_DURATION_S } from "./videos/EngineDemo";
 import { SpeedTest3D, SPEED3D_DURATION_S } from "./videos/SpeedTest3D";
 import { FinalSample, FINAL_DURATION_S } from "./videos/FinalSample";
@@ -25,6 +26,7 @@ export const Root: React.FC = () => (
     <Composition id="Style-flat" component={StyleSample} defaultProps={{ look: "flat" as const }} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="Style-clay" component={StyleSample} defaultProps={{ look: "clay" as const }} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="Style-blueprint" component={StyleSample} defaultProps={{ look: "blueprint" as const }} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+    <Composition id="ImpactSample" component={ImpactSample} durationInFrames={90} fps={FPS} width={1920} height={1080} />
     <Composition id="LandmarkCheck" component={LandmarkCheck} durationInFrames={1} fps={FPS} width={1920} height={1080} />
     <Composition id="ClipInfo" component={ClipInfo} durationInFrames={1} fps={FPS} width={1280} height={720} />
     <Composition id="V001-Act1" component={Act1} durationInFrames={Math.ceil(ACT1.duration * FPS)} fps={FPS} width={1920} height={1080} />

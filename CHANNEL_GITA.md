@@ -87,3 +87,9 @@ Topic and direction (owner) → research and fact check → concept, beats and v
 - Flat low-poly look + real ground/roads/skyline, CC-BY landmark models (Qutub, Eiffel, Burj) sunk/tinted flat, MetricHud (7-8 metrics always on), SoundBed with per-act music: silence check passed on the first assemble.
 - Cheap flow that worked: low-res `--scale=0.3 --every-nth-frame=60` render, then ffmpeg `select` + `tile=4x3` for one contact sheet per act; full-res only for the final (about 574 s runtime).
 - Weak spots to fix next time: Act 2 opens on the Burj top with no city in frame (tilt the camera down); ground detail above ~10 km looks garbled; set a landmark's base plate below ground (Burj: height 850, y -22).
+
+### Engine v3 (after owner review of the video 001 v2 re-cut)
+- Owner spotted mixed styles: restyled GLB cars/bins looked textured next to flat buildings. Fix = one construction rule (code-built primitives) instead of restyling someone else's meshes. Decide the style rule BEFORE collecting assets.
+- Sound without a visual (boom, "crater") reads as a bug: every impact needs a visible, energy-scaled effect.
+- Shake the world, never the camera or the actor: a shaking mannequin reads as jitter, not impact.
+- Next video should use a fixed set + repeatable action (e.g. one runner on a track) so the engine does the work.

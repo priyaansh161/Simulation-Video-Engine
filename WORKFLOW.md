@@ -45,3 +45,9 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 
 ## Cheap contact sheet (proven on the 001 re-cut)
 `npx remotion render src/index.ts <Comp> out/t.mp4 --scale=0.3 --every-nth-frame=60`, then `ffmpeg -i out/t.mp4 -vf "select='not(mod(n\,6))',scale=480:-1,tile=4x3" -frames:v 1 sheet.png`.
+
+## Engine v3 checklist (supersedes v2 where they differ)
+- **One art style:** props, vehicles, trees, rocks, landmarks come from `three/Flat.tsx` via `<Model>`. Never import a photo-textured or GLB-detailed model. Only the Actor differs (plain Mixamo mannequin).
+- **Impacts:** every landing gets `<Impact energyJ=...>` (and `<MachCone>` for sonic booms). Impact = visible effect + world shake.
+- **Shake the world, not the character:** `<WorldShake>` around the environment, `<Actor>` outside it. No camera-position or CSS shake on shots where the actor is in frame.
+- Landmarks are coded, so there is no model-scale guessing: `topOf()`/natural height = landing surface.

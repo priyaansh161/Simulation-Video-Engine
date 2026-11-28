@@ -10,11 +10,23 @@ import { continueRender, delayRender, staticFile } from "remotion";
 const cache = new Map<string, Promise<THREE.Group>>();
 const load = (f: string) => { if (!cache.has(f)) cache.set(f, new FBXLoader().loadAsync(staticFile(f))); return cache.get(f)!; };
 
-export const REMY_CLIPS = {
-  idle: "models/remy_idle.fbx", jog: "models/remy_jog.fbx", run: "models/remy_running.fbx", stumble: "models/remy_stumble.fbx",
-  jumpA: "models/remy_jump_a.fbx", jumpB: "models/remy_jump_b.fbx", jumpDown: "models/remy_jump_down.fbx",
-  laying: "models/remy_laying.fbx", lookAround: "models/remy_look_around.fbx", standUp: "models/remy_stand_up.fbx",
-} as const;
+/** Which Mixamo character drives every Actor. Switch to "mannequin" once the plain-mannequin FBX set is in public/models/ (see MANNEQUIN SWAP below). */
+export const RIG: "remy" | "mannequin" = "remy";
+const stems = ["idle", "jog", "running", "stumble", "jump_a", "jump_b", "jump_down", "laying", "look_around", "stand_up"] as const;
+const clipFiles = (prefix: string) => ({
+  idle: `models/${prefix}_idle.fbx`, jog: `models/${prefix}_jog.fbx`, run: `models/${prefix}_running.fbx`, stumble: `models/${prefix}_stumble.fbx`,
+  jumpA: `models/${prefix}_jump_a.fbx`, jumpB: `models/${prefix}_jump_b.fbx`, jumpDown: `models/${prefix}_jump_down.fbx`,
+  laying: `models/${prefix}_laying.fbx`, lookAround: `models/${prefix}_look_around.fbx`, standUp: `models/${prefix}_stand_up.fbx`,
+});
+void stems;
+/*
+ * MANNEQUIN SWAP (replace Remy with Mixamo's plain "Y Bot"): in Mixamo pick the character "Y Bot" (featureless mannequin),
+ * download these 10 animations as FBX Binary, 30 fps, "Without Skin" (the first one, idle, "With Skin") and save as
+ * engine/public/models/mannequin_<stem>.fbx with stems: idle, jog, running, stumble, jump_a, jump_b, jump_down, laying, look_around, stand_up
+ * (same Mixamo animation names Remy used). Then: set RIG = "mannequin" above, run `remotion still ClipInfo` to measure the jump clip,
+ * put the numbers into CLIP_BY_RIG.mannequin in videos/v001/timeline.ts. restyle(..., mannequin=true) already flattens his colour.
+ */
+export const REMY_CLIPS = clipFiles(RIG === "remy" ? "remy" : "mannequin");
 export type ClipName = keyof typeof REMY_CLIPS;
 
 /** One active pose: a clip at a normalised time 0..1 (or loop seconds), with a weight. */

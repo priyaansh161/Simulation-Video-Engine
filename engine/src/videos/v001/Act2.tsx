@@ -6,12 +6,14 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { ThreeCanvas } from "@remotion/three";
 import { PerspectiveCamera } from "@react-three/drei";
 import { sequence, shotAt, speaking } from "./seq";
+import { CLIP } from "./timeline";
 import { Actor, type Pose } from "../../three/Actor";
 import { SkyDome } from "../../three/Props";
 import { Model } from "../../three/Model";
 import { AerialCity } from "../../kit/AerialCity";
 import { Airliner, CloudLayer, Earth, FrameKick, ISS, Paraglider, Stars, WeatherBalloon, faceLatLon } from "../../three/SpaceKit";
 import { PostFX } from "../../three/PostFX";
+import { Impact, MachCone, WorldShake, impactScale } from "../../three/Impact";
 import { MetricHud, coverageGaps, type Metric } from "../../kit/Metrics";
 import { fmtSpeed } from "../../kit/HudV2";
 import { SoundBed, blipCue, boomCue, impactCue, takeoffCue, type Cue } from "../../kit/SoundBed";
@@ -127,11 +129,15 @@ export const Act2: React.FC = () => {
     look = [look[0] * (1 - hi) + hl[0] * hi, look[1] * (1 - hi) + hl[1] * hi, look[2] * (1 - hi) + hl[2] * hi];
   }
   camPos[1] += 9 * lowK; look = [look[0], look[1] - 4 * lowK, look[2]];
-  const shake = inDrop ? (lt - (shot.dur - DROP)) * 0.6 : 0;
+  // Impact (visual + world shake): the big landing, or the previous jump's landing at the start of this shot (the drop ends where the shot ends).
+  const landE = (m: number) => 0.5 * MASS * takeoff(m) ** 2;
+  const hit = key === "land" ? { k: lt - 0.8, E: landE(24) } : JUMP[key] && n >= 14 ? { k: lt, E: landE(n - 1) } : { k: -1, E: 0 };
+  const shakeAmp = Math.min(0.5, 0.05 * impactScale(hit.E) * (camD / 6.5)); // scaled by camera distance so it reads the same on screen
+  const boomK = JUMP[key] && n >= 15 ? lt - 0.55 : -1;
 
   // Remy's pose
   const poses: Pose[] = key === "problem" ? [{ clip: "jumpA", t: 0.3 }]
-    : key === "land" ? [{ clip: "jumpA", t: Math.min(1.7, 1.07 + lt) }]
+    : key === "land" ? [{ clip: "jumpA", t: Math.min(CLIP.settled, CLIP.touchdown + lt) }]
     : lt < 0.5 ? [{ clip: "jumpA", t: lt }] : atApex ? [{ clip: "lookAround", t: lt }] : [{ clip: "jumpA", t: 0.6 }];
   const airborne = (key !== "problem" && key !== "land" && lt >= 0.5) || (key === "land" && lt < 0.8);
 
@@ -145,7 +151,7 @@ export const Act2: React.FC = () => {
       <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true }}>
         <FrameKick />
         <PerspectiveCamera makeDefault fov={50 + 18 * smooth((alt - 1.2e6) / 1.5e6)} near={0.1} far={5e10}
-          position={[camPos[0] + Math.sin(frame * 3) * shake, camPos[1] + Math.cos(frame * 2.3) * shake, camPos[2]]} onUpdate={(c) => c.lookAt(...look)} />
+          position={camPos} onUpdate={(c) => c.lookAt(...look)} />
         {alt < 58000 && <fog attach="fog" args={[`#${hor.getHexString()}`, 9000 + alt * 2, 110000 + alt * 6]} />}
         {space < 0.98 && <SkyDome top={`#${top.getHexString()}`} horizon={`#${hor.getHexString()}`} radius={4e7} />}
         <Stars count={3500} radius={4e9} size={1.4 + space * 0.6} />
@@ -153,6 +159,7 @@ export const Act2: React.FC = () => {
         <directionalLight position={[2e7, 1.2e7, 1e7]} intensity={2.6} color="#fff4e0" />
         <ambientLight intensity={0.12} />
 
+        <WorldShake k={hit.k} amp={shakeAmp} life={key === "land" ? 1.4 : 0.9}>
         <Earth position={earthPos} radius={R_EARTH} quat={quat} atmo={alt > 420000} />
         {showGroundDetail && (
           <group position={[0, -alt, 0]}>
@@ -178,6 +185,9 @@ export const Act2: React.FC = () => {
           </mesh>
         ))}
         {key === "j21" && <ISS position={[-2400 + lt * 260, -alt + 420000, -900]} rotY={0.3} scale={4} />}
+        </WorldShake>
+        <Impact origin={[0, 0, 0]} k={hit.k} energyJ={hit.E} color="#9aa7b4" life={key === "land" ? 3.2 : 2.2} persist={key === "land" || n >= 20} />
+        <MachCone origin={[0, 0.9, 0]} dir={[0, 1, 0]} k={boomK} size={1 + (n - 15) * 0.08} />
 
         <Actor poses={poses} position={[0, 0, 0]} rotation={[0, 0.6, 0]} lockHipY={airborne} look="flat" />
         <PostFX strength={0.4 + space * 0.3} threshold={0.85} radius={0.45} />

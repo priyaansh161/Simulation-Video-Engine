@@ -1,5 +1,6 @@
 // Video 001, Act 1 timeline: Remy CLIMBS. Each jump rises h_n above its launch platform and lands on the next one.
 // All times in seconds from the start of Act 1. Change pacing here, not in the scene.
+import { RIG } from "../../three/Actor";
 import { at, endOf, type VoiceTrack } from "../../lib/voice";
 import L004 from "../../../public/voice/v001/L004.words.json";
 import L005 from "../../../public/voice/v001/L005.words.json";
@@ -44,7 +45,12 @@ export function flightTime(n: number) {
 }
 
 // Jump animation (remy_jump_a.fbx, measured): crouch 0→0.50 s, airborne 0.50→1.07 s (apex pose 0.73), landing 1.07→1.70 s.
-export const CLIP = { takeoff: 0.5, apex: 0.73, touchdown: 1.07, settled: 1.7 };
+// Per-rig timings. The mannequin numbers are PLACEHOLDERS (copied from Remy): measure them with `remotion still ClipInfo` after the swap.
+export const CLIP_BY_RIG = {
+  remy: { takeoff: 0.5, apex: 0.73, touchdown: 1.07, settled: 1.7 },
+  mannequin: { takeoff: 0.5, apex: 0.73, touchdown: 1.07, settled: 1.7 },
+};
+export const CLIP = CLIP_BY_RIG[RIG];
 const PRE = CLIP.takeoff; // crouch plays at real speed
 const LANDING = CLIP.settled - CLIP.touchdown;
 const MAX_SILENT_AIR = 2.6; // silent stretches never longer than this on screen (fast-forward beyond, labelled)

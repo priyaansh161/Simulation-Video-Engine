@@ -8,6 +8,7 @@ import { useThree } from "@react-three/fiber";
 import { continueRender, delayRender, staticFile } from "remotion";
 import { restyle, type Look } from "../kit/Style";
 import { MODELS, type ModelName } from "./models";
+import { PRIMS } from "./Flat";
 
 const cache = new Map<string, Promise<THREE.Group>>();
 const load = (file: string) => { if (!cache.has(file)) cache.set(file, new GLTFLoader().loadAsync(staticFile(file)).then((g) => g.scene)); return cache.get(file)!; };
@@ -21,6 +22,18 @@ function packParent(root: THREE.Object3D) { let n = root; while (n.children.leng
 export const Model: React.FC<{
   name: ModelName; position?: THREE.Vector3Tuple; height?: number; yaw?: number; tint?: string; emissive?: number; scaleXZ?: number; look?: Look;
 }> = ({ name, position = [0, 0, 0], height, yaw = 0, tint, emissive = 0, scaleXZ = 1, look }) => {
+  // ENGINE v3 RULE: everything is built from flat primitives in code (Flat.tsx). The GLB path below is a legacy fallback only.
+  const Prim = PRIMS[name];
+  if (Prim) {
+    const natural = (MODELS[name] as { h: number }).h, k = (height ?? natural) / natural;
+    return <group position={position} rotation={[0, yaw, 0]} scale={[k * scaleXZ, k, k * scaleXZ]}><Prim tint={tint} seed={yaw} /></group>;
+  }
+  return <GlbModel name={name} position={position} height={height} yaw={yaw} tint={tint} emissive={emissive} scaleXZ={scaleXZ} look={look} />;
+};
+
+const GlbModel: React.FC<{
+  name: ModelName; position: THREE.Vector3Tuple; height?: number; yaw: number; tint?: string; emissive: number; scaleXZ: number; look?: Look;
+}> = ({ name, position, height, yaw, tint, emissive, scaleXZ, look }) => {
   const def = MODELS[name] as { file: string; h: number; pick?: number[]; yaw?: number };
   const [src, setSrc] = useState<THREE.Group | null>(null);
   const [handle] = useState(() => delayRender(`model ${name}`, { timeoutInMilliseconds: 120000 }));

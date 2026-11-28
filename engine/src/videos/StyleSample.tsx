@@ -19,7 +19,7 @@ export const StyleSample: React.FC<{ look: Look }> = ({ look }) => {
       <ThreeCanvas width={1920} height={1080} shadows>
         <color attach="background" args={[e.bg]} />
         <fog attach="fog" args={[e.fog, 40, 160]} />
-        <PerspectiveCamera makeDefault position={[19, 6, 30]} fov={40} near={0.1} far={1000} onUpdate={(c) => c.lookAt(0, 3.5, -6)} />
+        <PerspectiveCamera makeDefault position={[10, 3.2, 13]} fov={46} near={0.1} far={1000} onUpdate={(c) => c.lookAt(-1, 1.6, -3)} />
         <hemisphereLight args={[e.hemiSky, e.hemiGround, e.ambient]} />
         <directionalLight position={[-40, 38, 30]} intensity={e.sun} color={e.sunColor} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-45} shadow-camera-right={45} shadow-camera-top={45} shadow-camera-bottom={-45} shadow-camera-near={1} shadow-camera-far={200} shadow-bias={-0.0004} />
         {look === "flat" && <><SkyDome top="#3f8fe0" horizon="#d9efff" /><mesh position={[-300, 260, -400]}><sphereGeometry args={[18, 24, 16]} /><meshBasicMaterial color="#fffbe8" /></mesh><Tufts /></>}

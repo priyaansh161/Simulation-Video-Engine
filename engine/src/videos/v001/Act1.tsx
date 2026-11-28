@@ -8,6 +8,7 @@ import { ACT1, CLIP, EXPLAINER, PLATFORMS, RULE_TIMES, beatAt, heightOf, takeoff
 import { speaking } from "./seq";
 import { Actor, type Pose } from "../../three/Actor";
 import { Model } from "../../three/Model";
+import { Impact, WorldShake, impactScale } from "../../three/Impact";
 import { FlatBuilding, FlatHouse, FlatSkyline } from "../../three/FlatBuildings";
 import { Pigeon, SkyDome } from "../../three/Props";
 import { FrameKick } from "../../three/SpaceKit";
@@ -129,16 +130,8 @@ const CUES: Cue[] = [
   { src: "sfx/v001_pigeon.mp3", at: JUMPS[0].land + 0.8, vol: 0.45 },
 ];
 
-const Stool: React.FC<{ p: number[] }> = ({ p }) => (
-  <group position={[p[0], 0, p[2]]}><mesh position={[0, 0.225, 0]} castShadow receiveShadow><cylinderGeometry args={[0.3, 0.26, 0.45, 8]} /><meshStandardMaterial color="#c98a5e" flatShading /></mesh></group>
-);
-const Planter: React.FC<{ p: number[] }> = ({ p }) => (
-  <group position={[p[0], 0, p[2]]}>
-    <mesh position={[0, 0.425, 0]} castShadow receiveShadow><boxGeometry args={[1.5, 0.85, 1.5]} /><meshStandardMaterial color="#b86b5a" flatShading /></mesh>
-    <mesh position={[0, 0.875, 0]} castShadow receiveShadow><boxGeometry args={[1.4, 0.05, 1.4]} /><meshStandardMaterial color="#6b4a35" flatShading /></mesh>
-    <mesh position={[0.5, 1.15, 0.4]} castShadow><coneGeometry args={[0.28, 0.55, 5]} /><meshStandardMaterial color="#3f9a3a" flatShading /></mesh>
-  </group>
-);
+const Stool: React.FC<{ p: number[] }> = ({ p }) => <Model look="flat" name="stool" position={[p[0], 0, p[2]]} />;
+const Planter: React.FC<{ p: number[] }> = ({ p }) => <Model look="flat" name="planter" position={[p[0], 0, p[2]]} />;
 const TREES = ["pine2", "leaf", "coconut", "birch", "pine", "birch2"] as const;
 const treeSpots: [number, number][] = [[12, 4], [-9, 2], [14, -12], [-12, -20], [15, -34], [-14, -44], [16, -60], [-17, -70], [13, -95], [-18, -105], [-12, -150], [20, -170], [24, -230], [-30, -260], [-10, -330], [30, -380]];
 
@@ -149,8 +142,11 @@ export const Act1: React.FC = () => {
   const r = remy(t);
   const b = r.beat;
   const cam = camera(t, r);
-  const sk = t > B12.land && t < B12.land + 1.2 ? (1 - (t - B12.land) / 1.2) * 0.25 : 0;
-  cam.pos.add(new THREE.Vector3(Math.sin(frame * 2.9) * sk, Math.cos(frame * 3.7) * sk, 0));
+  // impact feedback = the WORLD shakes (WorldShake), the camera and the actor stay steady
+  const lastHit = JUMPS.filter((j) => j.land <= t).pop();
+  const hitK = lastHit ? t - lastHit.land : -1;
+  const hitE = lastHit ? landJ(lastHit.n) : 0;
+  const hitAmp = lastHit ? Math.min(0.45, 0.04 * impactScale(hitE) * Math.max(1, cam.dist / 7)) : 0;
   const markerScale = cam.dist > 35 ? Math.min(1, (cam.dist - 35) / 30) * (cam.dist / 45) : 0;
   if (frame === 0) { const gaps = coverageGaps(METRICS, ACT1.duration); if (gaps.length) console.warn("HUD: fewer than 3 metrics at", gaps); }
 
@@ -169,6 +165,7 @@ export const Act1: React.FC = () => {
         <hemisphereLight args={["#bfe0ff", "#4a8a3a", 1.25]} />
         <SunRig target={[r.pos.x, Math.min(r.pos.y, 40) * 0.5, r.pos.z]} extent={Math.min(150, 50 + r.pos.y * 0.25)} />
         <mesh position={[-3000, 2600, -4000]}><sphereGeometry args={[180, 24, 16]} /><meshBasicMaterial color="#fffbe8" /></mesh>
+        <WorldShake k={lastHit && lastHit.n >= 7 ? hitK : -1} amp={hitAmp}>
         {/* ground, road, sidewalks */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[30000, 30000]} /><meshStandardMaterial color="#3f9a3a" roughness={1} /></mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3, 0.03, -380]} receiveShadow><planeGeometry args={[12, 1500]} /><meshStandardMaterial color="#5b6470" roughness={1} /></mesh>
@@ -202,10 +199,10 @@ export const Act1: React.FC = () => {
         <FlatBuilding position={[P("skyscraper")[0], 0, P("skyscraper")[2]]} w={34} d={34} h={P("skyscraper")[1] - 0.5} seed="sky" wall={7} antenna={false} />
         <Model look="flat" name="eiffel" position={[P("eiffel")[0], 0, P("eiffel")[2]]} />
         <Model look="flat" name="burj" height={850} position={[P("burj")[0], -22, P("burj")[2]]} />
-
+        </WorldShake>
         <Actor poses={r.poses} position={r.pos.toArray()} rotation={[0, r.yaw, 0]} lockHipY={r.lock} look="flat" />
         {markerScale > 0.05 && <YouMarker p={r.pos} scale={markerScale} />}
-        {JUMPS.map((jb) => <Puff key={jb.n} p={V(PLATFORMS[jb.n].pos)} k={t - jb.land} size={jb.n >= 9 ? 6 : 1.2} />)}
+        {JUMPS.filter((jb) => jb.n >= 3).map((jb) => <Impact key={jb.n} origin={PLATFORMS[jb.n].pos} k={t - jb.land} energyJ={landJ(jb.n)} persist={false} life={1.8} />)}
         <PostFX strength={0.3} threshold={0.92} radius={0.4} />
       </ThreeCanvas>
 

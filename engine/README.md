@@ -70,3 +70,11 @@ Proof composition: `src/videos/V2Proof.tsx` (city jumps -> Moon -> planet lineup
 
 ### Re-cut kit additions (video 001 v2)
 `kit/SunRig.tsx` (shadow sun that follows a target), `kit/FlatCity.tsx` (instanced flat city for high views), `Terrain` kinds `europa` / `titan`, landmark models `qutub` / `eiffel` / `burj` in `models.ts`, `speaking()` in `v001/seq.ts` for music ducking. Final parts render to `out/v2_*.mp4`; join with `scripts/assemble.py` (no `--music`, music is in the compositions).
+
+## Engine v3 (2026-11-28): one flat style, impacts, steady actor
+| Part | File | What it does |
+|---|---|---|
+| Flat primitive kit | `src/three/Flat.tsx` | **THE RULE:** every car, bus, bin, lamp, hydrant, bench, bus stop, tree, rock, stool, planter, pigeon and landmark (Qutub, Eiffel, Burj) is built in code from boxes, cylinders/cones (<= 8 sides) and icosahedra detail 0, one flat-shaded material (`flatMat`), colours from `PAL`. No GLB meshes, textures or smooth spheres. `<Model name=...>` now routes to these (`PRIMS`); the GLB loader is a legacy fallback only. New prop = add a `Prim` here, register in `PRIMS` and `models.ts` (natural height + base on y=0). Samples: `Style-flat`, `ModelGallery`. |
+| Impacts | `src/three/Impact.tsx` | `<Impact origin k energyJ/>` (flash, double shockwave ring, dust, debris, persistent crater + cracks, scaled by `impactScale(J)`), `<MachCone origin dir k/>` for sonic booms. `k` = seconds since contact. Preview: `remotion still ImpactSample --frame=N`. |
+| World shake | `Impact.tsx WorldShake` | Shake the environment, NEVER the camera, the frame (CSS) or the Actor: wrap ground/buildings/props in `<WorldShake k amp>` and keep `<Actor>` outside it. |
+| Rig switch | `Actor.tsx RIG`, `timeline.ts CLIP_BY_RIG` | `RIG = "remy" \| "mannequin"`. Mannequin swap steps are in the comment above `REMY_CLIPS` (Mixamo Y Bot, 10 FBX files named `mannequin_<stem>.fbx` in `public/models/`, then measure `CLIP` with `ClipInfo`). |
