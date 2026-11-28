@@ -10,6 +10,9 @@ import { Model, topOf } from "../three/Model";
 import { Terrain, terrainHeight, makeCraters } from "../three/Terrain";
 import { Earth, FrameKick, Planet, SaturnRings, Stars } from "../three/SpaceKit";
 import { Ground, SkyDome } from "../three/Props";
+import { FlatBuilding, FlatHouse, FlatSkyline } from "../three/FlatBuildings";
+import { Tufts } from "../kit/Tufts";
+import { MetricHud, coverageGaps, type Metric } from "../kit/Metrics";
 import { PostFX } from "../three/PostFX";
 import { HudV2, fmtLen, fmtSpeed } from "../kit/HudV2";
 import { SoundBed, blipCue, impactCue, takeoffCue, type Cue } from "../kit/SoundBed";
@@ -29,7 +32,7 @@ const BUS_TOP = topOf(0, "bus"), CAR_TOP = topOf(0, "bmw"), PICK_TOP = topOf(0, 
 const JUMPS: Jump[] = [
   { t0: 2.2, t1: 3.9, from: [0, CAR_TOP, 0], to: [-5, BUS_TOP, -2], apex: 3.2, g: G_EARTH, world: "city" },
   { t0: 5.4, t1: 7.6, from: [-5, BUS_TOP, -2], to: [5, PICK_TOP, -6], apex: 5.5, g: G_EARTH, world: "city" },
-  { t0: 9.3, t1: 12.6, from: [5, PICK_TOP, -6], to: [-4, BLD_H, -16], apex: BLD_H + 7, g: G_EARTH, world: "city" },
+  { t0: 9.3, t1: 12.6, from: [5, PICK_TOP, -6], to: [-4, BLD_H + 0.5, -16], apex: BLD_H + 7, g: G_EARTH, world: "city" },
   { t0: 17.0, t1: 21.2, from: [0, 0, 0], to: [26, moonY(26, -14), -14], apex: 4.5, g: G_MOON, world: "moon" },
 ];
 
@@ -88,21 +91,44 @@ export const V2Proof: React.FC = () => {
   const milestones = [{ label: "CAR ROOF", reached: s.n >= 1 }, { label: "BUS ROOF", reached: s.n >= 2 }, { label: "BUILDING", reached: s.n >= 3 }, { label: "MOON", reached: t >= CITY_END }];
   const gT = moon ? "1.62" : "9.81";
 
+  const LINEUP_G = [["MOON", 1.62], ["MARS", 3.71], ["EUROPA", 1.31], ["TITAN", 1.35], ["JUPITER", 24.8], ["SATURN", 10.4], ["EARTH", 9.81]] as const;
+  const lg = (tt: number) => LINEUP_G[Math.min(LINEUP_G.length - 1, Math.floor((tt - MOON_END) / 0.8))];
+  const metrics: Metric[] = [
+    { id: "peak", label: "THIS JUMP", unit: fmtLen(jumpPeak).unit, value: () => (s.n ? fmtLen(jumpPeak).value : "0"), to: MOON_END, sub: () => (s.n === 3 ? "HIGHER THAN A 7-STOREY BUILDING" : s.n === 2 ? "HIGHER THAN A LAMP POST" : moon ? "ON THE MOON: 6X AS FAR FOR THE SAME PUSH" : "HIGHER THAN A CAR") },
+    { id: "alt", label: moon ? "ABOVE THE MOON" : "ABOVE THE GROUND", unit: al.unit, value: () => al.value, to: MOON_END, sub: () => `JUMP ${Math.max(1, s.n)}` },
+    { id: "speed", label: "SPEED", unit: sk.unit, value: () => sk.value, to: MOON_END },
+    { id: "impact", label: "IMPACT ENERGY", unit: lastLand ? e.unit : "", value: () => (lastLand ? e.value : "-"), to: MOON_END, hot: () => !!lastLand && t - lastLand.t1 < 1.2 },
+    { id: "air", label: "TIME IN AIR", unit: "s", value: () => (s.air ? s.ta : lastLand ? lastLand.t1 - lastLand.t0 : 0).toFixed(1), to: MOON_END },
+    { id: "g", label: "LOCAL GRAVITY", unit: "m/s²", value: () => gT, to: MOON_END },
+    { id: "world", label: "WORLD", value: () => (lineup ? lg(t)[0] : moon ? "MOON" : "EARTH"), from: 0 },
+    { id: "lg", label: "SURFACE GRAVITY", unit: "m/s²", value: () => lg(t)[1].toFixed(2), from: MOON_END },
+    { id: "lj", label: "STANDING JUMP HERE", unit: "m", value: () => (0.5 * 9.81 / lg(t)[1]).toFixed(2), from: MOON_END },
+    { id: "el", label: "TIME ELAPSED", unit: "s", value: () => t.toFixed(1), filler: true },
+  ];
+  if (frame === 0) { const gaps = coverageGaps(metrics, V2_DURATION_S); if (gaps.length) console.warn("HUD: fewer than 3 metrics at", gaps); }
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <ThreeCanvas width={1920} height={1080} gl={{ antialias: true }}>
+      <ThreeCanvas width={1920} height={1080} gl={{ antialias: true }} shadows>
         <FrameKick /><PerspectiveCamera makeDefault position={camPos.toArray()} fov={fov} near={0.1} far={1e7} onUpdate={(c) => c.lookAt(look)} />
         {city && (<>
-          <SkyDome /><Ground radius={400} color="#59606a" />
-          <ambientLight intensity={1.3} /><directionalLight position={[30, 60, 20]} intensity={2.4} />
-          <Model name="bmw" position={[0, 0, 0]} yaw={Math.PI / 2} />
-          <Model name="bus" position={[-5, 0, -2]} yaw={0.1} height={BUS_TOP} />
-          <Model name="pickup" position={[5, 0, -6]} yaw={-0.4} />
-          <Model name="nyB4" position={[-4, 0, -16]} height={BLD_H} />
-          <Model name="saratoga" position={[8, 0, 3]} yaw={1.2} /><Model name="sports" position={[-11, 0, 2]} yaw={-0.3} />
-          <Model name="asianTower" position={[-22, 0, -22]} height={70} /><Model name="nyB1" position={[18, 0, -24]} height={60} /><Model name="nyB3" position={[30, 0, -12]} height={80} /><Model name="nightA" position={[-40, 0, -40]} height={90} />
-          <Model name="pine" position={[12, 0, -3]} /><Model name="birch" position={[-9, 0, -9]} /><Model name="coconut" position={[-14, 0, -6]} /><Model name="leaf" position={[14, 0, -14]} /><Model name="pine2" position={[-18, 0, -14]} /><Model name="birch2" position={[22, 0, -6]} />
-          <Model name="lamp" position={[3, 0, 6]} /><Model name="lamp2" position={[-8, 0, 6]} /><Model name="bench" position={[-2, 0, 7]} yaw={0.3} /><Model name="hydrant" position={[6, 0, 5]} /><Model name="busStop" position={[-14, 0, -1]} yaw={Math.PI / 2} /><Model name="trashcan" position={[1, 0, 5]} />
+          <SkyDome top="#3f8fe0" horizon="#d9efff" />
+          <fog attach="fog" args={["#cfe6f6", 60, 260]} />
+          <hemisphereLight args={["#bfe0ff", "#4a8a3a", 1.25]} />
+          <directionalLight position={[-40, 38, 30]} intensity={2.2} color="#fff1d0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-45} shadow-camera-right={45} shadow-camera-top={45} shadow-camera-bottom={-45} shadow-camera-near={1} shadow-camera-far={220} shadow-bias={-0.0004} />
+          <mesh position={[-300, 260, -400]}><sphereGeometry args={[18, 24, 16]} /><meshBasicMaterial color="#fffbe8" /></mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[800, 800]} /><meshStandardMaterial color="#3f9a3a" roughness={1} /></mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, -2]}><planeGeometry args={[800, 10]} /><meshStandardMaterial color="#5b6470" roughness={1} /></mesh>
+          <Tufts />
+          <Model look="flat" name="bmw" position={[0, 0, 0]} yaw={Math.PI / 2} />
+          <Model look="flat" name="bus" position={[-5, 0, -2]} yaw={0.1} height={BUS_TOP} />
+          <Model look="flat" name="pickup" position={[5, 0, -6]} yaw={-0.4} />
+          <FlatBuilding position={[-4, 0, -16]} w={10} d={10} h={BLD_H} seed="roof" wall={2} />
+          <Model look="flat" name="saratoga" position={[8, 0, 3]} yaw={1.2} /><Model look="flat" name="sports" position={[-11, 0, 2]} yaw={-0.3} />
+          <FlatSkyline z={-46} x0={-90} x1={90} seed="sky1" hMin={25} hMax={80} />
+          <FlatSkyline z={-90} x0={-140} x1={140} seed="sky2" hMin={30} hMax={110} />
+          <FlatHouse position={[-24, 0, -10]} seed="ha" yaw={0.2} /><FlatHouse position={[22, 0, -14]} seed="hb" yaw={-0.3} /><FlatHouse position={[-34, 0, -9]} seed="hc" />
+          <Model look="flat" name="pine2" position={[12, 0, -3]} tint="#3f8f3a" /><Model look="flat" name="leaf" position={[-9, 0, -9]} tint="#3f8f3a" /><Model look="flat" name="coconut" position={[-14, 0, -6]} /><Model look="flat" name="leaf" position={[14, 0, -14]} tint="#3f8f3a" /><Model look="flat" name="pine" position={[-18, 0, -12]} tint="#3f8f3a" />
+          <Model look="flat" name="lamp" position={[3, 0, 6]} /><Model look="flat" name="lamp2" position={[-8, 0, 6]} /><Model look="flat" name="bench" position={[-2, 0, 7]} yaw={0.3} /><Model look="flat" name="hydrant" position={[6, 0, 5]} /><Model look="flat" name="busStop" position={[-14, 0, -1]} yaw={Math.PI / 2} />
         </>)}
         {moon && (<>
           <color attach="background" args={["#000"]} />
@@ -121,25 +147,12 @@ export const V2Proof: React.FC = () => {
           <Planet kind="saturn" position={[20, 4, -4]} radius={9} spin={t * 0.05} tilt={0.35} /><SaturnRings position={[20, 4, -4]} radius={9} tilt={0.35} />
           <Earth position={[30, -15, 4]} radius={6} quat={earthQ} clouds atmo />
         </>)}
-        {!lineup && <Actor poses={s.poses} position={[s.pos.x, s.pos.y + (moon && !s.air ? moonY(s.pos.x, s.pos.z) : 0), s.pos.z]} rotation={[0, city ? -2.4 : 2.7, 0]} lockHipY={s.lock} />}
+        {!lineup && <Actor poses={s.poses} position={[s.pos.x, s.pos.y + (moon && !s.air ? moonY(s.pos.x, s.pos.z) : 0), s.pos.z]} rotation={[0, city ? -2.4 : 2.7, 0]} lockHipY={s.lock} look="flat" />}
         <PostFX strength={0.5} />
       </ThreeCanvas>
-      {!lineup && (
-        <HudV2
-          thisJump={{ value: s.n ? fmtLen(jumpPeak).value : "0", unit: s.n ? fmtLen(jumpPeak).unit : "m", compare: s.n === 3 ? "HIGHER THAN A 7-STOREY BUILDING" : s.n === 2 ? "HIGHER THAN A LAMP POST" : moon ? "ON THE MOON: 6X AS FAR FOR THE SAME PUSH" : "HIGHER THAN A CAR", next: s.n >= 3 || moon ? "TO THE MOON" : "BUILDING ROOF" }}
-          altitude={{ value: al.value, unit: al.unit, sub: `JUMP ${Math.max(1, s.n)} · IN THE AIR ${(s.air ? s.ta : 0).toFixed(1)} S` }}
-          tiles={[
-            { label: "SPEED", value: sk.value, unit: sk.unit },
-            { label: "IMPACT ENERGY", value: lastLand ? e.value : "-", unit: lastLand ? e.unit : "", hot: !!lastLand && t - lastLand.t1 < 1.2 },
-            { label: "TIME IN AIR", value: (s.air ? s.ta : (lastLand ? lastLand.t1 - lastLand.t0 : 0)).toFixed(1), unit: "s" },
-            { label: "LOCAL GRAVITY", value: gT, unit: "m/s²" },
-            { label: "JUMP", value: String(Math.max(1, s.n)), unit: "" },
-          ]}
-          milestones={milestones}
-        />
-      )}
+      <MetricHud metrics={metrics} t={t} />
       {lineup && (
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 60, textAlign: "center", fontFamily: "Orbitron, sans-serif", color: "#BFF6FF", fontSize: 40, letterSpacing: 8, opacity: smooth((t - MOON_END) / 1) }}>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 150, textAlign: "center", fontFamily: "Orbitron, sans-serif", color: "#BFF6FF", fontSize: 40, letterSpacing: 8, opacity: smooth((t - MOON_END) / 1) }}>
           REAL NASA IMAGERY · MOON · MARS · EUROPA · TITAN · JUPITER · SATURN · EARTH
         </div>
       )}

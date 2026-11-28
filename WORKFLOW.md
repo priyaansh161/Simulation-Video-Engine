@@ -32,7 +32,8 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 ## Engine v2 checklist (use on every video)
 - Platforms Remy lands on: use `<Model>` + `topOf()`; never guess a roof height.
 - Always wrap a composition in `<SoundBed>` with music for its full length; run `assemble.py` (it fails on silence > 1 s below -45 dB).
-- HUD: use `HudV2` (5-6 live metrics) instead of the old thin StatsPanel.
+- HUD: use `MetricHud` (`kit/Metrics.tsx`): list every metric relevant to the simulation with time windows; at least 3-4 visible at every moment (the engine backfills and warns). Never a HUD that only shows the jump number.
+- Look: flat low-poly (`look="flat"`, `FlatBuilding`, `Tufts`, shadows on, low sun, sky + haze).
 - Planets/Moon/Mars: real textures + `Terrain`; add `<FrameKick/>` in the canvas. Put planet and model credits in the video description.
 - New models: `python scripts/sketchfab.py search "..."`, `get <uid> <name>`, then `pack_glb.py`; add to `models.ts`.
 

@@ -60,3 +60,10 @@ For long videos, render in chunks with `--frames=0-1799` etc. and join with FFmp
 | Sound bed | `src/kit/SoundBed.tsx` | Music tracks that crossfade (never stops), wind rising with altitude/speed, space/moon ambience, cue helpers `takeoffCue`, `impactCue(energyJ)`, `boomCue`, `blipCue`. |
 | Silence check | `scripts/assemble.py` | Fails if any stretch is below -45 dB for more than 1 s. |
 Proof composition: `src/videos/V2Proof.tsx` (city jumps -> Moon -> planet lineup, 32 s).
+
+### Flat look + metrics (added after owner review)
+| Part | File | What it does |
+|---|---|---|
+| Art style | `src/kit/Style.ts`, `Tufts.tsx` | `look="flat"` on `<Model>` / `<Actor>` (faceless mannequin). Samples: `Style-flat`, `Style-clay`, `Style-blueprint`. Chosen look: flat low-poly (see `brand/STYLE_GUIDE.md`). |
+| Flat buildings | `src/three/FlatBuildings.tsx` | `FlatBuilding` (window grid, roof slab, antenna; roof top = y + h + 0.5), `FlatHouse`, `FlatSkyline`. Use these instead of photo-textured library buildings. |
+| Metric HUD | `src/kit/Metrics.tsx` | Declare per-simulation `Metric[]` with time windows; `MetricHud` shows all active ones and pulls `filler` metrics so there are never fewer than 3; `coverageGaps()` warns at frame 0. No upper limit. |

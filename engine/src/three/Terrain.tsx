@@ -44,7 +44,7 @@ export const Terrain: React.FC<{ kind?: "moon" | "mars"; size?: number; seed?: n
   return (
     <group position={[0, y, 0]}>
       <mesh geometry={geo}><meshStandardMaterial vertexColors roughness={1} flatShading={false} /></mesh>
-      {rockList.map((r, i) => <Model key={i} name={r.m} height={r.s} position={[r.x, r.y, r.z]} yaw={r.r} tint={kind === "mars" ? "#b5562b" : "#8a8a88"} />)}
+      {rockList.map((r, i) => <Model key={i} look="flat" name={r.m} height={r.s} position={[r.x, r.y, r.z]} yaw={r.r} tint={kind === "mars" ? "#b5562b" : "#8a8a88"} />)}
     </group>
   );
 };
