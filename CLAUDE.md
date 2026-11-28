@@ -10,6 +10,10 @@ This project produces videos for the YouTube channel **Awkward Scale** (@awkward
 3. [SETUP.md](SETUP.md): which APIs exist and how they're configured.
 4. [brand/STYLE_GUIDE.md](brand/STYLE_GUIDE.md): palette, texture, typography and motion rules (textured 2D first, 3D only when needed).
 
+**Naming:** videos are `awkward-scale-01`, `awkward-scale-02`, ... The re-cut of the first is `awkward-scale-01-v2`. New work goes in `videos/awkward-scale-NN-<slug>/` (old folder `videos/001-twice-as-high/` = 01 and 01-v2).
+
+**Look (binding, every video):** first-person POV, flat low-poly, built with `engine/src/pov/PovScene` and `three/Flat.tsx` primitives. No textures, no photo-detail models, no character or mannequin, no empty worlds (props everywhere), grass only on grass. HUD: metric columns top-left/top-right, tags under them, caption above the bottom 150 px, bottom 150 px empty. Effects (impacts, shake, streaks, booms) come from the physics layer, never hand-keyed. Details: `engine/README.md` (v3 sections).
+
 Hard rules:
 - Never make templated or mass-produced videos. Every video has its own concept (Gita, section 5).
 - The AI narrator never claims to be a human expert. Geopolitics stays neutral and sourced.
