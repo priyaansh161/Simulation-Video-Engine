@@ -1,22 +1,28 @@
-// Video 001 · Act 1: the rules + the CLIMB. Jumps 1–12 hop from platform to platform up to the Burj Khalifa's spire.
+// Video 001 · Act 1 (engine v2 re-cut): the rules + the CLIMB in the flat low-poly look. Jumps 1–12 hop from real objects up to the Burj Khalifa spire.
 import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { PerspectiveCamera } from "@react-three/drei";
 import { ACT1, CLIP, EXPLAINER, PLATFORMS, RULE_TIMES, beatAt, heightOf, takeoffSpeed, G, type JumpBeat } from "./timeline";
+import { speaking } from "./seq";
 import { Actor, type Pose } from "../../three/Actor";
-import { City } from "../../three/City";
-import { Block, BurjKhalifa, Bus, Car, EiffelTower, FarCity, Ground, House, Pigeon, Planter, QutubMinar, SkyDome, Stool } from "../../three/Props";
+import { Model } from "../../three/Model";
+import { FlatBuilding, FlatHouse, FlatSkyline } from "../../three/FlatBuildings";
+import { Pigeon, SkyDome } from "../../three/Props";
+import { FrameKick } from "../../three/SpaceKit";
 import { PostFX } from "../../three/PostFX";
-import { StatsPanel } from "../../kit/StatsPanel";
+import { Tufts } from "../../kit/Tufts";
+import { SunRig } from "../../kit/SunRig";
+import { MetricHud, coverageGaps, type Metric } from "../../kit/Metrics";
+import { fmtLen, fmtSpeed } from "../../kit/HudV2";
+import { SoundBed, blipCue, impactCue, takeoffCue, type Cue } from "../../kit/SoundBed";
+import { energyLabel } from "../../lib/units";
 import { Tag } from "../../kit/Text";
 import { C, FONT, glow } from "../../theme";
 
 const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
 const V = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
-const fmt = (m: number) => (m < 1000 ? `${m.toFixed(m < 10 ? 1 : 0)}` : `${(m / 1000).toFixed(2)}`);
-const unit = (m: number) => (m < 1000 ? "m" : "km");
 
 /** Remy's world position, facing, pose and phase at time t. */
 function remy(t: number) {
@@ -86,32 +92,55 @@ const Puff: React.FC<{ p: THREE.Vector3; k: number; size: number }> = ({ p, k, s
     </mesh>
   );
 };
-
 const P = (key: string) => PLATFORMS.find((p) => p.key === key)!.pos;
 const JUMPS = ACT1.beats.filter((b): b is JumpBeat => b.kind === "jump");
 const B12 = JUMPS.find((b) => b.n === 12)!;
+const MASS = 75;
+/** Real landing speed on platform n (m/s): take-off speed minus what the climb to the platform costs. */
+const landSpeed = (n: number) => Math.sqrt(Math.max(0, takeoffSpeed(n) ** 2 - 2 * G * (PLATFORMS[n].pos[1] - PLATFORMS[n - 1].pos[1])));
+const landJ = (n: number) => 0.5 * MASS * landSpeed(n) ** 2;
+const COMPARE = ["AS HIGH AS YOUR KNEE", "AS HIGH AS A DOOR HANDLE", "TALLER THAN A DOORWAY", "AS TALL AS A CITY BUS", "AS TALL AS A 2-STOREY HOUSE", "AS TALL AS A 5-STOREY BLOCK", "AS TALL AS A 10-FLOOR OFFICE", "AS TALL AS A 20-STOREY TOWER", "TALLER THAN THE QUTUB MINAR", "OVER ¾ OF THE EIFFEL TOWER", "HIGHER THAN THE EIFFEL TOWER", "HIGHER THAN THE BURJ KHALIFA"];
+const NEXT_NAME: Record<string, string> = { stool: "STOOL", planter: "PLANTER", car: "PARKED CAR", bus: "CITY BUS", house: "HOUSE ROOF", apartment: "APARTMENT BLOCK", office: "OFFICE TOWER", tower: "TOWER", qutub: "QUTUB MINAR", skyscraper: "SKYSCRAPER", eiffel: "EIFFEL TOWER", burj: "BURJ KHALIFA" };
+const lastLanded = (t: number) => JUMPS.filter((j) => j.land <= t).pop();
+const jn = (t: number) => { const b = beatAt(t); return b.kind === "jump" ? b.n : 0; };
+const lenStr = (m: number) => { const l = fmtLen(m); return `${l.value} ${l.unit}`; };
 
-const Act1Sound: React.FC = () => {
-  const { fps } = useVideoConfig();
-  const f = (s: number) => Math.round(s * fps);
-  const c = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
-  const alt = (fr: number) => remy(fr / fps).pos.y;
-  return (
-    <>
-      <Audio src={staticFile("sfx/v001_city_day.mp3")} loop volume={(fr) => interpolate(alt(fr), [0, 60, 400], [0.26, 0.1, 0.02], c)} />
-      <Audio src={staticFile("sfx/v001_wind_high.mp3")} loop volume={(fr) => interpolate(alt(fr), [15, 150, 800], [0, 0.22, 0.4], c)} />
-      {JUMPS.map((b) => (
-        <React.Fragment key={b.n}>
-          <Sequence from={f(b.takeoff - 0.05)}><Audio src={staticFile(b.n >= 7 ? "sfx/v001_jump_big.mp3" : "sfx/v001_jump_small.mp3")} volume={b.n >= 7 ? 0.45 : 0.4} /></Sequence>
-          <Sequence from={f(b.land - 0.03)}>
-            <Audio src={staticFile(b.n === 12 ? "sfx/v001_land_huge.mp3" : b.n >= 9 ? "sfx/v001_land_medium.mp3" : "sfx/v001_land_small.mp3")} volume={b.n === 12 ? 0.5 : 0.42} />
-          </Sequence>
-        </React.Fragment>
-      ))}
-      <Sequence from={f(JUMPS[0].land + 0.8)}><Audio src={staticFile("sfx/v001_pigeon.mp3")} volume={0.45} /></Sequence>
-    </>
-  );
-};
+function speedNow(t: number) {
+  const r = remy(t), b = r.beat; if (!b || r.phase !== "air") return 0;
+  const from = V(PLATFORMS[b.n - 1].pos), to = V(PLATFORMS[b.n].pos);
+  const vx = Math.hypot(to.x - from.x, to.z - from.z) / b.airReal, vy = takeoffSpeed(b.n) - G * r.ta;
+  return Math.hypot(vx, vy);
+}
+const METRICS: Metric[] = [
+  { id: "peak", label: "THIS JUMP", value: (t) => lenStr(heightOf(Math.max(1, jn(t)))), sub: (t) => (jn(t) ? COMPARE[jn(t) - 1] : "EVERY JUMP IS TWICE AS HIGH") },
+  { id: "alt", label: "ABOVE THE STREET", value: (t) => lenStr(remy(t).pos.y), sub: (t) => (jn(t) ? `JUMP ${jn(t)} OF 12` : undefined) },
+  { id: "speed", label: "SPEED", unit: "km/h", value: (t) => fmtSpeed(speedNow(t)).value },
+  { id: "impact", label: "LAST LANDING", value: (t) => { const l = lastLanded(t); if (!l) return "-"; const e = energyLabel(landJ(l.n)); return `${e.value} ${e.unit}`; }, hot: (t) => { const l = lastLanded(t); return !!l && t - l.land < 1.2; } },
+  { id: "air", label: "TIME IN AIR", unit: "s", value: (t) => { const r = remy(t); const l = lastLanded(t); return (r.phase === "air" ? r.ta : l ? l.airReal : 0).toFixed(1); } },
+  { id: "g", label: "LOCAL GRAVITY", unit: "m/s²", value: () => G.toFixed(2) },
+  { id: "next", label: "NEXT PLATFORM", value: (t) => lenStr(PLATFORMS[Math.max(1, jn(t))].pos[1]), sub: (t) => NEXT_NAME[PLATFORMS[Math.max(1, jn(t))].key] },
+];
+
+const voiceActive = speaking(ACT1.lines);
+const CUES: Cue[] = [
+  ...JUMPS.map((b) => takeoffCue(b.takeoff - 0.05, heightOf(b.n))),
+  ...JUMPS.map((b) => impactCue(b.land - 0.03, landJ(b.n))),
+  ...JUMPS.flatMap((b) => [blipCue(b.takeoff + 0.2), blipCue(b.land + 0.15)]),
+  { src: "sfx/v001_pigeon.mp3", at: JUMPS[0].land + 0.8, vol: 0.45 },
+];
+
+const Stool: React.FC<{ p: number[] }> = ({ p }) => (
+  <group position={[p[0], 0, p[2]]}><mesh position={[0, 0.225, 0]} castShadow receiveShadow><cylinderGeometry args={[0.3, 0.26, 0.45, 8]} /><meshStandardMaterial color="#c98a5e" flatShading /></mesh></group>
+);
+const Planter: React.FC<{ p: number[] }> = ({ p }) => (
+  <group position={[p[0], 0, p[2]]}>
+    <mesh position={[0, 0.425, 0]} castShadow receiveShadow><boxGeometry args={[1.5, 0.85, 1.5]} /><meshStandardMaterial color="#b86b5a" flatShading /></mesh>
+    <mesh position={[0, 0.875, 0]} castShadow receiveShadow><boxGeometry args={[1.4, 0.05, 1.4]} /><meshStandardMaterial color="#6b4a35" flatShading /></mesh>
+    <mesh position={[0.5, 1.15, 0.4]} castShadow><coneGeometry args={[0.28, 0.55, 5]} /><meshStandardMaterial color="#3f9a3a" flatShading /></mesh>
+  </group>
+);
+const TREES = ["pine2", "leaf", "coconut", "birch", "pine", "birch2"] as const;
+const treeSpots: [number, number][] = [[12, 4], [-9, 2], [14, -12], [-12, -20], [15, -34], [-14, -44], [16, -60], [-17, -70], [13, -95], [-18, -105], [-12, -150], [20, -170], [24, -230], [-30, -260], [-10, -330], [30, -380]];
 
 export const Act1: React.FC = () => {
   const frame = useCurrentFrame();
@@ -123,68 +152,83 @@ export const Act1: React.FC = () => {
   const sk = t > B12.land && t < B12.land + 1.2 ? (1 - (t - B12.land) / 1.2) * 0.25 : 0;
   cam.pos.add(new THREE.Vector3(Math.sin(frame * 2.9) * sk, Math.cos(frame * 3.7) * sk, 0));
   const markerScale = cam.dist > 35 ? Math.min(1, (cam.dist - 35) / 30) * (cam.dist / 45) : 0;
+  if (frame === 0) { const gaps = coverageGaps(METRICS, ACT1.duration); if (gaps.length) console.warn("HUD: fewer than 3 metrics at", gaps); }
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#cfe8f7" }}>
-      <Act1Sound />
       {ACT1.lines.map((l) => (
         <Sequence key={l.id} from={Math.round(l.start * fps)}><Audio src={staticFile(`voice/v001/${l.id}.mp3`)} /></Sequence>
       ))}
+      <Audio src={staticFile("sfx/v001_city_day.mp3")} loop volume={(fr) => interpolate(remy(fr / fps).pos.y, [0, 60, 400], [0.22, 0.08, 0.02], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
 
-      <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }}>
-        <fog attach="fog" args={["#cfe8f7", 500, 9000]} />
+      <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }} shadows>
+        <FrameKick />
+        <fog attach="fog" args={["#cfe6f6", 1500, 20000]} />
         <PerspectiveCamera makeDefault fov={cam.fov} near={0.1} far={70000} position={cam.pos.toArray()} onUpdate={(c) => c.lookAt(cam.look)} />
-        <SkyDome />
-        <hemisphereLight args={["#e6f4ff", "#8f9aa8", 1.1]} />
-        <directionalLight position={[300, 600, 200]} intensity={2.2} color="#fff4e0" />
-        <ambientLight intensity={0.25} />
-        <Ground />
-        <City camZ={0} day clear={[-820, 60]} />
-        <FarCity avoid={[[P("qutub")[0], P("qutub")[2], 40], [P("skyscraper")[0], P("skyscraper")[2], 50], [P("eiffel")[0], P("eiffel")[2], 110], [P("burj")[0], P("burj")[2], 110]]} />
-        {/* platforms */}
+        <SkyDome top="#3f8fe0" horizon="#d9efff" />
+        <hemisphereLight args={["#bfe0ff", "#4a8a3a", 1.25]} />
+        <SunRig target={[r.pos.x, Math.min(r.pos.y, 40) * 0.5, r.pos.z]} extent={Math.min(150, 50 + r.pos.y * 0.25)} />
+        <mesh position={[-3000, 2600, -4000]}><sphereGeometry args={[180, 24, 16]} /><meshBasicMaterial color="#fffbe8" /></mesh>
+        {/* ground, road, sidewalks */}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[30000, 30000]} /><meshStandardMaterial color="#3f9a3a" roughness={1} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3, 0.03, -380]} receiveShadow><planeGeometry args={[12, 1500]} /><meshStandardMaterial color="#5b6470" roughness={1} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-4.4, 0.04, -380]} receiveShadow><planeGeometry args={[1.6, 1500]} /><meshStandardMaterial color="#b9b4a8" roughness={1} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[10.4, 0.04, -380]} receiveShadow><planeGeometry args={[1.6, 1500]} /><meshStandardMaterial color="#b9b4a8" roughness={1} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[3, 0.05, -380]}><planeGeometry args={[0.25, 1500]} /><meshStandardMaterial color="#f4e9a8" roughness={1} /></mesh>
+        <Tufts count={900} area={80} avoid={9} />
+        {/* skyline rows along the corridor (rotated so rows run along z) */}
+        {[-1, 1].map((sd) => (
+          <group key={sd} rotation={[0, Math.PI / 2, 0]}>
+            <FlatSkyline z={sd * 70} x0={-60} x1={820} seed={`sk${sd}`} hMin={14} hMax={42} gap={5} />
+            <FlatSkyline z={sd * 150} x0={-60} x1={820} seed={`sq${sd}`} hMin={30} hMax={120} gap={6} />
+          </group>
+        ))}
+        <FlatHouse position={[-26, 0, 6]} seed="ha" yaw={0.3} /><FlatHouse position={[24, 0, 2]} seed="hb" yaw={-0.3} /><FlatHouse position={[-30, 0, -18]} seed="hc" yaw={0.1} /><FlatHouse position={[26, 0, -26]} seed="hd" yaw={-0.2} />
+        {treeSpots.map(([x, z], i) => <Model key={i} look="flat" name={TREES[i % TREES.length]} position={[x, 0, z]} yaw={i} tint="#3f8f3a" />)}
+        <Model look="flat" name="lamp" position={[-3.5, 0, 6]} /><Model look="flat" name="lamp2" position={[9, 0, -2]} yaw={Math.PI} /><Model look="flat" name="bench" position={[-6, 0, 3]} yaw={Math.PI / 2} /><Model look="flat" name="hydrant" position={[-3.8, 0, -3]} />
+        <Model look="flat" name="busStop" position={[-8, 0, -12]} yaw={Math.PI / 2} /><Model look="flat" name="trashcan" position={[-4, 0, 1]} />
+        <Model look="flat" name="saratoga" position={[0, 0, -26]} yaw={Math.PI / 2} /><Model look="flat" name="sports" position={[5.5, 0, -32]} yaw={-Math.PI / 2} /><Model look="flat" name="pickup" position={[1, 0, -44]} yaw={Math.PI / 2} />
+        {/* platforms = real objects; tops come from the model height so feet land exactly on them */}
         <Pigeon position={[1.4, 0, 1.0]} headTilt={Math.sin(t * 1.7) * 0.25} rotY={-2.2} />
-        <Stool position={[P("stool")[0], 0, P("stool")[2]]} />
-        <Planter position={[P("planter")[0], 0, P("planter")[2]]} />
-        <Car position={[P("car")[0], 0, P("car")[2]]} rotY={Math.PI / 2} />
-        <Bus position={[P("bus")[0], 0, P("bus")[2]]} rotY={Math.PI / 2} />
-        <Block position={[P("house")[0], 0, P("house")[2]]} w={9} d={8} h={8} color="#efe3cf" />
-        <Block position={[P("apartment")[0], 0, P("apartment")[2]]} w={14} d={12} h={20} color="#d8c7b0" />
-        <Block position={[P("office")[0], 0, P("office")[2]]} w={16} d={14} h={32} color="#9fb6cf" />
-        <Block position={[P("tower")[0], 0, P("tower")[2]]} w={20} d={20} h={90} color="#b4c4d8" />
-        <QutubMinar position={[P("qutub")[0], 0, P("qutub")[2]]} />
-        <Block position={[P("skyscraper")[0], 0, P("skyscraper")[2]]} w={34} d={34} h={300} color="#8fa9c6" />
-        <EiffelTower position={[P("eiffel")[0], 0, P("eiffel")[2]]} />
-        <BurjKhalifa position={[P("burj")[0], 0, P("burj")[2]]} />
-        <House position={[18, 0, 10]} />
+        <Stool p={P("stool")} />
+        <Planter p={P("planter")} />
+        <Model look="flat" name="bmw" position={[P("car")[0], 0, P("car")[2]]} yaw={Math.PI / 2} />
+        <Model look="flat" name="bus" position={[P("bus")[0], 0, P("bus")[2]]} yaw={Math.PI / 2} />
+        <FlatBuilding position={[P("house")[0], 0, P("house")[2]]} w={9} d={8} h={P("house")[1] - 0.5} seed="house" wall={0} />
+        <FlatBuilding position={[P("apartment")[0], 0, P("apartment")[2]]} w={14} d={12} h={P("apartment")[1] - 0.5} seed="apt" wall={1} />
+        <FlatBuilding position={[P("office")[0], 0, P("office")[2]]} w={16} d={14} h={P("office")[1] - 0.5} seed="off" wall={2} />
+        <FlatBuilding position={[P("tower")[0], 0, P("tower")[2]]} w={20} d={20} h={P("tower")[1] - 0.5} seed="twr" wall={5} antenna={false} />
+        <Model look="flat" name="qutub" position={[P("qutub")[0], 0, P("qutub")[2]]} tint="#c0603a" />
+        <FlatBuilding position={[P("skyscraper")[0], 0, P("skyscraper")[2]]} w={34} d={34} h={P("skyscraper")[1] - 0.5} seed="sky" wall={7} antenna={false} />
+        <Model look="flat" name="eiffel" position={[P("eiffel")[0], 0, P("eiffel")[2]]} />
+        <Model look="flat" name="burj" height={850} position={[P("burj")[0], -22, P("burj")[2]]} />
 
-        <Actor poses={r.poses} position={r.pos.toArray()} rotation={[0, r.yaw, 0]} lockHipY={r.lock} />
+        <Actor poses={r.poses} position={r.pos.toArray()} rotation={[0, r.yaw, 0]} lockHipY={r.lock} look="flat" />
         {markerScale > 0.05 && <YouMarker p={r.pos} scale={markerScale} />}
         {JUMPS.map((jb) => <Puff key={jb.n} p={V(PLATFORMS[jb.n].pos)} k={t - jb.land} size={jb.n >= 9 ? 6 : 1.2} />)}
-        <PostFX strength={0.35} threshold={0.9} radius={0.4} />
+        <PostFX strength={0.3} threshold={0.92} radius={0.4} />
       </ThreeCanvas>
 
-      {b && (
-        <StatsPanel stats={[
-          { label: "JUMP", value: `${b.n}`, unit: "" },
-          { label: "JUMP HEIGHT", value: fmt(heightOf(b.n)), unit: unit(heightOf(b.n)) },
-          { label: "ALTITUDE", value: fmt(r.pos.y), unit: unit(r.pos.y) },
-          { label: "TAKE-OFF SPEED", value: `${Math.round(takeoffSpeed(b.n) * 3.6)}`, unit: "km/h", sub: b.speed > 1.05 && r.phase === "air" ? `▶▶ ${b.speed.toFixed(1)}× speed` : undefined },
-        ]} />
-      )}
+      <MetricHud metrics={METRICS} t={t} />
       {b && PLATFORMS[b.n].label && (
-        <div style={{ position: "absolute", right: 90, top: 90 }}>
+        <div style={{ position: "absolute", left: 60, top: 250 }}>
           <Tag text={`LANDING ON: ${PLATFORMS[b.n].label}`} at={b.takeoff + 0.15} until={b.end - 0.1} tone={b.n === 9 ? "pink" : "cyan"} />
         </div>
       )}
-      <div style={{ position: "absolute", left: 110, bottom: 120, display: "flex", flexDirection: "column", gap: 18 }}>
+      <div style={{ position: "absolute", left: 60, top: 250, display: "flex", flexDirection: "column", gap: 18 }}>
         <Tag text="RULE 1 · EVERY JUMP = 2× THE ENERGY" at={RULE_TIMES.one} until={ACT1.beats[0].end - 0.3} />
         <Tag text="RULE 2 · YOU CAN'T BE HURT" at={RULE_TIMES.two} until={ACT1.beats[0].end - 0.3} tone="pink" />
         <Tag text="RULE 3 · EVERYTHING ELSE IS REAL PHYSICS" at={RULE_TIMES.three} until={ACT1.beats[0].end - 0.3} />
       </div>
       <DoublingChart t={t} />
+      <SoundBed
+        music={[{ src: "music/v001_earth.mp3", from: 0, to: ACT1.duration, vol: 1, fade: 0.5 }]}
+        altitude={(tt) => remy(tt).pos.y} speed={speedNow} space="none" cues={CUES} voiceActive={voiceActive} musicVol={0.3}
+      />
     </AbsoluteFill>
   );
 };
+
 
 const DoublingChart: React.FC<{ t: number }> = ({ t }) => {
   const s = EXPLAINER.start, end = s + 14;

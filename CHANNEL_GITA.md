@@ -82,3 +82,8 @@ Topic and direction (owner) → research and fact check → concept, beats and v
 - Custom thumbnails need a phone-verified channel (youtube.com/verify). The API returns 403 until then.
 - containsSyntheticMedia must be confirmed with videos.update after upload (insert didn't echo it).
 - Cost: building the whole engine in one long Opus session was expensive. Follow WORKFLOW.md (fresh session, Sonnet, reuse the engine).
+
+### Video 001 re-cut on engine v2 (2026-11-28, local only, not uploaded)
+- Flat low-poly look + real ground/roads/skyline, CC-BY landmark models (Qutub, Eiffel, Burj) sunk/tinted flat, MetricHud (7-8 metrics always on), SoundBed with per-act music: silence check passed on the first assemble.
+- Cheap flow that worked: low-res `--scale=0.3 --every-nth-frame=60` render, then ffmpeg `select` + `tile=4x3` for one contact sheet per act; full-res only for the final (about 574 s runtime).
+- Weak spots to fix next time: Act 2 opens on the Burj top with no city in frame (tilt the camera down); ground detail above ~10 km looks garbled; set a landmark's base plate below ground (Burj: height 850, y -22).

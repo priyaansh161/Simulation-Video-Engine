@@ -7,7 +7,7 @@ import { fbm } from "./planetTextures";
 import { Model } from "./Model";
 import type { ModelName } from "./models";
 
-const KINDS = { moon: { lo: [0.16, 0.16, 0.16], hi: [0.42, 0.41, 0.4], rough: 1 }, mars: { lo: [0.3, 0.13, 0.07], hi: [0.6, 0.32, 0.18], rough: 1 } } as const;
+const KINDS = { moon: { lo: [0.16, 0.16, 0.16], hi: [0.42, 0.41, 0.4], rough: 1 }, mars: { lo: [0.3, 0.13, 0.07], hi: [0.6, 0.32, 0.18], rough: 1 }, europa: { lo: [0.62, 0.66, 0.7], hi: [0.95, 0.97, 0.98], rough: 1 }, titan: { lo: [0.3, 0.19, 0.08], hi: [0.62, 0.4, 0.16], rough: 1 } } as const;
 const ROCKS: ModelName[] = ["rockA", "rockB", "rockC", "rockD", "rockE"];
 
 export function terrainHeight(x: number, z: number, seed: number, pad: number, craters: { x: number; z: number; r: number }[]) {
@@ -23,7 +23,7 @@ export function terrainHeight(x: number, z: number, seed: number, pad: number, c
 export const makeCraters = (seed: number, size: number, pad: number) =>
   Array.from({ length: 34 }, (_, i) => ({ x: (random(`cx${seed}${i}`) - 0.5) * size, z: (random(`cz${seed}${i}`) - 0.5) * size, r: 6 + random(`cr${seed}${i}`) ** 2 * 60 })).filter((c) => Math.hypot(c.x, c.z) > pad + c.r);
 
-export const Terrain: React.FC<{ kind?: "moon" | "mars"; size?: number; seed?: number; pad?: number; rocks?: number; y?: number }> = ({ kind = "moon", size = 600, seed = 1, pad = 12, rocks = 40, y = 0 }) => {
+export const Terrain: React.FC<{ kind?: "moon" | "mars" | "europa" | "titan"; size?: number; seed?: number; pad?: number; rocks?: number; y?: number }> = ({ kind = "moon", size = 600, seed = 1, pad = 12, rocks = 40, y = 0 }) => {
   const { geo, rockList } = useMemo(() => {
     const craters = makeCraters(seed, size, pad);
     const seg = 220, g = new THREE.PlaneGeometry(size, size, seg, seg); g.rotateX(-Math.PI / 2);
@@ -44,7 +44,7 @@ export const Terrain: React.FC<{ kind?: "moon" | "mars"; size?: number; seed?: n
   return (
     <group position={[0, y, 0]}>
       <mesh geometry={geo}><meshStandardMaterial vertexColors roughness={1} flatShading={false} /></mesh>
-      {rockList.map((r, i) => <Model key={i} look="flat" name={r.m} height={r.s} position={[r.x, r.y, r.z]} yaw={r.r} tint={kind === "mars" ? "#b5562b" : "#8a8a88"} />)}
+      {rockList.map((r, i) => <Model key={i} look="flat" name={r.m} height={r.s} position={[r.x, r.y, r.z]} yaw={r.r} tint={kind === "mars" ? "#b5562b" : kind === "titan" ? "#a8742f" : kind === "europa" ? "#dfe8ee" : "#8a8a88"} />)}
     </group>
   );
 };

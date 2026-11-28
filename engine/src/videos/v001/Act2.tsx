@@ -5,12 +5,17 @@ import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { PerspectiveCamera } from "@react-three/drei";
-import { sequence, shotAt } from "./seq";
+import { sequence, shotAt, speaking } from "./seq";
 import { Actor, type Pose } from "../../three/Actor";
-import { BurjKhalifa, FarCity, SkyDome } from "../../three/Props";
-import { Airliner, CloudLayer, Earth, ISS, Paraglider, Stars, WeatherBalloon, faceLatLon } from "../../three/SpaceKit";
+import { SkyDome } from "../../three/Props";
+import { Model } from "../../three/Model";
+import { FlatCity } from "../../kit/FlatCity";
+import { Airliner, CloudLayer, Earth, FrameKick, ISS, Paraglider, Stars, WeatherBalloon, faceLatLon } from "../../three/SpaceKit";
 import { PostFX } from "../../three/PostFX";
-import { StatsPanel } from "../../kit/StatsPanel";
+import { MetricHud, coverageGaps, type Metric } from "../../kit/Metrics";
+import { fmtSpeed } from "../../kit/HudV2";
+import { SoundBed, blipCue, boomCue, impactCue, takeoffCue, type Cue } from "../../kit/SoundBed";
+import { energyLabel } from "../../lib/units";
 import { Tag } from "../../kit/Text";
 import { C, FONT } from "../../theme";
 
@@ -54,10 +59,37 @@ function altitude(key: K, lt: number, dur: number) {
   const d = (lt - 0.5 - rise) / DROP; return BURJ + h * (1 - smooth(d));
 }
 
+const MASS = 75;
+const stAt = (t: number) => { const shot = shotAt(ACT2.shots, t), lt = t - shot.start, key = shot.key, n = JUMP[key] ?? 24; return { shot, lt, key, n, alt: altitude(key, lt, shot.dur) }; };
+const speedAt = (t: number) => { const q = stAt(t); if (q.key === "problem" || (JUMP[q.key] && q.lt < 0.5)) return 0; return Math.sqrt(Math.max(0, 2 * E(q.n) - 2 * GM * (1 / R_EARTH - 1 / (R_EARTH + q.alt)))); };
+const MILES: [number, string][] = [[2400, "PARAGLIDERS"], [3000, "THE CLOUDS"], [8849, "MOUNT EVEREST"], [11000, "AIRLINERS"], [35000, "THE OZONE LAYER"], [39000, "BAUMGARTNER'S JUMP"], [100000, "SPACE · KÁRMÁN LINE"], [300000, "THE AURORAS"], [420000, "THE ISS"], [1e7, "THE FAR SIDE OF EARTH"]];
+const lenS = (m: number) => fmtAlt(m);
+const dur = (s: number) => (s < 90 ? `${s.toFixed(1)} s` : s < 5400 ? `${(s / 60).toFixed(1)} min` : `${(s / 3600).toFixed(1)} hours`);
+const realAir = (n: number) => (2 * apexOf(n)) / takeoff(n) * 1.0;
+const METRICS: Metric[] = [
+  { id: "peak", label: "THIS JUMP PEAKS AT", value: (t) => lenS(BURJ + apexOf(stAt(t).n)), sub: (t) => { const pk = BURJ + apexOf(stAt(t).n); const m = [...MILES].reverse().find(([h]) => h <= pk); return m ? `HIGHER THAN ${m[1]}` : undefined; } },
+  { id: "alt", label: "ALTITUDE", value: (t) => lenS(stAt(t).alt), sub: (t) => { const q = stAt(t); return JUMP[q.key] ? `JUMP ${q.n} · FROM THE BURJ SPIRE` : undefined; } },
+  { id: "speed", label: "SPEED", unit: "km/h", value: (t) => fmtSpeed(speedAt(t)).value },
+  { id: "g", label: "LOCAL GRAVITY", unit: "m/s²", value: (t) => (GM / Math.pow(R_EARTH + stAt(t).alt, 2)).toFixed(2) },
+  { id: "air", label: "TIME IN THE AIR", value: (t) => dur(realAir(stAt(t).n)), sub: (t) => { const q = stAt(t); const ff = Math.max(1, Math.round(((2 * apexOf(q.n)) / takeoff(q.n)) / Math.max(0.5, q.shot.dur - DROP - 0.5))); return JUMP[q.key] && ff > 1 && q.lt > 0.5 && q.lt < q.shot.dur - DROP ? `▶▶ ${ff.toLocaleString("en-US")}× SPEED` : "REAL TIME"; } },
+  { id: "impact", label: "LAST LANDING", value: (t) => { const q = stAt(t); const m = JUMP[q.key] && q.lt < q.shot.dur - DROP ? q.n - 1 : q.n; const e = energyLabel(0.5 * MASS * takeoff(m) ** 2); return `${e.value} ${e.unit}`; }, hot: (t) => { const q = stAt(t); return (!!JUMP[q.key] && q.lt > q.shot.dur - DROP) || q.key === "land"; } },
+  { id: "next", label: "NEXT MILESTONE", value: (t) => { const a = stAt(t).alt; const m = MILES.find(([h]) => h > a + 1); return m ? m[1] : "DEEP SPACE"; }, sub: (t) => { const a = stAt(t).alt; const m = MILES.find(([h]) => h > a + 1); return m ? `${lenS(m[0] - a)} TO GO` : undefined; } },
+];
+const voiceActive = speaking(ACT2.lines);
+const CUES: Cue[] = [
+  ...ACT2.shots.filter((s) => JUMP[s.key]).flatMap((s) => {
+    const n = JUMP[s.key];
+    return [takeoffCue(s.start + 0.4, 200 + n * 40), ...(n >= 15 ? [boomCue(s.start + 0.55)] : []), { src: "sfx/whoosh_up.mp3", at: s.start + s.dur - DROP, vol: 0.5 }, impactCue(s.start + s.dur - 0.05, 0.5 * MASS * takeoff(n) ** 2), blipCue(s.start + 0.3), blipCue(s.start + s.dur + 0.1)];
+  }),
+  { src: "sfx/v001_land_huge.mp3", at: ACT2.shots.find((x) => x.key === "land")!.start, vol: 0.9 },
+];
+const J18 = ACT2.shots.find((x) => x.key === "j18")!.start;
+
 export const Act2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
+  if (frame === 0) { const gaps = coverageGaps(METRICS, ACT2.duration); if (gaps.length) console.warn("HUD: fewer than 3 metrics at", gaps); }
   const shot = shotAt(ACT2.shots, t);
   const lt = t - shot.start, key = shot.key, n = JUMP[key] ?? 24;
   const alt = altitude(key, lt, shot.dur);
@@ -108,16 +140,8 @@ export const Act2: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {ACT2.lines.map((l) => <Sequence key={l.id} from={Math.round(l.start * fps)}><Audio src={staticFile(`voice/v001/${l.id}.mp3`)} /></Sequence>)}
-      {ACT2.shots.filter((s) => JUMP[s.key]).map((s) => (
-        <React.Fragment key={s.key}>
-          <Sequence from={Math.round((s.start + 0.45) * fps)}><Audio src={staticFile(JUMP[s.key] >= 15 ? "sfx/sonic_boom.mp3" : "sfx/v001_jump_big.mp3")} volume={JUMP[s.key] >= 15 ? 0.35 : 0.45} /></Sequence>
-          <Sequence from={Math.round((s.start + s.dur - DROP) * fps)}><Audio src={staticFile("sfx/whoosh_up.mp3")} volume={0.35} /></Sequence>
-        </React.Fragment>
-      ))}
-      <Audio src={staticFile("sfx/v001_wind_high.mp3")} loop volume={(fr) => interpolate(fr / fps, [0, 2], [0, 0.3], { extrapolateRight: "clamp" }) * (1 - space * 0.85)} />
-      {(() => { const s = ACT2.shots.find((x) => x.key === "land")!; return <Sequence from={Math.round(s.start * fps)}><Audio src={staticFile("sfx/v001_land_huge.mp3")} volume={0.45} /></Sequence>; })()}
-
       <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true }}>
+        <FrameKick />
         <PerspectiveCamera makeDefault fov={50 + 18 * smooth((alt - 1.2e6) / 1.5e6)} near={0.1} far={5e10}
           position={[camPos[0] + Math.sin(frame * 3) * shake, camPos[1] + Math.cos(frame * 2.3) * shake, camPos[2]]} onUpdate={(c) => c.lookAt(...look)} />
         {alt < 9000 && <fog attach="fog" args={[`#${hor.getHexString()}`, 3000, 45000]} />}
@@ -130,8 +154,9 @@ export const Act2: React.FC = () => {
         <Earth position={earthPos} radius={R_EARTH} quat={quat} atmo={alt > 420000} />
         {showGroundDetail && (
           <group position={[0, -alt, 0]}>
-            <FarCity radius={3000} count={1600} />
-            <BurjKhalifa position={[0, 0, 0]} />
+            {alt < 7000 && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, 0]}><circleGeometry args={[3300, 48]} /><meshStandardMaterial color="#3f9a3a" roughness={1} /></mesh>}
+            <FlatCity count={1100} rInner={90} rOuter={2800} hMax={80} seed="dubai" />
+            <Model look="flat" name="burj" height={850} position={[0, -22, 0]} />
             <CloudLayer y={3000} radius={12000} size={1100} opacity={0.75} />
           </group>
         )}
@@ -153,17 +178,12 @@ export const Act2: React.FC = () => {
         ))}
         {key === "j21" && <ISS position={[-2400 + lt * 260, -alt + 420000, -900]} rotY={0.3} scale={4} />}
 
-        <Actor poses={poses} position={[0, 0, 0]} rotation={[0, 0.6, 0]} lockHipY={airborne} />
+        <Actor poses={poses} position={[0, 0, 0]} rotation={[0, 0.6, 0]} lockHipY={airborne} look="flat" />
         <PostFX strength={0.4 + space * 0.3} threshold={0.85} radius={0.45} />
       </ThreeCanvas>
 
-      <StatsPanel stats={[
-        { label: "JUMP", value: `${n}`, unit: "" },
-        { label: "ALTITUDE", value: fmtAlt(alt).split(" ")[0], unit: fmtAlt(alt).split(" ")[1] },
-        { label: "PEAK", value: fmtAlt(BURJ + apexOf(n)).split(" ")[0], unit: fmtAlt(BURJ + apexOf(n)).split(" ")[1] },
-        { label: "TAKE-OFF SPEED", value: Math.round(takeoff(n) * 3.6).toLocaleString("en-US"), unit: "km/h", sub: ff > 1 && !inDrop && lt > 0.5 && JUMP[key] ? `▶▶ ${ff.toLocaleString("en-US")}× speed` : undefined },
-      ]} />
-      <div style={{ position: "absolute", right: 90, top: 90, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
+      <MetricHud metrics={METRICS} t={t} />
+      <div style={{ position: "absolute", right: 50, top: 250, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
         {key === "j13" && <Tag text="PARAGLIDERS · ~2.5 km" at={shot.start + 1.5} until={shot.start + shot.dur - 0.8} />}
         {key === "j14" && <Tag text="CLOUD LAYER · ~3 km" at={shot.start + 1.5} until={shot.start + shot.dur - 0.8} />}
         {key === "j15" && <Tag text="MOUNT EVEREST · 8,849 m" at={shot.start + 1.5} until={shot.start + shot.dur - 0.8} tone="pink" />}
@@ -180,9 +200,10 @@ export const Act2: React.FC = () => {
       </div>
       {inDrop && <AbsoluteFill style={{ background: "#dff6ff", opacity: interpolate(lt, [shot.dur - 0.25, shot.dur], [0, 0.85], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />}
       {key === "land" && <AbsoluteFill style={{ background: "#fff", opacity: interpolate(lt, [0.75, 0.82, 1.3], [0, 0.6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />}
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 40, textAlign: "center", fontFamily: FONT.body, fontSize: 20, color: C.textDim, opacity: 0.55 }}>
-        {JUMP[key] ? `Each jump starts from the top of the Burj Khalifa (828 m)` : ""}
-      </div>
+      <SoundBed
+        music={[{ src: "music/v001_earth.mp3", from: 0, to: J18 + 3, vol: 1, fade: 1.2 }, { src: "music/v001_space.mp3", from: J18, to: ACT2.duration, vol: 1, fade: 1.2 }]}
+        altitude={(tt) => stAt(tt).alt} speed={speedAt} space="space" cues={CUES} voiceActive={voiceActive} musicVol={0.3}
+      />
     </AbsoluteFill>
   );
 };

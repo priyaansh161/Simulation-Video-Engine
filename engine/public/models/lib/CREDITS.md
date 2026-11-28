@@ -23,3 +23,9 @@
 - **prop_trashcan**: "Trash Can" by Lyskilde (CC Attribution) — https://sketchfab.com/3d-models/trash-can-f61aeec14ff441abb0f6add5485a2e90
 - **prop_busstop**: "Bus Stop Shelter" by R3indeer (CC Attribution) — https://sketchfab.com/3d-models/bus-stop-shelter-bca23ba2d6794c4aab20c9a3d6e01b6a
 - **rocks_stylized**: "Free Pack - Rocks Stylized" by PolyOne Studio (CC Attribution) — https://sketchfab.com/3d-models/free-pack-rocks-stylized-7c60b4d1b8ab4187965f30c5e0212fc0
+- **qutub**: "Auto Save Auto Save Qutub+ Minar" by Yateer (CC Attribution) — https://sketchfab.com/3d-models/auto-save-auto-save-qutub-minar-554327feeba84ebbac9b283428e69698
+- **eiffel**: "Eiffel Tower Low Poly" by Xillute | Dev (CC Attribution) — https://sketchfab.com/3d-models/eiffel-tower-low-poly-c91c6bd4f96c4bca8e983a7c4c659d22
+- **burj**: "Burj Khalifa Low Poly Landmark WIP" by Doge3465 (CC Attribution) — https://sketchfab.com/3d-models/burj-khalifa-low-poly-landmark-wip-c67b048152d74c65b4e05d55346b87a2
+- **lm_qutub**: "Auto Save Auto Save Qutub+ Minar" by yateer (CC Attribution) — https://sketchfab.com/3d-models/554327feeba84ebbac9b283428e69698
+- **lm_eiffel**: "Eiffel Tower Low Poly" by janchristian (CC Attribution) — https://sketchfab.com/3d-models/c91c6bd4f96c4bca8e983a7c4c659d22
+- **lm_burj**: "Burj Khalifa Low Poly Landmark WIP" by phunnipath (CC Attribution) — https://sketchfab.com/3d-models/c67b048152d74c65b4e05d55346b87a2

@@ -25,15 +25,15 @@ export const PLATFORMS: Platform[] = [
   { key: "ground", pos: [0, 0, 0] },
   { key: "stool", pos: [0.9, 0.45, -1.4] },
   { key: "planter", pos: [2.2, 0.9, -3.4] },
-  { key: "car", pos: [4.2, 1.47, -6.5], label: "PARKED CAR · 1.5 m" },
-  { key: "bus", pos: [2.0, 4.34, -15], label: "DOUBLE-DECKER BUS · 4.4 m" },
+  { key: "car", pos: [4.2, 1.4, -6.5], label: "PARKED CAR · 1.4 m" },
+  { key: "bus", pos: [2.0, 3.2, -15], label: "CITY BUS · 3.2 m" },
   { key: "house", pos: [-6, 8, -28], label: "TWO-STOREY HOUSE · 8 m" },
   { key: "apartment", pos: [-14, 20, -50], label: "APARTMENT BLOCK · 20 m" },
   { key: "office", pos: [-3, 32, -82], label: "10 FLOORS UP · 32 m" },
   { key: "tower", pos: [12, 90, -130], label: "TOWER · 90 m" },
   { key: "qutub", pos: [-26, 72.5, -205], label: "QUTUB MINAR · 72.5 m" },
   { key: "skyscraper", pos: [36, 300, -290], label: "SKYSCRAPER · 300 m" },
-  { key: "eiffel", pos: [-62, 278, -445], label: "EIFFEL TOWER · 330 m" },
+  { key: "eiffel", pos: [-62, 330, -445], label: "EIFFEL TOWER · 330 m" },
   { key: "burj", pos: [72, 828, -700], label: "BURJ KHALIFA · 828 m" },
 ];
 

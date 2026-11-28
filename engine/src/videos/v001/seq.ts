@@ -31,3 +31,6 @@ export function sequence<K extends string>(defs: ShotDef<K>[], startAt = 0) {
 export function shotAt<K extends string>(shots: Shot<K>[], t: number) {
   return shots.find((s) => t >= s.start && t < s.start + s.dur) ?? shots[shots.length - 1];
 }
+
+/** true while any of the given narration lines is speaking (music ducks under it). */
+export const speaking = (starts: { id: string; start: number }[]) => (t: number) => starts.some((l) => t >= l.start && t < l.start + lineDur(l.id));

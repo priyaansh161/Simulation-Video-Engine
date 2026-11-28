@@ -5,14 +5,17 @@ import * as THREE from "three";
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { PerspectiveCamera } from "@react-three/drei";
-import { sequence, shotAt, type ShotDef } from "./seq";
+import { sequence, shotAt, speaking, type ShotDef } from "./seq";
 import { Actor, type Pose } from "../../three/Actor";
-import { Comet, Earth, ISS, MilkyWay, Nebula, Planet, SaturnRings, Star, Stars, Voyager, faceLatLon, type Vec3 } from "../../three/SpaceKit";
-import { groundTexture } from "../../three/planetTextures";
+import { Comet, Earth, FrameKick, ISS, MilkyWay, Nebula, Planet, SaturnRings, Star, Stars, Voyager, faceLatLon, type Vec3 } from "../../three/SpaceKit";
+import { Terrain } from "../../three/Terrain";
+import { FlatSkyline } from "../../three/FlatBuildings";
+import { Model } from "../../three/Model";
 import { Pigeon } from "../../three/Props";
-import { City } from "../../three/City";
 import { PostFX } from "../../three/PostFX";
-import { StatsPanel } from "../../kit/StatsPanel";
+import { MetricHud, coverageGaps, type Metric } from "../../kit/Metrics";
+import { SunRig } from "../../kit/SunRig";
+import { SoundBed, blipCue, boomCue, impactCue, type Cue } from "../../kit/SoundBed";
 import { Tag, Title } from "../../kit/Text";
 import { C, FONT, glow } from "../../theme";
 
@@ -49,6 +52,7 @@ const INFO: Partial<Record<Key, Info>> = {
   j70: { jump: 70, speed: "99.99999999% LIGHT", place: "TIME ×32,000 SLOWER", tags: [{ text: "1 SECOND FOR YOU = 9 HOURS ON EARTH", at: 5.0, tone: "danger" }] },
   arrive: { jump: 70, speed: "99.99999999% LIGHT", place: "ORION NEBULA", tags: [{ text: "EARTH: 1,344 YEARS · YOU: 15 DAYS", at: 0.8, tone: "pink" }] },
   milky: { jump: 70, place: "THE MILKY WAY" },
+  pigeon: { jump: 70, speed: "0 km/h", place: "EARTH" },
 };
 
 const DEFS: ShotDef<Key>[] = [
@@ -114,7 +118,8 @@ function SceneContent({ k, lt, dur, frame }: { k: Key; lt: number; dur: number; 
     remyPos = [0, (1 - landK) * 12, 0];
     poses = first && lt < 1.2 ? [{ clip: "jumpA", t: 0.65 }] : first && lt < 1.9 ? [{ clip: "jumpA", t: 1.07 + (lt - 1.2) }] : [{ clip: k === "earthrise" || k === "red_spot" || k === "mars_sights" ? "lookAround" : "idle", t: lt }];
     lock = first && lt < 1.2;
-    items.push(<mesh key="g" rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[3000, 64]} /><meshStandardMaterial map={groundTexture(surf.key, surf.ground)} roughness={1} /></mesh>);
+    items.push(<Terrain key="g" kind={surf.key as "moon" | "mars" | "europa" | "titan"} size={1000} seed={surf.key.length * 3 + 1} pad={14} rocks={34} />);
+    if (surf.sky === "#000000") items.push(<fog key="f0" attach="fog" args={["#050505", 250, 520]} />);
     if (surf.sky !== "#000000") items.push(<fog key="f" attach="fog" args={[surf.sky, 60, k.startsWith("titan") ? 600 : 1800]} />, <color key="c" attach="background" args={[surf.sky]} />);
     // landing dust
     if (first && lt > 1.2 && lt < 4.5) { const d = (lt - 1.2) / 3.3; items.push(<mesh key="dust" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.2, 0]}><ringGeometry args={[0.5 + d * 6, 1.5 + d * 8, 40]} /><meshBasicMaterial color="#d9d2c4" transparent opacity={(1 - d) * 0.45} side={2} depthWrite={false} /></mesh>); }
@@ -200,6 +205,35 @@ function SceneContent({ k, lt, dur, frame }: { k: Key; lt: number; dur: number; 
   return { cam, poses, remyPos, remyRot, lock, showRemy, items, stars, surf: !!surf };
 }
 
+// ── HUD metrics (engine v2): every shot shows jump, speed, distance from Earth, gravity, place and the clock ──
+const DIST: Partial<Record<Key, string>> = {
+  open_nebula: "1,344 ly", india: "400 km", to_moon: "0-384,400 km", moon_land: "384,400 km", moon_prints: "384,400 km", earthrise: "384,400 km",
+  j26: "384,400 km", mars: "225 million km", mars_sights: "225 million km", europa: "~630 million km", red_spot: "~630 million km",
+  titan: "~1.3 billion km", titan_fly: "~1.3 billion km", leave_sun: "~1.3 billion km", voyager: "24 billion km", comets: "~1.5 ly", proxima: "4.24 ly", clocks: "4.24 ly", j70: "~1,300 ly", arrive: "1,344 ly", milky: "1,344 ly", pigeon: "0 km",
+};
+const GRAV: Partial<Record<Key, string>> = { moon_land: "1.62", moon_prints: "1.62", earthrise: "1.62", pigeon: "9.81", mars: "3.71", mars_sights: "3.71", europa: "1.31", red_spot: "1.31", titan: "1.35", titan_fly: "1.35" };
+const kAt = (t: number) => shotAt(ALL.shots, t);
+const clockStr = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const METRICS: Metric[] = [
+  { id: "jump", label: "JUMP", value: (t) => `${INFO[kAt(t).key as Key]?.jump ?? 25}` },
+  { id: "speed", label: "SPEED", unit: "", value: (t) => INFO[kAt(t).key as Key]?.speed ?? "0 km/h" },
+  { id: "dist", label: "DISTANCE FROM EARTH", value: (t) => { const s = kAt(t); if (s.key === "escape") return `${Math.round((4e5 + Math.pow((t - s.start) / s.dur, 1.4) * 1.2e7) / 1000).toLocaleString("en-US")} km`; return DIST[s.key as Key] ?? "-"; } },
+  { id: "g", label: "LOCAL GRAVITY", unit: "m/s²", value: (t) => GRAV[kAt(t).key as Key] ?? "≈ 0" },
+  { id: "place", label: "WHERE YOU ARE", value: (t) => (INFO[kAt(t).key as Key]?.place ?? "-").split(" · ")[0] },
+  { id: "el", label: "YOUR CLOCK", value: (t) => clockStr(t), filler: true },
+];
+const SPACE_CUES: Cue[] = ALL.shots.flatMap((s) => {
+  const k = s.key as Key, land = ["moon_land", "mars", "europa", "titan"].includes(k);
+  const out: Cue[] = [blipCue(s.start + 0.3)];
+  if (k === "escape") out.push(boomCue(s.start + 0.2));
+  else if (land) out.push(impactCue(s.start + 1.2, 3e6), { src: "sfx/whoosh_up.mp3", at: s.start + 0.2, vol: 0.5 });
+  else if (["j26", "leave_sun", "india", "to_moon"].includes(k)) out.push({ src: "sfx/whoosh_up.mp3", at: s.start + 0.2, vol: 0.55 });
+  else if (k === "arrive" || k === "milky") out.push({ src: "sfx/earth_zoom.mp3", at: s.start + 0.2, vol: 0.5 });
+  return out;
+});
+const PIGEON_AT = ALL.shots.find((x) => x.key === "pigeon")!.start;
+const VOICE_ALL = speaking(ALL.lines);
+
 /** Renders a slice of the shot list (t is relative to the slice start). */
 const SpaceSlice: React.FC<{ part: ReturnType<typeof slice> }> = ({ part }) => {
   const frame = useCurrentFrame();
@@ -212,27 +246,22 @@ const SpaceSlice: React.FC<{ part: ReturnType<typeof slice> }> = ({ part }) => {
   const fadeIn = interpolate(lt, [0, 0.5], [0, 1], { extrapolateRight: "clamp" });
   const fadeOut = interpolate(lt, [shot.dur - 0.4, shot.dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const rel = (s: number) => Math.round((s - part.start) * fps);
+  if (frame === 0) { const gaps = coverageGaps(METRICS, part.duration); if (gaps.length) console.warn("HUD: fewer than 3 metrics at", gaps); }
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {part.shots.flatMap((s) => s.lineStarts).map((l) => <Sequence key={l.id} from={rel(l.start)}><Audio src={staticFile(`voice/v001/${l.id}.mp3`)} /></Sequence>)}
-      {part.shots.map((s) => {
-        const sk = s.key as Key;
-        const sfx = sk === "escape" ? "sfx/sonic_boom.mp3" : ["moon_land", "mars", "europa", "titan"].includes(sk) ? "sfx/v001_land_medium.mp3"
-          : ["j26", "leave_sun", "india", "to_moon"].includes(sk) ? "sfx/whoosh_up.mp3" : sk === "arrive" || sk === "milky" ? "sfx/earth_zoom.mp3" : null;
-        return sfx ? <Sequence key={sk} from={rel(s.start + (["moon_land", "mars", "europa", "titan"].includes(sk) ? 1.2 : 0.2))}><Audio src={staticFile(sfx)} volume={0.4} /></Sequence> : null;
-      })}
-
       {k !== "open_title" && k !== "pigeon" && (
         <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
-          <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true }}>
+          <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true }} shadows>
+            <FrameKick />
             <PerspectiveCamera makeDefault fov={sc.cam.fov} near={0.05} far={5e10} position={sc.cam.pos} onUpdate={(c) => c.lookAt(...sc.cam.look)} />
             {!sc.surf || SURF[k]?.sky === "#000000" ? <Stars count={sc.stars.count} blueShift={sc.stars.blue} size={1.6} seed={k.startsWith("j70") ? "rel" : "s"} /> : null}
             <ambientLight intensity={0.18} />
-            <directionalLight position={[300, 200, 400]} intensity={2.3} color="#fff4e0" />
+            <SunRig target={[0, 0, 0]} offset={[-30, 25, 35]} extent={45} intensity={2.3} color="#fff4e0" shadows={sc.surf} />
             <hemisphereLight args={["#cfe0ff", "#2a2a2a", 0.35]} />
             {sc.items}
-            {sc.showRemy && <Actor poses={sc.poses} position={sc.remyPos} rotation={sc.remyRot} lockHipY={sc.lock} />}
+            {sc.showRemy && <Actor poses={sc.poses} position={sc.remyPos} rotation={sc.remyRot} lockHipY={sc.lock} look="flat" />}
             <PostFX strength={0.55} threshold={0.82} radius={0.5} />
           </ThreeCanvas>
         </AbsoluteFill>
@@ -241,17 +270,17 @@ const SpaceSlice: React.FC<{ part: ReturnType<typeof slice> }> = ({ part }) => {
       {k === "pigeon" && <PigeonCallback lt={lt} />}
       {k === "clocks" && <Clocks lt={lt} />}
 
-      {info && (info.jump || info.speed) && (
-        <StatsPanel opacity={Math.min(fadeIn, fadeOut)} stats={[
-          ...(info.jump ? [{ label: "JUMP", value: `${info.jump}`, unit: "" }] : []),
-          ...(info.speed ? [{ label: "SPEED", value: info.speed.split(" ")[0], unit: info.speed.split(" ").slice(1).join(" ") }] : []),
-        ]} />
-      )}
-      <div style={{ position: "absolute", right: 90, top: 90, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
+      {k !== "open_title" && <MetricHud metrics={METRICS} t={t} opacity={Math.min(fadeIn, fadeOut)} />}
+      <div style={{ position: "absolute", right: 50, top: 250, display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
         {info?.place && <Tag text={info.place} at={shot.start + 0.4} until={shot.start + shot.dur - 0.3} />}
         {info?.skip && <Tag text={`⏩ ${info.skip}`} at={shot.start + 0.2} until={shot.start + 3.5} tone="pink" />}
         {info?.tags?.map((g) => <Tag key={g.text} text={g.text} at={shot.start + g.at} until={shot.start + shot.dur - 0.3} tone={g.tone} />)}
       </div>
+      <SoundBed
+        music={part.start < PIGEON_AT ? [{ src: "music/v001_space.mp3", from: 0, to: Math.min(part.duration, PIGEON_AT - part.start + 1), vol: 1, fade: 0.8 }, ...(PIGEON_AT < part.start + part.duration ? [{ src: "music/v001_earth.mp3", from: PIGEON_AT - part.start - 0.2, to: part.duration, vol: 1, fade: 0.8 }] : [])] : [{ src: "music/v001_earth.mp3", from: 0, to: part.duration, vol: 1, fade: 0.8 }]}
+        altitude={(tt) => (kAt(tt + part.start).key === "pigeon" ? 0 : 150000)} speed={() => 0} space="space"
+        cues={SPACE_CUES.map((c) => ({ ...c, at: c.at - part.start })).filter((c) => c.at > -1)} voiceActive={(tt) => VOICE_ALL(tt + part.start)} musicVol={0.3}
+      />
       {k === "escape" && <AbsoluteFill style={{ background: "#e8fbff", opacity: interpolate(lt, [0, 0.1, 0.7], [0.8, 0.6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />}
     </AbsoluteFill>
   );
@@ -279,8 +308,11 @@ const PigeonCallback: React.FC<{ lt: number }> = ({ lt }) => {
         <fog attach="fog" args={["#cfe8f7", 60, 600]} />
         <hemisphereLight args={["#e6f4ff", "#8f9aa8", 1.2]} />
         <directionalLight position={[30, 60, 20]} intensity={2} />
-        <City camZ={0} day clear={[-30, 30]} />
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}><planeGeometry args={[400, 400]} /><meshStandardMaterial color="#4d5a70" /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}><planeGeometry args={[600, 600]} /><meshStandardMaterial color="#5b6470" roughness={1} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0, -7]}><planeGeometry args={[600, 5]} /><meshStandardMaterial color="#b9b4a8" roughness={1} /></mesh>
+        <FlatSkyline z={-22} x0={-80} x1={80} seed="pg1" hMin={14} hMax={40} />
+        <FlatSkyline z={-60} x0={-120} x1={120} seed="pg2" hMin={30} hMax={90} />
+        <Model look="flat" name="lamp" position={[-2.6, 0, -6]} /><Model look="flat" name="hydrant" position={[2.4, 0, -6.5]} /><Model look="flat" name="bench" position={[5, 0, -7]} yaw={0.2} />
         <Pigeon position={[0, 0, 0]} headTilt={Math.sin(lt * 1.3) * 0.3} rotY={-2.4} />
       </ThreeCanvas>
       <div style={{ position: "absolute", right: 90, top: 90 }}><Tag text="EARTH · 1,344 YEARS LATER" at={0.6} /></div>

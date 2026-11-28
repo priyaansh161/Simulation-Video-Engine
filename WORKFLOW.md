@@ -42,3 +42,6 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 - Final audio must use the Creator workspace (`--final`); the free key is for tests only.
 - Every video ends with `engine/src/kit/Outro.tsx`.
 - Pacing: give beats room; no dead silences over ~3 s (compress with a labelled fast-forward).
+
+## Cheap contact sheet (proven on the 001 re-cut)
+`npx remotion render src/index.ts <Comp> out/t.mp4 --scale=0.3 --every-nth-frame=60`, then `ffmpeg -i out/t.mp4 -vf "select='not(mod(n\,6))',scale=480:-1,tile=4x3" -frames:v 1 sheet.png`.
