@@ -9,7 +9,7 @@ import { sequence, shotAt, speaking } from "./seq";
 import { Actor, type Pose } from "../../three/Actor";
 import { SkyDome } from "../../three/Props";
 import { Model } from "../../three/Model";
-import { FlatCity } from "../../kit/FlatCity";
+import { AerialCity } from "../../kit/AerialCity";
 import { Airliner, CloudLayer, Earth, FrameKick, ISS, Paraglider, Stars, WeatherBalloon, faceLatLon } from "../../three/SpaceKit";
 import { PostFX } from "../../three/PostFX";
 import { MetricHud, coverageGaps, type Metric } from "../../kit/Metrics";
@@ -112,7 +112,8 @@ export const Act2: React.FC = () => {
   const dip = Math.acos(R_EARTH / (R_EARTH + alt)); // horizon angle below level
   const earthAng = Math.asin(R_EARTH / (R_EARTH + alt)); // Earth's angular radius
   const pitch = alt < 2e6 ? dip * 0.75 : Math.min(dip, (Math.PI / 2 - earthAng) * 0.9 + 0.12);
-  const camD = 6.5 + Math.min(8, alt / 4e5);
+  const lowK = 1 - smooth((alt - 900) / 2500); // low over the city: pull back and look down so the Burj shaft and skyline are in frame
+  const camD = 6.5 + Math.min(8, alt / 4e5) + 30 * lowK;
   const orbit = 0.5 + t * 0.025;
   const camPos: [number, number, number] = [Math.sin(orbit) * camD, 1.2 + Math.sin(pitch) * camD * 0.3, Math.cos(orbit) * camD];
   const fwd = new THREE.Vector3(-Math.sin(orbit), 0, -Math.cos(orbit)).multiplyScalar(Math.cos(pitch)).add(new THREE.Vector3(0, -Math.sin(pitch), 0));
@@ -125,6 +126,7 @@ export const Act2: React.FC = () => {
     const hl: [number, number, number] = [0, -3, 0];
     look = [look[0] * (1 - hi) + hl[0] * hi, look[1] * (1 - hi) + hl[1] * hi, look[2] * (1 - hi) + hl[2] * hi];
   }
+  camPos[1] += 9 * lowK; look = [look[0], look[1] - 4 * lowK, look[2]];
   const shake = inDrop ? (lt - (shot.dur - DROP)) * 0.6 : 0;
 
   // Remy's pose
@@ -135,7 +137,7 @@ export const Act2: React.FC = () => {
 
   const earthPos: [number, number, number] = [0, -(R_EARTH + alt), 0];
   const quat = faceLatLon(DUBAI[0], DUBAI[1]);
-  const showGroundDetail = alt < 40000;
+  const showGroundDetail = alt < 58000;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
@@ -144,7 +146,7 @@ export const Act2: React.FC = () => {
         <FrameKick />
         <PerspectiveCamera makeDefault fov={50 + 18 * smooth((alt - 1.2e6) / 1.5e6)} near={0.1} far={5e10}
           position={[camPos[0] + Math.sin(frame * 3) * shake, camPos[1] + Math.cos(frame * 2.3) * shake, camPos[2]]} onUpdate={(c) => c.lookAt(...look)} />
-        {alt < 9000 && <fog attach="fog" args={[`#${hor.getHexString()}`, 3000, 45000]} />}
+        {alt < 58000 && <fog attach="fog" args={[`#${hor.getHexString()}`, 9000 + alt * 2, 110000 + alt * 6]} />}
         {space < 0.98 && <SkyDome top={`#${top.getHexString()}`} horizon={`#${hor.getHexString()}`} radius={4e7} />}
         <Stars count={3500} radius={4e9} size={1.4 + space * 0.6} />
         <hemisphereLight args={["#e6f4ff", "#8f9aa8", 1.0 - space * 0.6]} />
@@ -154,8 +156,7 @@ export const Act2: React.FC = () => {
         <Earth position={earthPos} radius={R_EARTH} quat={quat} atmo={alt > 420000} />
         {showGroundDetail && (
           <group position={[0, -alt, 0]}>
-            {alt < 7000 && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, 0]}><circleGeometry args={[3300, 48]} /><meshStandardMaterial color="#3f9a3a" roughness={1} /></mesh>}
-            <FlatCity count={1100} rInner={90} rOuter={2800} hMax={80} seed="dubai" />
+            <AerialCity opacity={1 - smooth((alt - 25000) / 30000)} />
             <Model look="flat" name="burj" height={850} position={[0, -22, 0]} />
             <CloudLayer y={3000} radius={12000} size={1100} opacity={0.75} />
           </group>

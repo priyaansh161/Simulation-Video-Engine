@@ -69,27 +69,48 @@ export const Stars: React.FC<{ count?: number; radius?: number; size?: number; b
 };
 
 /** Soft glowing nebula: layered additive particles in pink, cyan and lavender. */
-export const Nebula: React.FC<{ position: Vec3; size: number; t?: number; count?: number }> = ({ position, size, t = 0, count = 5000 }) => {
-  const sprite = useMemo(() => {
-    const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d")!;
-    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.4, "rgba(255,255,255,0.35)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+export const Nebula: React.FC<{ position: Vec3; size: number; t?: number; count?: number }> = ({ position, size, t = 0 }) => {
+  // soft cloud sprite: many overlapping blurry blobs under a radial mask (gas, not confetti)
+  const mk = (blobs: number, seed: string) => {
+    const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!;
+    for (let i = 0; i < blobs; i++) {
+      const x = 128 + (random(`${seed}x${i}`) - 0.5) * 150, y = 128 + (random(`${seed}y${i}`) - 0.5) * 150, r = 30 + random(`${seed}r${i}`) * 60;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,255,255,${0.18 + random(`${seed}a${i}`) * 0.25})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    }
+    g.globalCompositeOperation = "destination-in";
+    const m = g.createRadialGradient(128, 128, 0, 128, 128, 128); m.addColorStop(0, "rgba(0,0,0,1)"); m.addColorStop(0.6, "rgba(0,0,0,0.6)"); m.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = m; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+  };
+  const tex = useMemo(() => [mk(14, "nA"), mk(10, "nB"), mk(18, "nC")], []);
+  const dot = useMemo(() => {
+    const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d")!;
+    const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.25, "rgba(255,255,255,0.7)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c);
   }, []);
-  const geo = useMemo(() => {
-    const g = new THREE.BufferGeometry(), p = new Float32Array(count * 3), c = new Float32Array(count * 3);
-    const pal = ["#f3a4d8", "#7fe9ff", "#e6a7ff", "#ff9a7a", "#bff6ff"].map((x) => new THREE.Color(x));
-    for (let i = 0; i < count; i++) {
-      // a few lumpy lobes
-      const lobe = Math.floor(random(`nb${i}l`) * 5), la = lobe * 1.3, lc = [Math.cos(la) * 0.35, Math.sin(la * 1.7) * 0.2, Math.sin(la) * 0.3];
-      const r = Math.pow(random(`nb${i}r`), 0.7) * 0.55, a = random(`nb${i}a`) * Math.PI * 2, e = Math.acos(random(`nb${i}e`) * 2 - 1);
-      p[i * 3] = (lc[0] + Math.sin(e) * Math.cos(a) * r) * size; p[i * 3 + 1] = (lc[1] + Math.cos(e) * r * 0.6) * size; p[i * 3 + 2] = (lc[2] + Math.sin(e) * Math.sin(a) * r) * size;
-      const col = pal[Math.floor(random(`nb${i}c`) * pal.length)]; c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b;
+  const ramp = (u: number) => { // hot white core -> pink -> violet -> blue rim
+    const st = ["#fff3dc", "#ffb0cf", "#c26bff", "#5a7bff", "#2fb6ff"].map((x) => new THREE.Color(x)); const f = Math.min(0.999, Math.max(0, u)) * (st.length - 1), i = Math.floor(f);
+    return st[i].clone().lerp(st[i + 1], f - i);
+  };
+  const layer = (n: number, seed: string, rMax: number, flat: number) => {
+    const g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), c = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const lobe = Math.floor(random(`${seed}${i}l`) * 4), la = lobe * 1.6 + 0.4, lc = [Math.cos(la) * 0.22, Math.sin(la * 1.3) * 0.12, Math.sin(la) * 0.2];
+      const r = Math.pow(random(`${seed}${i}r`), 0.9) * rMax, a = random(`${seed}${i}a`) * Math.PI * 2, e = Math.acos(random(`${seed}${i}e`) * 2 - 1);
+      const x = lc[0] + Math.sin(e) * Math.cos(a) * r, y = lc[1] + Math.cos(e) * r * flat, z = lc[2] + Math.sin(e) * Math.sin(a) * r;
+      p[i * 3] = x * size; p[i * 3 + 1] = y * size; p[i * 3 + 2] = z * size;
+      const col = ramp(Math.hypot(x, z) / 0.5 + (random(`${seed}${i}c`) - 0.5) * 0.35); c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b;
     }
     g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g;
-  }, [count, size]);
+  };
+  const clouds = useMemo(() => [layer(70, "ca", 0.5, 0.55), layer(70, "cb", 0.4, 0.5), layer(60, "cc", 0.55, 0.6)], [size]); // eslint-disable-line react-hooks/exhaustive-deps
+  const stars = useMemo(() => layer(1800, "st", 0.55, 0.6), [size]); // eslint-disable-line react-hooks/exhaustive-deps
+  const core = useMemo(() => layer(14, "co", 0.05, 0.6), [size]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <group position={position} rotation={[0, t * 0.02, 0]}>
-      <points geometry={geo} frustumCulled={false}><pointsMaterial map={sprite} vertexColors size={size * 0.09} sizeAttenuation transparent opacity={0.16} depthWrite={false} blending={THREE.AdditiveBlending} /></points>
+    <group position={position} rotation={[0.15, t * 0.02, 0]}>
+      {clouds.map((g, i) => <points key={i} geometry={g} frustumCulled={false}><pointsMaterial map={tex[i]} vertexColors size={size * (0.55 + i * 0.12)} sizeAttenuation transparent opacity={0.2} depthWrite={false} blending={THREE.AdditiveBlending} /></points>)}
+      <points geometry={stars} frustumCulled={false}><pointsMaterial map={dot} vertexColors size={size * 0.012} sizeAttenuation transparent opacity={0.95} depthWrite={false} blending={THREE.AdditiveBlending} /></points>
+      <points geometry={core} frustumCulled={false}><pointsMaterial map={dot} color="#fff6e0" size={size * 0.07} sizeAttenuation transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} /></points>
     </group>
   );
 };
