@@ -2,7 +2,8 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random } from "remotion";
-import { cloudTexture, earthTexture, europaTexture, jupiterTexture, marsTexture, moonTexture, ringTexture, saturnTexture, titanTexture } from "./planetTextures";
+import { useThree } from "@react-three/fiber";
+import { moonBump, marsBump, cloudTexture, earthTexture, europaTexture, jupiterTexture, marsTexture, moonTexture, ringTexture, saturnTexture, titanTexture } from "./planetTextures";
 
 export type Vec3 = [number, number, number];
 
@@ -11,7 +12,7 @@ const TEX = { moon: moonTexture, mars: marsTexture, jupiter: jupiterTexture, sat
 /** Textured sphere with optional atmosphere rim. spin = radians of rotation. */
 export const Planet: React.FC<{ kind: keyof typeof TEX; position: Vec3; radius: number; spin?: number; tilt?: number; atmosphere?: string }> = ({ kind, position, radius, spin = 0, tilt = 0, atmosphere }) => (
   <group position={position} rotation={[tilt, 0, 0]}>
-    <mesh rotation={[0, spin, 0]}><sphereGeometry args={[radius, 96, 64]} /><meshStandardMaterial map={TEX[kind]()} roughness={0.95} /></mesh>
+    <mesh rotation={[0, spin, 0]}><sphereGeometry args={[radius, 96, 64]} /><meshStandardMaterial map={TEX[kind]()} roughness={0.95} bumpMap={kind === "moon" ? moonBump() : kind === "mars" ? marsBump() : undefined} bumpScale={kind === "moon" || kind === "mars" ? 3 : 0} /></mesh>
     {atmosphere && <mesh><sphereGeometry args={[radius * 1.03, 64, 48]} /><meshBasicMaterial color={atmosphere} transparent opacity={0.18} side={THREE.BackSide} depthWrite={false} /></mesh>}
   </group>
 );
@@ -187,3 +188,6 @@ export const CloudLayer: React.FC<{ y: number; radius: number; count?: number; s
   }, [count, radius, y, size]);
   return <points geometry={geo} frustumCulled={false}><pointsMaterial map={sprite} size={size} sizeAttenuation transparent opacity={opacity} depthWrite={false} color="#ffffff" /></points>;
 };
+
+/** Put once inside every ThreeCanvas that uses real planet textures: lets late-loading textures trigger a redraw before the frame is captured. */
+export const FrameKick: React.FC = () => { const advance = useThree((s) => s.advance); (window as any).__r3fAdvance = advance; return null; };

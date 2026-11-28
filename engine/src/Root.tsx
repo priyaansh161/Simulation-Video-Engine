@@ -9,6 +9,8 @@ import { ACT1 } from "./videos/v001/timeline";
 import { Act2, ACT2 } from "./videos/v001/Act2";
 import { V001Open, V001Space, V001Ending, OPEN, SPACE, ENDING } from "./videos/v001/ActSpace";
 import { Outro, OUTRO_SECONDS } from "./kit/Outro";
+import { ModelGallery } from "./videos/ModelGallery";
+import { V2Proof, V2_DURATION_S } from "./videos/V2Proof";
 import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
@@ -16,6 +18,8 @@ export const Root: React.FC = () => (
     <Composition id="EngineDemo" component={EngineDemo} durationInFrames={Math.ceil(DEMO_DURATION_S * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="SpeedTest3D" component={SpeedTest3D} durationInFrames={SPEED3D_DURATION_S * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="FinalSample" component={FinalSample} durationInFrames={Math.ceil(FINAL_DURATION_S * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="ModelGallery" component={ModelGallery} durationInFrames={1} fps={FPS} width={1920} height={1080} />
+    <Composition id="V2Proof" component={V2Proof} durationInFrames={V2_DURATION_S * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="ClipInfo" component={ClipInfo} durationInFrames={1} fps={FPS} width={1280} height={720} />
     <Composition id="V001-Act1" component={Act1} durationInFrames={Math.ceil(ACT1.duration * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V001-Act2" component={Act2} durationInFrames={Math.ceil(ACT2.duration * FPS)} fps={FPS} width={1920} height={1080} />

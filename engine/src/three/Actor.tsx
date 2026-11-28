@@ -26,7 +26,9 @@ export const Actor: React.FC<{
   lockHipY?: boolean; // keep the hips at standing height (clip's own vertical motion removed), e.g. mid-air
   height?: number;
   emissive?: number;
-}> = ({ poses, position, rotation = [0, Math.PI, 0], lockHipY = false, height = 1.75, emissive = 0 }) => {
+  /** Plant the lowest foot exactly on `position.y` (the platform's real top). Default: on whenever the hips are not locked (i.e. not mid-air). */
+  groundLock?: boolean;
+}> = ({ poses, position, rotation = [0, Math.PI, 0], lockHipY = false, height = 1.75, emissive = 0, groundLock }) => {
   const names = Object.keys(REMY_CLIPS) as ClipName[];
   const [groups, setGroups] = useState<THREE.Group[] | null>(null);
   const [handle] = useState(() => delayRender("Loading Remy clips", { timeoutInMilliseconds: 180000 }));
@@ -42,7 +44,9 @@ export const Actor: React.FC<{
     model.scale.setScalar(height / Math.max(1e-6, box.max.y - box.min.y));
     const mats: THREE.MeshStandardMaterial[] = [];
     let hips: THREE.Bone | null = null;
+    const feet: THREE.Object3D[] = [];
     model.traverse((o) => {
+      if (/(Foot|ToeBase|Toe_End)$/.test(o.name)) feet.push(o);
       const m = o as THREE.Mesh;
       if (m.isMesh) { m.frustumCulled = false; (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => mats.push(x as THREE.MeshStandardMaterial)); }
       if ((o as THREE.Bone).isBone && o.name.endsWith("Hips")) hips = o as THREE.Bone;
@@ -62,8 +66,10 @@ export const Actor: React.FC<{
     // standing hip height from idle, for lockHipY
     actions.idle.setEffectiveWeight(1); actions.idle.time = 0; mixer.update(0);
     const standY = hips ? (hips as THREE.Bone).position.y : 0;
+    const lowFoot = () => { model.updateMatrixWorld(true); let m = Infinity; const v = new THREE.Vector3(); feet.forEach((f) => { m = Math.min(m, f.getWorldPosition(v).y); }); return m; };
+    const restFoot = lowFoot(); // lowest foot joint height when standing on the floor (sole offset)
     actions.idle.setEffectiveWeight(0);
-    return { model, mixer, actions, durs, mats, hips: hips as THREE.Bone | null, standY };
+    return { model, mixer, actions, durs, mats, hips: hips as THREE.Bone | null, standY, lowFoot, restFoot };
   }, [groups, height]);
 
   useEffect(() => { if (rig && !released.current) requestAnimationFrame(() => { advance(performance.now()); released.current = true; continueRender(handle); }); // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,9 +85,11 @@ export const Actor: React.FC<{
   }
   rig.mixer.update(0);
   if (lockHipY && rig.hips) rig.hips.position.y = rig.standY;
+  // foot contact: shift so the lowest foot joint sits at its standing height above `position.y`
+  const dy = (groundLock ?? !lockHipY) && rig.restFoot < Infinity ? rig.restFoot - rig.lowFoot() : 0;
   rig.mats.forEach((m) => { m.emissive?.set("#7fe9ff"); m.emissiveIntensity = emissive; });
   return (
-    <group position={position} rotation={rotation}>
+    <group position={[position[0], position[1] + dy, position[2]]} rotation={rotation}>
       <primitive object={rig.model} />
     </group>
   );

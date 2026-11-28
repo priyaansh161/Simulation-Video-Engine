@@ -47,3 +47,16 @@ For long videos, render in chunks with `--frames=0-1799` etc. and join with FFmp
 - Every number on screen comes from `lib/units.ts` or a cited dataset, and its source goes in the video description.
 - Every spoken number or keyword appears **on the word** (`at()`), never "roughly around then".
 - New reusable parts go in `src/kit/`. Video-specific scenes stay in that video's file.
+
+## Engine v2 additions (2026-11-28)
+| Part | File | What it does |
+|---|---|---|
+| Model library | `src/three/models.ts`, `Model.tsx`, `public/models/lib/*.glb` | 6 trees, 4 cars, bus, 6 buildings, street furniture, rocks (CC-BY/CC0, see `public/models/lib/CREDITS.md`). `<Model name="bmw" height={..} />` normalises to a target height, base on the origin, so `topOf(base, name)` = the exact roof height. Multi-item packs use `pick`. Preview all: `remotion still ModelGallery`. |
+| Add models | `scripts/sketchfab.py search/get`, `scripts/pack_glb.py` | Search CC0/CC-BY downloadables with the Sketchfab token, download glTF, pack to one GLB with textures shrunk to 1024 px. Sources go in `_src/` (git-ignored). |
+| Real planets | `src/three/planetTextures.ts` (`moonTexture`, `marsTexture`, ...), `public/planets/` | Real maps: Moon, Mars, Jupiter, Saturn + rings, Europa, Titan, Earth day + clouds. Earth overlays India's OFFICIAL boundary from `world_ind.json`. Old procedural versions remain as `proc*`. Put `<FrameKick/>` inside any ThreeCanvas using them (late-loading textures need a redraw). Credits: `public/planets/CREDITS.md`. |
+| Moon / Mars ground | `src/three/Terrain.tsx` | Displaced cratered terrain, flat landing pad, scattered library rocks. `terrainHeight()` + `makeCraters()` give the exact ground height for landing. |
+| Foot contact | `Actor.tsx` | Lowest foot joint is planted on `position.y` whenever the hips are not locked (mid-air). Set `position.y = topOf(...)`. |
+| HUD v2 | `src/kit/HudV2.tsx` | THIS JUMP card, ABOVE THE GROUND ticker, HOW HIGH checklist, bottom tiles (speed, impact energy, air time, gravity, jump #). |
+| Sound bed | `src/kit/SoundBed.tsx` | Music tracks that crossfade (never stops), wind rising with altitude/speed, space/moon ambience, cue helpers `takeoffCue`, `impactCue(energyJ)`, `boomCue`, `blipCue`. |
+| Silence check | `scripts/assemble.py` | Fails if any stretch is below -45 dB for more than 1 s. |
+Proof composition: `src/videos/V2Proof.tsx` (city jumps -> Moon -> planet lineup, 32 s).

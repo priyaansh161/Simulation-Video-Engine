@@ -24,3 +24,6 @@ site/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Awkward Scale model library: source glTF folders (the packed .glb files are committed)
+engine/public/models/lib/_src/

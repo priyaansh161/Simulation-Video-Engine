@@ -5,6 +5,7 @@ Music spec: file@START-END in seconds of the final timeline (looped/trimmed to f
 """
 import argparse
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -31,3 +32,10 @@ filters.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "0:v", "-map", "[a]",
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.out], check=True)
 print("[OK]", a.out)
+
+# Silence check: fail if any stretch is quieter than -45 dB for more than 1 s (owner feedback on video 001).
+r = subprocess.run(["ffmpeg", "-v", "info", "-i", a.out, "-af", "silencedetect=n=-45dB:d=1", "-vn", "-f", "null", "-"], capture_output=True, text=True)
+gaps = [ln.split("] ")[-1] for ln in r.stderr.splitlines() if "silence_duration" in ln or "silence_start" in ln]
+if gaps:
+    sys.exit("[FAIL] silence > 1 s below -45 dB: " + "; ".join(gaps) + " -- add a music/ambience bed there.")
+print("[OK] silence check passed (no stretch below -45 dB for > 1 s)")

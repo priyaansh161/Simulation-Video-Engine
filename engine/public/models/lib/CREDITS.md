@@ -1,0 +1,25 @@
+# Model credits (all CC BY 4.0 or CC0, via Sketchfab). Include "3D models: <author> via Sketchfab (CC BY)" in video descriptions.
+
+- **car_bmw**: "Low Poly Car - BMW E30 1985 White" by ROH3D (CC Attribution) — https://sketchfab.com/3d-models/low-poly-car-bmw-e30-1985-white-9dea494b447e442fafbddfc7eccbf158
+- **car_saratoga**: "Low Poly Car - Chrysler Saratoga 1960" by ROH3D (CC Attribution) — https://sketchfab.com/3d-models/low-poly-car-chrysler-saratoga-1960-3fa89e6bf78b49aab111af4195efb6fe
+- **car_pickup**: "Low Poly Car - Chevrolet C10 Pickup 1963" by ROH3D (CC Attribution) — https://sketchfab.com/3d-models/low-poly-car-chevrolet-c10-pickup-1963-679354c151984747bb74310ec5af8995
+- **car_sports**: "Low Poly Sports Car" by Jorma Rysky (CC Attribution) — https://sketchfab.com/3d-models/low-poly-sports-car-b81cba56aebc412c95789c2f90e9dc4c
+- **bus_city**: "Isuzu Erga Mio bus" by own.guest (CC Attribution) — https://sketchfab.com/3d-models/isuzu-erga-mio-bus-050e8acd0bbc4da0902a8a874ef10fca
+- **tree_pine**: "Pine Tree - Proto Series - Free" by BitGem (CC Attribution) — https://sketchfab.com/3d-models/pine-tree-proto-series-free-08014e92a59244c992884091218230b8
+- **tree_pine2**: "Stylized Pine Tree Tree" by Batuhan13 (CC Attribution) — https://sketchfab.com/3d-models/stylized-pine-tree-tree-deadcadc915545a7b4701dbe6eb419e8
+- **tree_coconut**: "Coconut Tree" by sujirour (CC Attribution) — https://sketchfab.com/3d-models/coconut-tree-d141941578044b0f861ca83b36d4c411
+- **treepack_forest**: "Low Poly Forest Tree Pack" by 99.Miles (CC Attribution) — https://sketchfab.com/3d-models/low-poly-forest-tree-pack-5ff5a51e74324845a4e4905f182dfb2b
+- **bld_asian_tower**: "LOW POLY - ASIAN TOWER BLOCK" by Colin.Greenall (CC Attribution) — https://sketchfab.com/3d-models/low-poly-asian-tower-block-694adf5094fa41f99a245ed822293f47
+- **bldpack_night**: "Low Poly Night City Building Skyline" by 99.Miles (CC Attribution) — https://sketchfab.com/3d-models/low-poly-night-city-building-skyline-b0035b8713b048bb8ddf311ee67c28c8
+- **bldpack_ny**: "New York Buildings" by sumitmangela (CC Attribution) — https://sketchfab.com/3d-models/new-york-buildings-e7922fe0f7b14ed786f84529f9217dac
+- **bldpack_lowpoly**: "Low-poly City Buildings" by smooth998 (CC Attribution) — https://sketchfab.com/3d-models/low-poly-city-buildings-e0209ac5bb684d2d85e5ade96c92d2ff
+- **prop_lamp**: "Low-Poly Lamp Post" by Memorie (CC Attribution) — https://sketchfab.com/3d-models/low-poly-lamp-post-c466684e819a4428b6d8ed50537615e4
+- **prop_lamp2**: "Street lamp (low poly)" by pinokio21 (CC Attribution) — https://sketchfab.com/3d-models/street-lamp-low-poly-17e2bc2ec7de42d08d98e3a6c886a8b2
+- **tree_leaf**: "Leaf Tree - PS1 Low Poly" by Wersaus33 (CC Attribution) — https://sketchfab.com/3d-models/leaf-tree-ps1-low-poly-d799c08100974e1ba352fcd646cb0694
+- **tree_birch**: "Birch Tree - Proto Series - Free" by BitGem (CC Attribution) — https://sketchfab.com/3d-models/birch-tree-proto-series-free-f0203eb84beb4d638d148e2116f5dbf7
+- **tree_birch2**: "Birch tree low poly handpainted (game ready)" by VertexNightExe (CC Attribution) — https://sketchfab.com/3d-models/birch-tree-low-poly-handpainted-game-ready-e01226b1db02406980307806773fd602
+- **prop_bench**: "Classic Park Bench (Low Poly)" by Berk Gedik (CC Attribution) — https://sketchfab.com/3d-models/classic-park-bench-low-poly-01a5b64427984632bb44242da3813bb1
+- **prop_hydrant**: "Fire hydrant" by Just8 (CC Attribution) — https://sketchfab.com/3d-models/fire-hydrant-0ee448662c3d47d2887e92f15ac71c78
+- **prop_trashcan**: "Trash Can" by Lyskilde (CC Attribution) — https://sketchfab.com/3d-models/trash-can-f61aeec14ff441abb0f6add5485a2e90
+- **prop_busstop**: "Bus Stop Shelter" by R3indeer (CC Attribution) — https://sketchfab.com/3d-models/bus-stop-shelter-bca23ba2d6794c4aab20c9a3d6e01b6a
+- **rocks_stylized**: "Free Pack - Rocks Stylized" by PolyOne Studio (CC Attribution) — https://sketchfab.com/3d-models/free-pack-rocks-stylized-7c60b4d1b8ab4187965f30c5e0212fc0

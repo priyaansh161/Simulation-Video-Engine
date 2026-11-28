@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import type { FeatureCollection, Geometry } from "geojson";
 import world from "../data/world_ind.json";
+import { continueRender, delayRender, staticFile } from "remotion";
 
 const countries = world as unknown as FeatureCollection<Geometry, { name: string; a3: string }>;
 
@@ -29,7 +30,7 @@ const cache: Record<string, THREE.Texture> = {};
 const once = (k: string, f: () => THREE.Texture) => (cache[k] ??= f());
 
 /** Earth: oceans, land (from Natural Earth India-view), optional highlighted country (ISO numeric id). */
-export const earthTexture = (highlight?: string) => once(`earth-${highlight ?? ""}`, () => {
+export const procEarthTexture = (highlight?: string) => once(`earth-${highlight ?? ""}`, () => {
   const W = 4096, H = 2048, c = canvas(W, H), g = c.getContext("2d")!;
   const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, "#0d3a6e"); grd.addColorStop(0.5, "#1564a8"); grd.addColorStop(1, "#0d3a6e");
   g.fillStyle = grd; g.fillRect(0, 0, W, H);
@@ -58,7 +59,7 @@ export const earthTexture = (highlight?: string) => once(`earth-${highlight ?? "
 });
 
 /** Soft cloud layer (alpha) for a slightly larger sphere around Earth. */
-export const cloudTexture = () => once("clouds", () => {
+export const procCloudTexture = () => once("clouds", () => {
   const W = 2048, H = 1024, c = canvas(W, H), g = c.getContext("2d")!, img = g.createImageData(W, H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const n = fbm(x / 90, y / 70, 11, 5), a = Math.max(0, (n - 0.52) * 3.2);
@@ -67,7 +68,7 @@ export const cloudTexture = () => once("clouds", () => {
   g.putImageData(img, 0, 0); const t = toTex(c); return t;
 });
 
-export const moonTexture = () => once("moon", () => {
+export const procMoonTexture = () => once("moon", () => {
   const c = noisePaint(1024, 512, (u, v) => { const n = fbm(u * 18, v * 9, 3), m = fbm(u * 5, v * 2.5, 4); const k = 110 + n * 70 - (m < 0.42 ? 45 : 0); return [k, k, k * 1.02]; });
   const g = c.getContext("2d")!;
   for (let i = 0; i < 260; i++) { const x = hash(i, 1, 9) * 1024, y = 40 + hash(i, 2, 9) * 432, r = 2 + Math.pow(hash(i, 3, 9), 3) * 30;
@@ -76,13 +77,13 @@ export const moonTexture = () => once("moon", () => {
   return toTex(c);
 });
 
-export const marsTexture = () => once("mars", () => toTex(noisePaint(1024, 512, (u, v) => {
+export const procMarsTexture = () => once("mars", () => toTex(noisePaint(1024, 512, (u, v) => {
   const n = fbm(u * 10, v * 5, 21), d = fbm(u * 4, v * 2, 22);
   if (v < 0.05 || v > 0.95) return [235, 230, 225];
   return [175 + n * 60 - (d < 0.4 ? 55 : 0), 82 + n * 30 - (d < 0.4 ? 30 : 0), 45 + n * 20];
 })));
 
-export const jupiterTexture = () => once("jupiter", () => {
+export const procJupiterTexture = () => once("jupiter", () => {
   const c = noisePaint(1024, 512, (u, v) => {
     const w = fbm(u * 6, v * 40, 31, 4) * 0.08, b = Math.sin((v + w) * Math.PI * 18);
     const base: [number, number, number] = b > 0.2 ? [222, 205, 180] : b > -0.3 ? [196, 150, 110] : [160, 110, 80];
@@ -94,18 +95,18 @@ export const jupiterTexture = () => once("jupiter", () => {
   return toTex(c);
 });
 
-export const saturnTexture = () => once("saturn", () => toTex(noisePaint(1024, 512, (u, v) => {
+export const procSaturnTexture = () => once("saturn", () => toTex(noisePaint(1024, 512, (u, v) => {
   const b = Math.sin(v * Math.PI * 14 + fbm(u * 4, v * 30, 41) * 0.6); const k = b > 0 ? 1 : 0.88;
   return [226 * k, 200 * k, 150 * k];
 })));
 
-export const ringTexture = () => once("ring", () => {
+export const procRingTexture = () => once("ring", () => {
   const c = canvas(1024, 8), g = c.getContext("2d")!;
   for (let x = 0; x < 1024; x++) { const u = x / 1024, gap = u > 0.62 && u < 0.67 ? 0.1 : 1, a = (0.35 + fbm(u * 60, 0, 51, 3) * 0.6) * gap; g.fillStyle = `rgba(222,200,160,${a.toFixed(3)})`; g.fillRect(x, 0, 1, 8); }
   return toTex(c);
 });
 
-export const europaTexture = () => once("europa", () => {
+export const procEuropaTexture = () => once("europa", () => {
   const c = noisePaint(1024, 512, (u, v) => { const n = fbm(u * 12, v * 6, 61); return [228 + n * 20, 220 + n * 18, 205 + n * 15]; });
   const g = c.getContext("2d")!; g.strokeStyle = "rgba(150,90,60,0.55)"; g.lineWidth = 2;
   for (let i = 0; i < 70; i++) { g.beginPath(); let x = hash(i, 1, 66) * 1024, y = hash(i, 2, 66) * 512; g.moveTo(x, y);
@@ -113,10 +114,55 @@ export const europaTexture = () => once("europa", () => {
   return toTex(c);
 });
 
-export const titanTexture = () => once("titan", () => toTex(noisePaint(1024, 512, (u, v) => { const n = fbm(u * 6, v * 3, 71); return [205 + n * 30, 140 + n * 25, 60 + n * 15]; })));
+export const procTitanTexture = () => once("titan", () => toTex(noisePaint(1024, 512, (u, v) => { const n = fbm(u * 6, v * 3, 71); return [205 + n * 30, 140 + n * 25, 60 + n * 15]; })));
 
 /** Generic rocky/icy ground texture for standing on a world (tiles). */
 export const groundTexture = (key: string, base: [number, number, number], vary = 40) => once(`ground-${key}`, () => {
   const c = noisePaint(512, 512, (u, v) => { const n = fbm(u * 16, v * 16, key.length * 13, 5); return [base[0] + (n - 0.5) * vary * 2, base[1] + (n - 0.5) * vary * 2, base[2] + (n - 0.5) * vary * 2]; });
   const t = toTex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(40, 40); return t;
+});
+
+// ---- v2: REAL imagery (public/planets/*, credits in public/planets/CREDITS.md). Procedural versions above are kept as `proc*` fallbacks. ----
+function loadImg(file: string, then: (img: HTMLImageElement) => void) {
+  const h = delayRender(`planet ${file}`, { timeoutInMilliseconds: 120000 });
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => { then(img); requestAnimationFrame(() => requestAnimationFrame(() => { (window as any).__r3fAdvance?.(performance.now()); continueRender(h); })); };
+  img.onerror = () => continueRender(h);
+  img.src = staticFile(file);
+}
+function realTex(key: string, file: string, bump = false) {
+  return once(key, () => {
+    const t = new THREE.Texture(); t.colorSpace = bump ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = 8;
+    loadImg(file, (img) => { t.image = img; t.needsUpdate = true; });
+    return t;
+  });
+}
+export const moonTexture = () => realTex("r-moon", "planets/moon.jpg");
+export const moonBump = () => realTex("r-moon-bump", "planets/moon.jpg", true);
+export const marsTexture = () => realTex("r-mars", "planets/mars.jpg");
+export const marsBump = () => realTex("r-mars-bump", "planets/mars.jpg", true);
+export const jupiterTexture = () => realTex("r-jup", "planets/jupiter.jpg");
+export const saturnTexture = () => realTex("r-sat", "planets/saturn.jpg");
+export const europaTexture = () => realTex("r-eur", "planets/europa.jpg");
+export const titanTexture = () => realTex("r-titan", "planets/titan.jpg");
+export const ringTexture = () => realTex("r-ring", "planets/saturn_ring.png");
+export const cloudTexture = () => realTex("r-clouds", "planets/earth_clouds.jpg");
+/** Earth day map (NASA / Solar System Scope) + India drawn with its OFFICIAL boundary (world_ind.json) as a thin outline; optional highlighted country (ISO numeric id). */
+export const earthTexture = (highlight?: string) => once(`r-earth-${highlight ?? ""}`, () => {
+  const W = 4096, H = 2048, c = canvas(W, H), g = c.getContext("2d")!;
+  g.fillStyle = "#14507f"; g.fillRect(0, 0, W, H);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const proj = geoEquirectangular().scale(W / (2 * Math.PI)).translate([W / 2, H / 2]);
+  const path = geoPath(proj, g);
+  loadImg("planets/earth_day.jpg", (img) => {
+    g.drawImage(img, 0, 0, W, H);
+    for (const f of countries.features) {
+      const isH = highlight && String((f as any).id) === highlight, isIN = f.properties.a3 === "IND";
+      if (isH) { g.beginPath(); path(f); g.fillStyle = "rgba(243,164,216,0.45)"; g.fill(); }
+      if (isH || isIN) { g.beginPath(); path(f); g.lineWidth = 3; g.strokeStyle = "rgba(255,255,255,0.85)"; g.stroke(); }
+    }
+    t.needsUpdate = true;
+  });
+  return t;
 });

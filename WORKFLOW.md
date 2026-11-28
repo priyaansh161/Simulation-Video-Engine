@@ -29,6 +29,13 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 6. Thumbnail (a 3D frame plus PIL text), `metadata.json` (title, chapters, sources, AI note) → `python scripts/youtube_upload.py video.mp4 metadata.json --thumbnail thumb.png` (**private by default**; `--public` only when the owner explicitly says so for that video).
 7. Add lessons to CHANNEL_GITA.md §9. Commit and push.
 
+## Engine v2 checklist (use on every video)
+- Platforms Remy lands on: use `<Model>` + `topOf()`; never guess a roof height.
+- Always wrap a composition in `<SoundBed>` with music for its full length; run `assemble.py` (it fails on silence > 1 s below -45 dB).
+- HUD: use `HudV2` (5-6 live metrics) instead of the old thin StatsPanel.
+- Planets/Moon/Mars: real textures + `Terrain`; add `<FrameKick/>` in the canvas. Put planet and model credits in the video description.
+- New models: `python scripts/sketchfab.py search "..."`, `get <uid> <name>`, then `pack_glb.py`; add to `models.ts`.
+
 ## Rules that never change
 - India maps: official boundaries only (`engine/src/data/world_ind.json`).
 - Final audio must use the Creator workspace (`--final`); the free key is for tests only.
