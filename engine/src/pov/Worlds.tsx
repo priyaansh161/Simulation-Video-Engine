@@ -26,35 +26,36 @@ const streetLayers: Layer[] = [
 const TREES = ["pine2", "leaf", "coconut", "birch", "pine", "birch2"] as const;
 
 /** Grass cones on the two grass strips only (never on road or sidewalk). Streams with the player in 60 m cells. */
-const GrassTufts: React.FC<{ z0: number }> = ({ z0 }) => {
+const GrassTufts: React.FC<{ z0: number; endAt?: number }> = ({ z0, endAt }) => {
   const mesh = React.useMemo(() => {
     const n = 800, im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.6, 4), new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1 }), n);
     const m = new THREE.Matrix4(), c = new THREE.Color();
     for (let i = 0; i < n; i++) {
       const left = random(`gl${z0}${i}`) > 0.5, x = left ? -5.4 - random(`gx${z0}${i}`) * 55 : 11.2 + random(`gx${z0}${i}`) * 55, z = z0 + 100 - random(`gz${z0}${i}`) * 420;
-      m.makeScale(1, 0.6 + random(`gh${z0}${i}`) * 1.2, 1).setPosition(x, 0.28, z); im.setMatrixAt(i, m);
+      if (endAt !== undefined && z < -endAt) m.makeScale(0, 0, 0).setPosition(x, 0.28, z); else m.makeScale(1, 0.6 + random(`gh${z0}${i}`) * 1.2, 1).setPosition(x, 0.28, z); im.setMatrixAt(i, m);
       im.setColorAt(i, c.set(["#2f8a32", "#46a845", "#6bbd54", "#2a7a30"][i % 4]));
     }
     im.castShadow = true; im.frustumCulled = false; return im;
-  }, [z0]);
+  }, [z0, endAt]);
   return <primitive object={mesh} />;
 };
 const CARS = ["bmw", "saratoga", "sports", "pickup", "bus"] as const;
-const StreetScene: React.FC<{ focus: V3; alt: number }> = ({ focus, alt }) => {
-  const a = atmosphere(alt), z0 = Math.round(focus[2] / 60) * 60, zs = Math.round(focus[2] / 30) * 30;
-  const rows = Array.from({ length: 11 }, (_, i) => zs + 60 - i * 30); // 30 m rows: 60 m behind, 240 m ahead
+export const StreetScene: React.FC<{ focus: V3; alt: number; fog?: [string, number, number]; sky?: { top: string; horizon: string }; endAt?: number }> = ({ focus, alt, fog, sky, endAt }) => {
+  const a = { ...atmosphere(alt), ...(sky ?? {}) }, z0 = Math.round(focus[2] / 60) * 60, zs = Math.round(focus[2] / 30) * 30;
+  const rows = Array.from({ length: 11 }, (_, i) => zs + 60 - i * 30).filter((z) => endAt === undefined || z - 26 > -endAt); // 30 m rows: 60 m behind, 240 m ahead (stop at the shore)
+  const ahead = endAt === undefined ? 1e9 : endAt + focus[2]; // metres from the player to the shoreline
   return (
     <>
-      <fog attach="fog" args={["#cfe6f6", 60, Math.min(a.fogFar, 700)]} />
+      <fog attach="fog" args={fog ?? ["#cfe6f6", 60, Math.min(a.fogFar, 700)]} />
       <SkyDome top={a.top} horizon={a.horizon} radius={20000} />
       <hemisphereLight args={["#bfe0ff", "#4a8a3a", 1.3]} />
       <SunRig target={[focus[0], 0, focus[2] - 15]} extent={70} />
       <mesh position={[-1500, 1300, -2000 + focus[2]]}><sphereGeometry args={[90, 24, 16]} /><meshBasicMaterial color="#fffbe8" fog={false} /></mesh>
-      <GrassTufts z0={z0} />
+      <GrassTufts z0={z0} endAt={endAt} />
       {[-1, 1].map((sd) => (
         <group key={sd} position={[0, 0, focus[2]]} rotation={[0, Math.PI / 2, 0]}>
-          <FlatSkyline z={sd * 40 + 3} x0={-400} x1={400} seed={`ps${sd}${z0}`} hMin={14} hMax={42} gap={5} />
-          <FlatSkyline z={sd * 120 + 3} x0={-500} x1={500} seed={`pq${sd}${z0}`} hMin={30} hMax={110} gap={6} />
+          <FlatSkyline z={sd * 40 + 3} x0={-400} x1={Math.max(-380, Math.min(400, ahead))} seed={`ps${sd}${z0}`} hMin={14} hMax={42} gap={5} />
+          <FlatSkyline z={sd * 120 + 3} x0={-500} x1={Math.max(-480, Math.min(500, ahead))} seed={`pq${sd}${z0}`} hMin={30} hMax={110} gap={6} />
         </group>
       ))}
       {rows.map((z) => {

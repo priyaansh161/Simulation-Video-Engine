@@ -29,10 +29,12 @@ export const SoundBed: React.FC<{
   cues?: Cue[];
   voiceActive?: (t: number) => boolean; // true while narration is speaking (music ducks)
   musicVol?: number;
-}> = ({ music, altitude = () => 0, speed = () => 0, atmosphereTop = 100000, space = "space", cues = [], voiceActive, musicVol = 0.2 }) => {
+  sfxGain?: number; // scales wind/ambience/cues and ducks them under narration (1 = legacy behaviour)
+}> = ({ music, altitude = () => 0, speed = () => 0, atmosphereTop = 100000, space = "space", cues = [], voiceActive, musicVol = 0.2, sfxGain = 1 }) => {
   const { fps } = useVideoConfig();
   const T = (f: number) => f / fps;
   const duck = (t: number) => (voiceActive && voiceActive(t) ? 0.55 : 1);
+  const sg = (t: number) => (sfxGain === 1 ? 1 : sfxGain * (voiceActive && voiceActive(t) ? 0.4 : 1));
   const windVol = (t: number) => { const a = altitude(t), v = speed(t); const air = 1 - clamp((a - atmosphereTop * 0.3) / (atmosphereTop * 0.7)); return clamp(0.05 + Math.min(0.55, v / 400), 0, 0.6) * air + 0.03 * air; };
   const hiWind = (t: number) => { const a = altitude(t); const air = 1 - clamp((a - atmosphereTop * 0.5) / (atmosphereTop * 0.5)); return clamp((a - 300) / 4000, 0, 1) * 0.5 * air; };
   const amb = (t: number) => clamp((altitude(t) - atmosphereTop * 0.4) / (atmosphereTop * 0.6), space === "moon" ? 1 : 0, 1) * 0.6;
@@ -46,12 +48,12 @@ export const SoundBed: React.FC<{
           </Sequence>
         );
       })}
-      <Audio src={staticFile("sfx/wind_rush.mp3")} loop volume={(f) => windVol(T(f))} />
-      <Audio src={staticFile("sfx/v001_wind_high.mp3")} loop volume={(f) => hiWind(T(f))} />
-      {space !== "none" && <Audio src={staticFile(space === "moon" ? "sfx/moon_ambience.mp3" : "sfx/space_ambience.mp3")} loop volume={(f) => amb(T(f))} />}
+      <Audio src={staticFile("sfx/wind_rush.mp3")} loop volume={(f) => windVol(T(f)) * sg(T(f))} />
+      <Audio src={staticFile("sfx/v001_wind_high.mp3")} loop volume={(f) => hiWind(T(f)) * sg(T(f))} />
+      {space !== "none" && <Audio src={staticFile(space === "moon" ? "sfx/moon_ambience.mp3" : "sfx/space_ambience.mp3")} loop volume={(f) => amb(T(f)) * sg(T(f))} />}
       {cues.map((c, i) => (
         <Sequence key={i} from={Math.round(c.at * fps)} durationInFrames={Math.round((c.len ?? 6) * fps)} layout="none">
-          <Audio src={staticFile(c.src)} volume={c.vol ?? 1} playbackRate={c.rate ?? 1} />
+          <Audio src={staticFile(c.src)} volume={(f) => (c.vol ?? 1) * sg(c.at + T(f))} playbackRate={c.rate ?? 1} />
         </Sequence>
       ))}
     </>

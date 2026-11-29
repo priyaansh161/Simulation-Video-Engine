@@ -16,6 +16,8 @@ import { ModelGallery } from "./videos/ModelGallery";
 import { V2Proof, V2_DURATION_S } from "./videos/V2Proof";
 import { StyleSample } from "./videos/StyleSample";
 import { LandmarkCheck } from "./videos/v001/LandmarkCheck";
+import { Fred } from "./videos/v002/Fred";
+import { TOTAL as V2_TOTAL } from "./videos/v002/model";
 import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
@@ -42,6 +44,8 @@ export const Root: React.FC = () => (
     <Composition id="V001-Open" component={V001Open} durationInFrames={Math.ceil(OPEN.duration * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V001-Space" component={V001Space} durationInFrames={Math.ceil(SPACE.duration * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V001-Ending" component={V001Ending} durationInFrames={Math.ceil(ENDING.duration * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V002" component={Fred} durationInFrames={Math.ceil(V2_TOTAL * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V002-Thumb" component={Fred} defaultProps={{ clean: true }} durationInFrames={Math.ceil(V2_TOTAL * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V001-Outro" component={Outro} durationInFrames={OUTRO_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
   </>
 );

@@ -1,0 +1,30 @@
+// Awkward Scale v4 world-map test compositions (zone stills + perf). Standalone root; no edits to engine/src/Root.tsx.
+import React from "react";
+import { Composition } from "remotion";
+import { WorldMap } from "../../worldmap/WorldMap";
+import { coastZone, downtownZone, landZone, farmlandZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
+import type { Key } from "../../worldmap/path";
+
+// One key per second; still at frame 30*i shows view i.
+const VIEWS: Key[] = [
+  { t: 0, pos: [3, 1.7, 80], look: [3, 3, 0] },
+  { t: 1, pos: [3, 6, -10], look: [-24, 4, -38] },
+  { t: 2, pos: [0, 25, -300], look: [0, 5, -600] },
+  { t: 3, pos: [0, 12, -880], look: [0, 5, -1050] },
+  { t: 4, pos: [30, 8, -1100], look: [0, 3, -1000] },
+  { t: 5, pos: [380, 40, -900], look: [500, 30, -1000] },
+  { t: 6, pos: [0, 150, -100], look: [0, 0, -400] },
+  { t: 7, pos: [0, 12, -1600], look: [0, 2, -1000] },
+  { t: 8, pos: [-1400, 14, 170], look: [-1400, 60, -550] },
+  { t: 9, pos: [-1250, 90, 100], look: [-1450, 80, -450] },
+  { t: 10, pos: [-1400, 400, 300], look: [-1400, 60, -550] },
+  { t: 11, pos: [-640, 30, -250], look: [-640, 0, -450] },
+  { t: 12, pos: [-640, 120, -250], look: [-640, 0, -450] },
+  { t: 13, pos: [-640, 120, -250], look: [-640, 0, -450] },
+];
+const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), mountainsZone(), farmlandZone()];
+const ZoneTest: React.FC = () => <WorldMap keys={VIEWS} zones={ZONES()} />;
+
+export const V004Root: React.FC = () => (
+  <Composition id="ZoneTest" component={ZoneTest} durationInFrames={421} fps={30} width={1920} height={1080} />
+);
