@@ -1,8 +1,8 @@
 // `npm run map:check`: prints metres/speed per shot and empty-map gaps for the sample route (edit ROUTE or import a video's keys).
 import { coverage, REACH } from "./src/worldmap/coverage";
-import { ROUTE, ZONES } from "./src/videos/v004/route";
+import { FLY, ROUTE, ZONES } from "./src/videos/v004/route";
 
-const r = coverage(ROUTE, ZONES(), { reach: Number(process.env.REACH ?? 250), altFactor: Number(process.env.ALTF ?? 2) });
+const r = coverage(process.env.ROUTE === "fly" ? FLY : ROUTE, ZONES(), { reach: Number(process.env.REACH ?? 250), altFactor: Number(process.env.ALTF ?? 2) });
 console.log("Fred reach (m/s):", JSON.stringify(REACH));
 for (const s of r.shots) console.log(`  ${s.t0.toFixed(0)}-${s.t1.toFixed(0)}s  ${String(s.metres).padStart(5)} m  avg ${s.avgSpeed} m/s  max ${s.maxSpeed} m/s`);
 console.log(`total ${r.totalMetres} m`);

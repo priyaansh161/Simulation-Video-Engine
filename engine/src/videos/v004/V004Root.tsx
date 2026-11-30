@@ -4,6 +4,7 @@ import { Composition } from "remotion";
 import { WorldMap } from "../../worldmap/WorldMap";
 import { coastZone, downtownZone, cityZone, landZone, farmlandZone, desertZone, rainforestZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
 import type { Key } from "../../worldmap/path";
+import { FLY } from "./route";
 
 // One key per second; still at frame 30*i shows view i.
 const VIEWS: Key[] = [
@@ -40,10 +41,12 @@ const FRINGE: Key[] = [{ t: 0, pos: [1000, 14, 420], look: [1800, 8, 450], fov: 
 const FringeView: React.FC = () => <WorldMap keys={FRINGE} zones={ZONES()} />;
 const RING: Key[] = [{ t: 0, pos: [-120, 40, -420], look: [480, 10, -600], fov: 66 }, { t: 1, pos: [900, 25, -300], look: [480, 20, -600], fov: 66 }, { t: 2, pos: [900, 25, -300], look: [480, 20, -600], fov: 66 }];
 const RingView: React.FC = () => <WorldMap keys={RING} zones={ZONES()} />;
+const FlyThrough: React.FC = () => <WorldMap keys={FLY} zones={ZONES()} />;
 const MapOverview: React.FC = () => <WorldMap keys={OVERVIEW} zones={ZONES()} />;
 
 export const V004Root: React.FC = () => (
-  <><Composition id="FringeView" component={FringeView} durationInFrames={91} fps={30} width={1920} height={1080} />
+  <><Composition id="FlyThrough" component={FlyThrough} durationInFrames={2700} fps={30} width={1920} height={1080} />
+  <Composition id="FringeView" component={FringeView} durationInFrames={91} fps={30} width={1920} height={1080} />
   <Composition id="RingView" component={RingView} durationInFrames={61} fps={30} width={1920} height={1080} />
   <Composition id="CityView" component={CityView} durationInFrames={61} fps={30} width={1920} height={1080} />
   <Composition id="MapOverview" component={MapOverview} durationInFrames={31} fps={30} width={1920} height={1080} />

@@ -13,3 +13,29 @@ export const ROUTE: Key[] = [
   { t: 90, pos: [-1400, 30, 150], look: [-1400, 60, -300] },
 ];
 export const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), cityZone(), mountainsZone(), farmlandZone(), desertZone(), rainforestZone()];
+
+/** 90 s tour of the whole world: street -> suburb -> city ring -> downtown -> coast -> mountains -> farmland -> rainforest -> desert -> sea. */
+export const FLY: Key[] = [
+  { t: 0, pos: [3, 1.7, 90], look: [3, 3, 0] },
+  { t: 4, pos: [3, 3, -20], look: [3, 6, -150] },
+  { t: 8, pos: [3, 14, -260], look: [3, 10, -500] },
+  { t: 12, pos: [0, 40, -560], look: [150, 25, -700] },
+  { t: 16, pos: [200, 60, -640], look: [480, 40, -600] },
+  { t: 20, pos: [360, 90, -560], look: [480, 60, -600] },
+  { t: 24, pos: [560, 100, -700], look: [480, 70, -600] },
+  { t: 28, pos: [400, 45, -880], look: [100, 12, -980] },
+  { t: 31, pos: [100, 25, -900], look: [-300, 10, -900] },
+  { t: 36, pos: [-700, 60, -800], look: [-1300, 60, -600] },
+  { t: 41, pos: [-1500, 260, -450], look: [-1900, 300, -250] },
+  { t: 45, pos: [-1900, 400, -250], look: [-1900, 300, 200] },
+  { t: 50, pos: [-1900, 150, 600], look: [-1700, 60, 900] },
+  { t: 54, pos: [-1650, 50, 1000], look: [-1500, 10, 1130] },
+  { t: 58, pos: [-1300, 45, 1050], look: [-900, 35, 900] },
+  { t: 62, pos: [-800, 90, 850], look: [-480, 60, 770] },
+  { t: 66, pos: [-480, 100, 770], look: [-100, 60, 600] },
+  { t: 70, pos: [200, 60, 520], look: [900, 30, 470] },
+  { t: 75, pos: [1100, 40, 470], look: [1800, 25, 450] },
+  { t: 80, pos: [1800, 25, 450], look: [2400, 20, 450] },
+  { t: 85, pos: [2400, 30, 450], look: [3000, 20, 450] },
+  { t: 90, pos: [3380, 80, 450], look: [3800, 20, 450] },
+];
