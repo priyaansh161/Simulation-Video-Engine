@@ -154,8 +154,8 @@ export function solidBodies(x: number, z: number, r: number, at: number, opts: {
  *  - field: the force field for SceneDef.fields (swirl + inward pull + updraft) that throws those bodies around while the vortex is near.
  * Add `bodies` to SceneDef.bodies, `field` to SceneDef.fields, pass `destroy` to <WorldMap destroy=...>.
  */
-export function vortexPlan(path: { t: number; x: number; z: number }[], radius: number, opts: { swirl?: number; pull?: number; lift?: number; maxBodies?: number; lead?: number } = {}): { bodies: BodyDef[]; destroy: DestroyEvent[]; field: FieldDef } {
-  const { swirl = 28, pull = 9, lift = 24, maxBodies = 450, lead = 0.3 } = opts, kill = radius * 1.15;
+export function vortexPlan(path: { t: number; x: number; z: number }[], radius: number, opts: { swirl?: number; pull?: number; lift?: number; budget?: { structures: number; cars: number; trees: number }; lead?: number } = {}): { bodies: BodyDef[]; destroy: DestroyEvent[]; field: FieldDef } {
+  const { swirl = 28, pull = 9, lift = 24, budget = { structures: 700, cars: 150, trees: 250 }, lead = 0.3 } = opts, kill = radius * 1.15, used = { structures: 0, cars: 0, trees: 0 };
   const t0 = path[0].t, t1 = path[path.length - 1].t, samples: { t: number; x: number; z: number }[] = [];
   for (let t = t0; t <= t1 + 1e-6; t += 0.5) { let i = 0; while (i < path.length - 2 && t > path[i + 1].t) i++; const u = Math.max(0, Math.min(1, (t - path[i].t) / (path[i + 1].t - path[i].t || 1))); samples.push({ t, x: path[i].x + (path[i + 1].x - path[i].x) * u, z: path[i].z + (path[i + 1].z - path[i].z) * u }); }
   const destroy: DestroyEvent[] = samples.map((s) => ({ x: s.x, z: s.z, r: kill, at: s.t - lead, v: 1e5 }));
@@ -165,7 +165,9 @@ export function vortexPlan(path: { t: number; x: number; z: number }[], radius: 
   for (const [o, spawn] of [...cand.entries()].sort((a, b) => a[1] - b[1])) {
     const w = o.kind === "cyl" ? o.sx * 2 : o.sx, dd = o.kind === "cyl" ? o.sx * 2 : o.sz, chunks = Math.max(1, Math.ceil(o.sy / 10)), ch = o.sy / chunks;
     for (let k = 0; k < chunks; k++) {
-      if (bodies.length >= maxBodies) return { bodies, destroy, field: { kind: "vortex", path, radius, swirl, pull, lift } };
+      const cls = o.tag === "car" ? "cars" : o.tag === "tree" || o.tag === "giant-tree" ? "trees" : "structures"; // budgets: structures first, never starved by trees
+      if (used[cls] >= budget[cls]) break; // over budget: this one is just blown away (static copy vanishes, no debris body)
+      used[cls]++;
       bodies.push({ id: `vb${bodies.length}`, shape: { kind: "box", size: [w, ch, dd] }, pos: [o.x, o.y - o.sy / 2 + ch * (k + 0.5), o.z], mass: Math.min(40000, w * ch * dd * 250), restitution: 0.1, friction: 0.8, spawnAt: spawn, life: Math.max(1, t1 + 6 - spawn), color: o.color });
     }
   }

@@ -72,7 +72,7 @@ export const SolidsDemoComp: React.FC = () => <Composition id="SolidsDemo" compo
 
 // TornadoDemo: a vortex crosses the residential ring; houses, trees and cars near its path lift off as real bodies in the swirl.
 const TPATH = [{ t: 0.5, x: 1100, z: -380 }, { t: 6.5, x: 780, z: -520 }];
-const TPLAN = vortexPlan(TPATH, 55, { maxBodies: 380 });
+const TPLAN = vortexPlan(TPATH, 55);
 const TORNADO_DEF: SceneDef = { key: "tornado-demo-v1", duration: 9, ground: { top: 0, radius: 20000 }, bodies: TPLAN.bodies, fields: [TPLAN.field] };
 const TKEYS: Key[] = [{ t: 0, pos: [960, 90, -230], look: [940, 15, -450] }, { t: 9, pos: [960, 80, -240], look: [850, 15, -480] }];
 const TornadoDemo: React.FC = () => {

@@ -22,8 +22,19 @@ export type Surface = { id: string; pos: V3; size: V3 }; // fixed box (platform 
 export type PlayerEvent = { kind: "land" | "takeoff" | "boom" | "skid"; at: number; pos: V3; speed: number; E: number };
 export const PLAYER_STRIDE = 10; // x y z vx vy vz grounded dist heading slide
 export type BakedPlayer = { frames: number; data: Float32Array; events: PlayerEvent[]; radius: number; mass: number };
-/** Force field acting on live dynamic bodies. vortex: a tornado that follows `path` (linear between points); accelerations in m/s^2 scaled by 1 - dist/radius. */
-export type FieldDef = { kind: "vortex"; path: { t: number; x: number; z: number }[]; radius: number; swirl: number; pull: number; lift: number };
+/**
+ * Force fields acting on live dynamic bodies (accelerations in m/s^2; real units so the HUD can quote them):
+ *  - vortex: tornado following `path` (linear between points); swirl + inward pull + updraft, scaled by 1 - dist/radius.
+ *  - attractor: point mass (black hole / star / planet). a = GM*d/(d^2+soft^2)^1.5 toward (x,y,z) (Plummer-softened inverse square, so tides
+ *    come out for free). Bodies closer than `horizon` are swallowed (removed from that frame on). `GM` in m^3/s^2 (G*M).
+ *  - wind: uniform acceleration (ax,ay,az) between `from` and `until`, optionally only inside a circle `area`.
+ *  - blast: expanding shell from (x,y,z) at `at`, front speed `speed`, thickness `width`, peak outward acceleration `peak` (fades with distance).
+ */
+export type FieldDef =
+  | { kind: "vortex"; path: { t: number; x: number; z: number }[]; radius: number; swirl: number; pull: number; lift: number }
+  | { kind: "attractor"; x: number; y: number; z: number; GM: number; soft?: number; horizon?: number; from?: number; until?: number }
+  | { kind: "wind"; from: number; until: number; ax: number; ay?: number; az: number; area?: { x: number; z: number; r: number } }
+  | { kind: "blast"; x: number; y: number; z: number; at: number; speed: number; width: number; peak: number };
 export type SceneDef = {
   player?: PlayerDef; surfaces?: Surface[];
   key: string;                 // cache key: change it when the definition changes
@@ -109,7 +120,7 @@ async function run(def: SceneDef): Promise<Baked> {
       const p = rb.translation(), q = rb.rotation(), o = k * 7;
       b.data.set([p.x, p.y, p.z, q.x, q.y, q.z, q.w], o);
     }
-    for (let s = 0; s < sub; s++) { applyFields(live.map((l) => l.rb), def.fields, (f + s / sub) / fps, dt); world.step(); }
+    for (let s = 0; s < sub; s++) { applyFields(world, live, def.fields, (f + s / sub) / fps, dt, f); world.step(); }
   }
   world.free();
   return { fps, bodies: baked, impacts, player };
@@ -166,21 +177,50 @@ function bakePlayer(def: SceneDef): BakedPlayer {
   return { frames: total, data, events, radius: r, mass };
 }
 
-/** Apply force fields (tornado vortex) to the live bodies for one substep. Deterministic: depends only on time and body state. */
-function applyFields(rbs: RAPIER.RigidBody[], fields: FieldDef[] | undefined, t: number, dt: number) {
-  if (!fields || rbs.length === 0) return;
+/** Apply force fields to the live bodies for one substep. Deterministic: depends only on time and body state. */
+function applyFields(world: RAPIER.World, live: { b: BakedBody; rb: RAPIER.RigidBody }[], fields: FieldDef[] | undefined, t: number, dt: number, f: number) {
+  if (!fields || live.length === 0) return;
   for (const fl of fields) {
-    const P = fl.path;
-    if (P.length < 2 || t < P[0].t || t > P[P.length - 1].t + 4) continue;
-    let i = 0; while (i < P.length - 2 && t > P[i + 1].t) i++;
-    const u = Math.max(0, Math.min(1, (t - P[i].t) / (P[i + 1].t - P[i].t || 1))), cx = P[i].x + (P[i + 1].x - P[i].x) * u, cz = P[i].z + (P[i + 1].z - P[i].z) * u;
-    const fade = t > P[P.length - 1].t ? Math.max(0, 1 - (t - P[P.length - 1].t) / 4) : 1;
-    for (const rb of rbs) {
-      const p = rb.translation(), dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz);
-      if (d > fl.radius) continue;
-      const fo = (1 - d / fl.radius) * fade, m = rb.mass(), nx = dx / (d || 1), nz = dz / (d || 1);
-      const ax = (-nz * fl.swirl - nx * fl.pull) * fo, az = (nx * fl.swirl - nz * fl.pull) * fo, ay = fl.lift * fo * (p.y < 60 ? 1 : 0.2);
-      rb.applyImpulse({ x: ax * m * dt, y: ay * m * dt, z: az * m * dt }, true);
+    if (fl.kind === "vortex") {
+      const P = fl.path;
+      if (P.length < 2 || t < P[0].t || t > P[P.length - 1].t + 4) continue;
+      let i = 0; while (i < P.length - 2 && t > P[i + 1].t) i++;
+      const u = Math.max(0, Math.min(1, (t - P[i].t) / (P[i + 1].t - P[i].t || 1))), cx = P[i].x + (P[i + 1].x - P[i].x) * u, cz = P[i].z + (P[i + 1].z - P[i].z) * u;
+      const fade = t > P[P.length - 1].t ? Math.max(0, 1 - (t - P[P.length - 1].t) / 4) : 1;
+      for (const { rb } of live) {
+        const p = rb.translation(), dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz);
+        if (d > fl.radius) continue;
+        const fo = (1 - d / fl.radius) * fade, m = rb.mass(), nx = dx / (d || 1), nz = dz / (d || 1);
+        const ax = (-nz * fl.swirl - nx * fl.pull) * fo, az = (nx * fl.swirl - nz * fl.pull) * fo, ay = fl.lift * fo * (p.y < 60 ? 1 : 0.2);
+        rb.applyImpulse({ x: ax * m * dt, y: ay * m * dt, z: az * m * dt }, true);
+      }
+    } else if (fl.kind === "attractor") {
+      if ((fl.from !== undefined && t < fl.from) || (fl.until !== undefined && t > fl.until)) continue;
+      const s2 = (fl.soft ?? 0.5) ** 2;
+      for (let i = live.length - 1; i >= 0; i--) {
+        const { b, rb } = live[i], p = rb.translation(), dx = fl.x - p.x, dy = fl.y - p.y, dz = fl.z - p.z, d2 = dx * dx + dy * dy + dz * dz, d = Math.sqrt(d2);
+        if (fl.horizon !== undefined && d < fl.horizon) { b.frames = Math.max(1, f - b.spawnFrame); world.removeRigidBody(rb); live.splice(i, 1); continue; } // swallowed
+        const a = fl.GM / Math.pow(d2 + s2, 1.5), m = rb.mass();
+        rb.applyImpulse({ x: dx * a * m * dt, y: dy * a * m * dt, z: dz * a * m * dt }, true);
+      }
+    } else if (fl.kind === "wind") {
+      if (t < fl.from || t > fl.until) continue;
+      for (const { rb } of live) {
+        const p = rb.translation();
+        if (fl.area && Math.hypot(p.x - fl.area.x, p.z - fl.area.z) > fl.area.r) continue;
+        const m = rb.mass();
+        rb.applyImpulse({ x: fl.ax * m * dt, y: (fl.ay ?? 0) * m * dt, z: fl.az * m * dt }, true);
+      }
+    } else if (fl.kind === "blast") {
+      const age = t - fl.at;
+      if (age < 0 || age > 8) continue;
+      const front = fl.speed * age;
+      for (const { rb } of live) {
+        const p = rb.translation(), dx = p.x - fl.x, dy = p.y - fl.y, dz = p.z - fl.z, d = Math.hypot(dx, dy, dz) || 1, e = (d - front) / fl.width;
+        if (Math.abs(e) > 3) continue;
+        const a = fl.peak * Math.exp(-e * e) / (1 + d / 60), m = rb.mass();
+        rb.applyImpulse({ x: (dx / d) * a * m * dt, y: (dy / d + 0.3) * a * m * dt, z: (dz / d) * a * m * dt }, true);
+      }
     }
   }
 }

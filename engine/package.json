@@ -7,6 +7,7 @@
     "studio": "remotion studio",
     "render": "remotion render",
     "typecheck": "tsc --noEmit",
+    "physics:check": "esbuild scripts_physics_check.ts --bundle --platform=node --format=cjs --jsx=automatic --outfile=out/physics_check.cjs --log-level=error && node out/physics_check.cjs",
     "map:check": "esbuild scripts_map_check.ts --bundle --platform=node --format=cjs --jsx=automatic --outfile=out/map_check.cjs --log-level=error && node out/map_check.cjs"
   },
   "dependencies": {
