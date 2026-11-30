@@ -7,7 +7,7 @@
 // Destruction is physical: a thing only fails if the peak wind where it stands reaches its failure wind (tornado.ts FAIL_WIND), so a weak
 // tornado strips trees and moves cars while a strong one levels houses and breaks buildings; damage width and EF damage fall out of the physics.
 import type { BodyDef, BodyLook, FieldDef, Surface } from "../physics/sim";
-import { EF_SCALE, FAIL_WIND, efOf, failRadius } from "../physics/tornado";
+import { EF_SCALE, FAIL_WIND, efOf, failRadius, keyLerp } from "../physics/tornado";
 import { samplePath, type Key, type V3 } from "./path";
 import { MAP } from "./zones/layout";
 import { PEAKS } from "./zones/Mountains";
@@ -171,21 +171,28 @@ export type TornadoStats = { vmax: number; ef: number; efDamage: string; convert
  * the wind reaches them; the force field (SceneDef.fields) then carries them by aerodynamic drag (light things fly, heavy things slide or stay).
  * Returns bodies for SceneDef.bodies, field for SceneDef.fields, destroy events (per class) for <WorldMap destroy>, and stats for the HUD.
  */
-export function tornadoPlan(path: { t: number; x: number; z: number }[], vmax: number, core = 22, opts: { budget?: { structures: number; cars: number; trees: number; debris: number }; lead?: number } = {}): { bodies: BodyDef[]; destroy: DestroyEvent[]; field: FieldDef; stats: TornadoStats } {
+export function tornadoPlan(path: { t: number; x: number; z: number }[], vmax: number, core = 22, opts: { budget?: { structures: number; cars: number; trees: number; debris: number }; lead?: number; strength?: { t: number; v: number }[]; coreKeys?: { t: number; v: number }[] } = {}): { bodies: BodyDef[]; destroy: DestroyEvent[]; field: FieldDef; stats: TornadoStats } {
   const { budget = { structures: 700, cars: 150, trees: 250, debris: 900 }, lead = 0.3 } = opts, used = { structures: 0, cars: 0, trees: 0, debris: 0 };
   const t0 = path[0].t, t1 = path[path.length - 1].t, samples: { t: number; x: number; z: number }[] = [];
   for (let t = t0; t <= t1 + 1e-6; t += 0.5) { let i = 0; while (i < path.length - 2 && t > path[i + 1].t) i++; const u = Math.max(0, Math.min(1, (t - path[i].t) / (path[i + 1].t - path[i].t || 1))); samples.push({ t, x: path[i].x + (path[i + 1].x - path[i].x) * u, z: path[i].z + (path[i + 1].z - path[i].z) * u }); }
   const clsOf = (tag: string) => (tag === "trunk" || tag === "leaf" || tag === "tree" ? "tree" : tag);
-  const rFail: Record<string, number> = {}; for (const [k, thr] of Object.entries(FAIL_WIND)) rFail[k] = failRadius(thr, vmax, core);
-  // Instanced "cls" groups used by the zones: tree, car, house, building. Events per class and sample.
+  const strengthKeys = opts.strength, vmaxAt = (t: number) => (strengthKeys ? keyLerp(strengthKeys, t) : vmax);
+  const peak = strengthKeys ? Math.max(...strengthKeys.map((k) => k.v)) : vmax;
+  const coreAt = (t: number) => (opts.coreKeys ? keyLerp(opts.coreKeys, t) : core), peakCore = opts.coreKeys ? Math.max(...opts.coreKeys.map((k) => k.v)) : core;
+  const rFailAt = (vm: number, c = peakCore): Record<string, number> => { const r: Record<string, number> = {}; for (const [k, thr] of Object.entries(FAIL_WIND)) r[k] = failRadius(thr, vm, c); return r; };
+  const rFail = rFailAt(peak);
+  // Instanced "cls" groups used by the zones: tree, car, house, building. Events per class and sample; the radius follows the wind at that moment.
   const classes = ["tree", "car", "house", "building"], destroy: DestroyEvent[] = [];
-  const rOf = (cls: string) => (cls === "house" ? Math.min(rFail.house, rFail.hut) || 0 : rFail[cls] || 0);
-  for (const cls of classes) { const r = rOf(cls); if (r > 0) for (const sm of samples) destroy.push({ x: sm.x, z: sm.z, r, at: sm.t - lead, v: 1e5, cls }); }
+  const rOf = (R: Record<string, number>, cls: string) => (cls === "house" ? Math.min(R.house, R.hut) || 0 : R[cls] || 0);
+  for (const sm of samples) { const R = rFailAt(vmaxAt(sm.t), coreAt(sm.t)); for (const cls of classes) { const r = rOf(R, cls); if (r > 0) destroy.push({ x: sm.x, z: sm.z, r, at: sm.t - lead, v: 1e5, cls }); } }
   const cand = new Map<Solid, number>(), maxR = Math.max(0, ...Object.values(rFail)) + 20, converted: Record<string, number> = {};
-  for (const sm of samples) for (const o of solidsNear(sm.x, sm.z, maxR)) {
-    if (!o.destructible || cand.has(o)) continue;
-    const cls = o.tag === "trunk" || o.tag === "leaf" ? "tree" : o.tag, r = rFail[cls === "tree" ? "tree" : cls] ?? 0;
-    if (r > 0 && Math.hypot(o.x - sm.x, o.z - sm.z) < r) cand.set(o, sm.t - lead);
+  for (const sm of samples) {
+    const R = rFailAt(vmaxAt(sm.t), coreAt(sm.t));
+    for (const o of solidsNear(sm.x, sm.z, maxR)) {
+      if (!o.destructible || cand.has(o)) continue;
+      const cls = o.tag === "trunk" || o.tag === "leaf" ? "tree" : o.tag, r = R[cls] ?? 0;
+      if (r > 0 && Math.hypot(o.x - sm.x, o.z - sm.z) < r) cand.set(o, sm.t - lead);
+    }
   }
   let n = 0; const id = () => `tb${n++}`, bodies: BodyDef[] = [];
   for (const [o, spawn] of [...cand.entries()].sort((a, b) => a[1] - b[1])) {
@@ -199,9 +206,9 @@ export function tornadoPlan(path: { t: number; x: number; z: number }[], vmax: n
       for (const b of debrisFor(o, spawn, id, o.tag === "house" || o.tag === "hut" ? 6 : Math.min(14, Math.ceil(o.sy / 10) * 3))) { if (used.debris >= budget.debris) break; used.debris++; b.life = Math.max(1, t1 + 8 - spawn); bodies.push(b); converted.debris = (converted.debris ?? 0) + 1; }
     }
   }
-  const ef = efOf(vmax);
+  const ef = efOf(peak);
   const swath: Record<string, number> = {}; for (const [k, r] of Object.entries(rFail)) swath[k] = Math.round(r * 2);
-  return { bodies, destroy, field: { kind: "tornado", path, vmax, core }, stats: { vmax, ef, efDamage: ef >= 0 ? EF_SCALE[ef].damage : "Below EF0: no structural damage.", converted, swath, widthM: Math.round(failRadius(FAIL_WIND.tree, vmax, core) * 2) } };
+  return { bodies, destroy, field: { kind: "tornado", path, vmax: peak, strength: strengthKeys, core, coreKeys: opts.coreKeys }, stats: { vmax: peak, ef, efDamage: ef >= 0 ? EF_SCALE[ef].damage : "Below EF0: no structural damage.", converted, swath, widthM: Math.round(failRadius(FAIL_WIND.tree, peak, peakCore) * 2) } };
 }
 
 /** Loose debris from a failing structure: planks, shingles and panels (small boxes in its wall and roof colours) that the wind throws highest. */

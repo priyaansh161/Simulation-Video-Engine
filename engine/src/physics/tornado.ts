@@ -20,3 +20,10 @@ export const efOf = (vmax: number) => { let best = -1; for (const e of EF_SCALE)
 export const FAIL_WIND: Record<string, number> = { tree: 38, car: 30, fence: 36, house: 50, hut: 45, "giant-tree": 58, building: 62, tower: 85 };
 /** Distance from the tornado centre inside which the peak wind is at least `thr` (m/s), ignoring the height factor. 0 if vmax < thr. */
 export const failRadius = (thr: number, vmax: number, core: number) => (vmax < thr ? 0 : core * Math.max(1, vmax / thr));
+
+/** Linear interpolation of keyframes {t, v} (clamped at both ends): used for a tornado whose peak wind changes over time. */
+export const keyLerp = (keys: { t: number; v: number }[], t: number) => {
+  if (t <= keys[0].t) return keys[0].v;
+  for (let i = 0; i + 1 < keys.length; i++) if (t <= keys[i + 1].t) return keys[i].v + (keys[i + 1].v - keys[i].v) * ((t - keys[i].t) / (keys[i + 1].t - keys[i].t || 1));
+  return keys[keys.length - 1].v;
+};

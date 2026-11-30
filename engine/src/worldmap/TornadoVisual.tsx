@@ -22,8 +22,8 @@ export const TornadoVisual: React.FC<{ x: number; z: number; t: number; core?: n
         );
       })}
       {Array.from({ length: 12 }, (_, i) => { // dust skirt at the ground
-        const a = (i / 12) * Math.PI * 2 + t * 3.2, r = core * (0.8 + (i % 3) * 0.35), s = core * (0.28 + (i % 4) * 0.07);
-        return <mesh key={`d${i}`} position={[Math.cos(a) * r, s * 0.45, Math.sin(a) * r]} scale={[1, 0.6, 1]} material={flatMat(i % 2 ? "#8a7a62" : "#a39580")}><icosahedronGeometry args={[s, 0]} /></mesh>;
+        const a = (i / 12) * Math.PI * 2 + t * 3.2, r = core * (0.8 + (i % 3) * 0.35), s = core * (0.13 + (i % 4) * 0.035);
+        return <mesh key={`d${i}`} position={[Math.cos(a) * r, s * 0.45, Math.sin(a) * r]} scale={[1, 0.6, 1]} material={tmat(i % 2 ? "#8a7a62" : "#a39580", 0.55)}><icosahedronGeometry args={[s, 0]} /></mesh>;
       })}
       {Array.from({ length: 22 }, (_, i) => { // wind streaks (flat white bars flying around the funnel)
         const y = ((i * 37) % 100) / 100 * H * 0.9 + 4, r = rAt(y) * (1.05 + (i % 3) * 0.12), a = (i / 22) * Math.PI * 2 + t * (6 + (i % 4)) ;

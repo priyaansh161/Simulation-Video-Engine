@@ -1,12 +1,15 @@
 // Awkward Scale v4 world-map test compositions (zone stills + perf). Standalone root; no edits to engine/src/Root.tsx.
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, useCurrentFrame } from "remotion";
 import { WorldMap } from "../../worldmap/WorldMap";
 import { coastZone, downtownZone, cityZone, landZone, farmlandZone, desertZone, rainforestZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
 import type { Key } from "../../worldmap/path";
 import { FLY } from "./route";
 import { PhysicsImpacts, usePhysics } from "../../physics/Physics";
 import { solidBodies, solidSurfaces, tornadoPlan } from "../../worldmap/solids";
+import { efOf, keyLerp } from "../../physics/tornado";
+import { RISE_CORE, RISE_DEF, RISE_DURATION, RISE_KEYS, RISE_PLAN, RISE_POS, RISE_STRENGTH } from "./tornadoRise";
+import { AbsoluteFill } from "remotion";
 import { TornadoVisual } from "../../worldmap/TornadoVisual";
 import type { SceneDef } from "../../physics/sim";
 
@@ -51,7 +54,8 @@ const FlyThrough: React.FC = () => <WorldMap keys={FLY} zones={ZONES()} />;
 const MapOverview: React.FC = () => <WorldMap keys={OVERVIEW} zones={ZONES()} />;
 
 export const V004Root: React.FC = () => (
-  <><Composition id="HousesView" component={HousesView} durationInFrames={31} fps={30} width={1920} height={1080} />
+  <><TornadoRiseComp /><TornadoStillComp />
+  <Composition id="HousesView" component={HousesView} durationInFrames={31} fps={30} width={1920} height={1080} />
   <SolidsDemoComp /><TornadoDemoComp />
   <Composition id="FlyThrough" component={FlyThrough} durationInFrames={2700} fps={30} width={1920} height={1080} />
   <Composition id="FringeView" component={FringeView} durationInFrames={91} fps={30} width={1920} height={1080} />
@@ -83,3 +87,37 @@ const TornadoDemo: React.FC = () => {
   return <WorldMap keys={TKEYS} zones={ZONES()} destroy={TPLAN.destroy}>{(_c, t) => (<>{sim ? <PhysicsImpacts sim={sim} t={t} /> : null}{t > 0.2 && t < 12 ? <TornadoVisual x={tornadoCentre(t)[0]} z={tornadoCentre(t)[1]} t={t} core={TCORE} /> : null}</>)}</WorldMap>;
 };
 export const TornadoDemoComp: React.FC = () => <Composition id="TornadoDemo" component={TornadoDemo} durationInFrames={361} fps={30} width={1920} height={1080} />;
+
+// TornadoStill: one EF5 tornado that stands still. It spins up over 4 s (strength 0 -> 105 m/s) and then holds. Camera 110 m away.
+const SPOS = { x: 900, z: -430 }, SSTR = [{ t: 0, v: 0 }, { t: 4, v: 105 }, { t: 14, v: 105 }], SCORE = 40;
+const SPLAN = tornadoPlan([{ t: 0, x: SPOS.x, z: SPOS.z }, { t: 14, x: SPOS.x, z: SPOS.z }], 105, SCORE, { strength: SSTR });
+const STILL_DEF: SceneDef = { key: "tornado-still-v1", duration: 16, ground: { top: 0, radius: 20000 }, bodies: SPLAN.bodies, fields: [SPLAN.field] };
+const SKEYS: Key[] = [{ t: 0, pos: [900, 30, -300], look: [900, 28, -430] }, { t: 8, pos: [900, 34, -320], look: [900, 30, -430] }, { t: 16, pos: [900, 40, -335], look: [900, 32, -430] }];
+const TornadoStill: React.FC = () => {
+  const sim = usePhysics(STILL_DEF);
+  return (
+    <WorldMap keys={SKEYS} zones={ZONES()} destroy={SPLAN.destroy}>
+      {(_c, t) => { const s = keyLerp(SSTR, t) / 105; return (<>{sim ? <PhysicsImpacts sim={sim} t={t} /> : null}{s > 0.02 ? <group position={[SPOS.x, 0, SPOS.z]} scale={[0.25 + 0.75 * s, 0.25 + 0.75 * s, 0.25 + 0.75 * s]}><TornadoVisual x={0} z={0} t={t} core={SCORE} /></group> : null}</>); }}
+    </WorldMap>
+  );
+};
+export const TornadoStillComp: React.FC = () => <Composition id="TornadoStill" component={TornadoStill} durationInFrames={481} fps={30} width={1920} height={1080} />;
+
+// TornadoRise: the tornado stays put while its power climbs from a harmless whirl to record strength. HUD top-left (EF class, wind speed, size).
+const TornadoRise: React.FC = () => {
+  const sim = usePhysics(RISE_DEF);
+  const frame = useCurrentFrame(), t = frame / 30, v = keyLerp(RISE_STRENGTH, t), c = keyLerp(RISE_CORE, t), ef = efOf(v);
+  return (
+    <AbsoluteFill>
+      <WorldMap keys={RISE_KEYS} zones={ZONES()} destroy={RISE_PLAN.destroy}>
+        {(_c, tt) => (<>{sim ? <PhysicsImpacts sim={sim} t={tt} /> : null}{keyLerp(RISE_STRENGTH, tt) > 2 ? <TornadoVisual x={RISE_POS.x} z={RISE_POS.z} t={tt} core={keyLerp(RISE_CORE, tt)} height={50 + 90 * (keyLerp(RISE_CORE, tt) / 60)} /> : null}</>)}
+      </WorldMap>
+      <div style={{ position: "absolute", left: 48, top: 40, fontFamily: "system-ui, sans-serif", color: "#fff", textShadow: "0 2px 8px #000" }}>
+        <div style={{ fontSize: 64, fontWeight: 800 }}>{ef >= 0 ? `EF${ef}` : "< EF0"}</div>
+        <div style={{ fontSize: 34 }}>{Math.round(v)} m/s ({Math.round(v * 3.6)} km/h)</div>
+        <div style={{ fontSize: 26, opacity: 0.85 }}>core radius {Math.round(c)} m</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+export const TornadoRiseComp: React.FC = () => <Composition id="TornadoRise" component={TornadoRise} durationInFrames={RISE_DURATION * 30 + 31} fps={30} width={1920} height={1080} />;
