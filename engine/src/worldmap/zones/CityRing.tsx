@@ -13,8 +13,8 @@ const LEAF = ["#3f8f3a", "#58b04a", "#2f7a38"], LAWN = ["#4aa143", "#5db04e", "#
 const inSpine = (x: number, z: number) => FOOTPRINTS.slice(0, 2).some((f) => f.kind === "rect" && x > f.x0 - 20 && x < f.x1 + 20 && z > f.z0 - 20 && z < f.z1 + 20);
 const K0 = -12, K1 = 11;
 
-export const CityRing: React.FC = () => {
-  const d = useMemo(() => {
+let _cache: ReturnType<typeof build> | null = null;
+const build = () => {
     const bodies: Inst[] = [], roofs: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], cars: Inst[] = [], shops: Inst[] = [], hedges: Inst[] = [];
     const lawns: { x: number; z: number; w: number; d: number; c: string }[] = [], shoulder: typeof lawns = [], asphalt: typeof lawns = [], dashes: typeof lawns = [];
     const blockOk = (i: number, j: number) => {
@@ -59,7 +59,12 @@ export const CityRing: React.FC = () => {
       }
     }
     return { bodies, roofs, trunks, crowns, cars, shops, hedges, lawns, shoulder, asphalt, dashes };
-  }, []);
+};
+/** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
+export const cityRingLayout = () => (_cache ??= build());
+
+export const CityRing: React.FC = () => {
+  const d = cityRingLayout();
   const P = (items: { x: number; z: number; w: number; d: number; c: string }[], y: number, off: number) => <GroundPatches items={items} y={y} off={off} />;
   return (
     <group>

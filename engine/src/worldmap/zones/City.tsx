@@ -17,8 +17,8 @@ const chord = (c: number, axis: "x" | "z") => {
   return [lo, hi];
 };
 
-export const City: React.FC<{ t: number; center: V3 }> = () => {
-  const d = useMemo(() => {
+let _cache: ReturnType<typeof build> | null = null;
+const build = () => {
     const bodies: Inst[] = [], bands: Inst[] = [], roofs: Inst[] = [], masts: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], cars: Inst[] = [], lamps: Inst[] = [], lawns: { x: number; z: number; c: string }[] = [], ponds: V3[] = [];
     let stadium: V3 | null = null;
     for (let i = -5; i <= 4; i++) for (let j = -5; j <= 4; j++) {
@@ -49,7 +49,12 @@ export const City: React.FC<{ t: number; center: V3 }> = () => {
       alongZ("z"); alongZ("x");
     });
     return { bodies, bands, roofs, masts, trunks, crowns, cars, lamps, lawns, ponds, stadium };
-  }, []);
+};
+/** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
+export const cityLayout = () => (_cache ??= build());
+
+export const City: React.FC<{ t: number; center: V3 }> = () => {
+  const d = cityLayout();
   return (
     <group>
       <GroundBlob base={BASE + 40} seed={SEED} colors={["#7f9a6a", "#8d9a88", "#9aa0a0", "#a3a8ab"]} layer={1} />

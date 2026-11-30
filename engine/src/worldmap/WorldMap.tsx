@@ -11,6 +11,7 @@ import { PostFX } from "../three/PostFX";
 import { PAL, flatMat } from "../three/Flat";
 import { SunRig } from "../kit/SunRig";
 import { samplePath, type CamState, type Key, type V3 } from "./path";
+import { DestroyCtx, ZoneCtx, type DestroyEvent } from "./zones/common";
 
 export type ZoneDef = {
   id: string;
@@ -44,6 +45,7 @@ export const EndlessOcean: React.FC<{ t: number; level?: number; color?: string 
   );
 };
 
+const NO_DESTROY: DestroyEvent[] = [];
 export const WorldMap: React.FC<{
   keys: Key[];
   zones: ZoneDef[];
@@ -51,16 +53,17 @@ export const WorldMap: React.FC<{
   ocean?: boolean;
   sea?: number;                              // sea level (y). Land sits at y=0, so the sea is below it (default -1.5)
   heat?: number;                             // 0..1 orange glow on haze/limb for a heated planet
+  destroy?: DestroyEvent[];                  // shockwaves that remove instanced scenery (pair with solidBodies debris from the physics layer)
   children?: (cam: CamState, t: number) => React.ReactNode; // per-video extras (physics debris, effects, actors)
   bloom?: boolean;
-}> = ({ keys, zones,  sky, ocean = true, sea = -1.5, heat = 0, children, bloom = true }) => {
+}> = ({ keys, zones, sky, ocean = true, sea = -1.5, heat = 0, children, bloom = true, destroy = NO_DESTROY }) => {
   const frame = useCurrentFrame(), { fps, width, height } = useVideoConfig(), t = frame / fps;
   const cam = samplePath(keys, t);
   const a = atmosphere(cam.pos[1], heat), horizon = sky?.horizon ?? a.horizon;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true, preserveDrawingBuffer: true }}>
-        <CamCtx.Provider value={cam}>
+        <CamCtx.Provider value={cam}><DestroyCtx.Provider value={destroy}>
           <color attach="background" args={[horizon]} />
           <fog attach="fog" args={[horizon, a.fogNear + 1500, a.fogFar]} />
           <AimedCamera makeDefault fov={cam.fov} near={0.3} far={60000} position={cam.pos} look={cam.look} roll={cam.roll * 0.0174533} />
@@ -70,11 +73,11 @@ export const WorldMap: React.FC<{
           {ocean && <EndlessOcean t={t} level={sea} />}
           {zones.map((z) => {
             const d = Math.hypot(cam.pos[0] - z.center[0], cam.pos[2] - z.center[2]);
-            return d < z.radius + (z.margin ?? 1500) ? <group key={z.id} position={z.center}><z.Component t={t} center={z.center} /></group> : null;
+            return d < z.radius + (z.margin ?? 1500) ? <group key={z.id} position={z.center}><ZoneCtx.Provider value={z.center}><z.Component t={t} center={z.center} /></ZoneCtx.Provider></group> : null;
           })}
           {children?.(cam, t)}
           {bloom && <PostFX strength={0.25} threshold={0.9} radius={0.4} />}
-        </CamCtx.Provider>
+        </DestroyCtx.Provider></CamCtx.Provider>
       </ThreeCanvas>
     </AbsoluteFill>
   );

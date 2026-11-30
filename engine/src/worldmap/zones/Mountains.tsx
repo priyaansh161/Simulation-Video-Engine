@@ -5,8 +5,8 @@ import React, { useMemo } from "react";
 import { PAL, flatMat } from "../../three/Flat";
 import { GroundBlob, Instanced, inBlob, layerMat, rnd, type Inst, type V3 } from "./common";
 
-type Peak = { x: number; z: number; r: number; h: number; c: string; snow: boolean };
-const PEAKS: Peak[] = [
+export type Peak = { x: number; z: number; r: number; h: number; c: string; snow: boolean };
+export const PEAKS: Peak[] = [
   { x: 0, z: -300, r: 190, h: 260, c: "#6f7d8c", snow: true }, { x: -230, z: -350, r: 200, h: 215, c: "#5f6e7e", snow: true },
   { x: 240, z: -330, r: 190, h: 235, c: "#788694", snow: true }, { x: -400, z: -430, r: 240, h: 250, c: "#546373", snow: true },
   { x: 410, z: -420, r: 230, h: 240, c: "#5a6979", snow: true }, { x: 0, z: -520, r: 280, h: 320, c: "#4f5f70", snow: true },
@@ -23,8 +23,8 @@ const EXTRA_PEAKS: Peak[] = Array.from({ length: 30 }, (_, i) => { const a = rnd
 PEAKS.push(...EXTRA_PEAKS);
 const PINE = ["#2f5d46", "#2a5340", "#356b4c"];
 
-export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
-  const d = useMemo(() => {
+let _cache: ReturnType<typeof build> | null = null;
+const build = () => {
     const trunks: Inst[] = [], low: Inst[] = [], mid: Inst[] = [], top: Inst[] = [], rocks: Inst[] = [], aspen: Inst[] = [], aspenT: Inst[] = [];
     for (let i = 0, n = 0; i < 12000 && n < 4200; i++) {
       const x = (rnd(`mx${i}`) - 0.5) * 2 * BASE * 1.15, z = CZ + (rnd(`mz${i}`) - 0.5) * 2 * BASE * 1.15, y = surf(x, z);
@@ -50,7 +50,12 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
       rocks.push({ p: [x, y + s * 0.4, z], s: [s * 1.3, s * 0.9, s], c: ["#7d8187", "#8c8f93", "#6c7076"][i % 3], ry: rnd(`rr${i}`) * 3 });
     }
     return { trunks, low, mid, top, rocks, aspen, aspenT };
-  }, []);
+};
+/** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
+export const mountainsLayout = () => (_cache ??= build());
+
+export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
+  const d = mountainsLayout();
   return (
     <group>
       <group position={[0, 0, CZ]}><GroundBlob base={BASE} seed={SEED} colors={["#7f9560", "#8a8d70", "#8f8f80", "#9b9a92", "#b4b8bb"]} layer={1} /></group>

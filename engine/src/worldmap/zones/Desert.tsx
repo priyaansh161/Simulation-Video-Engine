@@ -13,8 +13,8 @@ const BASE = 860, SEED = 2.3;
 const EXTRA = [{ x: -420, z: -380, r: 60, oasis: true }, { x: 420, z: -330, r: 80, oasis: false }, { x: -300, z: 420, r: 80, oasis: false }, { x: 560, z: 360, r: 60, oasis: true }, { x: -620, z: 80, r: 60, oasis: true }, { x: 160, z: -640, r: 80, oasis: false }];
 const clear = (x: number, z: number) => inBlob(x, z, BASE, SEED, 12) && !EXTRA.some((e) => near(x, z, e.x, e.z, e.r + 25)) && !(Math.abs(z) < 18 && x < ROAD_X + 14) && !near(x, z, OASIS.x, OASIS.z, OASIS.r + 30) && !near(x, z, VILLAGE.x, VILLAGE.z, 70) && Math.abs(x - ROAD_X) > 14;
 
-export const Desert: React.FC<{ t: number; center: V3 }> = () => {
-  const d = useMemo(() => {
+let _cache: ReturnType<typeof build> | null = null;
+const build = () => {
     const dunes: Inst[] = [], mesas: Inst[] = [], trunks: Inst[] = [], arms: Inst[] = [], scrub: Inst[] = [], rocks: Inst[] = [], palmT: Inst[] = [], palmL: Inst[] = [], huts: Inst[] = [], roofs: Inst[] = [];
     for (let i = 0; i < 1100; i++) { // dunes in drifting rows
       const x = (rnd(`dx${i}`) - 0.5) * 2 * HALF, z = (rnd(`dz${i}`) - 0.5) * 2 * HALF, r = 40 + rnd(`dr${i}`) * 70;
@@ -55,7 +55,12 @@ export const Desert: React.FC<{ t: number; center: V3 }> = () => {
       roofs.push({ p: [x, h + 0.25, z], s: [w + 0.8, 0.5, w * 0.8 + 0.8], c: "#a8613f" });
     }
     return { dunes, mesas, trunks, arms, scrub, rocks, palmT, palmL, huts, roofs };
-  }, []);
+};
+/** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
+export const desertLayout = () => (_cache ??= build());
+
+export const Desert: React.FC<{ t: number; center: V3 }> = () => {
+  const d = desertLayout();
   return (
     <group>
       <GroundBlob base={BASE + 90} seed={SEED} colors={["#b9b46a", "#d6c27f", "#e3c98f", "#e6cf98"]} layer={1} />

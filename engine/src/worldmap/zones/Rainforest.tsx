@@ -12,8 +12,8 @@ const GREENS = ["#2f7a38", "#2a6b34", "#3f8f3a", "#256030", "#4b9a40"], FERN = [
 const clear = (x: number, z: number, pad = 0) =>
   Math.abs(x - riverX(z)) > 12 + pad && Math.hypot(x - LAGOON.x, z - LAGOON.z) > LAGOON.r + 8 + pad && Math.hypot(x - TEMPLE.x, z - TEMPLE.z) > 42 + pad;
 
-export const Rainforest: React.FC<{ t: number; center: V3 }> = () => {
-  const d = useMemo(() => {
+let _cache: ReturnType<typeof build> | null = null;
+const build = () => {
     const trunks: Inst[] = [], crowns: Inst[] = [], crowns2: Inst[] = [], giantT: Inst[] = [], giantC: Inst[] = [], ferns: Inst[] = [], palmT: Inst[] = [], palmL: Inst[] = [], rocks: Inst[] = [], flowers: Inst[] = [];
     for (let i = 0, n = 0; i < 14000 && n < 3600; i++) {
       const x = (rnd(`tx${i}`) - 0.5) * 2 * BASE * 1.15, z = (rnd(`tz${i}`) - 0.5) * 2 * BASE * 1.15;
@@ -52,7 +52,12 @@ export const Rainforest: React.FC<{ t: number; center: V3 }> = () => {
       return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, len: Math.hypot(x1 - x0, 13) + 2, ang: Math.atan2(x1 - x0, 13), z: z0 };
     }).filter((s) => inBlob(s.cx, s.cz, BASE, SEED, 0));
     return { trunks, crowns, crowns2, giantT, giantC, ferns, palmT, palmL, rocks, flowers, segs };
-  }, []);
+};
+/** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
+export const rainforestLayout = () => (_cache ??= build());
+
+export const Rainforest: React.FC<{ t: number; center: V3 }> = () => {
+  const d = rainforestLayout();
   return (
     <group>
       <GroundBlob base={BASE + 30} seed={SEED} colors={["#4f8f45", "#3a7a3a", "#2f6b34", "#285c2e"]} layer={1} />

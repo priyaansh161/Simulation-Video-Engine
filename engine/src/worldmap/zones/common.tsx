@@ -1,7 +1,7 @@
 // Shared helpers for world-map zones: layered ground (no z-fight at distance), instanced props, flat house. Flat primitives only.
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { random } from "remotion";
+import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { PAL, flatMat } from "../../three/Flat";
 
 export type V3 = [number, number, number];
@@ -30,7 +30,8 @@ export const Slope: React.FC<{ position: V3; w: number; len: number; drop: numbe
 
 export type Inst = { p: V3; s: V3; c: string; ry?: number };
 /** One draw call for many boxes (or 4-sided cones when kind="cone", scale = [radius, height, radius]). */
-export const Instanced: React.FC<{ items: Inst[]; kind?: "box" | "cone" | "cyl" }> = ({ items, kind = "box" }) => {
+export const Instanced: React.FC<{ items: Inst[]; kind?: "box" | "cone" | "cyl" }> = ({ items: allItems, kind = "box" }) => {
+  const items = useAliveItems(allItems);
   const mesh = useMemo(() => {
     const geo = kind === "box" ? new THREE.BoxGeometry(1, 1, 1) : kind === "cone" ? new THREE.ConeGeometry(1, 1, 4) : new THREE.CylinderGeometry(1, 1, 1, 6);
     const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1 }), Math.max(1, items.length));
@@ -113,3 +114,22 @@ export const GroundBlob: React.FC<{ base: number; seed?: number; colors: string[
   }, [base, seed, colors.join(","), layer]);
   return <group>{discs.map((d, i) => <mesh key={i} position={[d.x, y, d.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={layerMat(d.c, d.l)}><circleGeometry args={[d.r, 12]} /></mesh>)}</group>;
 };
+
+/** Zone centre (world metres) for the zone being drawn: lets shared helpers (Instanced) turn local item positions into world positions. */
+export const ZoneCtx = React.createContext<V3>([0, 0, 0]);
+/** Destruction events: a shockwave from (x,z) of radius r starting at time `at` (s), expanding at `v` m/s (default 400). Instanced items it passes vanish. */
+export type DestroyEvent = { x: number; z: number; r: number; at: number; v?: number };
+export const DestroyCtx = React.createContext<DestroyEvent[]>([]);
+
+/** Drops instanced items that a destruction shockwave has already passed (see DestroyCtx). No events = the same array, zero cost. */
+function useAliveItems(items: Inst[]): Inst[] {
+  const ev = React.useContext(DestroyCtx), zc = React.useContext(ZoneCtx);
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps;
+  const radii = ev.map((e) => (t >= e.at ? Math.min(e.r, (e.v ?? 400) * (t - e.at)) : -1));
+  const key = radii.map((r) => Math.round(r / 6)).join(",");
+  return useMemo(() => {
+    if (ev.length === 0 || radii.every((r) => r < 0)) return items;
+    return items.filter((it) => !ev.some((e, i) => radii[i] >= 0 && Math.hypot(zc[0] + it.p[0] - e.x, zc[2] + it.p[2] - e.z) < radii[i]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, key, ev, zc]);
+}

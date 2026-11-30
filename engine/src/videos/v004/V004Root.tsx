@@ -5,6 +5,9 @@ import { WorldMap } from "../../worldmap/WorldMap";
 import { coastZone, downtownZone, cityZone, landZone, farmlandZone, desertZone, rainforestZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
 import type { Key } from "../../worldmap/path";
 import { FLY } from "./route";
+import { PhysicsImpacts, usePhysics } from "../../physics/Physics";
+import { solidBodies, solidSurfaces } from "../../worldmap/solids";
+import type { SceneDef } from "../../physics/sim";
 
 // One key per second; still at frame 30*i shows view i.
 const VIEWS: Key[] = [
@@ -45,10 +48,21 @@ const FlyThrough: React.FC = () => <WorldMap keys={FLY} zones={ZONES()} />;
 const MapOverview: React.FC = () => <WorldMap keys={OVERVIEW} zones={ZONES()} />;
 
 export const V004Root: React.FC = () => (
-  <><Composition id="FlyThrough" component={FlyThrough} durationInFrames={2700} fps={30} width={1920} height={1080} />
+  <><SolidsDemoComp />
+  <Composition id="FlyThrough" component={FlyThrough} durationInFrames={2700} fps={30} width={1920} height={1080} />
   <Composition id="FringeView" component={FringeView} durationInFrames={91} fps={30} width={1920} height={1080} />
   <Composition id="RingView" component={RingView} durationInFrames={61} fps={30} width={1920} height={1080} />
   <Composition id="CityView" component={CityView} durationInFrames={61} fps={30} width={1920} height={1080} />
   <Composition id="MapOverview" component={MapOverview} durationInFrames={31} fps={30} width={1920} height={1080} />
   <Composition id="ZoneTest" component={ZoneTest} durationInFrames={661} fps={30} width={1920} height={1080} /></>
 );
+
+// SolidsDemo: a blast at the city edge removes the static scenery as the shockwave passes and turns the buildings into real Rapier bodies.
+const BLAST = { x: 480, z: -430, r: 260, at: 1 };
+const DEMO_DEF: SceneDef = { key: "solids-demo-v1", duration: 5, ground: { top: 0, radius: 20000 }, surfaces: solidSurfaces(BLAST.x, BLAST.z, 60, 60), bodies: solidBodies(BLAST.x, BLAST.z, BLAST.r, BLAST.at, { maxBodies: 300 }) };
+const DEMO_KEYS: Key[] = [{ t: 0, pos: [480, 110, -130], look: [480, 20, -440] }, { t: 5, pos: [480, 90, -150], look: [480, 20, -440] }];
+const SolidsDemo: React.FC = () => {
+  const sim = usePhysics(DEMO_DEF);
+  return <WorldMap keys={DEMO_KEYS} zones={ZONES()} destroy={[BLAST]}>{(_cam, t) => (sim ? <PhysicsImpacts sim={sim} t={t} /> : null)}</WorldMap>;
+};
+export const SolidsDemoComp: React.FC = () => <Composition id="SolidsDemo" component={SolidsDemo} durationInFrames={151} fps={30} width={1920} height={1080} />;

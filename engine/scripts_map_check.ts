@@ -7,3 +7,7 @@ console.log("Fred reach (m/s):", JSON.stringify(REACH));
 for (const s of r.shots) console.log(`  ${s.t0.toFixed(0)}-${s.t1.toFixed(0)}s  ${String(s.metres).padStart(5)} m  avg ${s.avgSpeed} m/s  max ${s.maxSpeed} m/s`);
 console.log(`total ${r.totalMetres} m`);
 console.log(r.gaps.length ? "EMPTY STRETCHES:\n" + r.gaps.map((g) => `  ${g.from.toFixed(1)}-${g.to.toFixed(1)}s  (${g.metres} m with no zone nearby)`).join("\n") : "no empty stretches");
+import { allSolids, cameraHits } from "./src/worldmap/solids";
+const route = process.env.ROUTE === "fly" ? FLY : ROUTE, hits = cameraHits(route, Number(process.env.CLEAR ?? 3));
+console.log(`solids registered: ${allSolids().length}`);
+console.log(hits.length ? "CAMERA INSIDE SOLIDS:\n" + hits.map((h) => `  ${h.from.toFixed(1)}-${h.to.toFixed(1)}s  ${h.tag} at (${h.x}, ${h.y}, ${h.z})`).join("\n") : "camera clear of all solids");
