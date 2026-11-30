@@ -2,7 +2,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { WorldMap } from "../../worldmap/WorldMap";
-import { coastZone, downtownZone, landZone, farmlandZone, desertZone, rainforestZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
+import { coastZone, downtownZone, cityZone, landZone, farmlandZone, desertZone, rainforestZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
 import type { Key } from "../../worldmap/path";
 
 // One key per second; still at frame 30*i shows view i.
@@ -30,13 +30,16 @@ const VIEWS: Key[] = [
   { t: 20, pos: [-700, 320, 950], look: [-700, 0, 600] },
   { t: 21, pos: [-700, 320, 950], look: [-700, 0, 600] },
 ];
-const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), mountainsZone(), farmlandZone(), desertZone(), rainforestZone()];
+const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), cityZone(), mountainsZone(), farmlandZone(), desertZone(), rainforestZone()];
 const ZoneTest: React.FC = () => <WorldMap keys={VIEWS} zones={ZONES()} />;
 
 const OVERVIEW: Key[] = [{ t: 0, pos: [120, 3300, -230], look: [120, 0, -232], fov: 58 }, { t: 1, pos: [120, 3300, -230], look: [120, 0, -232], fov: 58 }];
+const CITY: Key[] = [{ t: 0, pos: [480, 30, -330], look: [480, 20, -600], fov: 62 }, { t: 1, pos: [300, 200, -300], look: [480, 0, -600], fov: 62 }, { t: 2, pos: [300, 200, -300], look: [480, 0, -600], fov: 62 }];
+const CityView: React.FC = () => <WorldMap keys={CITY} zones={ZONES()} />;
 const MapOverview: React.FC = () => <WorldMap keys={OVERVIEW} zones={ZONES()} />;
 
 export const V004Root: React.FC = () => (
-  <><Composition id="MapOverview" component={MapOverview} durationInFrames={31} fps={30} width={1920} height={1080} />
+  <><Composition id="CityView" component={CityView} durationInFrames={61} fps={30} width={1920} height={1080} />
+  <Composition id="MapOverview" component={MapOverview} durationInFrames={31} fps={30} width={1920} height={1080} />
   <Composition id="ZoneTest" component={ZoneTest} durationInFrames={661} fps={30} width={1920} height={1080} /></>
 );

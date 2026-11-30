@@ -91,11 +91,6 @@ export const Downtown: React.FC<{ t: number; center: V3; collapseAt?: number }> 
   const streetsX = [-105, -35, 35, 105], streetsZ = [-35, 35];
   return (
     <group>
-      {/* quay slab + sloped sand skirts on the three seaward sides (no slab edge ever shows) */}
-      <mesh position={[0, -2, 0]} receiveShadow material={flatMat("#aab1b9")}><boxGeometry args={[390, 4, 300]} /></mesh>
-      <Slope position={[0, 0, -150]} w={420} len={26} drop={2.6} axis="z-" />
-      <Slope position={[195, 0, 0]} w={330} len={26} drop={2.6} axis="x+" />
-      <Slope position={[-195, 0, 0]} w={330} len={26} drop={2.6} axis="x-" />
       {streetsX.map((x) => <Street key={x} x={x} z0={150} z1={-150} roadW={11} walkW={15} />)}
       {streetsZ.map((z) => <CrossStreet key={z} z={z} x0={-190} x1={190} w={11} />)}
       <GroundRect x={0} z={0} w={50} d={50} color="#6aa84f" layer={1} y={0.02} />

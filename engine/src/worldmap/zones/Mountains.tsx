@@ -11,9 +11,9 @@ const PEAKS: Peak[] = [
   { x: 240, z: -330, r: 190, h: 235, c: "#788694", snow: true }, { x: -400, z: -430, r: 240, h: 250, c: "#546373", snow: true },
   { x: 410, z: -420, r: 230, h: 240, c: "#5a6979", snow: true }, { x: 0, z: -520, r: 280, h: 320, c: "#4f5f70", snow: true },
   // foothills (no snow)
-  { x: -120, z: -170, r: 130, h: 70, c: "#6c8a5a", snow: false }, { x: 140, z: -180, r: 140, h: 80, c: "#68855a", snow: false },
-  { x: -330, z: -230, r: 150, h: 85, c: "#7a8a5c", snow: false }, { x: 340, z: -240, r: 150, h: 90, c: "#6e8a58", snow: false },
-  { x: 0, z: -190, r: 110, h: 50, c: "#6f8f5c", snow: false },
+  { x: -120, z: -170, r: 130, h: 70, c: "#7d8a64", snow: false }, { x: 140, z: -180, r: 140, h: 80, c: "#857f66", snow: false },
+  { x: -330, z: -230, r: 150, h: 85, c: "#7a806a", snow: false }, { x: 340, z: -240, r: 150, h: 90, c: "#8a8470", snow: false },
+  { x: 0, z: -190, r: 110, h: 50, c: "#808a6a", snow: false },
 ];
 const LAKE = { x: -40, z: -60, r: 42 };
 const surf = (x: number, z: number) => PEAKS.reduce((m, p) => Math.max(m, p.h * (1 - Math.hypot(x - p.x, z - p.z) / p.r)), 0);
@@ -50,7 +50,7 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
   }, []);
   return (
     <group>
-      <group position={[0, 0, CZ]}><GroundBlob base={BASE} seed={SEED} colors={["#52a046", "#5a9c4a", "#62964e", "#6c9054"]} layer={1} /></group>
+      <group position={[0, 0, CZ]}><GroundBlob base={BASE} seed={SEED} colors={["#7f9560", "#8a8d70", "#8f8f80", "#9b9a92", "#b4b8bb"]} layer={1} /></group>
       {PEAKS.map((p, i) => (
         <group key={i} position={[p.x, 0, p.z]}>
           <mesh position={[0, p.h / 2, 0]} castShadow receiveShadow material={flatMat(p.c)}><coneGeometry args={[p.r, p.h, 6]} /></mesh>

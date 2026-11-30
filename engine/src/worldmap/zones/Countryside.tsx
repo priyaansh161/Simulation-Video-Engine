@@ -70,14 +70,37 @@ export const Countryside: React.FC = () => {
       }
     }
     // roads: east-west and north-south country roads across the whole land, broken where a zone supplies its own ground
-    const seg = (x0: number, z0: number, x1: number, z1: number) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 20); for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n, mx = x0 + (x1 - x0) * (a + b) / 2, mz = z0 + (z1 - z0) * (a + b) / 2; if (!inFootprint(mx, mz, 0)) roads.push({ x: mx, z: mz, w: z1 === z0 ? 22 : 7, d: z1 === z0 ? 7 : 22, c: "#6b6f73" }); } };
-    for (const z of [-700, -250, 150, 700, 1150]) seg(LAND.x0, z, LAND.x1, z);
-    for (const x of [-1400, -900, -300, 300, 1000, 1700, 2300]) seg(x, LAND.z0 + 40, x, LAND.z1);
-    return { patches, roads, rows, trunks, crowns, bodies, roofs, bales, rocks, fp: FOOTPRINTS.length };
+    // highway network linking every zone: polylines between zone entrances (each zone draws its own streets inside its footprint, so
+    // segments inside a footprint are skipped). Wide shoulder + asphalt + dashed centre line; gentle waypoints so they read as roads.
+    const shoulder: Patch[] = [], dashes: Patch[] = [];
+    const road = (pts: [number, number][], wide = 1) => {
+      for (let p = 0; p + 1 < pts.length; p++) {
+        const [x0, z0] = pts[p], [x1, z1] = pts[p + 1], len = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(len / 16), ang = Math.atan2(x1 - x0, z1 - z0);
+        for (let i = 0; i < n; i++) {
+          const a = (i + 0.5) / n, mx = x0 + (x1 - x0) * a, mz = z0 + (z1 - z0) * a;
+          if (inFootprint(mx, mz, -6)) continue;
+          shoulder.push({ x: mx, z: mz, w: 13 * wide, d: len / n + 1.2, c: "#a89f8a", ry: -ang }); roads.push({ x: mx, z: mz, w: 9.4 * wide, d: len / n + 1.2, c: "#4d5560", ry: -ang });
+          if (i % 2 === 0) dashes.push({ x: mx, z: mz, w: 0.5, d: len / n * 0.55, c: "#f4d35e", ry: -ang });
+        }
+      }
+    };
+    road([[3, 105], [3, 260], [200, 330], [520, 360], [860, 330]]);              // home street -> desert highway
+    road([[3, 105], [-10, 300], [-80, 440], [-30, 520]]);                         // home street -> rainforest
+    road([[-130, -490], [-300, -490]]);                                           // suburb cross street -> farmland
+    road([[140, -490], [150, -490]]);                                             // suburb cross street -> city
+    road([[-975, -430], [-1150, -330], [-1380, -200], [-1570, -70]]);             // farmland -> mountain road
+    road([[-640, -815], [-300, -880], [140, -900], [480, -935]]);                 // farmland north edge -> coast -> city docks
+    road([[480, -205], [490, -120], [680, -90], [862, -120]]);                    // city -> desert highway
+    road([[-400, 135], [-150, 130], [3, 105]]);                                   // rainforest north edge -> home street
+    road([[-1580, -70], [-1580, 300], [-1100, 500], [-770, 520]]);                // mountains -> rainforest
+    road([[1300, -120], [1700, -200], [2300, -250], [2780, -250]]);               // desert highway east to the coast
+    road([[-2780, -150], [-2200, -150]]);                                         // west coast road to the mountains
+    road([[860, 880], [900, 1200], [1000, 1480]]);                                // desert highway south
+    return { patches, roads, shoulder, dashes, rows, trunks, crowns, bodies, roofs, bales, rocks, fp: FOOTPRINTS.length };
   }, []);
   return (
     <group>
-      <GroundPatches items={d.patches} /><GroundPatches items={d.roads} y={0.05} off={0.9} />
+      <GroundPatches items={d.patches} /><GroundPatches items={d.shoulder} y={0.04} off={0.8} /><GroundPatches items={d.roads} y={0.05} off={1.0} /><GroundPatches items={d.dashes} y={0.06} off={1.2} />
       <Instanced items={d.rows} /><Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" />
       <Instanced items={d.bodies} /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.bales} kind="cyl" /><Instanced items={d.rocks} />
     </group>

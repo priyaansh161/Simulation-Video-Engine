@@ -9,6 +9,7 @@ import { Neighbourhood, type NeighbourhoodOpts } from "./Neighbourhood";
 import { SuburbStrip } from "./Suburb";
 import { Coast, Land } from "./Coast";
 import { Downtown } from "./Downtown";
+import { City } from "./City";
 import { Mountains } from "./Mountains";
 import { Farmland } from "./Farmland";
 import { Desert } from "./Desert";
@@ -35,3 +36,4 @@ export const mountainsZone = (): ZoneDef => ({ id: "mountains", center: MAP.moun
 export const farmlandZone = (): ZoneDef => ({ id: "farmland", center: MAP.farmland, radius: 320, margin: 1000, Component: Farmland });
 export const desertZone = (): ZoneDef => ({ id: "desert", center: MAP.desert, radius: 560, margin: 1500, Component: Desert });
 export const rainforestZone = (): ZoneDef => ({ id: "rainforest", center: MAP.rainforest, radius: 390, margin: 1300, Component: Rainforest });
+export const cityZone = (): ZoneDef => ({ id: "city", center: MAP.downtown, radius: 380, margin: 1500, Component: City });
