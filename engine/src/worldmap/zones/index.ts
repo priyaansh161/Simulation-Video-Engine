@@ -34,7 +34,7 @@ export const suburbZone = (): ZoneDef => ({ id: "suburb", center: MAP.suburb, ra
 export const coastZone = (k?: (t: number) => number): ZoneDef => ({ id: "coast", center: MAP.coast, radius: 260, margin: 1200, Component: (p) => React.createElement(Coast, { ...p, k }) });
 export const downtownZone = (collapseAt?: number): ZoneDef => ({ id: "downtown", center: MAP.downtown, radius: 260, margin: 1200, Component: (p) => React.createElement(Downtown, { ...p, collapseAt }) });
 export const mountainsZone = (): ZoneDef => ({ id: "mountains", center: MAP.mountains, radius: 900, margin: 2200, Component: Mountains });
-export const farmlandZone = (): ZoneDef => ({ id: "farmland", center: MAP.farmland, radius: 340, margin: 1500, Component: Farmland });
+export const farmlandZone = (): ZoneDef => ({ id: "farmland", center: MAP.farmland, radius: 340, margin: 2600, Component: Farmland });
 export const desertZone = (): ZoneDef => ({ id: "desert", center: MAP.desert, radius: 950, margin: 2200, Component: Desert });
 export const rainforestZone = (): ZoneDef => ({ id: "rainforest", center: MAP.rainforest, radius: 560, margin: 1800, Component: Rainforest });
 const CityAndRing: React.FC<{ t: number; center: V3 }> = (p) => React.createElement(React.Fragment, null, React.createElement(City, p), React.createElement(CityRing));

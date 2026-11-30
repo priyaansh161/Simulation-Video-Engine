@@ -10,12 +10,10 @@ import { BIOMES, FOOTPRINTS, LAND, biomeWeight, inFootprint } from "./layout";
 const CELL = 100;
 const FIELD = ["#c9c45a", "#8fb85a", "#6aa84f", "#d9b24a", "#4f9a46", "#b7a24a"], MEADOW = ["#5db04e", "#4aa143", "#6bb85a", "#55a84a"];
 const LEAF = ["#3f8f3a", "#58b04a", "#2f7a38", "#2f5d46"], WALLS = ["#e9e1d4", "#d8c9a8", "#c9d6e2", "#e6b9a0"], ROOFS = ["#8a3b32", "#4d5b73", "#6b4a35", "#5d3a55"];
-type Patch = { x: number; z: number; w: number; d: number; c: string; ry?: number };
-
-/** Instanced flat ground patches (one draw call) with polygon offset: below zone ground layers, above the land plane. */
-export const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number }> = ({ items, y = 0.02, off = 0.6 }) => {
+type Patch = { x: number; z: number; w: number; d: number; c: string; ry?: number; round?: boolean };
+const PatchSet: React.FC<{ items: Patch[]; round: boolean; y: number; off: number }> = ({ items, round, y, off }) => {
   const mesh = useMemo(() => {
-    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -off, polygonOffsetUnits: -off }), Math.max(1, items.length));
+    const im = new THREE.InstancedMesh(round ? new THREE.CircleGeometry(0.5, 11) : new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -off, polygonOffsetUnits: -off }), Math.max(1, items.length));
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
     items.forEach((p, i) => {
       e.set(-Math.PI / 2, 0, p.ry ?? 0, "YXZ"); q.setFromEuler(e);
@@ -23,8 +21,13 @@ export const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number 
     });
     im.count = items.length; im.receiveShadow = true; im.frustumCulled = false; im.instanceMatrix.needsUpdate = true;
     return im;
-  }, [items, y, off]);
+  }, [items, round, y, off]);
   return <primitive object={mesh} />;
+};
+/** Instanced flat ground patches (square and round, one draw call each) with polygon offset: below zone ground layers, above the land plane. */
+export const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number }> = ({ items, y = 0.02, off = 0.6 }) => {
+  const sq = useMemo(() => items.filter((p) => !p.round), [items]), rd = useMemo(() => items.filter((p) => p.round), [items]);
+  return <><PatchSet items={sq} round={false} y={y} off={off} />{rd.length > 0 && <PatchSet items={rd} round y={y} off={off} />}</>;
 };
 
 export const Countryside: React.FC = () => {
@@ -47,18 +50,18 @@ export const Countryside: React.FC = () => {
         const mix = (a: string, b: string, k: number) => `#${new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString()}`;
         if (bw === wD) { // desert: sand patch, dunes, cacti, scrub, boulders, ever sparser grass toward the outside
           const k = Math.min(1, wD * 1.4);
-          patches.push({ x, z, w, d: dd, c: mix(MEADOW[1], ["#e3c98f", "#d9b97a", "#ebd3a0"][Math.floor(rnd(`c${id}`) * 3)], k) });
+          for (let q = 0; q < 3; q++) patches.push({ x: x + (rnd(`ox${id}${q}`) - 0.5) * 70, z: z + (rnd(`oz${id}${q}`) - 0.5) * 70, w: 70 + rnd(`ow${id}${q}`) * 60, d: 60 + rnd(`od${id}${q}`) * 60, c: mix(MEADOW[1], ["#e3c98f", "#d9b97a", "#ebd3a0"][(q + Math.floor(rnd(`c${id}`) * 3)) % 3], Math.min(1, k * (0.7 + q * 0.2))), ry: rnd(`or${id}${q}`) * 3, round: true });
           for (let q = 0; q < 2 + Math.floor(wD * 3); q++) { const r0 = 22 + rnd(`dr${id}${q}`) * 30; dunes.push({ p: [x + (rnd(`dx${id}${q}`) - 0.5) * 70, r0 * 0.06, z + (rnd(`dz${id}${q}`) - 0.5) * 70], s: [r0, r0 * 0.14, r0 * 0.5], c: "#dcc088", ry: rnd(`dy${id}${q}`) * 3 }); }
           for (let q = 0; q < Math.round(2 + wD * 8); q++) { const cx0 = x + (rnd(`kx${id}${q}`) - 0.5) * 80, cz0 = z + (rnd(`kz${id}${q}`) - 0.5) * 80, h = 3 + rnd(`kh${id}${q}`) * 4; cactT.push({ p: [cx0, h / 2, cz0], s: [0.55, h, 0.55], c: "#4f8a4a" }); cactA.push({ p: [cx0 + 0.9, h * 0.62, cz0], s: [1.4, 0.45, 0.45], c: "#4f8a4a" }, { p: [cx0 + 1.55, h * 0.8, cz0], s: [0.45, h * 0.35, 0.45], c: "#4f8a4a" }); }
           for (let q = 0; q < 6; q++) { const s0 = 0.6 + rnd(`ss${id}${q}`); rocks.push({ p: [x + (rnd(`sx${id}${q}`) - 0.5) * 84, s0 * 0.4, z + (rnd(`sz${id}${q}`) - 0.5) * 84], s: [s0 * 1.4, s0 * 0.9, s0], c: ["#a8826a", "#b89578"][q & 1], ry: q }); }
           if (wD > 0.55 && rnd(`mesa${id}`) > 0.93) for (let q = 0; q < 4; q++) bodies.push({ p: [x, 5 + q * 9, z], s: [50 - q * 4, 9, 40 - q * 3], c: ["#b5553a", "#c4694a", "#a8472f", "#d08a5a"][q], ry: rnd(`mry${id}`) * 3 });
         } else if (bw === wM) { // mountains: rocky ground, pines, boulders, snow patches high up
           const k = Math.min(1, wM * 1.3);
-          patches.push({ x, z, w, d: dd, c: wM > 0.85 && rnd(`sn${id}`) > 0.6 ? "#c9ced2" : mix(MEADOW[2], ["#8a8d70", "#8f8f80", "#7f8466"][Math.floor(rnd(`c${id}`) * 3)], k) });
+          for (let q = 0; q < 3; q++) patches.push({ x: x + (rnd(`ox${id}${q}`) - 0.5) * 70, z: z + (rnd(`oz${id}${q}`) - 0.5) * 70, w: 70 + rnd(`ow${id}${q}`) * 60, d: 60 + rnd(`od${id}${q}`) * 60, c: wM > 0.85 && q === 2 && rnd(`sn${id}`) > 0.5 ? "#c9ced2" : mix(MEADOW[2], ["#8a8d70", "#8f8f80", "#7f8466"][(q + Math.floor(rnd(`c${id}`) * 3)) % 3], Math.min(1, k * (0.7 + q * 0.2))), ry: rnd(`or${id}${q}`) * 3, round: true });
           for (let q = 0; q < Math.round(8 + wM * 18); q++) { const px = x + (rnd(`kx${id}${q}`) - 0.5) * 90, pz = z + (rnd(`kz${id}${q}`) - 0.5) * 90, s0 = 0.9 + rnd(`ks${id}${q}`) * 0.9; trunks.push({ p: [px, 2.2 * s0, pz], s: [0.7 * s0, 4.4 * s0, 0.7 * s0], c: "#4a3a2a" }); crowns.push({ p: [px, 8 * s0, pz], s: [5 * s0, 11 * s0, 5 * s0], c: ["#2f5d46", "#2a5340", "#356b4c"][q % 3] }); }
           for (let q = 0; q < Math.round(4 + wM * 10); q++) { const s0 = 1 + rnd(`rs${id}${q}`) * 3; rocks.push({ p: [x + (rnd(`rx${id}${q}`) - 0.5) * 90, s0 * 0.4, z + (rnd(`rz${id}${q}`) - 0.5) * 90], s: [s0 * 1.3, s0 * 0.9, s0], c: ["#7d8187", "#8c8f93", "#6c7076"][q % 3], ry: q }); }
         } else { // rainforest: dark green ground, dense tall trees, ferns
-          patches.push({ x, z, w, d: dd, c: mix(MEADOW[0], "#2f6b34", Math.min(1, wR * 1.3)) });
+          for (let q = 0; q < 3; q++) patches.push({ x: x + (rnd(`ox${id}${q}`) - 0.5) * 70, z: z + (rnd(`oz${id}${q}`) - 0.5) * 70, w: 70 + rnd(`ow${id}${q}`) * 60, d: 60 + rnd(`od${id}${q}`) * 60, c: mix(MEADOW[0], ["#2f6b34", "#285c2e", "#357a3a"][q], Math.min(1, wR * 1.3)), ry: rnd(`or${id}${q}`) * 3, round: true });
           for (let q = 0; q < Math.round(10 + wR * 22); q++) { const px = x + (rnd(`kx${id}${q}`) - 0.5) * 92, pz = z + (rnd(`kz${id}${q}`) - 0.5) * 92, s0 = 0.9 + rnd(`ks${id}${q}`) * 1.0, h = (9 + rnd(`kh${id}${q}`) * 7) * s0; trunks.push({ p: [px, h / 2, pz], s: [0.8 * s0, h, 0.8 * s0], c: "#5b4632" }); crowns.push({ p: [px, h + 2 * s0, pz], s: [5.2 * s0, 7 * s0, 5.2 * s0], c: ["#2f7a38", "#2a6b34", "#3f8f3a", "#256030"][q % 4] }); }
         }
         continue;
@@ -71,11 +74,11 @@ export const Countryside: React.FC = () => {
         for (let k = 0; k < 5; k++) tree(x - w / 2 - 2, z - dd / 2 + k * (dd / 4), 0.9, LEAF[k % 4]);
         if (rnd(`b${id}`) > 0.6) bales.push({ p: [x, 1.3, z], s: [2.6, 2.6, 2.6], c: "#e0c46a" });
       } else if (r < 0.66) { // meadow with tree clumps
-        patches.push({ x, z, w, d: dd, c: MEADOW[Math.floor(rnd(`c${id}`) * 4)] });
+        patches.push({ x, z, w: w * 1.25, d: dd * 1.25, c: MEADOW[Math.floor(rnd(`c${id}`) * 4)], ry: rnd(`or${id}`) * 3, round: true });
         const n = 4 + Math.floor(rnd(`n${id}`) * 8), gx = x + (rnd(`gx${id}`) - 0.5) * 40, gz = z + (rnd(`gz${id}`) - 0.5) * 40;
         for (let k = 0; k < n; k++) tree(gx + (rnd(`k${id}${k}`) - 0.5) * 36, gz + (rnd(`l${id}${k}`) - 0.5) * 36, 0.8 + rnd(`s${id}${k}`) * 0.7, LEAF[k % 4]);
       } else if (r < 0.76) { // dense grove
-        patches.push({ x, z, w, d: dd, c: "#3f8a3a" });
+        patches.push({ x, z, w: w * 1.25, d: dd * 1.25, c: "#3f8a3a", ry: rnd(`or${id}`) * 3, round: true });
         for (let k = 0; k < 28; k++) tree(x + (rnd(`k${id}${k}`) - 0.5) * 84, z + (rnd(`l${id}${k}`) - 0.5) * 84, 0.9 + rnd(`s${id}${k}`) * 0.9, LEAF[k % 4]);
       } else if (r < 0.85) { // farmstead
         patches.push({ x, z, w, d: dd, c: FIELD[Math.floor(rnd(`c${id}`) * 6)] });

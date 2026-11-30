@@ -18,13 +18,13 @@ export const MAP = {
 export type Foot = { kind: "circle"; x: number; z: number; r: number } | { kind: "rect"; x0: number; x1: number; z0: number; z1: number };
 /** Where zones already supply their own ground and props (the Countryside filler skips these). Generous: includes blob fringes. */
 export const FOOTPRINTS: Foot[] = [
-  { kind: "rect", x0: -420, x1: 140, z0: -880, z1: 110 },                 // neighbourhood + suburb strip (+ west fields)
+  { kind: "rect", x0: -200, x1: 140, z0: -880, z1: 110 },                 // neighbourhood + suburb strip (+ west fields)
   { kind: "rect", x0: -380, x1: 380, z0: -1100, z1: -880 },               // coast + harbour band
-  { kind: "circle", x: 480, z: -600, r: 840 },                            // city + residential ring
-  { kind: "circle", x: 2400, z: 450, r: 930 },                            // desert core
-  { kind: "circle", x: -1900, z: -40, r: 880 },                          // mountains (blob centre = zone centre + CZ)
-  { kind: "circle", x: -480, z: 770, r: 560 },                            // rainforest core
-  { kind: "circle", x: -1500, z: 1130, r: 370 },                          // farmland (grid zone)
+  { kind: "circle", x: 480, z: -600, r: 640 },                            // city + residential ring
+  { kind: "circle", x: 2400, z: 450, r: 760 },                            // desert core
+  { kind: "circle", x: -1900, z: -40, r: 690 },                          // mountains (blob centre = zone centre + CZ)
+  { kind: "circle", x: -480, z: 770, r: 420 },                            // rainforest core
+  { kind: "circle", x: -1500, z: 1130, r: 300 },                          // farmland (grid zone)
 ];
 export const inFootprint = (x: number, z: number, pad = 0) =>
   FOOTPRINTS.some((f) => (f.kind === "circle" ? Math.hypot(x - f.x, z - f.z) < f.r + pad : x > f.x0 - pad && x < f.x1 + pad && z > f.z0 - pad && z < f.z1 + pad));
