@@ -74,9 +74,26 @@ export const SolidsDemoComp: React.FC = () => <Composition id="SolidsDemo" compo
 const TPATH = [{ t: 0.5, x: 1100, z: -380 }, { t: 6.5, x: 780, z: -520 }];
 const TPLAN = vortexPlan(TPATH, 55);
 const TORNADO_DEF: SceneDef = { key: "tornado-demo-v1", duration: 9, ground: { top: 0, radius: 20000 }, bodies: TPLAN.bodies, fields: [TPLAN.field] };
-const TKEYS: Key[] = [{ t: 0, pos: [960, 90, -230], look: [940, 15, -450] }, { t: 9, pos: [960, 80, -240], look: [850, 15, -480] }];
+const TKEYS: Key[] = [{ t: 0, pos: [940, 45, -300], look: [980, 25, -420] }, { t: 4, pos: [920, 50, -310], look: [930, 25, -450] }, { t: 9, pos: [900, 55, -330], look: [800, 20, -500] }];
+// Funnel: rings of flat cubes spiralling up (cartoony, cheap). Centre follows the same path as the physics vortex.
+const tornadoCentre = (t: number): [number, number] => { const P = TPATH, u = Math.max(0, Math.min(1, (t - P[0].t) / (P[1].t - P[0].t))); return [P[0].x + (P[1].x - P[0].x) * u, P[0].z + (P[1].z - P[0].z) * u]; };
+const Funnel: React.FC<{ t: number }> = ({ t }) => {
+  if (t < 0.3 || t > 10.5) return null;
+  const [cx, cz] = tornadoCentre(t), fade = t > 6.5 ? Math.max(0.01, 1 - (t - 6.5) / 4) : 1;
+  return (
+    <group position={[cx, 0, cz]} scale={[fade, fade, fade]}>
+      {Array.from({ length: 14 }, (_, k) => {
+        const y = 2 + k * 7, rad = 3 + k * 3.2;
+        return Array.from({ length: 16 }, (_, j) => {
+          const a = (j / 16) * Math.PI * 2 + t * (7 - k * 0.3) + k * 0.5;
+          return <mesh key={`${k}_${j}`} position={[Math.cos(a) * rad, y, Math.sin(a) * rad]} rotation={[0, -a, 0]}><boxGeometry args={[2.6, 2.6, 5]} /><meshStandardMaterial color={k % 2 ? "#8a929a" : "#5d6670"} flatShading /></mesh>;
+        });
+      })}
+    </group>
+  );
+};
 const TornadoDemo: React.FC = () => {
   const sim = usePhysics(TORNADO_DEF);
-  return <WorldMap keys={TKEYS} zones={ZONES()} destroy={TPLAN.destroy}>{(_c, t) => (sim ? <PhysicsImpacts sim={sim} t={t} /> : null)}</WorldMap>;
+  return <WorldMap keys={TKEYS} zones={ZONES()} destroy={TPLAN.destroy}>{(_c, t) => (<>{sim ? <PhysicsImpacts sim={sim} t={t} /> : null}<Funnel t={t} /></>)}</WorldMap>;
 };
 export const TornadoDemoComp: React.FC = () => <Composition id="TornadoDemo" component={TornadoDemo} durationInFrames={271} fps={30} width={1920} height={1080} />;
