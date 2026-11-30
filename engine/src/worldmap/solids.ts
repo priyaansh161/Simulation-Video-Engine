@@ -131,7 +131,7 @@ function bodiesFor(o: Solid, spawn: number, nextId: () => string, vel: V3 = [0, 
   const base = { restitution: 0.1, friction: 0.8, spawnAt: spawn, yaw: o.ry, vel, life: 40 };
   if (o.tag === "house" || o.tag === "hut") {
     const look: BodyLook = { kind: "house", wall: o.color, roof: o.meta ?? "#8a3b32" };
-    return [{ ...base, id: nextId(), shape: { kind: "box", size: [o.sx, o.sy, o.sz] }, pos: [o.x, o.y, o.z], mass: Math.min(90000, o.sx * o.sy * o.sz * 250), color: o.color, look }];
+    return [{ ...base, id: nextId(), shape: { kind: "box", size: [o.sx, o.sy, o.sz] }, pos: [o.x, o.y, o.z], mass: Math.min(60000, o.sx * o.sy * o.sz * 60), color: o.color, look }];
   }
   if (o.tag === "car") return [{ ...base, id: nextId(), shape: { kind: "box", size: [o.sx, o.sy, o.sz] }, pos: [o.x, o.y, o.z], mass: 1500, color: o.color, look: { kind: "car" } }];
   if (o.tag === "tree" || o.tag === "giant-tree") {
@@ -145,7 +145,7 @@ function bodiesFor(o: Solid, spawn: number, nextId: () => string, vel: V3 = [0, 
   const c = Math.cos(o.ry), s = Math.sin(o.ry), out: BodyDef[] = [];
   for (let v = 0; v < nv; v++) for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) {
     const lx = (a - (nx - 1) / 2) * cw, lz = (b - (nz - 1) / 2) * cd;
-    out.push({ ...base, id: nextId(), shape: { kind: "box", size: [cw, ch, cd] }, pos: [o.x + lx * c + lz * s, o.y - o.sy / 2 + ch * (v + 0.5), o.z - lx * s + lz * c], mass: Math.min(60000, cw * ch * cd * 150), color: o.color, look: { kind: "facade", tower: o.tag !== "hut" } });
+    out.push({ ...base, id: nextId(), shape: { kind: "box", size: [cw, ch, cd] }, pos: [o.x + lx * c + lz * s, o.y - o.sy / 2 + ch * (v + 0.5), o.z - lx * s + lz * c], mass: Math.min(60000, cw * ch * cd * (o.tag === "tower" ? 120 : 60)), color: o.color, look: { kind: "facade", tower: o.tag !== "hut" } });
   }
   return out;
 }
@@ -171,8 +171,8 @@ export type TornadoStats = { vmax: number; ef: number; efDamage: string; convert
  * the wind reaches them; the force field (SceneDef.fields) then carries them by aerodynamic drag (light things fly, heavy things slide or stay).
  * Returns bodies for SceneDef.bodies, field for SceneDef.fields, destroy events (per class) for <WorldMap destroy>, and stats for the HUD.
  */
-export function tornadoPlan(path: { t: number; x: number; z: number }[], vmax: number, core = 22, opts: { budget?: { structures: number; cars: number; trees: number }; lead?: number } = {}): { bodies: BodyDef[]; destroy: DestroyEvent[]; field: FieldDef; stats: TornadoStats } {
-  const { budget = { structures: 700, cars: 150, trees: 250 }, lead = 0.3 } = opts, used = { structures: 0, cars: 0, trees: 0 };
+export function tornadoPlan(path: { t: number; x: number; z: number }[], vmax: number, core = 22, opts: { budget?: { structures: number; cars: number; trees: number; debris: number }; lead?: number } = {}): { bodies: BodyDef[]; destroy: DestroyEvent[]; field: FieldDef; stats: TornadoStats } {
+  const { budget = { structures: 700, cars: 150, trees: 250, debris: 900 }, lead = 0.3 } = opts, used = { structures: 0, cars: 0, trees: 0, debris: 0 };
   const t0 = path[0].t, t1 = path[path.length - 1].t, samples: { t: number; x: number; z: number }[] = [];
   for (let t = t0; t <= t1 + 1e-6; t += 0.5) { let i = 0; while (i < path.length - 2 && t > path[i + 1].t) i++; const u = Math.max(0, Math.min(1, (t - path[i].t) / (path[i + 1].t - path[i].t || 1))); samples.push({ t, x: path[i].x + (path[i + 1].x - path[i].x) * u, z: path[i].z + (path[i + 1].z - path[i].z) * u }); }
   const clsOf = (tag: string) => (tag === "trunk" || tag === "leaf" || tag === "tree" ? "tree" : tag);
@@ -195,8 +195,22 @@ export function tornadoPlan(path: { t: number; x: number; z: number }[], vmax: n
       used[cls]++; b.life = Math.max(1, t1 + 8 - spawn); bodies.push(b);
       const k = clsOf(o.tag); converted[k] = (converted[k] ?? 0) + 1;
     }
+    if (cls === "structures" && (o.tag === "house" || o.tag === "hut" || o.tag === "building" || o.tag === "tower")) { // flying planks/panels from every failed structure
+      for (const b of debrisFor(o, spawn, id, o.tag === "house" || o.tag === "hut" ? 6 : Math.min(14, Math.ceil(o.sy / 10) * 3))) { if (used.debris >= budget.debris) break; used.debris++; b.life = Math.max(1, t1 + 8 - spawn); bodies.push(b); converted.debris = (converted.debris ?? 0) + 1; }
+    }
   }
   const ef = efOf(vmax);
   const swath: Record<string, number> = {}; for (const [k, r] of Object.entries(rFail)) swath[k] = Math.round(r * 2);
   return { bodies, destroy, field: { kind: "tornado", path, vmax, core }, stats: { vmax, ef, efDamage: ef >= 0 ? EF_SCALE[ef].damage : "Below EF0: no structural damage.", converted, swath, widthM: Math.round(failRadius(FAIL_WIND.tree, vmax, core) * 2) } };
+}
+
+/** Loose debris from a failing structure: planks, shingles and panels (small boxes in its wall and roof colours) that the wind throws highest. */
+function debrisFor(o: Solid, spawn: number, nextId: () => string, n: number): BodyDef[] {
+  const out: BodyDef[] = [], w = o.kind === "cyl" ? o.sx * 2 : o.sx, d = o.kind === "cyl" ? o.sx * 2 : o.sz;
+  const rr = (k: number) => { const x = Math.sin((o.x * 12.9898 + o.z * 78.233 + k * 37.7) * 1.7) * 43758.5453; return x - Math.floor(x); };
+  for (let k = 0; k < n; k++) {
+    const a = rr(k) * 1.2 + 0.3, b = rr(k + 50) * 1.8 + 0.3, c = 0.15 + rr(k + 90) * 0.3;
+    out.push({ id: nextId(), shape: { kind: "box", size: k % 3 === 0 ? [a * 2, c, b * 2] : [a, c * 2, b * 2.5] }, pos: [o.x + (rr(k + 7) - 0.5) * w, Math.max(0.5, o.y - o.sy / 2 + rr(k + 11) * o.sy), o.z + (rr(k + 13) - 0.5) * d], yaw: rr(k + 3) * 6, mass: 25 + rr(k + 17) * 90, restitution: 0.2, friction: 0.7, spawnAt: spawn, life: 40, color: k % 2 ? (o.meta ?? "#8a3b32") : o.color });
+  }
+  return out;
 }

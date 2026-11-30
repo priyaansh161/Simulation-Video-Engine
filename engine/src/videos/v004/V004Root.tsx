@@ -72,14 +72,14 @@ const SolidsDemo: React.FC = () => {
 export const SolidsDemoComp: React.FC = () => <Composition id="SolidsDemo" component={SolidsDemo} durationInFrames={151} fps={30} width={1920} height={1080} />;
 
 // TornadoDemo: a vortex crosses the residential ring; houses, trees and cars near its path lift off as real bodies in the swirl.
-const TPATH = [{ t: 0.5, x: 1100, z: -380 }, { t: 6.5, x: 780, z: -520 }];
-const TVMAX = 67, TCORE = 22; // EF3 (peak wind 67 m/s), radius of maximum wind 22 m
+const TPATH = [{ t: 0.5, x: 1050, z: -400 }, { t: 10.5, x: 830, z: -500 }]; // about 24 m/s forward speed (real tornadoes: 10-30 m/s)
+const TVMAX = 105, TCORE = 40; // EF5 (peak wind 105 m/s), radius of maximum wind 40 m
 const TPLAN = tornadoPlan(TPATH, TVMAX, TCORE);
 const tornadoCentre = (t: number): [number, number] => { const P = TPATH, u = Math.max(0, Math.min(1, (t - P[0].t) / (P[1].t - P[0].t))); return [P[0].x + (P[1].x - P[0].x) * u, P[0].z + (P[1].z - P[0].z) * u]; };
-const TORNADO_DEF: SceneDef = { key: "tornado-demo-v2", duration: 9, ground: { top: 0, radius: 20000 }, bodies: TPLAN.bodies, fields: [TPLAN.field] };
-const TKEYS: Key[] = [{ t: 0, pos: [940, 45, -300], look: [980, 25, -420] }, { t: 4, pos: [920, 50, -310], look: [930, 25, -450] }, { t: 9, pos: [900, 55, -330], look: [800, 20, -500] }];
+const TORNADO_DEF: SceneDef = { key: "tornado-demo-v3", duration: 12, ground: { top: 0, radius: 20000 }, bodies: TPLAN.bodies, fields: [TPLAN.field] };
+const TKEYS: Key[] = [{ t: 0, pos: [960, 50, -250], look: [990, 25, -400] }, { t: 6, pos: [930, 55, -260], look: [940, 25, -450] }, { t: 12, pos: [900, 60, -280], look: [830, 20, -500] }];
 const TornadoDemo: React.FC = () => {
   const sim = usePhysics(TORNADO_DEF);
-  return <WorldMap keys={TKEYS} zones={ZONES()} destroy={TPLAN.destroy}>{(_c, t) => (<>{sim ? <PhysicsImpacts sim={sim} t={t} /> : null}{t > 0.2 && t < 9.5 ? <TornadoVisual x={tornadoCentre(t)[0]} z={tornadoCentre(t)[1]} t={t} core={TCORE} /> : null}</>)}</WorldMap>;
+  return <WorldMap keys={TKEYS} zones={ZONES()} destroy={TPLAN.destroy}>{(_c, t) => (<>{sim ? <PhysicsImpacts sim={sim} t={t} /> : null}{t > 0.2 && t < 12 ? <TornadoVisual x={tornadoCentre(t)[0]} z={tornadoCentre(t)[1]} t={t} core={TCORE} /> : null}</>)}</WorldMap>;
 };
-export const TornadoDemoComp: React.FC = () => <Composition id="TornadoDemo" component={TornadoDemo} durationInFrames={271} fps={30} width={1920} height={1080} />;
+export const TornadoDemoComp: React.FC = () => <Composition id="TornadoDemo" component={TornadoDemo} durationInFrames={361} fps={30} width={1920} height={1080} />;
