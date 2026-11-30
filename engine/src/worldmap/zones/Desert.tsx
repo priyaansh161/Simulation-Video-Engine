@@ -3,24 +3,26 @@
 // Everything repeated is instanced, so it stays cheap from altitude.
 import React, { useMemo } from "react";
 import { PAL, flatMat } from "../../three/Flat";
-import { GroundRect, Instanced, rnd, type Inst, type V3 } from "./common";
+import { GroundBlob, GroundRect, Instanced, inBlob, layerMat, rnd, type Inst, type V3 } from "./common";
 
 const SAND = ["#e3c98f", "#d9b97a", "#ebd3a0", "#d2ae6f"], MESA = ["#b5553a", "#c4694a", "#a8472f", "#d08a5a", "#9c4a38"];
 const HALF = 500;
 const OASIS = { x: 120, z: 150, r: 34 }, VILLAGE = { x: -150, z: 60 }, ROAD_X = -40;
 const near = (x: number, z: number, cx: number, cz: number, r: number) => Math.hypot(x - cx, z - cz) < r;
-const clear = (x: number, z: number) => !near(x, z, OASIS.x, OASIS.z, OASIS.r + 30) && !near(x, z, VILLAGE.x, VILLAGE.z, 70) && Math.abs(x - ROAD_X) > 14;
+const BASE = 470, SEED = 2.3;
+const clear = (x: number, z: number) => inBlob(x, z, BASE, SEED, 12) && !near(x, z, OASIS.x, OASIS.z, OASIS.r + 30) && !near(x, z, VILLAGE.x, VILLAGE.z, 70) && Math.abs(x - ROAD_X) > 14;
 
 export const Desert: React.FC<{ t: number; center: V3 }> = () => {
   const d = useMemo(() => {
     const dunes: Inst[] = [], mesas: Inst[] = [], trunks: Inst[] = [], arms: Inst[] = [], scrub: Inst[] = [], rocks: Inst[] = [], palmT: Inst[] = [], palmL: Inst[] = [], huts: Inst[] = [], roofs: Inst[] = [];
-    for (let i = 0; i < 170; i++) { // dunes in drifting rows
+    for (let i = 0; i < 320; i++) { // dunes in drifting rows
       const x = (rnd(`dx${i}`) - 0.5) * 2 * HALF, z = (rnd(`dz${i}`) - 0.5) * 2 * HALF, r = 40 + rnd(`dr${i}`) * 70;
-      if (!clear(x, z) || Math.abs(x - ROAD_X) < r * 0.55 + 10 || near(x, z, OASIS.x, OASIS.z, r + 40) || near(x, z, VILLAGE.x, VILLAGE.z, r + 60)) continue;
+      if (!clear(x, z) || Math.abs(x - ROAD_X) < r * 0.55 + 10 || near(x, z, OASIS.x, OASIS.z, r + 40) || near(x, z, VILLAGE.x, VILLAGE.z, r + 60) || !inBlob(x, z, BASE, SEED, r * 0.4)) continue;
       dunes.push({ p: [x, r * 0.06, z], s: [r, r * 0.12, r * 0.5], c: SAND[i % 4], ry: 0.5 + rnd(`dy${i}`) * 0.4 });
     }
     for (let m = 0; m < 16; m++) { // mesas: stacked strata, each layer slightly narrower
       const mx = (rnd(`mx${m}`) < 0.5 ? -1 : 1) * (250 + rnd(`mxx${m}`) * 220), mz = (rnd(`mz${m}`) - 0.5) * 2 * (HALF - 80), w = 50 + rnd(`mw${m}`) * 60, dd = 40 + rnd(`md${m}`) * 50, n = 4 + (m % 3);
+      if (!inBlob(mx, mz, BASE, SEED, w * 0.7)) continue;
       for (let k = 0; k < n; k++) { const f = 1 - k * 0.07; mesas.push({ p: [mx, 5 + k * 9, mz], s: [w * f, 9, dd * f], c: MESA[(k + m) % 5], ry: m * 0.7 }); }
       mesas.push({ p: [mx + w * 0.7, 6, mz + dd * 0.2], s: [w * 0.35, 12, dd * 0.4], c: MESA[(m + 2) % 5], ry: m * 0.7 + 0.3 }); // talus step
     }
@@ -55,14 +57,13 @@ export const Desert: React.FC<{ t: number; center: V3 }> = () => {
   }, []);
   return (
     <group>
-      <GroundRect x={0} z={0} w={2 * HALF + 160} d={2 * HALF + 160} color="#e0c88e" layer={1} y={0.02} />
-      <GroundRect x={0} z={0} w={2 * HALF + 40} d={2 * HALF + 40} color="#e6cf98" layer={2} y={0.03} />
+      <GroundBlob base={BASE + 70} seed={SEED} colors={["#b9b46a", "#d6c27f", "#e3c98f", "#e6cf98"]} layer={1} />
       {/* highway (north-south) with dashes */}
-      <GroundRect x={ROAD_X} z={0} w={11} d={2 * HALF + 160} color="#55595e" layer={3} y={0.04} />
-      {Array.from({ length: 40 }, (_, i) => <GroundRect key={i} x={ROAD_X} z={-HALF + 10 + i * 26} w={0.5} d={9} color={PAL.yellow} layer={4} y={0.05} />)}
+      <GroundRect x={ROAD_X} z={0} w={11} d={2400} color="#55595e" layer={12} y={0.04} />
+      {Array.from({ length: 90 }, (_, i) => <GroundRect key={i} x={ROAD_X} z={-1170 + i * 26} w={0.5} d={9} color={PAL.yellow} layer={13} y={0.05} />)}
       {/* oasis */}
-      <mesh position={[OASIS.x, 0.5, OASIS.z]} rotation={[-Math.PI / 2, 0, 0]} material={flatMat("#3f9aa8")}><circleGeometry args={[OASIS.r, 9]} /></mesh>
-      <mesh position={[OASIS.x, 0.3, OASIS.z]} rotation={[-Math.PI / 2, 0, 0]} material={flatMat("#6aa84f")}><circleGeometry args={[OASIS.r + 9, 9]} /></mesh>
+      <mesh position={[OASIS.x, 0.5, OASIS.z]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#3f9aa8", 10)}><circleGeometry args={[OASIS.r, 9]} /></mesh>
+      <mesh position={[OASIS.x, 0.3, OASIS.z]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#6aa84f", 9)}><circleGeometry args={[OASIS.r + 9, 9]} /></mesh>
       {/* village water tower, gas station, truck */}
       <group position={[VILLAGE.x + 40, 0, VILLAGE.z - 30]}>
         {[[-2, -2], [2, -2], [-2, 2], [2, 2]].map(([x, z], i) => <mesh key={i} position={[x, 5, z]} material={flatMat("#6b4a35")}><boxGeometry args={[0.4, 10, 0.4]} /></mesh>)}

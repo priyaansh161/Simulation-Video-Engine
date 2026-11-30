@@ -89,3 +89,27 @@ export const CrossStreet: React.FC<{ z: number; x0: number; x1: number; w?: numb
     <GroundRect x={(x0 + x1) / 2} z={z} w={x1 - x0} d={w} color="#5b6470" layer={2} y={0.022} />
   </>
 );
+
+/** Organic outline radius at angle `a` for a ground blob of base radius `base` (no straight edges, no square footprint). */
+export const blobR = (base: number, seed: number, a: number) => base * (1 + 0.1 * Math.sin(3 * a + seed) + 0.07 * Math.sin(5 * a + 2 * seed) + 0.05 * Math.sin(9 * a + 3 * seed));
+export const inBlob = (x: number, z: number, base: number, seed: number, margin = 0) => Math.hypot(x, z) + margin < blobR(base, seed, Math.atan2(z, x));
+
+/**
+ * Natural-edged ground patch (replaces a square GroundRect): overlapping discs along a noisy outline, in `colors` from the outer
+ * fringe (blends with the surrounding grass) to the core. Stacked layers use polygon offset so nothing fights at distance.
+ */
+export const GroundBlob: React.FC<{ base: number; seed?: number; colors: string[]; layer?: number; y?: number }> = ({ base, seed = 1, colors, layer = 1, y = 0.02 }) => {
+  const discs = useMemo(() => {
+    const out: { x: number; z: number; r: number; c: string; l: number }[] = [];
+    colors.forEach((c, k) => {
+      const f = 1 - k * (0.5 / colors.length), n = Math.round(26 * f + 10);
+      out.push({ x: 0, z: 0, r: base * 0.55 * f, c, l: layer + k * 2 });
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + rnd(`gb${seed}${k}${i}`) * 0.08, R = blobR(base, seed, a) * f, r = Math.max(14, R * 0.2 * (0.75 + rnd(`gr${seed}${k}${i}`) * 0.5));
+        out.push({ x: Math.cos(a) * (R - r * 0.6), z: Math.sin(a) * (R - r * 0.6), r, c, l: layer + k * 2 });
+      }
+    });
+    return out;
+  }, [base, seed, colors.join(","), layer]);
+  return <group>{discs.map((d, i) => <mesh key={i} position={[d.x, y, d.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={layerMat(d.c, d.l)}><circleGeometry args={[d.r, 12]} /></mesh>)}</group>;
+};
