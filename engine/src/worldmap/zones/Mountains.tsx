@@ -3,7 +3,7 @@
 // Peaks are faceted cones with a snow cap that matches the slope; the forest is instanced, so cost stays low.
 import React, { useMemo } from "react";
 import { PAL, flatMat } from "../../three/Flat";
-import { Instanced, rnd, type Inst, type V3 } from "./common";
+import { GroundBlob, Instanced, inBlob, layerMat, rnd, type Inst, type V3 } from "./common";
 
 type Peak = { x: number; z: number; r: number; h: number; c: string; snow: boolean };
 const PEAKS: Peak[] = [
@@ -17,6 +17,7 @@ const PEAKS: Peak[] = [
 ];
 const LAKE = { x: -40, z: -60, r: 42 };
 const surf = (x: number, z: number) => PEAKS.reduce((m, p) => Math.max(m, p.h * (1 - Math.hypot(x - p.x, z - p.z) / p.r)), 0);
+const BASE = 600, SEED = 3.2, CZ = -280; // ground blob (local coords: centre (0, CZ))
 const PINE = ["#2f5d46", "#2a5340", "#356b4c"];
 
 export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
@@ -25,7 +26,7 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
     for (let i = 0, n = 0; i < 2600 && n < 900; i++) {
       const x = (rnd(`mx${i}`) - 0.5) * 1000, z = 60 - rnd(`mz${i}`) * 480, y = surf(x, z);
       if (y > 150 || Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 8 || (Math.abs(x - 30) < 9 && z > -140)) continue;
-      if (Math.abs(x) > 440) continue;
+      if (!inBlob(x, z - CZ, BASE, SEED, 25)) continue;
       n++;
       const s = 0.75 + rnd(`ms${i}`) * 0.9, hi = y > 90, col = PINE[i % 3];
       trunks.push({ p: [x, y + 2.2 * s, z], s: [0.7 * s, 4.4 * s, 0.7 * s], c: "#4a3a2a" });
@@ -35,20 +36,21 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
     }
     for (let i = 0; i < 70; i++) { // aspen clumps on the plain edge for colour
       const x = (rnd(`ax${i}`) - 0.5) * 700, z = 70 - rnd(`az${i}`) * 90;
-      if (Math.abs(x - 30) < 10 || Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 8) continue;
+      if (Math.abs(x - 30) < 10 || Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 8 || !inBlob(x, z - CZ, BASE, SEED, 10)) continue;
       const s = 0.8 + rnd(`as${i}`);
       aspenT.push({ p: [x, 2 * s, z], s: [0.4 * s, 4 * s, 0.4 * s], c: "#e8e2d2" });
       aspen.push({ p: [x, 6 * s, z], s: [3 * s, 6 * s, 3 * s], c: ["#e0a53a", "#d8742f", "#c9c040"][i % 3] });
     }
     for (let i = 0; i < 260; i++) {
       const x = (rnd(`rx${i}`) - 0.5) * 900, z = 80 - rnd(`rz${i}`) * 560, y = surf(x, z), s = 1 + rnd(`rs${i}`) * 3.5;
-      if (Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 4) continue;
+      if (Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 4 || !inBlob(x, z - CZ, BASE, SEED, 10)) continue;
       rocks.push({ p: [x, y + s * 0.4, z], s: [s * 1.3, s * 0.9, s], c: ["#7d8187", "#8c8f93", "#6c7076"][i % 3], ry: rnd(`rr${i}`) * 3 });
     }
     return { trunks, low, mid, top, rocks, aspen, aspenT };
   }, []);
   return (
     <group>
+      <group position={[0, 0, CZ]}><GroundBlob base={BASE} seed={SEED} colors={["#52a046", "#5a9c4a", "#62964e", "#6c9054"]} layer={1} /></group>
       {PEAKS.map((p, i) => (
         <group key={i} position={[p.x, 0, p.z]}>
           <mesh position={[0, p.h / 2, 0]} castShadow receiveShadow material={flatMat(p.c)}><coneGeometry args={[p.r, p.h, 6]} /></mesh>
@@ -62,11 +64,11 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
         </group>
       ))}
       {/* frozen lake: ice sheet with snow rim and a few cracks */}
-      <mesh position={[LAKE.x, 0.1, LAKE.z]} rotation={[-Math.PI / 2, 0, 0]} material={flatMat(PAL.white)}><circleGeometry args={[LAKE.r + 6, 9]} /></mesh>
-      <mesh position={[LAKE.x, 0.18, LAKE.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={flatMat("#cfe9f5")}><circleGeometry args={[LAKE.r, 9]} /></mesh>
-      {[0, 1, 2].map((i) => <mesh key={i} position={[LAKE.x + (i - 1) * 9, 0.22, LAKE.z + (i - 1) * 4]} rotation={[-Math.PI / 2, 0, i * 1.1]} material={flatMat("#9ccbe0")}><planeGeometry args={[LAKE.r * 1.3, 0.7]} /></mesh>)}
+      <mesh position={[LAKE.x, 0.1, LAKE.z]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat(PAL.white, 10)}><circleGeometry args={[LAKE.r + 6, 9]} /></mesh>
+      <mesh position={[LAKE.x, 0.18, LAKE.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={layerMat("#cfe9f5", 12)}><circleGeometry args={[LAKE.r, 9]} /></mesh>
+      {[0, 1, 2].map((i) => <mesh key={i} position={[LAKE.x + (i - 1) * 9, 0.22, LAKE.z + (i - 1) * 4]} rotation={[-Math.PI / 2, 0, i * 1.1]} material={layerMat("#9ccbe0", 14)}><planeGeometry args={[LAKE.r * 1.3, 0.7]} /></mesh>)}
       {/* road from the plain climbing toward the foothills, with a log cabin and a parked truck */}
-      <mesh position={[30, 0.04, -40]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={flatMat("#6b6f73")}><planeGeometry args={[8, 240]} /></mesh>
+      <mesh position={[30, 0.04, -40]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={layerMat("#6b6f73", 11)}><planeGeometry args={[8, 240]} /></mesh>
       <group position={[62, 0, -110]} rotation={[0, -0.35, 0]}>
         <mesh position={[0, 2.2, 0]} castShadow receiveShadow material={flatMat("#8a5a34")}><boxGeometry args={[10, 4.4, 7.5]} /></mesh>
         <mesh position={[0, 5.9, 0]} rotation={[0, Math.PI / 4, 0]} castShadow material={flatMat("#d8dde2")}><coneGeometry args={[8.2, 3.4, 4]} /></mesh>
