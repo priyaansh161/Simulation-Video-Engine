@@ -7,6 +7,7 @@ import { FlatPigeon, PAL } from "../../three/Flat";
 import type { BodyDef, ImpactDef } from "../../physics/sim";
 import { FlatNeighbor } from "../../videos/v003/PropsV3"; // flat box pedestrian (precedent from video 03)
 import { CrossStreet, HouseP, Street, type V3 } from "./common";
+import { NeighbourhoodDetail } from "./NeighbourhoodDetail";
 
 export const HERO_HOUSE: V3 = [-24, 0, -38];
 const TREES = ["pine2", "leaf", "coconut", "birch", "pine", "birch2"] as const;
@@ -71,6 +72,7 @@ export const Neighbourhood: React.FC<{ t: number; center: V3; opts?: Neighbourho
         );
       })}
       {people.map(([p, yaw, shirt, pants], i) => <FlatNeighbor key={i} position={p} yaw={yaw} shirt={shirt} pants={pants} k={k} t={t} seed={`a${i}`} />)}
+      <NeighbourhoodDetail t={t} k={k} />
       <FlatPigeon position={[1.2, pigeonAlt, -10]} headTilt={k > 1.8 ? 0.5 : 0.1} rotY={0.7} />
       <FlatPigeon position={[3.1, Math.max(0.05, pigeonAlt * 0.6), -19]} headTilt={0.3} rotY={-1.1} />
     </group>
