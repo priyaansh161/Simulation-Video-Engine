@@ -19,24 +19,19 @@ export { downtownCollapse, TOWERS } from "./Downtown";
 export { SEA, SHORE_Z } from "./Coast";
 
 /** Video 03 / shared map layout (metres, forward = -z). Other videos may place zones elsewhere. */
-export const MAP = {
-  neighbourhood: [0, 0, -40] as V3,   // street z +90 .. -170 (zone content is authored in map coordinates around the origin)
-  suburb: [0, 0, -480] as V3,
-  coast: [0, 0, -1000] as V3,
-  downtown: [500, 0, -1000] as V3,
-  mountains: [-1400, 0, -150] as V3,
-  farmland: [-640, 0, -450] as V3,
-  desert: [1500, 0, -250] as V3,
-  rainforest: [-700, 0, 600] as V3,
-};
+export { MAP, FOOTPRINTS, LAND, inFootprint } from "./layout";
+import { MAP } from "./layout";
+import { Countryside } from "./Countryside";
 
 // Neighbourhood is authored in absolute map coords (street at x 3, z +90..-170), so its group origin is the map origin.
-export const landZone = (): ZoneDef => ({ id: "land", center: [0, 0, 0], radius: 100000, margin: 0, Component: Land });
+// The land zone = ground plane + Countryside filler (fields, groves, farms, hamlets, ponds, roads) so nothing between zones is bare.
+const LandAndCountryside: React.FC<{ t: number; center: V3 }> = (p) => React.createElement(React.Fragment, null, React.createElement(Land, p), React.createElement(Countryside));
+export const landZone = (): ZoneDef => ({ id: "land", center: [0, 0, 0], radius: 100000, margin: 0, Component: LandAndCountryside });
 export const neighbourhoodZone = (opts: NeighbourhoodOpts = {}): ZoneDef => ({ id: "neighbourhood", center: [0, 0, 0], radius: 260, margin: 700, Component: (p) => React.createElement(Neighbourhood, { ...p, opts }) });
 export const suburbZone = (): ZoneDef => ({ id: "suburb", center: MAP.suburb, radius: 380, margin: 900, Component: SuburbStrip });
 export const coastZone = (k?: (t: number) => number): ZoneDef => ({ id: "coast", center: MAP.coast, radius: 260, margin: 1200, Component: (p) => React.createElement(Coast, { ...p, k }) });
 export const downtownZone = (collapseAt?: number): ZoneDef => ({ id: "downtown", center: MAP.downtown, radius: 260, margin: 1200, Component: (p) => React.createElement(Downtown, { ...p, collapseAt }) });
-export const mountainsZone = (): ZoneDef => ({ id: "mountains", center: MAP.mountains, radius: 520, margin: 1500, Component: Mountains });
+export const mountainsZone = (): ZoneDef => ({ id: "mountains", center: MAP.mountains, radius: 700, margin: 1500, Component: Mountains });
 export const farmlandZone = (): ZoneDef => ({ id: "farmland", center: MAP.farmland, radius: 320, margin: 1000, Component: Farmland });
 export const desertZone = (): ZoneDef => ({ id: "desert", center: MAP.desert, radius: 560, margin: 1500, Component: Desert });
-export const rainforestZone = (): ZoneDef => ({ id: "rainforest", center: MAP.rainforest, radius: 400, margin: 1300, Component: Rainforest });
+export const rainforestZone = (): ZoneDef => ({ id: "rainforest", center: MAP.rainforest, radius: 390, margin: 1300, Component: Rainforest });

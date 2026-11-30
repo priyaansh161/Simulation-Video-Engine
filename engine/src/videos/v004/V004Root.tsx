@@ -33,6 +33,10 @@ const VIEWS: Key[] = [
 const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), mountainsZone(), farmlandZone(), desertZone(), rainforestZone()];
 const ZoneTest: React.FC = () => <WorldMap keys={VIEWS} zones={ZONES()} />;
 
+const OVERVIEW: Key[] = [{ t: 0, pos: [120, 3300, -230], look: [120, 0, -232], fov: 58 }, { t: 1, pos: [120, 3300, -230], look: [120, 0, -232], fov: 58 }];
+const MapOverview: React.FC = () => <WorldMap keys={OVERVIEW} zones={ZONES()} />;
+
 export const V004Root: React.FC = () => (
-  <Composition id="ZoneTest" component={ZoneTest} durationInFrames={661} fps={30} width={1920} height={1080} />
+  <><Composition id="MapOverview" component={MapOverview} durationInFrames={31} fps={30} width={1920} height={1080} />
+  <Composition id="ZoneTest" component={ZoneTest} durationInFrames={661} fps={30} width={1920} height={1080} /></>
 );

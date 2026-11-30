@@ -18,9 +18,11 @@ export const Land: React.FC<{ t: number; center: V3 }> = () => {
   const depth = 1500 - SHORE_Z, zc = (1500 + SHORE_Z) / 2 - 0; // map coords; this zone is centred at the origin
   return (
     <group>
-      <mesh position={[0, -0.15, zc]} receiveShadow material={flatMat("#4aa143")}><boxGeometry args={[12000, 0.3, depth]} /></mesh>
-      <Slope position={[0, 0, SHORE_Z - 18]} w={12000} len={36} drop={2.6} axis="z-" />
-      <GroundRect x={0} z={SHORE_Z - 3} w={12000} d={7} color="#e3d2aa" layer={1} y={0.01} />
+      <mesh position={[0, -0.15, zc]} receiveShadow material={flatMat("#4aa143")}><boxGeometry args={[5600, 0.3, depth]} /></mesh>
+      <Slope position={[0, 0, SHORE_Z - 18]} w={5600} len={36} drop={2.6} axis="z-" />
+      <Slope position={[2818, 0, zc]} w={depth} len={36} drop={2.6} axis="x+" />
+      <Slope position={[-2818, 0, zc]} w={depth} len={36} drop={2.6} axis="x-" />
+      <GroundRect x={0} z={SHORE_Z - 3} w={5600} d={7} color="#e3d2aa" layer={1} y={0.01} />
     </group>
   );
 };

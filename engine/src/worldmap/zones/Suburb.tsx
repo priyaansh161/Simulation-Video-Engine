@@ -33,7 +33,7 @@ export const SuburbStrip: React.FC<{ t: number; center: V3 }> = () => {
       for (const [ox, oz] of [[-6.5, 5], [7, -4.5]] as const) { const h = 3.5 + rnd(`tt${l.id}${ox}`) * 2.5; trunks.push({ p: [l.x + ox, h / 2, l.z + oz], s: [0.3, h, 0.3], c: PAL.brown }); crowns.push({ p: [l.x + ox, h + 1.4, l.z + oz], s: [2.2, 3.8, 2.2], c: LEAF[(i + 1) % 3] }); }
     });
     // fields and parks past the house rows: big flat patches of different greens / crops
-    for (let i = 0; i < 14; i++) { const side = i % 2 ? 1 : -1, x = side * (170 + rnd(`fx${i}`) * 220), z = 300 - rnd(`fz${i}`) * 600; fields.push({ x, z, w: 70 + rnd(`fw${i}`) * 90, d: 50 + rnd(`fd${i}`) * 80, c: ["#8fb85a", "#6aa84f", "#c9c45a", "#4f9a46"][i % 4] }); }
+    for (let i = 0; i < 14; i++) { const side = -1, x = side * (170 + rnd(`fx${i}`) * 220), z = 300 - rnd(`fz${i}`) * 600; fields.push({ x, z, w: 70 + rnd(`fw${i}`) * 90, d: 50 + rnd(`fd${i}`) * 80, c: ["#8fb85a", "#6aa84f", "#c9c45a", "#4f9a46"][i % 4] }); }
     return { bodies, roofs, windows, trunks, crowns, lawns, cars, fields, crossAt };
   }, []);
   return (
