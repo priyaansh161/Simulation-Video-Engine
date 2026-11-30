@@ -17,14 +17,17 @@ const PEAKS: Peak[] = [
 ];
 const LAKE = { x: -40, z: -60, r: 42 };
 const surf = (x: number, z: number) => PEAKS.reduce((m, p) => Math.max(m, p.h * (1 - Math.hypot(x - p.x, z - p.z) / p.r)), 0);
-const BASE = 600, SEED = 3.2, CZ = -280; // ground blob (local coords: centre (0, CZ))
+const BASE = 880, SEED = 3.2, CZ = -280; // ground blob (local coords: centre (0, CZ))
+// more peaks scattered through the big range (kept clear of the lake/cabin area near the plain edge)
+const EXTRA_PEAKS: Peak[] = Array.from({ length: 30 }, (_, i) => { const a = rnd(`ea${i}`) * 6.283, rad = 200 + rnd(`er${i}`) * 560, h = 120 + rnd(`eh${i}`) * 200; return { x: Math.cos(a) * rad, z: CZ + Math.sin(a) * rad * 0.9, r: 110 + rnd(`ee${i}`) * 110, h, c: ["#6f7d8c", "#5f6e7e", "#788694", "#546373", "#677685"][i % 5], snow: h > 170 }; }).filter((p) => Math.hypot(p.x, p.z + 60) > 230 && inBlob(p.x, p.z - CZ, BASE, SEED, p.r * 0.6));
+PEAKS.push(...EXTRA_PEAKS);
 const PINE = ["#2f5d46", "#2a5340", "#356b4c"];
 
 export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
   const d = useMemo(() => {
     const trunks: Inst[] = [], low: Inst[] = [], mid: Inst[] = [], top: Inst[] = [], rocks: Inst[] = [], aspen: Inst[] = [], aspenT: Inst[] = [];
-    for (let i = 0, n = 0; i < 2600 && n < 900; i++) {
-      const x = (rnd(`mx${i}`) - 0.5) * 1000, z = 60 - rnd(`mz${i}`) * 480, y = surf(x, z);
+    for (let i = 0, n = 0; i < 12000 && n < 4200; i++) {
+      const x = (rnd(`mx${i}`) - 0.5) * 2 * BASE * 1.15, z = CZ + (rnd(`mz${i}`) - 0.5) * 2 * BASE * 1.15, y = surf(x, z);
       if (y > 150 || Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 8 || (Math.abs(x - 30) < 9 && z > -140)) continue;
       if (!inBlob(x, z - CZ, BASE, SEED, 25)) continue;
       n++;
@@ -41,8 +44,8 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
       aspenT.push({ p: [x, 2 * s, z], s: [0.4 * s, 4 * s, 0.4 * s], c: "#e8e2d2" });
       aspen.push({ p: [x, 6 * s, z], s: [3 * s, 6 * s, 3 * s], c: ["#e0a53a", "#d8742f", "#c9c040"][i % 3] });
     }
-    for (let i = 0; i < 260; i++) {
-      const x = (rnd(`rx${i}`) - 0.5) * 900, z = 80 - rnd(`rz${i}`) * 560, y = surf(x, z), s = 1 + rnd(`rs${i}`) * 3.5;
+    for (let i = 0; i < 1100; i++) {
+      const x = (rnd(`rx${i}`) - 0.5) * 2 * BASE * 1.1, z = CZ + (rnd(`rz${i}`) - 0.5) * 2 * BASE * 1.1, y = surf(x, z), s = 1 + rnd(`rs${i}`) * 3.5;
       if (Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 4 || !inBlob(x, z - CZ, BASE, SEED, 10)) continue;
       rocks.push({ p: [x, y + s * 0.4, z], s: [s * 1.3, s * 0.9, s], c: ["#7d8187", "#8c8f93", "#6c7076"][i % 3], ry: rnd(`rr${i}`) * 3 });
     }

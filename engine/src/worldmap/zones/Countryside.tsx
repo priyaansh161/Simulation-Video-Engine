@@ -5,7 +5,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { PAL } from "../../three/Flat";
 import { Instanced, rnd, type Inst } from "./common";
-import { FOOTPRINTS, LAND, inFootprint } from "./layout";
+import { BIOMES, FOOTPRINTS, LAND, biomeWeight, inFootprint } from "./layout";
 
 const CELL = 100;
 const FIELD = ["#c9c45a", "#8fb85a", "#6aa84f", "#d9b24a", "#4f9a46", "#b7a24a"], MEADOW = ["#5db04e", "#4aa143", "#6bb85a", "#55a84a"];
@@ -13,7 +13,7 @@ const LEAF = ["#3f8f3a", "#58b04a", "#2f7a38", "#2f5d46"], WALLS = ["#e9e1d4", "
 type Patch = { x: number; z: number; w: number; d: number; c: string; ry?: number };
 
 /** Instanced flat ground patches (one draw call) with polygon offset: below zone ground layers, above the land plane. */
-const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number }> = ({ items, y = 0.02, off = 0.6 }) => {
+export const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number }> = ({ items, y = 0.02, off = 0.6 }) => {
   const mesh = useMemo(() => {
     const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -off, polygonOffsetUnits: -off }), Math.max(1, items.length));
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
@@ -29,6 +29,7 @@ const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number }> = ({
 
 export const Countryside: React.FC = () => {
   const d = useMemo(() => {
+    const dunes: Inst[] = [], cactT: Inst[] = [], cactA: Inst[] = [];
     const patches: Patch[] = [], roads: Patch[] = [], rows: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], bodies: Inst[] = [], roofs: Inst[] = [], bales: Inst[] = [], rocks: Inst[] = [];
     const tree = (x: number, z: number, s: number, c: string) => { const h = (4 + rnd(`tt${x}${z}`) * 3) * s; trunks.push({ p: [x, h / 2, z], s: [0.4 * s, h, 0.4 * s], c: PAL.brown }); crowns.push({ p: [x, h + 1.6 * s, z], s: [2.8 * s, 4.6 * s, 2.8 * s], c }); };
     const house = (x: number, z: number, id: string, yaw: number) => {
@@ -38,30 +39,53 @@ export const Countryside: React.FC = () => {
     };
     for (let cx = LAND.x0 + CELL / 2; cx < LAND.x1; cx += CELL) for (let cz = LAND.z0 + 40 + CELL / 2; cz < LAND.z1; cz += CELL) {
       const id = `${cx}_${cz}`, x = cx + (rnd(`jx${id}`) - 0.5) * 16, z = cz + (rnd(`jz${id}`) - 0.5) * 16;
+      const w = 78 + rnd(`w${id}`) * 18, dd = 78 + rnd(`d${id}`) * 18;
       if (inFootprint(x, z, 45)) continue;
-      const r = rnd(`ty${id}`), w = 78 + rnd(`w${id}`) * 18, dd = 78 + rnd(`d${id}`) * 18;
-      if (r < 0.34) { // crop field with rows, hedgerow trees on two edges
+      // biome fringes: sand / rock / jungle cells appear with probability = influence, so each biome fades in gradually (patchwork that thickens)
+      const wD = biomeWeight(BIOMES[0], x, z), wM = biomeWeight(BIOMES[1], x, z), wR = biomeWeight(BIOMES[2], x, z), bw = Math.max(wD, wM, wR);
+      if (bw > 0.06 && rnd(`bio${id}`) < Math.min(0.97, bw * 1.2)) {
+        const mix = (a: string, b: string, k: number) => `#${new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString()}`;
+        if (bw === wD) { // desert: sand patch, dunes, cacti, scrub, boulders, ever sparser grass toward the outside
+          const k = Math.min(1, wD * 1.4);
+          patches.push({ x, z, w, d: dd, c: mix(MEADOW[1], ["#e3c98f", "#d9b97a", "#ebd3a0"][Math.floor(rnd(`c${id}`) * 3)], k) });
+          for (let q = 0; q < 2 + Math.floor(wD * 3); q++) { const r0 = 22 + rnd(`dr${id}${q}`) * 30; dunes.push({ p: [x + (rnd(`dx${id}${q}`) - 0.5) * 70, r0 * 0.06, z + (rnd(`dz${id}${q}`) - 0.5) * 70], s: [r0, r0 * 0.14, r0 * 0.5], c: "#dcc088", ry: rnd(`dy${id}${q}`) * 3 }); }
+          for (let q = 0; q < Math.round(2 + wD * 8); q++) { const cx0 = x + (rnd(`kx${id}${q}`) - 0.5) * 80, cz0 = z + (rnd(`kz${id}${q}`) - 0.5) * 80, h = 3 + rnd(`kh${id}${q}`) * 4; cactT.push({ p: [cx0, h / 2, cz0], s: [0.55, h, 0.55], c: "#4f8a4a" }); cactA.push({ p: [cx0 + 0.9, h * 0.62, cz0], s: [1.4, 0.45, 0.45], c: "#4f8a4a" }, { p: [cx0 + 1.55, h * 0.8, cz0], s: [0.45, h * 0.35, 0.45], c: "#4f8a4a" }); }
+          for (let q = 0; q < 6; q++) { const s0 = 0.6 + rnd(`ss${id}${q}`); rocks.push({ p: [x + (rnd(`sx${id}${q}`) - 0.5) * 84, s0 * 0.4, z + (rnd(`sz${id}${q}`) - 0.5) * 84], s: [s0 * 1.4, s0 * 0.9, s0], c: ["#a8826a", "#b89578"][q & 1], ry: q }); }
+          if (wD > 0.55 && rnd(`mesa${id}`) > 0.93) for (let q = 0; q < 4; q++) bodies.push({ p: [x, 5 + q * 9, z], s: [50 - q * 4, 9, 40 - q * 3], c: ["#b5553a", "#c4694a", "#a8472f", "#d08a5a"][q], ry: rnd(`mry${id}`) * 3 });
+        } else if (bw === wM) { // mountains: rocky ground, pines, boulders, snow patches high up
+          const k = Math.min(1, wM * 1.3);
+          patches.push({ x, z, w, d: dd, c: wM > 0.85 && rnd(`sn${id}`) > 0.6 ? "#c9ced2" : mix(MEADOW[2], ["#8a8d70", "#8f8f80", "#7f8466"][Math.floor(rnd(`c${id}`) * 3)], k) });
+          for (let q = 0; q < Math.round(8 + wM * 18); q++) { const px = x + (rnd(`kx${id}${q}`) - 0.5) * 90, pz = z + (rnd(`kz${id}${q}`) - 0.5) * 90, s0 = 0.9 + rnd(`ks${id}${q}`) * 0.9; trunks.push({ p: [px, 2.2 * s0, pz], s: [0.7 * s0, 4.4 * s0, 0.7 * s0], c: "#4a3a2a" }); crowns.push({ p: [px, 8 * s0, pz], s: [5 * s0, 11 * s0, 5 * s0], c: ["#2f5d46", "#2a5340", "#356b4c"][q % 3] }); }
+          for (let q = 0; q < Math.round(4 + wM * 10); q++) { const s0 = 1 + rnd(`rs${id}${q}`) * 3; rocks.push({ p: [x + (rnd(`rx${id}${q}`) - 0.5) * 90, s0 * 0.4, z + (rnd(`rz${id}${q}`) - 0.5) * 90], s: [s0 * 1.3, s0 * 0.9, s0], c: ["#7d8187", "#8c8f93", "#6c7076"][q % 3], ry: q }); }
+        } else { // rainforest: dark green ground, dense tall trees, ferns
+          patches.push({ x, z, w, d: dd, c: mix(MEADOW[0], "#2f6b34", Math.min(1, wR * 1.3)) });
+          for (let q = 0; q < Math.round(10 + wR * 22); q++) { const px = x + (rnd(`kx${id}${q}`) - 0.5) * 92, pz = z + (rnd(`kz${id}${q}`) - 0.5) * 92, s0 = 0.9 + rnd(`ks${id}${q}`) * 1.0, h = (9 + rnd(`kh${id}${q}`) * 7) * s0; trunks.push({ p: [px, h / 2, pz], s: [0.8 * s0, h, 0.8 * s0], c: "#5b4632" }); crowns.push({ p: [px, h + 2 * s0, pz], s: [5.2 * s0, 7 * s0, 5.2 * s0], c: ["#2f7a38", "#2a6b34", "#3f8f3a", "#256030"][q % 4] }); }
+        }
+        continue;
+      }
+      const r = rnd(`ty${id}`);
+      if (r < 0.5) { // crop field with rows, hedgerow trees on two edges
         const c = FIELD[Math.floor(rnd(`c${id}`) * 6)];
         patches.push({ x, z, w, d: dd, c });
         for (let k = 0; k < 6; k++) rows.push({ p: [x - w / 2 + 6 + k * ((w - 12) / 5), 0.3, z], s: [2.2, 0.5, dd - 10], c: c });
         for (let k = 0; k < 5; k++) tree(x - w / 2 - 2, z - dd / 2 + k * (dd / 4), 0.9, LEAF[k % 4]);
         if (rnd(`b${id}`) > 0.6) bales.push({ p: [x, 1.3, z], s: [2.6, 2.6, 2.6], c: "#e0c46a" });
-      } else if (r < 0.58) { // meadow with tree clumps
+      } else if (r < 0.66) { // meadow with tree clumps
         patches.push({ x, z, w, d: dd, c: MEADOW[Math.floor(rnd(`c${id}`) * 4)] });
         const n = 4 + Math.floor(rnd(`n${id}`) * 8), gx = x + (rnd(`gx${id}`) - 0.5) * 40, gz = z + (rnd(`gz${id}`) - 0.5) * 40;
         for (let k = 0; k < n; k++) tree(gx + (rnd(`k${id}${k}`) - 0.5) * 36, gz + (rnd(`l${id}${k}`) - 0.5) * 36, 0.8 + rnd(`s${id}${k}`) * 0.7, LEAF[k % 4]);
-      } else if (r < 0.72) { // dense grove
+      } else if (r < 0.76) { // dense grove
         patches.push({ x, z, w, d: dd, c: "#3f8a3a" });
         for (let k = 0; k < 28; k++) tree(x + (rnd(`k${id}${k}`) - 0.5) * 84, z + (rnd(`l${id}${k}`) - 0.5) * 84, 0.9 + rnd(`s${id}${k}`) * 0.9, LEAF[k % 4]);
-      } else if (r < 0.82) { // farmstead
+      } else if (r < 0.85) { // farmstead
         patches.push({ x, z, w, d: dd, c: FIELD[Math.floor(rnd(`c${id}`) * 6)] });
         bodies.push({ p: [x - 10, 4, z], s: [15, 8, 10], c: "#b23a32", ry: 0.2 }); roofs.push({ p: [x - 10, 10, z], s: [12, 4, 8], c: "#5d4a3c", ry: 0.2 });
         house(x + 12, z + 8, id, -0.2); tree(x + 22, z - 10, 1.1, LEAF[0]); tree(x - 26, z + 12, 1, LEAF[1]);
-      } else if (r < 0.90) { // hamlet
+      } else if (r < 0.92) { // hamlet
         patches.push({ x, z, w, d: dd, c: MEADOW[1] });
         for (let k = 0; k < 6; k++) house(x - 28 + (k % 3) * 28 + (rnd(`px${id}${k}`) - 0.5) * 6, z - 14 + Math.floor(k / 3) * 28, `${id}${k}`, (rnd(`py${id}${k}`) - 0.5) * 0.4);
         roads.push({ x, z, w: 6, d: 78, c: "#a98c63" }); tree(x + 40, z + 30, 1, LEAF[2]);
-      } else if (r < 0.95) { // pond
+      } else if (r < 0.96) { // pond
         patches.push({ x, z, w, d: dd, c: MEADOW[3] }); patches.push({ x, z, w: 34 + rnd(`pw${id}`) * 14, d: 26 + rnd(`pd${id}`) * 10, c: "#3f9aa8", ry: rnd(`pr${id}`) * 3 });
         for (let k = 0; k < 6; k++) tree(x + Math.cos(k) * 32, z + Math.sin(k) * 26, 0.9, LEAF[k % 4]);
       } else { // scrub + rocks
@@ -84,23 +108,25 @@ export const Countryside: React.FC = () => {
         }
       }
     };
-    road([[3, 105], [3, 260], [200, 330], [520, 360], [860, 330]]);              // home street -> desert highway
-    road([[3, 105], [-10, 300], [-80, 440], [-30, 520]]);                         // home street -> rainforest
-    road([[-130, -490], [-300, -490]]);                                           // suburb cross street -> farmland
-    road([[140, -490], [150, -490]]);                                             // suburb cross street -> city
-    road([[-975, -430], [-1150, -330], [-1380, -200], [-1570, -70]]);             // farmland -> mountain road
-    road([[-640, -815], [-300, -880], [140, -900], [480, -935]]);                 // farmland north edge -> coast -> city docks
-    road([[480, -205], [490, -120], [680, -90], [862, -120]]);                    // city -> desert highway
-    road([[-400, 135], [-150, 130], [3, 105]]);                                   // rainforest north edge -> home street
-    road([[-1580, -70], [-1580, 300], [-1100, 500], [-770, 520]]);                // mountains -> rainforest
-    road([[1300, -120], [1700, -200], [2300, -250], [2780, -250]]);               // desert highway east to the coast
-    road([[-2780, -150], [-2200, -150]]);                                         // west coast road to the mountains
-    road([[860, 880], [900, 1200], [1000, 1480]]);                                // desert highway south
-    return { patches, roads, shoulder, dashes, rows, trunks, crowns, bodies, roofs, bales, rocks, fp: FOOTPRINTS.length };
+    road([[3, 105], [3, 260], [300, 400], [900, 470], [1500, 470]]);               // home street -> desert (core starts ~x 1470)
+    road([[3, 105], [-60, 330], [-200, 520]]);                                     // home street -> rainforest
+    road([[-130, -490], [-700, -440], [-1000, -250], [-1030, -120]]);              // suburb -> mountains
+    road([[140, -900], [-600, -900], [-1050, -890]]);                              // coast road west
+    road([[1310, -560], [1700, -420], [2100, -200], [2400, -30]]);                 // city -> desert north
+    road([[-1030, 780], [-1400, 700], [-1750, 760]]);                              // rainforest side -> mountains south
+    road([[-300, 960], [-800, 1090], [-1130, 1110]]);                              // rainforest/south -> farmland
+    road([[2360, -30], [2360, -900]]);                                             // desert highway north to the shore
+    road([[2360, 930], [2380, 1250], [2400, 1480]]);                               // desert highway south
+    road([[3380, 300], [2900, 300]]);                                              // east coast road
+    road([[-2980, -300], [-2800, -300]]);                                          // west coast road
+    road([[-480, 1330], [0, 1380], [900, 1300], [1500, 1380]]);                    // southern ring road
+    road([[3, 105], [-10, 40]]);
+    return { dunes, cactT, cactA, patches, roads, shoulder, dashes, rows, trunks, crowns, bodies, roofs, bales, rocks, fp: FOOTPRINTS.length };
   }, []);
   return (
     <group>
       <GroundPatches items={d.patches} /><GroundPatches items={d.shoulder} y={0.04} off={0.8} /><GroundPatches items={d.roads} y={0.05} off={1.0} /><GroundPatches items={d.dashes} y={0.06} off={1.2} />
+      <Instanced items={d.dunes} kind="cone" /><Instanced items={d.cactT} kind="cyl" /><Instanced items={d.cactA} />
       <Instanced items={d.rows} /><Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" />
       <Instanced items={d.bodies} /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.bales} kind="cyl" /><Instanced items={d.rocks} />
     </group>

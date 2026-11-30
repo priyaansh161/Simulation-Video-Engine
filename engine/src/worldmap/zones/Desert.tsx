@@ -6,39 +6,40 @@ import { PAL, flatMat } from "../../three/Flat";
 import { GroundBlob, GroundRect, Instanced, inBlob, layerMat, rnd, type Inst, type V3 } from "./common";
 
 const SAND = ["#e3c98f", "#d9b97a", "#ebd3a0", "#d2ae6f"], MESA = ["#b5553a", "#c4694a", "#a8472f", "#d08a5a", "#9c4a38"];
-const HALF = 500;
+const HALF = 1000;
 const OASIS = { x: 120, z: 150, r: 34 }, VILLAGE = { x: -150, z: 60 }, ROAD_X = -40;
 const near = (x: number, z: number, cx: number, cz: number, r: number) => Math.hypot(x - cx, z - cz) < r;
-const BASE = 470, SEED = 2.3;
-const clear = (x: number, z: number) => inBlob(x, z, BASE, SEED, 12) && !near(x, z, OASIS.x, OASIS.z, OASIS.r + 30) && !near(x, z, VILLAGE.x, VILLAGE.z, 70) && Math.abs(x - ROAD_X) > 14;
+const BASE = 860, SEED = 2.3;
+const EXTRA = [{ x: -420, z: -380, r: 60, oasis: true }, { x: 420, z: -330, r: 80, oasis: false }, { x: -300, z: 420, r: 80, oasis: false }, { x: 560, z: 360, r: 60, oasis: true }, { x: -620, z: 80, r: 60, oasis: true }, { x: 160, z: -640, r: 80, oasis: false }];
+const clear = (x: number, z: number) => inBlob(x, z, BASE, SEED, 12) && !EXTRA.some((e) => near(x, z, e.x, e.z, e.r + 25)) && !near(x, z, OASIS.x, OASIS.z, OASIS.r + 30) && !near(x, z, VILLAGE.x, VILLAGE.z, 70) && Math.abs(x - ROAD_X) > 14;
 
 export const Desert: React.FC<{ t: number; center: V3 }> = () => {
   const d = useMemo(() => {
     const dunes: Inst[] = [], mesas: Inst[] = [], trunks: Inst[] = [], arms: Inst[] = [], scrub: Inst[] = [], rocks: Inst[] = [], palmT: Inst[] = [], palmL: Inst[] = [], huts: Inst[] = [], roofs: Inst[] = [];
-    for (let i = 0; i < 320; i++) { // dunes in drifting rows
+    for (let i = 0; i < 1100; i++) { // dunes in drifting rows
       const x = (rnd(`dx${i}`) - 0.5) * 2 * HALF, z = (rnd(`dz${i}`) - 0.5) * 2 * HALF, r = 40 + rnd(`dr${i}`) * 70;
       if (!clear(x, z) || Math.abs(x - ROAD_X) < r * 0.55 + 10 || near(x, z, OASIS.x, OASIS.z, r + 40) || near(x, z, VILLAGE.x, VILLAGE.z, r + 60) || !inBlob(x, z, BASE, SEED, r * 0.4)) continue;
       dunes.push({ p: [x, r * 0.06, z], s: [r, r * 0.12, r * 0.5], c: SAND[i % 4], ry: 0.5 + rnd(`dy${i}`) * 0.4 });
     }
-    for (let m = 0; m < 16; m++) { // mesas: stacked strata, each layer slightly narrower
-      const mx = (rnd(`mx${m}`) < 0.5 ? -1 : 1) * (250 + rnd(`mxx${m}`) * 220), mz = (rnd(`mz${m}`) - 0.5) * 2 * (HALF - 80), w = 50 + rnd(`mw${m}`) * 60, dd = 40 + rnd(`md${m}`) * 50, n = 4 + (m % 3);
+    for (let m = 0; m < 48; m++) { // mesas: stacked strata, each layer slightly narrower
+      const mx = (rnd(`mx${m}`) < 0.5 ? -1 : 1) * (250 + rnd(`mxx${m}`) * 600), mz = (rnd(`mz${m}`) - 0.5) * 2 * (HALF - 80), w = 50 + rnd(`mw${m}`) * 60, dd = 40 + rnd(`md${m}`) * 50, n = 4 + (m % 3);
       if (!inBlob(mx, mz, BASE, SEED, w * 0.7)) continue;
       for (let k = 0; k < n; k++) { const f = 1 - k * 0.07; mesas.push({ p: [mx, 5 + k * 9, mz], s: [w * f, 9, dd * f], c: MESA[(k + m) % 5], ry: m * 0.7 }); }
       mesas.push({ p: [mx + w * 0.7, 6, mz + dd * 0.2], s: [w * 0.35, 12, dd * 0.4], c: MESA[(m + 2) % 5], ry: m * 0.7 + 0.3 }); // talus step
     }
-    for (let i = 0; i < 800; i++) { // saguaro cacti (trunk + two arms)
+    for (let i = 0; i < 2700; i++) { // saguaro cacti (trunk + two arms)
       const x = (rnd(`cx${i}`) - 0.5) * 2 * HALF, z = (rnd(`cz${i}`) - 0.5) * 2 * HALF, h = 3 + rnd(`ch${i}`) * 4;
       if (!clear(x, z)) continue;
       trunks.push({ p: [x, h / 2, z], s: [0.55, h, 0.55], c: "#4f8a4a" });
       arms.push({ p: [x + 0.9, h * 0.62, z], s: [1.4, 0.45, 0.45], c: "#4f8a4a" }, { p: [x + 1.55, h * 0.8, z], s: [0.45, h * 0.35, 0.45], c: "#4f8a4a" });
       if (i % 2) arms.push({ p: [x - 0.9, h * 0.5, z], s: [1.4, 0.45, 0.45], c: "#4f8a4a" }, { p: [x - 1.55, h * 0.66, z], s: [0.45, h * 0.3, 0.45], c: "#4f8a4a" });
     }
-    for (let i = 0; i < 1100; i++) { // dry scrub + tumbleweed clumps
+    for (let i = 0; i < 3800; i++) { // dry scrub + tumbleweed clumps
       const x = (rnd(`sx${i}`) - 0.5) * 2 * HALF, z = (rnd(`sz${i}`) - 0.5) * 2 * HALF, s = 0.6 + rnd(`ss${i}`);
       if (!clear(x, z)) continue;
       scrub.push({ p: [x, s * 0.4, z], s: [s * 1.4, s * 0.8, s * 1.4], c: ["#8c8a4a", "#a0894a", "#7a7a42"][i % 3], ry: i });
     }
-    for (let i = 0; i < 400; i++) {
+    for (let i = 0; i < 1400; i++) {
       const x = (rnd(`rx${i}`) - 0.5) * 2 * HALF, z = (rnd(`rz${i}`) - 0.5) * 2 * HALF, s = 0.8 + rnd(`rs${i}`) * 3;
       if (!clear(x, z)) continue;
       rocks.push({ p: [x, s * 0.4, z], s: [s * 1.4, s * 0.9, s], c: ["#a8826a", "#8e6b55", "#b89578"][i % 3], ry: i });
@@ -57,7 +58,7 @@ export const Desert: React.FC<{ t: number; center: V3 }> = () => {
   }, []);
   return (
     <group>
-      <GroundBlob base={BASE + 70} seed={SEED} colors={["#b9b46a", "#d6c27f", "#e3c98f", "#e6cf98"]} layer={1} />
+      <GroundBlob base={BASE + 90} seed={SEED} colors={["#b9b46a", "#d6c27f", "#e3c98f", "#e6cf98"]} layer={1} />
       {/* highway (north-south) with dashes */}
       <GroundRect x={ROAD_X} z={0} w={11} d={2400} color="#55595e" layer={12} y={0.04} />
       {Array.from({ length: 90 }, (_, i) => <GroundRect key={i} x={ROAD_X} z={-1170 + i * 26} w={0.5} d={9} color={PAL.yellow} layer={13} y={0.05} />)}
@@ -79,7 +80,25 @@ export const Desert: React.FC<{ t: number; center: V3 }> = () => {
       <mesh position={[ROAD_X + 2.4, 1.2, -67.5]} castShadow material={flatMat("#2a6fb0")}><boxGeometry args={[2.6, 2.4, 3]} /></mesh>
       <Instanced items={d.dunes} kind="cone" /><Instanced items={d.mesas} /><Instanced items={d.trunks} kind="cyl" /><Instanced items={d.arms} />
       <Instanced items={d.scrub} /><Instanced items={d.rocks} /><Instanced items={d.palmT} kind="cyl" /><Instanced items={d.palmL} />
+      <Outposts />
       <Instanced items={d.huts} /><Instanced items={d.roofs} />
     </group>
   );
 };
+
+/** Extra desert outposts (second/third oases, more adobe villages) so the big desert has landmarks every few hundred metres. */
+export const Outposts: React.FC = () => (
+  <group>
+    {EXTRA.map((e, i) => e.oasis ? (
+      <group key={i} position={[e.x, 0, e.z]}>
+        <mesh position={[0, 0.3, 0]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#6aa84f", 9)}><circleGeometry args={[32, 9]} /></mesh>
+        <mesh position={[0, 0.5, 0]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#3f9aa8", 10)}><circleGeometry args={[20, 9]} /></mesh>
+        {Array.from({ length: 8 }, (_, k) => { const a = (k / 8) * Math.PI * 2, h = 8 + (k % 3) * 2; return <group key={k} position={[Math.cos(a) * 26, 0, Math.sin(a) * 26]}><mesh position={[0, h / 2, 0]} castShadow material={flatMat("#8a6a48")}><cylinderGeometry args={[0.3, 0.45, h, 5]} /></mesh><mesh position={[0, h + 0.8, 0]} castShadow material={flatMat("#3f9a3a")}><coneGeometry args={[3.2, 1.4, 6]} /></mesh></group>; })}
+      </group>
+    ) : (
+      <group key={i} position={[e.x, 0, e.z]}>
+        {Array.from({ length: 8 }, (_, k) => { const w = 7 + ((k * 3) % 4), h = 3.6 + (k % 3); return <group key={k} position={[((k % 4) - 1.5) * 20, 0, (Math.floor(k / 4) - 0.5) * 22]}><mesh position={[0, h / 2, 0]} castShadow receiveShadow material={flatMat(["#d9b98a", "#cfa97a", "#e0c79e"][k % 3])}><boxGeometry args={[w, h, w * 0.8]} /></mesh><mesh position={[0, h + 0.25, 0]} material={flatMat("#a8613f")}><boxGeometry args={[w + 0.8, 0.5, w * 0.8 + 0.8]} /></mesh></group>; })}
+      </group>
+    ))}
+  </group>
+);

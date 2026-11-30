@@ -5,7 +5,7 @@ import React, { useMemo } from "react";
 import { PAL, flatMat } from "../../three/Flat";
 import { GroundBlob, Instanced, inBlob, layerMat, rnd, type Inst, type V3 } from "./common";
 
-const BASE = 330, SEED = 5.7;
+const BASE = 520, SEED = 5.7;
 const LAGOON = { x: 110, z: -130, r: 30 }, TEMPLE = { x: -120, z: 90 };
 const riverX = (z: number) => 40 * Math.sin(z / 75) + 20 * Math.sin(z / 31 + 1) - 20;
 const GREENS = ["#2f7a38", "#2a6b34", "#3f8f3a", "#256030", "#4b9a40"], FERN = ["#58b04a", "#6bc255", "#3f9a3a"];
@@ -15,7 +15,7 @@ const clear = (x: number, z: number, pad = 0) =>
 export const Rainforest: React.FC<{ t: number; center: V3 }> = () => {
   const d = useMemo(() => {
     const trunks: Inst[] = [], crowns: Inst[] = [], crowns2: Inst[] = [], giantT: Inst[] = [], giantC: Inst[] = [], ferns: Inst[] = [], palmT: Inst[] = [], palmL: Inst[] = [], rocks: Inst[] = [], flowers: Inst[] = [];
-    for (let i = 0, n = 0; i < 6000 && n < 1500; i++) {
+    for (let i = 0, n = 0; i < 14000 && n < 3600; i++) {
       const x = (rnd(`tx${i}`) - 0.5) * 2 * BASE * 1.15, z = (rnd(`tz${i}`) - 0.5) * 2 * BASE * 1.15;
       if (!inBlob(x, z, BASE, SEED, 14) || !clear(x, z)) continue;
       n++;
@@ -24,30 +24,30 @@ export const Rainforest: React.FC<{ t: number; center: V3 }> = () => {
       crowns.push({ p: [x, h + 1.2 * s, z], s: [6.2 * s, 2.6 * s, 6.2 * s], c });
       crowns2.push({ p: [x + 1.2 * s, h + 3.4 * s, z - 0.8 * s], s: [4 * s, 2.2 * s, 4 * s], c: GREENS[(i + 2) % 5] });
     }
-    for (let i = 0; i < 60; i++) { // giant emergent trees poking above the canopy
+    for (let i = 0; i < 140; i++) { // giant emergent trees poking above the canopy
       const x = (rnd(`gx${i}`) - 0.5) * 2 * BASE, z = (rnd(`gz${i}`) - 0.5) * 2 * BASE, h = 34 + rnd(`gh${i}`) * 22;
       if (!inBlob(x, z, BASE, SEED, 30) || !clear(x, z, 8)) continue;
       giantT.push({ p: [x, h / 2, z], s: [2.4, h, 2.4], c: "#6b5440" }, { p: [x, 2.5, z], s: [5.5, 5, 5.5], c: "#6b5440" });
       giantC.push({ p: [x, h + 2, z], s: [15, 5, 15], c: GREENS[i % 5] }, { p: [x + 2, h + 6, z + 1], s: [9, 4, 9], c: GREENS[(i + 3) % 5] });
     }
-    for (let i = 0; i < 1400; i++) { // ferns / broadleaf bushes
+    for (let i = 0; i < 3300; i++) { // ferns / broadleaf bushes
       const x = (rnd(`fx${i}`) - 0.5) * 2 * BASE * 1.15, z = (rnd(`fz${i}`) - 0.5) * 2 * BASE * 1.15, s = 0.8 + rnd(`fs${i}`) * 1.4;
       if (!inBlob(x, z, BASE, SEED, 6) || !clear(x, z, -4)) continue;
       ferns.push({ p: [x, s * 0.5, z], s: [s * 1.6, s, s * 1.6], c: FERN[i % 3], ry: i });
       if (i % 9 === 0) flowers.push({ p: [x + 1, s * 1.1, z], s: [0.7, 0.7, 0.7], c: ["#e8456b", "#f4d35e", "#f08a3c", "#b45be0"][i % 4] });
     }
-    for (let i = 0; i < 90; i++) { // palms along the river and lagoon
+    for (let i = 0; i < 200; i++) { // palms along the river and lagoon
       const z = (rnd(`pz${i}`) - 0.5) * 2 * BASE * 0.9, side = i % 2 ? 1 : -1, x = riverX(z) + side * (16 + rnd(`px${i}`) * 14), h = 7 + rnd(`ph${i}`) * 4;
       if (!inBlob(x, z, BASE, SEED, 10)) continue;
       palmT.push({ p: [x, h / 2, z], s: [0.45, h, 0.45], c: "#8a6a48" });
       for (let l = 0; l < 4; l++) palmL.push({ p: [x + Math.cos(l * 1.6) * 1.8, h + 0.2, z + Math.sin(l * 1.6) * 1.8], s: [3.6, 0.7, 1.1], c: "#3f9a3a", ry: -l * 1.6 });
     }
-    for (let i = 0; i < 140; i++) {
+    for (let i = 0; i < 300; i++) {
       const z = (rnd(`rz${i}`) - 0.5) * 2 * BASE, x = riverX(z) + (rnd(`rx${i}`) < 0.5 ? -1 : 1) * (8 + rnd(`rw${i}`) * 4), s = 0.8 + rnd(`rs${i}`) * 2.2;
       if (!inBlob(x, z, BASE, SEED, 10)) continue;
       rocks.push({ p: [x, s * 0.4, z], s: [s * 1.3, s * 0.9, s], c: ["#6f7a70", "#5f6a62", "#7f8a7e"][i % 3], ry: i });
     }
-    const segs = Array.from({ length: 56 }, (_, i) => {
+    const segs = Array.from({ length: 92 }, (_, i) => {
       const z0 = -BASE * 1.15 + i * 13, z1 = z0 + 13, x0 = riverX(z0), x1 = riverX(z1);
       return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, len: Math.hypot(x1 - x0, 13) + 2, ang: Math.atan2(x1 - x0, 13), z: z0 };
     }).filter((s) => inBlob(s.cx, s.cz, BASE, SEED, 0));

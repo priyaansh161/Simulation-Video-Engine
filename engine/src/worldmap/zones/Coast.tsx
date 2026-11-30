@@ -6,6 +6,7 @@ import { Model } from "../../three/Model";
 import { PAL, flatMat } from "../../three/Flat";
 import { FlatBoat } from "../../videos/v003/PropsV3"; // flat cargo/fishing boat with hull-crush parameter (video 03 precedent)
 import { GroundRect, Slope, rnd, type V3 } from "./common";
+import { LAND } from "./layout";
 
 export const SEA = -1.5;
 export const SHORE_Z = -940;
@@ -18,11 +19,11 @@ export const Land: React.FC<{ t: number; center: V3 }> = () => {
   const depth = 1500 - SHORE_Z, zc = (1500 + SHORE_Z) / 2 - 0; // map coords; this zone is centred at the origin
   return (
     <group>
-      <mesh position={[0, -0.15, zc]} receiveShadow material={flatMat("#4aa143")}><boxGeometry args={[5600, 0.3, depth]} /></mesh>
-      <Slope position={[0, 0, SHORE_Z - 18]} w={5600} len={36} drop={2.6} axis="z-" />
-      <Slope position={[2818, 0, zc]} w={depth} len={36} drop={2.6} axis="x+" />
-      <Slope position={[-2818, 0, zc]} w={depth} len={36} drop={2.6} axis="x-" />
-      <GroundRect x={0} z={SHORE_Z - 3} w={5600} d={7} color="#e3d2aa" layer={1} y={0.01} />
+      <mesh position={[(LAND.x0 + LAND.x1) / 2, -0.15, zc]} receiveShadow material={flatMat("#4aa143")}><boxGeometry args={[LAND.x1 - LAND.x0, 0.3, depth]} /></mesh>
+      <Slope position={[(LAND.x0 + LAND.x1) / 2, 0, SHORE_Z - 18]} w={LAND.x1 - LAND.x0} len={36} drop={2.6} axis="z-" />
+      <Slope position={[LAND.x1 + 18, 0, zc]} w={depth} len={36} drop={2.6} axis="x+" />
+      <Slope position={[LAND.x0 - 18, 0, zc]} w={depth} len={36} drop={2.6} axis="x-" />
+      <GroundRect x={(LAND.x0 + LAND.x1) / 2} z={SHORE_Z - 3} w={LAND.x1 - LAND.x0} d={7} color="#e3d2aa" layer={1} y={0.01} />
     </group>
   );
 };

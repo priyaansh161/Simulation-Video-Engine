@@ -33,13 +33,19 @@ const VIEWS: Key[] = [
 const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), cityZone(), mountainsZone(), farmlandZone(), desertZone(), rainforestZone()];
 const ZoneTest: React.FC = () => <WorldMap keys={VIEWS} zones={ZONES()} />;
 
-const OVERVIEW: Key[] = [{ t: 0, pos: [120, 3300, -230], look: [120, 0, -232], fov: 58 }, { t: 1, pos: [120, 3300, -230], look: [120, 0, -232], fov: 58 }];
+const OVERVIEW: Key[] = [{ t: 0, pos: [200, 3900, -230], look: [200, 0, -232], fov: 58 }, { t: 1, pos: [200, 3900, -230], look: [200, 0, -232], fov: 58 }];
 const CITY: Key[] = [{ t: 0, pos: [480, 30, -330], look: [480, 20, -600], fov: 62 }, { t: 1, pos: [300, 200, -300], look: [480, 0, -600], fov: 62 }, { t: 2, pos: [300, 200, -300], look: [480, 0, -600], fov: 62 }];
 const CityView: React.FC = () => <WorldMap keys={CITY} zones={ZONES()} />;
+const FRINGE: Key[] = [{ t: 0, pos: [1000, 14, 420], look: [1800, 8, 450], fov: 66 }, { t: 1, pos: [1500, 40, 430], look: [2300, 10, 450], fov: 66 }, { t: 2, pos: [2000, 14, 440], look: [2800, 12, 450], fov: 66 }, { t: 3, pos: [2000, 14, 440], look: [2800, 12, 450], fov: 66 }];
+const FringeView: React.FC = () => <WorldMap keys={FRINGE} zones={ZONES()} />;
+const RING: Key[] = [{ t: 0, pos: [-120, 40, -420], look: [480, 10, -600], fov: 66 }, { t: 1, pos: [900, 25, -300], look: [480, 20, -600], fov: 66 }, { t: 2, pos: [900, 25, -300], look: [480, 20, -600], fov: 66 }];
+const RingView: React.FC = () => <WorldMap keys={RING} zones={ZONES()} />;
 const MapOverview: React.FC = () => <WorldMap keys={OVERVIEW} zones={ZONES()} />;
 
 export const V004Root: React.FC = () => (
-  <><Composition id="CityView" component={CityView} durationInFrames={61} fps={30} width={1920} height={1080} />
+  <><Composition id="FringeView" component={FringeView} durationInFrames={91} fps={30} width={1920} height={1080} />
+  <Composition id="RingView" component={RingView} durationInFrames={61} fps={30} width={1920} height={1080} />
+  <Composition id="CityView" component={CityView} durationInFrames={61} fps={30} width={1920} height={1080} />
   <Composition id="MapOverview" component={MapOverview} durationInFrames={31} fps={30} width={1920} height={1080} />
   <Composition id="ZoneTest" component={ZoneTest} durationInFrames={661} fps={30} width={1920} height={1080} /></>
 );
