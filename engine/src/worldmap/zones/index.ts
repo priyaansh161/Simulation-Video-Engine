@@ -11,6 +11,7 @@ import { Coast, Land } from "./Coast";
 import { Downtown } from "./Downtown";
 import { Mountains } from "./Mountains";
 import { Farmland } from "./Farmland";
+import { Desert } from "./Desert";
 
 export { heroHouseCollapse, HERO_HOUSE } from "./Neighbourhood";
 export { downtownCollapse, TOWERS } from "./Downtown";
@@ -24,6 +25,7 @@ export const MAP = {
   downtown: [500, 0, -1000] as V3,
   mountains: [-1400, 0, -150] as V3,
   farmland: [-640, 0, -450] as V3,
+  desert: [1500, 0, -250] as V3,
 };
 
 // Neighbourhood is authored in absolute map coords (street at x 3, z +90..-170), so its group origin is the map origin.
@@ -34,3 +36,4 @@ export const coastZone = (k?: (t: number) => number): ZoneDef => ({ id: "coast",
 export const downtownZone = (collapseAt?: number): ZoneDef => ({ id: "downtown", center: MAP.downtown, radius: 260, margin: 1200, Component: (p) => React.createElement(Downtown, { ...p, collapseAt }) });
 export const mountainsZone = (): ZoneDef => ({ id: "mountains", center: MAP.mountains, radius: 520, margin: 1500, Component: Mountains });
 export const farmlandZone = (): ZoneDef => ({ id: "farmland", center: MAP.farmland, radius: 320, margin: 1000, Component: Farmland });
+export const desertZone = (): ZoneDef => ({ id: "desert", center: MAP.desert, radius: 560, margin: 1500, Component: Desert });
