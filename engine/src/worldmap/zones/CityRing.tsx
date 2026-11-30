@@ -15,7 +15,7 @@ const K0 = -12, K1 = 11;
 
 let _cache: ReturnType<typeof build> | null = null;
 const build = () => {
-    const bodies: Inst[] = [], roofs: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], cars: Inst[] = [], shops: Inst[] = [], hedges: Inst[] = [];
+    const bodies: Inst[] = [], roofs: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], cars: Inst[] = [], shops: Inst[] = [], hedges: Inst[] = [], details: Inst[] = [], fence: Inst[] = [], drives: { x: number; z: number; w: number; d: number; c: string }[] = [];
     const lawns: { x: number; z: number; w: number; d: number; c: string }[] = [], shoulder: typeof lawns = [], asphalt: typeof lawns = [], dashes: typeof lawns = [];
     const blockOk = (i: number, j: number) => {
       const bx = i * PITCH, bz = j * PITCH;
@@ -40,6 +40,23 @@ const build = () => {
         roofs.push({ p: [hx, h + 1.5, hz], s: [w * 0.78, 3, dd * 0.88], c: ROOFS[Math.floor(rnd(`hr${id}${side}${k}`) * 4)], ry: yaw });
         if (k % 2 === 0) { const th = 3.5 + rnd(`th${id}${side}${k}`) * 2.5; trunks.push({ p: [hx + 6, th / 2, hz + side * 7], s: [0.3, th, 0.3], c: PAL.brown }); crowns.push({ p: [hx + 6, th + 1.4, hz + side * 7], s: [2.2, 3.8, 2.2], c: LEAF[(k + i) & 1 ? 0 : 1] }); }
         if (k === 1 && rnd(`hg${id}${side}`) > 0.5) hedges.push({ p: [hx, 0.5, hz + side * 9.4], s: [9, 1, 0.8], c: "#2f7a38" });
+        { // house detail: door + step, chimney, garage + driveway + car, front fence, hedge, back yard (trees, shed, pool, flowers), mailbox
+          const sx = side, wall = WALLS[Math.floor(rnd(`hc${id}${side}${k}`) * 6)], dxs = rnd(`dr${id}${side}${k}`) < 0.5 ? -1 : 1;
+          details.push({ p: [hx - dxs * w * 0.22, 1.1, hz + sx * (dd / 2 + 0.07)], s: [1.3, 2.2, 0.16], c: "#5a3b2a" }, { p: [hx - dxs * w * 0.22, 0.15, hz + sx * (dd / 2 + 0.6)], s: [2.2, 0.3, 1.1], c: "#b9b4a8" }, { p: [hx + w * 0.2, h + 3.4, hz - sx * 0.6], s: [1, 2.8, 1], c: "#7a4a3a" });
+          const gx = hx + dxs * (w / 2 + 1.9), hasGarage = rnd(`gar${id}${side}${k}`) < 0.55, drx = hasGarage ? gx : hx - dxs * w * 0.22;
+          if (hasGarage) { bodies.push({ p: [gx, 1.5, hz], s: [3.8, 3, dd * 0.82], c: wall }); details.push({ p: [gx, 3.15, hz], s: [4.2, 0.3, dd * 0.82 + 0.5], c: "#6b5d52" }, { p: [gx, 1.1, hz + sx * (dd * 0.41 + 0.07)], s: [3, 2.2, 0.16], c: "#d8d8d4" }); }
+          const dz0 = hz + sx * (dd / 2 + 0.6), dz1 = bz + sx * 27, dl = Math.abs(dz1 - dz0);
+          drives.push({ x: drx, z: (dz0 + dz1) / 2, w: 3.4, d: dl, c: "#9a9a96" });
+          if (rnd(`car${id}${side}${k}`) < 0.55) cars.push({ p: [drx, 0.8, (dz0 + dz1) / 2], s: [1.9, 1.5, 4.4], c: CARS[Math.floor(rnd(`cc${id}${side}${k}`) * 6)] });
+          for (let p = -3; p <= 3; p++) { const fx = hx + p * 2.3; if (Math.abs(fx - drx) < 2.4) continue; fence.push({ p: [fx, 0.5, bz + sx * 26.4], s: [0.18, 1, 0.18], c: PAL.white }); }
+          fence.push({ p: [hx, 0.75, bz + sx * 26.4], s: [14, 0.12, 0.12], c: PAL.white });
+          if (k < 3) hedges.push({ p: [hx + 7, 0.65, bz + sx * 14], s: [0.9, 1.3, 25], c: "#2f7a38" });
+          for (let q = 0; q < 2; q++) { const tx = hx - 5 + q * 10 + (rnd(`yx${id}${side}${k}${q}`) - 0.5) * 3, tz = hz - sx * (8 + rnd(`yz${id}${side}${k}${q}`) * 6), th = 4.5 + rnd(`yh${id}${side}${k}${q}`) * 4; trunks.push({ p: [tx, th / 2, tz], s: [0.35, th, 0.35], c: PAL.brown }); crowns.push({ p: [tx, th + 1.8, tz], s: [3.1, 5, 3.1], c: LEAF[(k + q + i) % 3] }); }
+          if (rnd(`shd${id}${side}${k}`) < 0.35) details.push({ p: [hx + 3.5, 1.2, hz - sx * 11.5], s: [3, 2.4, 2.6], c: ["#9aa7b4", "#a8613f", "#d8cfc2"][k % 3] }, { p: [hx + 3.5, 2.6, hz - sx * 11.5], s: [3.4, 0.4, 3], c: "#5d4a3c" });
+          if (rnd(`pol${id}${side}${k}`) < 0.12) details.push({ p: [hx - 3, 0.12, hz - sx * 10], s: [6.5, 0.3, 4], c: "#3fb4d8" }, { p: [hx - 3, 0.08, hz - sx * 10], s: [7.5, 0.2, 5], c: "#e8e2d2" });
+          for (let q = 0; q < 3; q++) details.push({ p: [hx - dxs * w * 0.22 + (q - 1) * 1.1 + dxs * 2.4, 0.3, hz + sx * (dd / 2 + 1.3)], s: [0.5, 0.5, 0.5], c: ["#e8456b", "#f4d35e", "#b45be0"][q] });
+          details.push({ p: [drx + 2.2, 0.55, bz + sx * 27.2], s: [0.35, 1.1, 0.35], c: "#3b7fd4" });
+        }
       }
     }
     // streets: instanced 20 m segments for every grid line, only beside an accepted block (so streets end in the fringe, not as straight spokes)
@@ -58,7 +75,7 @@ const build = () => {
         }
       }
     }
-    return { bodies, roofs, trunks, crowns, cars, shops, hedges, lawns, shoulder, asphalt, dashes };
+    return { bodies, roofs, trunks, crowns, cars, shops, hedges, details, fence, drives, lawns, shoulder, asphalt, dashes };
 };
 /** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
 export const cityRingLayout = () => (_cache ??= build());
@@ -68,9 +85,9 @@ export const CityRing: React.FC = () => {
   const P = (items: { x: number; z: number; w: number; d: number; c: string }[], y: number, off: number) => <GroundPatches items={items} y={y} off={off} />;
   return (
     <group>
-      {P(d.lawns, 0.025, 0.7)}{P(d.shoulder, 0.03, 0.9)}{P(d.asphalt, 0.04, 1.0)}
+      {P(d.lawns, 0.025, 0.7)}{P(d.drives, 0.028, 0.8)}{P(d.shoulder, 0.03, 0.9)}{P(d.asphalt, 0.04, 1.0)}
       <Instanced items={d.bodies} facade="house" /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.shops} facade="shop" /><Instanced items={d.hedges} />
-      <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" /><Instanced items={d.cars} />
+      <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" /><Instanced items={d.cars} /><Instanced items={d.details} /><Instanced items={d.fence} />
     </group>
   );
 };

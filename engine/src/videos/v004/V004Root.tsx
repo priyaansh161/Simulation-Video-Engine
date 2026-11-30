@@ -6,7 +6,7 @@ import { coastZone, downtownZone, cityZone, landZone, farmlandZone, desertZone, 
 import type { Key } from "../../worldmap/path";
 import { FLY } from "./route";
 import { PhysicsImpacts, usePhysics } from "../../physics/Physics";
-import { solidBodies, solidSurfaces } from "../../worldmap/solids";
+import { solidBodies, solidSurfaces, vortexPlan } from "../../worldmap/solids";
 import type { SceneDef } from "../../physics/sim";
 
 // One key per second; still at frame 30*i shows view i.
@@ -42,13 +42,16 @@ const CITY: Key[] = [{ t: 0, pos: [480, 30, -330], look: [480, 20, -600], fov: 6
 const CityView: React.FC = () => <WorldMap keys={CITY} zones={ZONES()} />;
 const FRINGE: Key[] = [{ t: 0, pos: [1000, 14, 420], look: [1800, 8, 450], fov: 66 }, { t: 1, pos: [1500, 40, 430], look: [2300, 10, 450], fov: 66 }, { t: 2, pos: [2000, 14, 440], look: [2800, 12, 450], fov: 66 }, { t: 3, pos: [2000, 14, 440], look: [2800, 12, 450], fov: 66 }];
 const FringeView: React.FC = () => <WorldMap keys={FRINGE} zones={ZONES()} />;
+const HOUSES: Key[] = [{ t: 0, pos: [1000, 10, -420], look: [940, 5, -470], fov: 70 }, { t: 1, pos: [1000, 10, -420], look: [940, 5, -470], fov: 70 }];
+const HousesView: React.FC = () => <WorldMap keys={HOUSES} zones={ZONES()} />;
 const RING: Key[] = [{ t: 0, pos: [-120, 40, -420], look: [480, 10, -600], fov: 66 }, { t: 1, pos: [900, 25, -300], look: [480, 20, -600], fov: 66 }, { t: 2, pos: [900, 25, -300], look: [480, 20, -600], fov: 66 }];
 const RingView: React.FC = () => <WorldMap keys={RING} zones={ZONES()} />;
 const FlyThrough: React.FC = () => <WorldMap keys={FLY} zones={ZONES()} />;
 const MapOverview: React.FC = () => <WorldMap keys={OVERVIEW} zones={ZONES()} />;
 
 export const V004Root: React.FC = () => (
-  <><SolidsDemoComp />
+  <><Composition id="HousesView" component={HousesView} durationInFrames={31} fps={30} width={1920} height={1080} />
+  <SolidsDemoComp /><TornadoDemoComp />
   <Composition id="FlyThrough" component={FlyThrough} durationInFrames={2700} fps={30} width={1920} height={1080} />
   <Composition id="FringeView" component={FringeView} durationInFrames={91} fps={30} width={1920} height={1080} />
   <Composition id="RingView" component={RingView} durationInFrames={61} fps={30} width={1920} height={1080} />
@@ -66,3 +69,14 @@ const SolidsDemo: React.FC = () => {
   return <WorldMap keys={DEMO_KEYS} zones={ZONES()} destroy={[BLAST]}>{(_cam, t) => (sim ? <PhysicsImpacts sim={sim} t={t} /> : null)}</WorldMap>;
 };
 export const SolidsDemoComp: React.FC = () => <Composition id="SolidsDemo" component={SolidsDemo} durationInFrames={151} fps={30} width={1920} height={1080} />;
+
+// TornadoDemo: a vortex crosses the residential ring; houses, trees and cars near its path lift off as real bodies in the swirl.
+const TPATH = [{ t: 0.5, x: 1100, z: -380 }, { t: 6.5, x: 780, z: -520 }];
+const TPLAN = vortexPlan(TPATH, 55, { maxBodies: 380 });
+const TORNADO_DEF: SceneDef = { key: "tornado-demo-v1", duration: 9, ground: { top: 0, radius: 20000 }, bodies: TPLAN.bodies, fields: [TPLAN.field] };
+const TKEYS: Key[] = [{ t: 0, pos: [960, 90, -230], look: [940, 15, -450] }, { t: 9, pos: [960, 80, -240], look: [850, 15, -480] }];
+const TornadoDemo: React.FC = () => {
+  const sim = usePhysics(TORNADO_DEF);
+  return <WorldMap keys={TKEYS} zones={ZONES()} destroy={TPLAN.destroy}>{(_c, t) => (sim ? <PhysicsImpacts sim={sim} t={t} /> : null)}</WorldMap>;
+};
+export const TornadoDemoComp: React.FC = () => <Composition id="TornadoDemo" component={TornadoDemo} durationInFrames={271} fps={30} width={1920} height={1080} />;

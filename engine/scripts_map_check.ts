@@ -11,3 +11,7 @@ import { allSolids, cameraHits } from "./src/worldmap/solids";
 const route = process.env.ROUTE === "fly" ? FLY : ROUTE, hits = cameraHits(route, Number(process.env.CLEAR ?? 3));
 console.log(`solids registered: ${allSolids().length}`);
 console.log(hits.length ? "CAMERA INSIDE SOLIDS:\n" + hits.map((h) => `  ${h.from.toFixed(1)}-${h.to.toFixed(1)}s  ${h.tag} at (${h.x}, ${h.y}, ${h.z})`).join("\n") : "camera clear of all solids");
+// self-test: the registry really detects what it lists (a point inside a tree crown, a car, a building, a peak)
+import { pointInSolid } from "./src/worldmap/solids";
+const probe = (tag: string) => { const o = allSolids().find((q) => q.tag === tag); if (!o) return `${tag}: none`; const y = o.kind === "cone" ? o.y + o.sy * 0.25 : o.y; return `${tag}: ${pointInSolid(o.x, y, o.z, 0)?.tag ?? "MISS"}`; };
+console.log("self-test:", ["tree", "car", "building", "house", "mountain", "mesa", "tower"].map(probe).join(", "));

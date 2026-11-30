@@ -5,7 +5,7 @@
 //  3. destruction: `solidBodies(x, z, r, at)` turns destructible structures inside a blast radius into dynamic bodies (shatter, fall, pile up);
 //     pair it with WorldMap `destroy={[{x, z, r, at}]}` so the static instanced copies vanish as the shockwave passes.
 // Mountains and mesas are static solids (colliders, never destroyed). Buildings, houses, towers, huts and giant trees are destructible.
-import type { BodyDef } from "../physics/sim";
+import type { BodyDef, FieldDef } from "../physics/sim";
 import type { Surface } from "../physics/sim";
 import { samplePath, type Key, type V3 } from "./path";
 import { MAP } from "./zones/layout";
@@ -14,8 +14,11 @@ import { desertLayout } from "./zones/Desert";
 import { cityLayout } from "./zones/City";
 import { cityRingLayout } from "./zones/CityRing";
 import { rainforestLayout } from "./zones/Rainforest";
+import { suburbLayout } from "./zones/Suburb";
+import { countrysideLayout } from "./zones/Countryside";
+import { mountainsLayout } from "./zones/Mountains";
 import { TOWERS } from "./zones/Downtown";
-import type { Inst } from "./zones/common";
+import type { DestroyEvent, Inst } from "./zones/common";
 
 export type Solid = { kind: "box" | "cone" | "cyl"; x: number; y: number; z: number; sx: number; sy: number; sz: number; ry: number; tag: string; destructible: boolean; color: string };
 // box: centre (x,y,z), full size (sx,sy,sz), yaw ry. cone: base centre (x,0,z), radius sx, height sy. cyl: centre, radius sx, height sy.
@@ -42,6 +45,20 @@ export function allSolids(): Solid[] {
   // neighbourhood houses (rows every 30 m, four columns + outer pair), same spots as Neighbourhood.tsx
   const NB: [number, number][] = [[-24, -8], [26, -20], [-58, -4], [60, -16], [-96, -10], [98, -4]];
   for (let i = 0; i < 8; i++) for (const [hx, oz] of NB) { const z = 60 - i * 30 + oz; s.push({ kind: "box", x: hx, y: 2.6, z, sx: 9, sy: 5.2, sz: 7, ry: 0.1, tag: "house", destructible: true, color: "#d8c9a8" }); }
+  // trees and cars: trunks (cylinders), crowns (cones or flat discs), cars (boxes). Small things: not destructible-by-default shapes, flagged tree/car.
+  const trees = (c: V3, trunks: Inst[], crowns: Inst[], crownKind: "cone" | "cyl") => {
+    s.push(...fromInst(trunks, c, "tree", true, "cyl"));
+    for (const it of crowns) s.push(crownKind === "cone"
+      ? { kind: "cone", x: c[0] + it.p[0], y: it.p[1] - it.s[1] / 2, z: c[2] + it.p[2], sx: it.s[0] * 0.7, sy: it.s[1], sz: it.s[2] * 0.7, ry: 0, tag: "tree", destructible: true, color: it.c }
+      : { kind: "cyl", x: c[0] + it.p[0], y: it.p[1], z: c[2] + it.p[2], sx: it.s[0], sy: it.s[1], sz: it.s[2], ry: 0, tag: "tree", destructible: true, color: it.c });
+  };
+  const cityL = cityLayout(), ringL = cityRingLayout(), rain = rainforestLayout(), mtn = mountainsLayout(), sub = suburbLayout(), cs = countrysideLayout();
+  trees(MAP.downtown, cityL.trunks, cityL.crowns, "cone"); s.push(...fromInst(cityL.cars, MAP.downtown, "car", true));
+  trees(MAP.downtown, ringL.trunks, ringL.crowns, "cone"); s.push(...fromInst(ringL.cars, MAP.downtown, "car", true));
+  trees(MAP.rainforest, rain.trunks, rain.crowns, "cyl"); trees(MAP.rainforest, [], rain.crowns2, "cyl"); trees(MAP.rainforest, [], rain.giantC, "cyl");
+  trees(MAP.mountains, mtn.trunks, mtn.low, "cone");
+  trees(MAP.suburb, sub.trunks, sub.crowns, "cone"); s.push(...fromInst(sub.cars, MAP.suburb, "car", true), ...fromInst(sub.bodies, MAP.suburb, "house", true));
+  trees([0, 0, 0], cs.trunks, cs.crowns, "cone"); s.push(...fromInst(cs.bodies, [0, 0, 0], "house", true));
   _all = s;
   return s;
 }
@@ -65,13 +82,14 @@ export function solidsNear(x: number, z: number, r: number): Solid[] {
 /** Is the point inside a solid (grown by `margin` metres)? Returns the solid or null. */
 export function pointInSolid(x: number, y: number, z: number, margin = 0): Solid | null {
   for (const o of solidsNear(x, z, 4)) {
+    const m = o.tag === "tree" || o.tag === "car" ? Math.min(margin, 1) : margin;
     if (o.kind === "box") {
       const c = Math.cos(o.ry), s = Math.sin(o.ry), dx = x - o.x, dz = z - o.z, lx = dx * c - dz * s, lz = dx * s + dz * c;
-      if (Math.abs(lx) <= o.sx / 2 + margin && Math.abs(lz) <= o.sz / 2 + margin && Math.abs(y - o.y) <= o.sy / 2 + margin) return o;
+      if (Math.abs(lx) <= o.sx / 2 + m && Math.abs(lz) <= o.sz / 2 + m && Math.abs(y - o.y) <= o.sy / 2 + m) return o;
     } else if (o.kind === "cone") {
       const d = Math.hypot(x - o.x, z - o.z);
-      if (d <= o.sx + margin && y >= -margin && y <= o.sy * Math.max(0, 1 - d / o.sx) + margin) return o;
-    } else if (Math.hypot(x - o.x, z - o.z) <= o.sx + margin && Math.abs(y - o.y) <= o.sy / 2 + margin) return o;
+      if (d <= o.sx + m && y >= -m && y <= o.sy * Math.max(0, 1 - d / o.sx) + m) return o;
+    } else if (Math.hypot(x - o.x, z - o.z) <= o.sx + m && Math.abs(y - o.y) <= o.sy / 2 + m) return o;
   }
   return null;
 }
@@ -127,4 +145,29 @@ export function solidBodies(x: number, z: number, r: number, at: number, opts: {
     }
   }
   return out;
+}
+
+/**
+ * TORNADO plan: a vortex moving along `path` ({t,x,z} points, linear). Returns everything a video needs:
+ *  - bodies: destructible structures near the path become dynamic bodies just before the vortex reaches them (tall ones split into chunks);
+ *  - destroy: events for WorldMap `destroy` that remove the matching static scenery (trees, cars, roofs, windows... all instanced items);
+ *  - field: the force field for SceneDef.fields (swirl + inward pull + updraft) that throws those bodies around while the vortex is near.
+ * Add `bodies` to SceneDef.bodies, `field` to SceneDef.fields, pass `destroy` to <WorldMap destroy=...>.
+ */
+export function vortexPlan(path: { t: number; x: number; z: number }[], radius: number, opts: { swirl?: number; pull?: number; lift?: number; maxBodies?: number; lead?: number } = {}): { bodies: BodyDef[]; destroy: DestroyEvent[]; field: FieldDef } {
+  const { swirl = 28, pull = 9, lift = 24, maxBodies = 450, lead = 0.3 } = opts, kill = radius * 1.15;
+  const t0 = path[0].t, t1 = path[path.length - 1].t, samples: { t: number; x: number; z: number }[] = [];
+  for (let t = t0; t <= t1 + 1e-6; t += 0.5) { let i = 0; while (i < path.length - 2 && t > path[i + 1].t) i++; const u = Math.max(0, Math.min(1, (t - path[i].t) / (path[i + 1].t - path[i].t || 1))); samples.push({ t, x: path[i].x + (path[i + 1].x - path[i].x) * u, z: path[i].z + (path[i + 1].z - path[i].z) * u }); }
+  const destroy: DestroyEvent[] = samples.map((s) => ({ x: s.x, z: s.z, r: kill, at: s.t - lead, v: 1e5 }));
+  const cand = new Map<Solid, number>();
+  for (const s of samples) for (const o of solidsNear(s.x, s.z, kill + 20)) if (o.destructible && !cand.has(o) && Math.hypot(o.x - s.x, o.z - s.z) < kill) cand.set(o, s.t - lead);
+  const bodies: BodyDef[] = [];
+  for (const [o, spawn] of [...cand.entries()].sort((a, b) => a[1] - b[1])) {
+    const w = o.kind === "cyl" ? o.sx * 2 : o.sx, dd = o.kind === "cyl" ? o.sx * 2 : o.sz, chunks = Math.max(1, Math.ceil(o.sy / 10)), ch = o.sy / chunks;
+    for (let k = 0; k < chunks; k++) {
+      if (bodies.length >= maxBodies) return { bodies, destroy, field: { kind: "vortex", path, radius, swirl, pull, lift } };
+      bodies.push({ id: `vb${bodies.length}`, shape: { kind: "box", size: [w, ch, dd] }, pos: [o.x, o.y - o.sy / 2 + ch * (k + 0.5), o.z], mass: Math.min(40000, w * ch * dd * 250), restitution: 0.1, friction: 0.8, spawnAt: spawn, life: Math.max(1, t1 + 6 - spawn), color: o.color });
+    }
+  }
+  return { bodies, destroy, field: { kind: "vortex", path, radius, swirl, pull, lift } };
 }

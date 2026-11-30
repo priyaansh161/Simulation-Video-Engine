@@ -9,8 +9,8 @@ const WALLS = ["#e9e1d4", "#d8c9a8", "#c9d6e2", "#e6b9a0", "#c7d9b5", "#f0e2c6"]
 const LEAF = ["#3f8f3a", "#58b04a", "#2f7a38"], LAWN = ["#4aa143", "#5db04e", "#3f9a3a"];
 const CARS = ["#e0483f", "#3b7fd4", "#f4d35e", "#2f9c8e", "#9aa7b4", "#f2f2f2"];
 
-export const SuburbStrip: React.FC<{ t: number; center: V3 }> = () => {
-  const d = useMemo(() => {
+let _cache: ReturnType<typeof build> | null = null;
+const build = () => {
     const bodies: Inst[] = [], roofs: Inst[] = [], windows: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], lawns: Inst[] = [], cars: Inst[] = [], fields: { x: number; z: number; w: number; d: number; c: string }[] = [];
     const crossAt = [-250, -370, -490, -610, -730].map((z) => z + 480), lots: { x: number; z: number; yaw: number; id: string }[] = [];
     const isCross = (z: number) => crossAt.some((c) => Math.abs(z - c) < 12);
@@ -35,7 +35,12 @@ export const SuburbStrip: React.FC<{ t: number; center: V3 }> = () => {
     // fields and parks past the house rows: big flat patches of different greens / crops
     for (let i = 0; i < 14; i++) { const side = -1, x = side * (170 + rnd(`fx${i}`) * 220), z = 300 - rnd(`fz${i}`) * 600; fields.push({ x, z, w: 70 + rnd(`fw${i}`) * 90, d: 50 + rnd(`fd${i}`) * 80, c: ["#8fb85a", "#6aa84f", "#c9c45a", "#4f9a46"][i % 4] }); }
     return { bodies, roofs, windows, trunks, crowns, lawns, cars, fields, crossAt };
-  }, []);
+};
+/** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
+export const suburbLayout = () => (_cache ??= build());
+
+export const SuburbStrip: React.FC<{ t: number; center: V3 }> = () => {
+  const d = suburbLayout();
   return (
     <group>
       <Street z0={320} z1={-320} />

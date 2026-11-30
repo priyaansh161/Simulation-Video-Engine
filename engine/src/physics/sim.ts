@@ -22,12 +22,14 @@ export type Surface = { id: string; pos: V3; size: V3 }; // fixed box (platform 
 export type PlayerEvent = { kind: "land" | "takeoff" | "boom" | "skid"; at: number; pos: V3; speed: number; E: number };
 export const PLAYER_STRIDE = 10; // x y z vx vy vz grounded dist heading slide
 export type BakedPlayer = { frames: number; data: Float32Array; events: PlayerEvent[]; radius: number; mass: number };
+/** Force field acting on live dynamic bodies. vortex: a tornado that follows `path` (linear between points); accelerations in m/s^2 scaled by 1 - dist/radius. */
+export type FieldDef = { kind: "vortex"; path: { t: number; x: number; z: number }[]; radius: number; swirl: number; pull: number; lift: number };
 export type SceneDef = {
   player?: PlayerDef; surfaces?: Surface[];
   key: string;                 // cache key: change it when the definition changes
   duration: number; fps?: number; gravity?: number;
   ground?: { top: number; radius: number }; // flat landing surface (the deck/roof/ground); debris beyond `radius` falls off
-  bodies?: BodyDef[]; impacts?: ImpactDef[];
+  bodies?: BodyDef[]; impacts?: ImpactDef[]; fields?: FieldDef[];
 };
 
 export const impactEnergy = (mass: number, speed: number) => 0.5 * mass * speed * speed;
@@ -107,7 +109,7 @@ async function run(def: SceneDef): Promise<Baked> {
       const p = rb.translation(), q = rb.rotation(), o = k * 7;
       b.data.set([p.x, p.y, p.z, q.x, q.y, q.z, q.w], o);
     }
-    for (let s = 0; s < sub; s++) world.step();
+    for (let s = 0; s < sub; s++) { applyFields(live.map((l) => l.rb), def.fields, (f + s / sub) / fps, dt); world.step(); }
   }
   world.free();
   return { fps, bodies: baked, impacts, player };
@@ -162,4 +164,23 @@ function bakePlayer(def: SceneDef): BakedPlayer {
   }
   world.free();
   return { frames: total, data, events, radius: r, mass };
+}
+
+/** Apply force fields (tornado vortex) to the live bodies for one substep. Deterministic: depends only on time and body state. */
+function applyFields(rbs: RAPIER.RigidBody[], fields: FieldDef[] | undefined, t: number, dt: number) {
+  if (!fields || rbs.length === 0) return;
+  for (const fl of fields) {
+    const P = fl.path;
+    if (P.length < 2 || t < P[0].t || t > P[P.length - 1].t + 4) continue;
+    let i = 0; while (i < P.length - 2 && t > P[i + 1].t) i++;
+    const u = Math.max(0, Math.min(1, (t - P[i].t) / (P[i + 1].t - P[i].t || 1))), cx = P[i].x + (P[i + 1].x - P[i].x) * u, cz = P[i].z + (P[i + 1].z - P[i].z) * u;
+    const fade = t > P[P.length - 1].t ? Math.max(0, 1 - (t - P[P.length - 1].t) / 4) : 1;
+    for (const rb of rbs) {
+      const p = rb.translation(), dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz);
+      if (d > fl.radius) continue;
+      const fo = (1 - d / fl.radius) * fade, m = rb.mass(), nx = dx / (d || 1), nz = dz / (d || 1);
+      const ax = (-nz * fl.swirl - nx * fl.pull) * fo, az = (nx * fl.swirl - nz * fl.pull) * fo, ay = fl.lift * fo * (p.y < 60 ? 1 : 0.2);
+      rb.applyImpulse({ x: ax * m * dt, y: ay * m * dt, z: az * m * dt }, true);
+    }
+  }
 }

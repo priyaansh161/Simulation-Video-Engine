@@ -34,8 +34,8 @@ export const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number 
   return <>{groups.map((g, i) => <React.Fragment key={i}>{g.sq.length > 0 && <PatchSet items={g.sq} round={false} y={g.y} off={g.off} />}{g.rd.length > 0 && <PatchSet items={g.rd} round y={g.y} off={g.off} />}</React.Fragment>)}</>;
 };
 
-export const Countryside: React.FC = () => {
-  const d = useMemo(() => {
+let _cache: ReturnType<typeof build> | null = null;
+const build = () => {
     const dunes: Inst[] = [], cactT: Inst[] = [], cactA: Inst[] = [];
     const patches: Patch[] = [], roads: Patch[] = [], rows: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], bodies: Inst[] = [], roofs: Inst[] = [], bales: Inst[] = [], rocks: Inst[] = [];
     const tree = (x: number, z: number, s: number, c: string) => { const h = (4 + rnd(`tt${x}${z}`) * 3) * s; trunks.push({ p: [x, h / 2, z], s: [0.4 * s, h, 0.4 * s], c: PAL.brown }); crowns.push({ p: [x, h + 1.6 * s, z], s: [2.8 * s, 4.6 * s, 2.8 * s], c }); };
@@ -139,7 +139,12 @@ export const Countryside: React.FC = () => {
     // roundabouts at every end
     for (const [x, z] of ends) { roads.push({ x, z, w: 30, d: 30, c: "#4d5560", round: true, y: 0.1, off: 9.6 }); patches.push({ x, z, w: 13, d: 13, c: "#4aa143", round: true, y: 0.11, off: 9.8 }); }
     return { dunes, cactT, cactA, patches, roads, shoulder, dashes, rows, trunks, crowns, bodies, roofs, bales, rocks, fp: FOOTPRINTS.length };
-  }, []);
+};
+/** Deterministic layout (cached): shared by the renderer, the solids registry and physics. */
+export const countrysideLayout = () => (_cache ??= build());
+
+export const Countryside: React.FC = () => {
+  const d = countrysideLayout();
   return (
     <group>
       <GroundPatches items={d.patches} /><GroundPatches items={d.shoulder} y={0.04} off={0.8} /><GroundPatches items={d.roads} y={0.05} off={1.0} /><GroundPatches items={d.dashes} y={0.06} off={1.2} />
