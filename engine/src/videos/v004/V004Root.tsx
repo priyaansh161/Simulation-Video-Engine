@@ -1,14 +1,14 @@
 // Awkward Scale v4 world-map test compositions (zone stills + perf). Standalone root; no edits to engine/src/Root.tsx.
 import React from "react";
-import { Composition, useCurrentFrame } from "remotion";
+import { Audio, Composition, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { WorldMap } from "../../worldmap/WorldMap";
 import { coastZone, downtownZone, cityZone, landZone, farmlandZone, desertZone, rainforestZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
 import type { Key } from "../../worldmap/path";
 import { FLY } from "./route";
 import { PhysicsImpacts, usePhysics } from "../../physics/Physics";
 import { solidBodies, solidSurfaces, tornadoPlan } from "../../worldmap/solids";
-import { efOf, keyLerp } from "../../physics/tornado";
-import { RISE_CORE, RISE_DEF, RISE_DURATION, RISE_KEYS, RISE_PLAN, RISE_POS, RISE_STRENGTH } from "./tornadoRise";
+import { EF_SCALE, efOf, keyLerp } from "../../physics/tornado";
+import { RISE_CORE, RISE_CRASHES, RISE_DEF, RISE_DURATION, RISE_KEYS, RISE_PLAN, RISE_POS, RISE_STRENGTH } from "./tornadoRise";
 import { AbsoluteFill } from "remotion";
 import { TornadoVisual } from "../../worldmap/TornadoVisual";
 import type { SceneDef } from "../../physics/sim";
@@ -104,20 +104,38 @@ const TornadoStill: React.FC = () => {
 export const TornadoStillComp: React.FC = () => <Composition id="TornadoStill" component={TornadoStill} durationInFrames={481} fps={30} width={1920} height={1080} />;
 
 // TornadoRise: the tornado stays put while its power climbs from a harmless whirl to record strength. HUD top-left (EF class, wind speed, size).
+// Polish: eased dolly + handheld sway (tornadoRise.ts), wind/roar/debris SFX tied to the real strength, HUD slide-in, count-up numbers, EF badge pop.
+const EF_COL = ["#9bd36a", "#d6e04f", "#f2c230", "#f08a24", "#e8502a", "#d6264a"];
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const TornadoRise: React.FC = () => {
   const sim = usePhysics(RISE_DEF);
-  const frame = useCurrentFrame(), t = frame / 30, v = keyLerp(RISE_STRENGTH, t), c = keyLerp(RISE_CORE, t), ef = efOf(v);
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps, v = keyLerp(RISE_STRENGTH, t), c = keyLerp(RISE_CORE, t), ef = efOf(v);
+  const s = clamp01(v / 135), total = RISE_DURATION;
+  const intro = clamp01(t / 0.8);
+  const pop = ef >= 0 ? spring({ frame: Math.max(0, frame - Math.round(efStartFrame(ef, fps))), fps, config: { damping: 9, stiffness: 160 }, durationInFrames: 18 }) : 1;
+  const fadeOut = clamp01((total + 2 - t) / 2), fadeIn = clamp01(t / 1.5);
+  const master = fadeIn * fadeOut;
   return (
     <AbsoluteFill>
       <WorldMap keys={RISE_KEYS} zones={ZONES()} destroy={RISE_PLAN.destroy}>
         {(_c, tt) => (<>{sim ? <PhysicsImpacts sim={sim} t={tt} /> : null}{keyLerp(RISE_STRENGTH, tt) > 2 ? <TornadoVisual x={RISE_POS.x} z={RISE_POS.z} t={tt} core={keyLerp(RISE_CORE, tt)} height={50 + 90 * (keyLerp(RISE_CORE, tt) / 60)} /> : null}</>)}
       </WorldMap>
-      <div style={{ position: "absolute", left: 48, top: 40, fontFamily: "system-ui, sans-serif", color: "#fff", textShadow: "0 2px 8px #000" }}>
-        <div style={{ fontSize: 64, fontWeight: 800 }}>{ef >= 0 ? `EF${ef}` : "< EF0"}</div>
+      <div style={{ position: "absolute", left: 48 - 30 * (1 - intro), top: 40, opacity: intro, fontFamily: "system-ui, sans-serif", color: "#fff", textShadow: "0 2px 8px #000", fontVariantNumeric: "tabular-nums" }}>
+        <div style={{ display: "inline-block", fontSize: 64, fontWeight: 800, color: ef >= 0 ? EF_COL[Math.min(5, ef)] : "#fff", transform: `scale(${0.85 + 0.15 * pop})`, transformOrigin: "left center" }}>{ef >= 0 ? `EF${ef}` : "< EF0"}</div>
         <div style={{ fontSize: 34 }}>{Math.round(v)} m/s ({Math.round(v * 3.6)} km/h)</div>
         <div style={{ fontSize: 26, opacity: 0.85 }}>core radius {Math.round(c)} m</div>
+        <div style={{ marginTop: 10, width: 300, height: 8, background: "rgba(255,255,255,0.25)", borderRadius: 4 }}><div style={{ width: `${s * 100}%`, height: 8, borderRadius: 4, background: ef >= 0 ? EF_COL[Math.min(5, ef)] : "#fff" }} /></div>
       </div>
+      <Audio src={staticFile("sfx/wind_rush.mp3")} loop volume={() => master * (0.06 + 0.5 * s)} />
+      <Audio src={staticFile("sfx/v001_wind_high.mp3")} loop volume={() => master * 0.55 * clamp01((v - 40) / 60)} />
+      <Audio src={staticFile("sfx/v2_rumble.mp3")} loop volume={() => master * 0.85 * Math.pow(s, 1.4)} />
+      {RISE_CRASHES.map((k, i) => (
+        <Sequence key={i} from={Math.round(k.at * fps)} durationInFrames={fps * 4}>
+          <Audio src={staticFile(k.kind === "huge" ? "sfx/v001_land_huge.mp3" : k.kind === "medium" ? "sfx/v001_land_medium.mp3" : "sfx/v001_land_small.mp3")} volume={(0.35 + 0.5 * s) * 0.8} />
+        </Sequence>
+      ))}
     </AbsoluteFill>
   );
 };
+const efStartFrame = (ef: number, fps: number) => { const k = RISE_STRENGTH, lo = EF_SCALE.find((e) => e.ef === ef)!.lo; for (let i = 1; i < k.length; i++) if (k[i].v >= lo) return (k[i - 1].t + ((lo - k[i - 1].v) / (k[i].v - k[i - 1].v)) * (k[i].t - k[i - 1].t)) * fps; return 0; };
 export const TornadoRiseComp: React.FC = () => <Composition id="TornadoRise" component={TornadoRise} durationInFrames={RISE_DURATION * 30 + 31} fps={30} width={1920} height={1080} />;

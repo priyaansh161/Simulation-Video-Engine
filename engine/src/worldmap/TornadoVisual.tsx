@@ -21,17 +21,17 @@ export const TornadoVisual: React.FC<{ x: number; z: number; t: number; core?: n
           </mesh>
         );
       })}
-      {Array.from({ length: 12 }, (_, i) => { // dust skirt at the ground
-        const a = (i / 12) * Math.PI * 2 + t * 3.2, r = core * (0.8 + (i % 3) * 0.35), s = core * (0.13 + (i % 4) * 0.035);
-        return <mesh key={`d${i}`} position={[Math.cos(a) * r, s * 0.45, Math.sin(a) * r]} scale={[1, 0.6, 1]} material={tmat(i % 2 ? "#8a7a62" : "#a39580", 0.55)}><icosahedronGeometry args={[s, 0]} /></mesh>;
+      {Array.from({ length: 8 }, (_, i) => { // small dust skirt hugging the ground (kept low and thin so the damage stays visible)
+        const a = (i / 8) * Math.PI * 2 + t * 3.2, r = core * (0.7 + (i % 3) * 0.25), s = core * (0.08 + (i % 4) * 0.02);
+        return <mesh key={`d${i}`} position={[Math.cos(a) * r, s * 0.35, Math.sin(a) * r]} scale={[1, 0.5, 1]} material={tmat(i % 2 ? "#8a7a62" : "#a39580", 0.32)}><icosahedronGeometry args={[s, 0]} /></mesh>;
       })}
       {Array.from({ length: 22 }, (_, i) => { // wind streaks (flat white bars flying around the funnel)
         const y = ((i * 37) % 100) / 100 * H * 0.9 + 4, r = rAt(y) * (1.05 + (i % 3) * 0.12), a = (i / 22) * Math.PI * 2 + t * (6 + (i % 4)) ;
         return <mesh key={`w${i}`} position={[Math.cos(a) * r, y, Math.sin(a) * r]} rotation={[0, -a, 0]} material={tmat("#f2f4f6", 0.85)}><boxGeometry args={[core * 0.45, 0.35, 0.35]} /></mesh>;
       })}
-      {Array.from({ length: 7 }, (_, i) => { // dark cap cloud
-        const a = (i / 7) * Math.PI * 2 + t * 0.25, r = rAt(H) * (0.55 + (i % 2) * 0.3);
-        return <mesh key={`c${i}`} position={[Math.cos(a) * r, H + 6, Math.sin(a) * r]} scale={[1, 0.45, 1]} material={flatMat("#59616b")}><icosahedronGeometry args={[core * (1.1 + (i % 3) * 0.2), 0]} /></mesh>;
+      {Array.from({ length: 5 }, (_, i) => { // small dark cap cloud (just a lid on the funnel, never a roof over the scene)
+        const a = (i / 5) * Math.PI * 2 + t * 0.25, r = rAt(H) * (0.3 + (i % 2) * 0.22);
+        return <mesh key={`c${i}`} position={[Math.cos(a) * r, H + 3, Math.sin(a) * r]} scale={[1, 0.4, 1]} material={flatMat("#59616b")}><icosahedronGeometry args={[core * (0.75 + (i % 3) * 0.12), 0]} /></mesh>;
       })}
     </group>
   );
