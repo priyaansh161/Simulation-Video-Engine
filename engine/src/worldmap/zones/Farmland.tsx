@@ -2,10 +2,16 @@
 // tractors, hedgerow tree lines and a dirt road. Local to the zone centre; footprint about 600 x 600 m. Mostly instanced and flat, so it is cheap.
 import React, { useMemo } from "react";
 import { PAL, flatMat } from "../../three/Flat";
-import { GroundRect, Instanced, rnd, type Inst, type V3 } from "./common";
+import { GroundBlob, GroundRect, Instanced, inBlob, rnd, type Inst, type V3 } from "./common";
 
 const CROPS = ["#c9c45a", "#8fb85a", "#6aa84f", "#d9b24a", "#4f9a46", "#b7a24a"];
-const HALF = 290;
+const HALF = 290, BASE = 335, SEED = 4.1;
+/** Extent [lo, hi] along a road line that lies inside the blob, so roads end in the pasture fringe (axis "z": x fixed at c, runs in z). */
+const chord = (c: number, axis: "x" | "z") => {
+  let lo = 1e9, hi = -1e9;
+  for (let s = -450; s <= 450; s += 6) if (inBlob(axis === "z" ? c : s, axis === "z" ? s : c, BASE, SEED, 6)) { lo = Math.min(lo, s); hi = Math.max(hi, s); }
+  return [lo, hi];
+};
 
 const Farmstead: React.FC<{ p: V3; yaw: number; seed: string }> = ({ p, yaw, seed }) => (
   <group position={p} rotation={[0, yaw, 0]}>
@@ -38,8 +44,9 @@ export const Farmland: React.FC<{ t: number; center: V3 }> = ({ t }) => {
       fields.push({ x: -HALF + 50 + i * 100 + (rnd(`fx${i}${j}`) - 0.5) * 6, z: -HALF + 50 + j * 100 + (rnd(`fz${i}${j}`) - 0.5) * 6, w, d: dd, c: CROPS[Math.floor(rnd(`fc${i}${j}`) * CROPS.length)], rows: rnd(`fr${i}${j}`) > 0.25 });
     }
     const rows: Inst[] = [], fence: Inst[] = [], bales: Inst[] = [], trunks: Inst[] = [], crowns: Inst[] = [], sheep: Inst[] = [], tractors: Inst[] = [];
+    fields.splice(0, fields.length, ...fields.filter((f) => inBlob(f.x, f.z, BASE, SEED, Math.max(f.w, f.d) * 0.5)));
     fields.forEach((f, k) => {
-      if (f.rows) for (let r = 0; r < 12; r++) rows.push({ p: [f.x - f.w / 2 + 4 + r * ((f.w - 8) / 11), 0.14, f.z], s: [1.6, 0.18, f.d - 8], c: shade(f.c) });
+      if (f.rows) for (let r = 0; r < 12; r++) rows.push({ p: [f.x - f.w / 2 + 4 + r * ((f.w - 8) / 11), 0.45, f.z], s: [1.6, 0.5, f.d - 8], c: shade(f.c) });
       // post-and-rail fence on the far edge of each field
       for (let p = 0; p < 8; p++) fence.push({ p: [f.x - f.w / 2 + p * (f.w / 7), 0.8, f.z + f.d / 2 + 1.4], s: [0.25, 1.6, 0.25], c: "#7a5a3a" });
       fence.push({ p: [f.x, 1.2, f.z + f.d / 2 + 1.4], s: [f.w, 0.15, 0.15], c: "#8a6a48" });
@@ -50,6 +57,7 @@ export const Farmland: React.FC<{ t: number; center: V3 }> = ({ t }) => {
     for (let i = 0; i < 110; i++) { // hedgerow tree lines along the 100 m gaps
       const lane = i % 2 === 0, a = -HALF + (Math.floor(i / 2) % 6) * 100 + 100, b = -HALF + rnd(`hb${i}`) * 2 * HALF, h = 4.5 + rnd(`hh${i}`) * 3;
       const x = lane ? a : b, z = lane ? b : a;
+      if (!inBlob(x, z, BASE, SEED, 8)) continue;
       trunks.push({ p: [x, h / 2, z], s: [0.4, h, 0.4], c: PAL.brown });
       crowns.push({ p: [x, h + 1.6, z], s: [2.8, 4.6, 2.8], c: ["#3f8f3a", "#58b04a", "#2f7a38"][i % 3] });
     }
@@ -57,10 +65,11 @@ export const Farmland: React.FC<{ t: number; center: V3 }> = ({ t }) => {
   }, []);
   return (
     <group>
+      <GroundBlob base={BASE + 40} seed={SEED} colors={["#6fae4f", "#7db856", "#8bbf5c"]} layer={1} />
       {/* dirt roads in the gaps between fields */}
-      {[0, 1, 2, 3, 4].map((i) => <GroundRect key={`rz${i}`} x={0} z={-HALF + 100 + i * 100} w={2 * HALF} d={7} color="#a98c63" layer={2} y={0.03} />)}
-      {[0, 1, 2, 3, 4].map((i) => <GroundRect key={`rx${i}`} x={-HALF + 100 + i * 100} z={0} w={7} d={2 * HALF} color="#a98c63" layer={2} y={0.03} />)}
-      {d.fields.map((f, i) => <GroundRect key={i} x={f.x} z={f.z} w={f.w} d={f.d} color={f.c} layer={1} y={0.02} />)}
+      {[0, 1, 2, 3, 4].map((i) => { const c = -HALF + 100 + i * 100, [lo, hi] = chord(c, "x"); return <GroundRect key={`rz${i}`} x={(lo + hi) / 2} z={c} w={hi - lo} d={7} color="#a98c63" layer={10} y={0.03} />; })}
+      {[0, 1, 2, 3, 4].map((i) => { const c = -HALF + 100 + i * 100, [lo, hi] = chord(c, "z"); return <GroundRect key={`rx${i}`} x={c} z={(lo + hi) / 2} w={7} d={hi - lo} color="#a98c63" layer={10} y={0.03} />; })}
+      {d.fields.map((f, i) => <GroundRect key={i} x={f.x} z={f.z} w={f.w} d={f.d} color={f.c} layer={8} y={0.02} />)}
       <Farmstead p={[-150, 0, -150]} yaw={0.2} seed="fa" />
       <Farmstead p={[160, 0, 120]} yaw={-0.4} seed="fb" />
       <Windmill p={[60, 0, -60]} t={t} />
