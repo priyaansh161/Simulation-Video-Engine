@@ -1,0 +1,75 @@
+{
+ "duration": 5.17,
+ "words": [
+  {
+   "w": "And",
+   "start": 0.023,
+   "end": 0.151
+  },
+  {
+   "w": "the",
+   "start": 0.197,
+   "end": 0.267
+  },
+  {
+   "w": "crushed",
+   "start": 0.313,
+   "end": 0.627
+  },
+  {
+   "w": "air",
+   "start": 0.685,
+   "end": 0.987
+  },
+  {
+   "w": "heats",
+   "start": 1.068,
+   "end": 1.312
+  },
+  {
+   "w": "like",
+   "start": 1.347,
+   "end": 1.498
+  },
+  {
+   "w": "a",
+   "start": 1.521,
+   "end": 1.544
+  },
+  {
+   "w": "bicycle",
+   "start": 1.602,
+   "end": 2.055
+  },
+  {
+   "w": "pump--past",
+   "start": 2.101,
+   "end": 3.019
+  },
+  {
+   "w": "a",
+   "start": 3.053,
+   "end": 3.077
+  },
+  {
+   "w": "hundred",
+   "start": 3.146,
+   "end": 3.402
+  },
+  {
+   "w": "and",
+   "start": 3.437,
+   "end": 3.506
+  },
+  {
+   "w": "eighty",
+   "start": 3.553,
+   "end": 3.762
+  },
+  {
+   "w": "degrees",
+   "start": 3.82,
+   "end": 4.505
+  }
+ ]
+}

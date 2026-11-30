@@ -1,0 +1,90 @@
+{
+ "duration": 6.42,
+ "words": [
+  {
+   "w": "Five",
+   "start": 0.012,
+   "end": 0.302
+  },
+  {
+   "w": "g",
+   "start": 0.348,
+   "end": 0.708
+  },
+  {
+   "w": "Three",
+   "start": 1.033,
+   "end": 1.254
+  },
+  {
+   "w": "hundred",
+   "start": 1.289,
+   "end": 1.544
+  },
+  {
+   "w": "and",
+   "start": 1.579,
+   "end": 1.649
+  },
+  {
+   "w": "seventy-five",
+   "start": 1.695,
+   "end": 2.357
+  },
+  {
+   "w": "kilograms",
+   "start": 2.392,
+   "end": 2.914
+  },
+  {
+   "w": "on",
+   "start": 2.972,
+   "end": 3.077
+  },
+  {
+   "w": "your",
+   "start": 3.123,
+   "end": 3.239
+  },
+  {
+   "w": "chest",
+   "start": 3.286,
+   "end": 3.796
+  },
+  {
+   "w": "Roofs",
+   "start": 4.18,
+   "end": 4.47
+  },
+  {
+   "w": "hit",
+   "start": 4.516,
+   "end": 4.644
+  },
+  {
+   "w": "their",
+   "start": 4.69,
+   "end": 4.841
+  },
+  {
+   "w": "limit",
+   "start": 4.888,
+   "end": 5.132
+  },
+  {
+   "w": "and",
+   "start": 5.19,
+   "end": 5.283
+  },
+  {
+   "w": "cave",
+   "start": 5.352,
+   "end": 5.654
+  },
+  {
+   "w": "in",
+   "start": 5.7,
+   "end": 6.049
+  }
+ ]
+}

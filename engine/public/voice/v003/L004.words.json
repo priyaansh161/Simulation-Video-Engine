@@ -1,0 +1,70 @@
+{
+ "duration": 4.93,
+ "words": [
+  {
+   "w": "Welcome",
+   "start": 0.023,
+   "end": 0.441
+  },
+  {
+   "w": "to",
+   "start": 0.476,
+   "end": 0.534
+  },
+  {
+   "w": "Awkward",
+   "start": 0.604,
+   "end": 0.952
+  },
+  {
+   "w": "Scale",
+   "start": 0.998,
+   "end": 1.567
+  },
+  {
+   "w": "Let's",
+   "start": 1.718,
+   "end": 1.962
+  },
+  {
+   "w": "turn",
+   "start": 1.997,
+   "end": 2.229
+  },
+  {
+   "w": "Earth's",
+   "start": 2.299,
+   "end": 2.577
+  },
+  {
+   "w": "gravity",
+   "start": 2.612,
+   "end": 2.995
+  },
+  {
+   "w": "up",
+   "start": 3.065,
+   "end": 3.274
+  },
+  {
+   "w": "and",
+   "start": 3.344,
+   "end": 3.46
+  },
+  {
+   "w": "see",
+   "start": 3.518,
+   "end": 3.669
+  },
+  {
+   "w": "what",
+   "start": 3.704,
+   "end": 3.843
+  },
+  {
+   "w": "breaks",
+   "start": 3.889,
+   "end": 4.423
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "duration": 3.08,
+ "words": [
+  {
+   "w": "Seven",
+   "start": 0.046,
+   "end": 0.337
+  },
+  {
+   "w": "minutes",
+   "start": 0.383,
+   "end": 0.639
+  },
+  {
+   "w": "ago",
+   "start": 0.673,
+   "end": 0.952
+  },
+  {
+   "w": "it",
+   "start": 0.987,
+   "end": 1.091
+  },
+  {
+   "w": "was",
+   "start": 1.126,
+   "end": 1.219
+  },
+  {
+   "w": "a",
+   "start": 1.254,
+   "end": 1.277
+  },
+  {
+   "w": "quiet",
+   "start": 1.335,
+   "end": 1.637
+  },
+  {
+   "w": "Tuesday",
+   "start": 1.672,
+   "end": 2.043
+  },
+  {
+   "w": "morning",
+   "start": 2.113,
+   "end": 2.589
+  }
+ ]
+}

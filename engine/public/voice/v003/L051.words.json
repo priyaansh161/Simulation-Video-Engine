@@ -1,0 +1,85 @@
+{
+ "duration": 5.07,
+ "words": [
+  {
+   "w": "Earth",
+   "start": 0.023,
+   "end": 0.267
+  },
+  {
+   "w": "is",
+   "start": 0.325,
+   "end": 0.406
+  },
+  {
+   "w": "wearing",
+   "start": 0.453,
+   "end": 0.766
+  },
+  {
+   "w": "its",
+   "start": 0.813,
+   "end": 0.929
+  },
+  {
+   "w": "Saturn",
+   "start": 0.964,
+   "end": 1.289
+  },
+  {
+   "w": "costume",
+   "start": 1.347,
+   "end": 1.776
+  },
+  {
+   "w": "now",
+   "start": 1.811,
+   "end": 2.125
+  },
+  {
+   "w": "and",
+   "start": 2.299,
+   "end": 2.438
+  },
+  {
+   "w": "it",
+   "start": 2.496,
+   "end": 2.566
+  },
+  {
+   "w": "is",
+   "start": 2.624,
+   "end": 2.694
+  },
+  {
+   "w": "still",
+   "start": 2.728,
+   "end": 2.949
+  },
+  {
+   "w": "getting",
+   "start": 3.007,
+   "end": 3.251
+  },
+  {
+   "w": "heavier",
+   "start": 3.309,
+   "end": 3.587
+  },
+  {
+   "w": "by",
+   "start": 3.646,
+   "end": 3.738
+  },
+  {
+   "w": "the",
+   "start": 3.796,
+   "end": 3.878
+  },
+  {
+   "w": "second",
+   "start": 3.924,
+   "end": 4.481
+  }
+ ]
+}

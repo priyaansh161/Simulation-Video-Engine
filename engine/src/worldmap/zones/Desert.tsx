@@ -90,10 +90,10 @@ export const Desert: React.FC<{ t: number; center: V3 }> = () => {
       </group>
       <mesh position={[ROAD_X + 2.4, 1.6, -60]} castShadow material={flatMat("#d9d9d9")}><boxGeometry args={[2.6, 3.2, 11]} /></mesh>
       <mesh position={[ROAD_X + 2.4, 1.2, -67.5]} castShadow material={flatMat("#2a6fb0")}><boxGeometry args={[2.6, 2.4, 3]} /></mesh>
-      <Instanced items={d.dunes} kind="cone" /><Instanced items={d.mesas} /><Instanced items={d.trunks} kind="cyl" /><Instanced items={d.arms} />
-      <Instanced items={d.scrub} /><Instanced items={d.rocks} /><Instanced items={d.palmT} kind="cyl" /><Instanced items={d.palmL} />
+      <Instanced items={d.dunes} kind="cone" /><Instanced items={d.mesas} /><Instanced cls="tree" items={d.trunks} kind="cyl" /><Instanced items={d.arms} />
+      <Instanced cls="tree" items={d.scrub} /><Instanced items={d.rocks} /><Instanced cls="tree" items={d.palmT} kind="cyl" /><Instanced cls="tree" items={d.palmL} />
       <Outposts />
-      <Instanced items={d.huts} facade="house" /><Instanced items={d.roofs} />
+      <Instanced cls="house" items={d.huts} facade="house" /><Instanced cls="house" items={d.roofs} />
     </group>
   );
 };

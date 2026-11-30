@@ -1,0 +1,100 @@
+{
+ "duration": 6.56,
+ "words": [
+  {
+   "w": "Everything",
+   "start": 0.035,
+   "end": 0.395
+  },
+  {
+   "w": "out",
+   "start": 0.453,
+   "end": 0.604
+  },
+  {
+   "w": "here",
+   "start": 0.662,
+   "end": 0.836
+  },
+  {
+   "w": "that",
+   "start": 0.871,
+   "end": 0.987
+  },
+  {
+   "w": "depends",
+   "start": 1.022,
+   "end": 1.358
+  },
+  {
+   "w": "on",
+   "start": 1.393,
+   "end": 1.474
+  },
+  {
+   "w": "gravity",
+   "start": 1.544,
+   "end": 1.95
+  },
+  {
+   "w": "is",
+   "start": 2.02,
+   "end": 2.101
+  },
+  {
+   "w": "about",
+   "start": 2.148,
+   "end": 2.368
+  },
+  {
+   "w": "to",
+   "start": 2.403,
+   "end": 2.45
+  },
+  {
+   "w": "be",
+   "start": 2.496,
+   "end": 2.577
+  },
+  {
+   "w": "rewritten",
+   "start": 2.647,
+   "end": 3.309
+  },
+  {
+   "w": "starting",
+   "start": 3.553,
+   "end": 3.971
+  },
+  {
+   "w": "with",
+   "start": 4.005,
+   "end": 4.11
+  },
+  {
+   "w": "our",
+   "start": 4.145,
+   "end": 4.238
+  },
+  {
+   "w": "nearest",
+   "start": 4.296,
+   "end": 4.621
+  },
+  {
+   "w": "neighbour",
+   "start": 4.69,
+   "end": 5.097
+  },
+  {
+   "w": "the",
+   "start": 5.166,
+   "end": 5.271
+  },
+  {
+   "w": "Moon",
+   "start": 5.341,
+   "end": 5.793
+  }
+ ]
+}

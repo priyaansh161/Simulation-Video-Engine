@@ -1,0 +1,25 @@
+{
+ "duration": 1.87,
+ "words": [
+  {
+   "w": "Fred",
+   "start": 0.046,
+   "end": 0.441
+  },
+  {
+   "w": "Whenever",
+   "start": 0.534,
+   "end": 0.871
+  },
+  {
+   "w": "you're",
+   "start": 0.906,
+   "end": 1.08
+  },
+  {
+   "w": "ready",
+   "start": 1.103,
+   "end": 1.521
+  }
+ ]
+}

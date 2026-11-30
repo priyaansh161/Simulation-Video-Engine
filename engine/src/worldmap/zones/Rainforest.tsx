@@ -86,9 +86,9 @@ export const Rainforest: React.FC<{ t: number; center: V3 }> = () => {
         </group>
       ))}
       <mesh position={[LAGOON.x - 52, 0.5, LAGOON.z + 28]} material={flatMat(PAL.brown)}><boxGeometry args={[7, 1, 2.2]} /></mesh>
-      <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cyl" /><Instanced items={d.crowns2} kind="cyl" />
-      <Instanced items={d.giantT} kind="cyl" /><Instanced items={d.giantC} kind="cyl" /><Instanced items={d.ferns} kind="cone" /><Instanced items={d.flowers} />
-      <Instanced items={d.palmT} kind="cyl" /><Instanced items={d.palmL} /><Instanced items={d.rocks} />
+      <Instanced cls="tree" items={d.trunks} kind="cyl" /><Instanced cls="tree" items={d.crowns} kind="cyl" /><Instanced cls="tree" items={d.crowns2} kind="cyl" />
+      <Instanced cls="tree" items={d.giantT} kind="cyl" /><Instanced cls="tree" items={d.giantC} kind="cyl" /><Instanced cls="tree" items={d.ferns} kind="cone" /><Instanced cls="tree" items={d.flowers} />
+      <Instanced cls="tree" items={d.palmT} kind="cyl" /><Instanced cls="tree" items={d.palmL} /><Instanced items={d.rocks} />
     </group>
   );
 };

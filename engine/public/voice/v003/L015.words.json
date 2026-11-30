@@ -1,0 +1,50 @@
+{
+ "duration": 3.54,
+ "words": [
+  {
+   "w": "Tree",
+   "start": 0.023,
+   "end": 0.267
+  },
+  {
+   "w": "branches",
+   "start": 0.302,
+   "end": 0.72
+  },
+  {
+   "w": "snap",
+   "start": 0.755,
+   "end": 1.08
+  },
+  {
+   "w": "and",
+   "start": 1.149,
+   "end": 1.231
+  },
+  {
+   "w": "drop",
+   "start": 1.277,
+   "end": 1.498
+  },
+  {
+   "w": "straight",
+   "start": 1.567,
+   "end": 1.858
+  },
+  {
+   "w": "down",
+   "start": 1.904,
+   "end": 2.136
+  },
+  {
+   "w": "like",
+   "start": 2.206,
+   "end": 2.38
+  },
+  {
+   "w": "lead",
+   "start": 2.45,
+   "end": 2.879
+  }
+ ]
+}

@@ -4,7 +4,8 @@ import * as THREE from "three";
 import { continueRender, delayRender } from "remotion";
 import { flatMat, PAL } from "../three/Flat";
 import { Impact } from "../three/Impact";
-import { simulate, type Baked, type SceneDef, type V3 } from "./sim";
+import { simulate, type Baked, type BodyDef, type SceneDef, type V3 } from "./sim";
+import { facadeMaterial } from "../worldmap/zones/facade";
 
 /** Bake (or reuse) the simulation for `def`. Holds the render until it is ready. Returns null while loading. */
 export function usePhysics(def: SceneDef): Baked | null {
@@ -23,6 +24,39 @@ export function bodyAt(sim: Baked, idx: number, t: number): { p: V3; q: [number,
   return { p: [d[o], d[o + 1], d[o + 2]], q: [d[o + 3], d[o + 4], d[o + 5], d[o + 6]], k };
 }
 
+const roofGeo = new THREE.ConeGeometry(1, 1, 4), cylGeo = new THREE.CylinderGeometry(1, 1, 1, 7), coneGeo = new THREE.ConeGeometry(1, 1, 5);
+/** Draws one baked body by its `look` (house / tree / car / building chunk with windows); plain boxes and blobs otherwise. */
+const BodyShape: React.FC<{ def: BodyDef }> = ({ def }) => {
+  const lk = def.look, sz = def.shape.kind === "box" ? def.shape.size : [def.shape.r * 2, def.shape.r * 2, def.shape.r * 2] as V3;
+  if (lk?.kind === "house") return (
+    <group>
+      <mesh castShadow receiveShadow material={facadeMaterial("house", lk.wall ?? "#d8c9a8")}><boxGeometry args={sz} /></mesh>
+      <mesh position={[0, sz[1] / 2 + 1.5, 0]} rotation={[0, Math.PI / 4, 0]} scale={[sz[0] * 0.78, 3, sz[2] * 0.88]} castShadow geometry={roofGeo} material={flatMat(lk.roof ?? "#8a3b32")} />
+    </group>
+  );
+  if (lk?.kind === "tree") {
+    const th = lk.trunkH ?? 3, ch = lk.crownH ?? 4, cr = lk.crownR ?? 2, tot = th + ch, y0 = -tot / 2;
+    return (
+      <group>
+        <mesh position={[0, y0 + th / 2, 0]} scale={[0.4, th, 0.4]} castShadow geometry={cylGeo} material={flatMat("#5b4632")} />
+        {lk.flat
+          ? <mesh position={[0, y0 + th + ch / 2, 0]} scale={[cr, ch, cr]} castShadow geometry={cylGeo} material={flatMat(lk.crown ?? "#2f7a38")} />
+          : <mesh position={[0, y0 + th + ch / 2, 0]} rotation={[0, Math.PI / 4, 0]} scale={[cr, ch, cr]} castShadow geometry={coneGeo} material={flatMat(lk.crown ?? "#2f7a38")} />}
+      </group>
+    );
+  }
+  if (lk?.kind === "car") return (
+    <group>
+      <mesh castShadow receiveShadow material={flatMat(def.color ?? PAL.red)}><boxGeometry args={sz} /></mesh>
+      <mesh position={[0, sz[1] * 0.75, -sz[2] * 0.05]} castShadow material={flatMat("#2a3440")}><boxGeometry args={[sz[0] * 0.9, sz[1] * 0.55, sz[2] * 0.5]} /></mesh>
+    </group>
+  );
+  if (lk?.kind === "facade") return <mesh castShadow receiveShadow material={facadeMaterial(lk.tower === false ? "house" : "tower", def.color ?? PAL.grey)}><boxGeometry args={sz} /></mesh>;
+  return def.shape.kind === "box"
+    ? <mesh castShadow receiveShadow material={flatMat(def.color ?? PAL.grey)}><boxGeometry args={def.shape.size} /></mesh>
+    : <mesh castShadow receiveShadow material={flatMat(def.color ?? PAL.grey)}><icosahedronGeometry args={[def.shape.r, 0]} /></mesh>;
+};
+
 /** Draws every baked body as a flat box/blob. Debris shrinks away over its last 0.5 s. Skips `hide(id)` bodies if given. */
 export const PhysBodies: React.FC<{ sim: Baked; t: number; hide?: (id: string) => boolean }> = ({ sim, t, hide }) => (
   <>
@@ -32,9 +66,7 @@ export const PhysBodies: React.FC<{ sim: Baked; t: number; hide?: (id: string) =
       const left = (b.frames - s.k) / sim.fps, sc = Math.max(0.001, Math.min(1, left / 0.5));
       return (
         <group key={b.def.id} position={s.p} quaternion={s.q} scale={sc}>
-          {b.def.shape.kind === "box"
-            ? <mesh castShadow receiveShadow material={flatMat(b.def.color ?? PAL.grey)}><boxGeometry args={b.def.shape.size} /></mesh>
-            : <mesh castShadow receiveShadow material={flatMat(b.def.color ?? PAL.grey)}><icosahedronGeometry args={[b.def.shape.r, 0]} /></mesh>}
+          <BodyShape def={b.def} />
         </group>
       );
     })}

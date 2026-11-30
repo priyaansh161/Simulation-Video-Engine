@@ -1,0 +1,25 @@
+{
+ "duration": 3.96,
+ "words": [
+  {
+   "w": "Ninety-five",
+   "start": 0.012,
+   "end": 0.58
+  },
+  {
+   "w": "percent",
+   "start": 0.615,
+   "end": 1.196
+  },
+  {
+   "w": "Ninety-seven",
+   "start": 1.44,
+   "end": 2.287
+  },
+  {
+   "w": "Ninety-nine",
+   "start": 2.531,
+   "end": 3.367
+  }
+ ]
+}

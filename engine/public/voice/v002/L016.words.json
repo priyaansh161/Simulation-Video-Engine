@@ -1,0 +1,60 @@
+{
+ "duration": 4.38,
+ "words": [
+  {
+   "w": "Five",
+   "start": 0.046,
+   "end": 0.348
+  },
+  {
+   "w": "hundred",
+   "start": 0.383,
+   "end": 0.627
+  },
+  {
+   "w": "and",
+   "start": 0.662,
+   "end": 0.731
+  },
+  {
+   "w": "twelve",
+   "start": 0.766,
+   "end": 1.057
+  },
+  {
+   "w": "metres",
+   "start": 1.103,
+   "end": 1.382
+  },
+  {
+   "w": "per",
+   "start": 1.428,
+   "end": 1.533
+  },
+  {
+   "w": "second",
+   "start": 1.567,
+   "end": 2.101
+  },
+  {
+   "w": "Mach",
+   "start": 2.38,
+   "end": 2.647
+  },
+  {
+   "w": "one",
+   "start": 2.728,
+   "end": 2.891
+  },
+  {
+   "w": "point",
+   "start": 2.937,
+   "end": 3.146
+  },
+  {
+   "w": "five",
+   "start": 3.216,
+   "end": 3.75
+  }
+ ]
+}

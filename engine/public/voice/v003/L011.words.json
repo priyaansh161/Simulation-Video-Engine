@@ -1,0 +1,70 @@
+{
+ "duration": 5.77,
+ "words": [
+  {
+   "w": "One",
+   "start": 0.046,
+   "end": 0.255
+  },
+  {
+   "w": "point",
+   "start": 0.302,
+   "end": 0.522
+  },
+  {
+   "w": "five",
+   "start": 0.604,
+   "end": 0.929
+  },
+  {
+   "w": "g",
+   "start": 0.975,
+   "end": 1.393
+  },
+  {
+   "w": "A",
+   "start": 1.672,
+   "end": 1.753
+  },
+  {
+   "w": "seventy-five-kilogram",
+   "start": 1.834,
+   "end": 2.949
+  },
+  {
+   "w": "person",
+   "start": 3.007,
+   "end": 3.413
+  },
+  {
+   "w": "feels",
+   "start": 3.587,
+   "end": 3.889
+  },
+  {
+   "w": "like",
+   "start": 3.924,
+   "end": 4.075
+  },
+  {
+   "w": "a",
+   "start": 4.098,
+   "end": 4.122
+  },
+  {
+   "w": "hundred",
+   "start": 4.18,
+   "end": 4.435
+  },
+  {
+   "w": "and",
+   "start": 4.47,
+   "end": 4.54
+  },
+  {
+   "w": "twelve",
+   "start": 4.586,
+   "end": 5.166
+  }
+ ]
+}

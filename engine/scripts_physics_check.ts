@@ -1,7 +1,7 @@
 // `npm run physics:check`: is the world's physics trustworthy? (1) inverse-square orbit stays circular, (2) bakes are deterministic,
 // (3) thousands of bodies bake in reasonable time, (4) horizon swallows bodies, (5) tornado plan respects budgets.
 import { simulate, type SceneDef, type BodyDef } from "./src/physics/sim";
-import { vortexPlan } from "./src/worldmap/solids";
+import { tornadoPlan } from "./src/worldmap/solids";
 
 const hash = (b: Awaited<ReturnType<typeof simulate>>) => { let h = 0; for (const x of b.bodies) for (let i = 0; i < x.data.length; i += 7) h = (h * 31 + Math.round(x.data[i] * 1000) + Math.round(x.data[i + 1] * 1000) * 7) | 0; return h; };
 const ball = (id: string, pos: [number, number, number], vel: [number, number, number]): BodyDef => ({ id, shape: { kind: "ball", r: 0.5 }, pos, vel, mass: 10, restitution: 0.2, life: 30 });
@@ -25,9 +25,11 @@ const row = (name: string, ok: boolean, info: string) => console.log(`${ok ? "PA
   const hz: SceneDef = { key: "hz", duration: 12, gravity: 0, bodies: [ball("in", [40, 50, 0], [0, 0, 0]), ball("far", [400, 50, 0], [0, 0, 0])], fields: [{ kind: "attractor", x: 0, y: 50, z: 0, GM: 4e4, soft: 0.2, horizon: 3 }] };
   const hb = await simulate(hz), fin = hb.bodies.find((q) => q.def.id === "in")!, ffar = hb.bodies.find((q) => q.def.id === "far")!;
   row("horizon swallows bodies that fall in", fin.frames < ffar.frames, `fell-in lived ${(fin.frames / 30).toFixed(1)} s, far one ${(ffar.frames / 30).toFixed(1)} s`);
-  // 5. tornado budgets
-  const plan = vortexPlan([{ t: 0, x: 1100, z: -380 }, { t: 8, x: 700, z: -560 }], 60);
-  const by = (p: (b: BodyDef) => boolean) => plan.bodies.filter(p).length;
-  row("tornado plan respects budgets", plan.bodies.length <= 1100, `${plan.bodies.length} bodies planned, ${plan.destroy.length} destroy events`);
-  void by;
+  // 5. EF tornadoes: damage follows wind speed (weak: trees/cars; strong: houses and buildings too)
+  const path = [{ t: 0, x: 1100, z: -380 }, { t: 8, x: 700, z: -560 }];
+  const ef1 = tornadoPlan(path, 44), ef3 = tornadoPlan(path, 67), ef5 = tornadoPlan(path, 100);
+  const n = (p: ReturnType<typeof tornadoPlan>, k: string) => p.stats.converted[k] ?? 0;
+  row("EF1 spares houses, EF3 and EF5 do not", n(ef1, "house") === 0 && n(ef3, "house") > 0 && n(ef5, "house") > n(ef3, "house"), `houses moved: EF1 ${n(ef1, "house")}, EF3 ${n(ef3, "house")}, EF5 ${n(ef5, "house")}`);
+  row("only strong tornadoes break buildings", n(ef1, "building") === 0 && n(ef5, "building") > 0, `building chunks: EF1 ${n(ef1, "building")}, EF3 ${n(ef3, "building")}, EF5 ${n(ef5, "building")}`);
+  row("swath widens with strength", ef5.stats.widthM > ef3.stats.widthM && ef3.stats.widthM > ef1.stats.widthM, `tree-damage width: EF1 ${ef1.stats.widthM} m, EF3 ${ef3.stats.widthM} m, EF5 ${ef5.stats.widthM} m`);
 })();

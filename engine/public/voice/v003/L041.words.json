@@ -1,0 +1,50 @@
+{
+ "duration": 3.59,
+ "words": [
+  {
+   "w": "Each",
+   "start": 0.012,
+   "end": 0.244
+  },
+  {
+   "w": "tick",
+   "start": 0.302,
+   "end": 0.569
+  },
+  {
+   "w": "adds",
+   "start": 0.65,
+   "end": 0.917
+  },
+  {
+   "w": "another",
+   "start": 0.964,
+   "end": 1.207
+  },
+  {
+   "w": "quarter",
+   "start": 1.265,
+   "end": 1.591
+  },
+  {
+   "w": "of",
+   "start": 1.649,
+   "end": 1.707
+  },
+  {
+   "w": "Earth's",
+   "start": 1.823,
+   "end": 2.159
+  },
+  {
+   "w": "own",
+   "start": 2.229,
+   "end": 2.45
+  },
+  {
+   "w": "mass",
+   "start": 2.519,
+   "end": 3.03
+  }
+ ]
+}

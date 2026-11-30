@@ -2,12 +2,15 @@
 // A video declares bodies and impacts in a `SceneDef`; `simulate()` bakes every body's transform per Remotion frame from frame 0
 // with a fixed 1/120 s step (so every render tab produces identical frames, no flicker); components in Physics.tsx draw the result.
 import RAPIER from "@dimforge/rapier3d-compat";
+import { tornadoWind } from "./tornado";
 
 export type V3 = [number, number, number];
 export type Shape = { kind: "box"; size: V3 } | { kind: "ball"; r: number };
+/** How a body is DRAWN (the collider is always a box/ball): houses stay houses, trees stay trees, building chunks keep their windows. */
+export type BodyLook = { kind: "house" | "tree" | "car" | "facade"; wall?: string; roof?: string; crown?: string; trunkH?: number; crownR?: number; crownH?: number; flat?: boolean; tower?: boolean };
 export type BodyDef = {
   id: string; shape: Shape; pos: V3; vel?: V3; angVel?: V3; mass: number;
-  restitution?: number; friction?: number; spawnAt?: number; life?: number; color?: string;
+  restitution?: number; friction?: number; spawnAt?: number; life?: number; color?: string; look?: BodyLook; yaw?: number;
 };
 /** A body hitting a surface: mass (kg) at speed (m/s) at contact time `at` (s) and place `pos`. Energy = 1/2 m v^2 drives everything. */
 export type ImpactDef = { id: string; at: number; pos: V3; mass: number; speed: number; maxRadius?: number; color?: string };
@@ -32,6 +35,7 @@ export type BakedPlayer = { frames: number; data: Float32Array; events: PlayerEv
  */
 export type FieldDef =
   | { kind: "vortex"; path: { t: number; x: number; z: number }[]; radius: number; swirl: number; pull: number; lift: number }
+  | { kind: "tornado"; path: { t: number; x: number; z: number }[]; vmax: number; core: number; updraft?: number; inflow?: number; rho?: number; cd?: number }
   | { kind: "attractor"; x: number; y: number; z: number; GM: number; soft?: number; horizon?: number; from?: number; until?: number }
   | { kind: "wind"; from: number; until: number; ax: number; ay?: number; az: number; area?: { x: number; z: number; r: number } }
   | { kind: "blast"; x: number; y: number; z: number; at: number; speed: number; width: number; peak: number };
@@ -109,7 +113,7 @@ async function run(def: SceneDef): Promise<Baked> {
   for (let f = 0; f < total; f++) {
     while (next < baked.length && baked[next].spawnFrame <= f) {
       const b = baked[next++], d = b.def;
-      const rb = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(...d.pos).setLinvel(...(d.vel ?? [0, 0, 0])).setAngvel({ x: (d.angVel ?? [0, 0, 0])[0], y: (d.angVel ?? [0, 0, 0])[1], z: (d.angVel ?? [0, 0, 0])[2] }).setCcdEnabled(true));
+      const rb = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(...d.pos).setRotation({ x: 0, y: Math.sin((d.yaw ?? 0) / 2), z: 0, w: Math.cos((d.yaw ?? 0) / 2) }).setLinvel(...(d.vel ?? [0, 0, 0])).setAngvel({ x: (d.angVel ?? [0, 0, 0])[0], y: (d.angVel ?? [0, 0, 0])[1], z: (d.angVel ?? [0, 0, 0])[2] }).setCcdEnabled(true));
       const cd = d.shape.kind === "box" ? RAPIER.ColliderDesc.cuboid(d.shape.size[0] / 2, d.shape.size[1] / 2, d.shape.size[2] / 2) : RAPIER.ColliderDesc.ball(d.shape.r);
       world.createCollider(cd.setMass(d.mass).setRestitution(d.restitution ?? 0.3).setRestitutionCombineRule(RAPIER.CoefficientCombineRule.Max).setFriction(d.friction ?? 0.6), rb);
       live.push({ b, rb });
@@ -193,6 +197,26 @@ function applyFields(world: RAPIER.World, live: { b: BakedBody; rb: RAPIER.Rigid
         const fo = (1 - d / fl.radius) * fade, m = rb.mass(), nx = dx / (d || 1), nz = dz / (d || 1);
         const ax = (-nz * fl.swirl - nx * fl.pull) * fo, az = (nx * fl.swirl - nz * fl.pull) * fo, ay = fl.lift * fo * (p.y < 60 ? 1 : 0.2);
         rb.applyImpulse({ x: ax * m * dt, y: ay * m * dt, z: az * m * dt }, true);
+      }
+    } else if (fl.kind === "tornado") {
+      // Rankine-style vortex wind + aerodynamic drag, so what moves depends on wind speed vs. mass and area (an EF-scale tornado).
+      // Tangential wind: vmax * r/core inside the core, vmax * core/r outside (counter-clockwise seen from above, as in the northern hemisphere).
+      // Plus inflow toward the core and an updraft in the core. Force on a body: F = 1/2 rho Cd A |u - v| (u - v), a = F/m (capped so a step never overshoots).
+      const P = fl.path;
+      if (P.length < 2 || t < P[0].t || t > P[P.length - 1].t + 3) continue;
+      let i = 0; while (i < P.length - 2 && t > P[i + 1].t) i++;
+      const u = Math.max(0, Math.min(1, (t - P[i].t) / (P[i + 1].t - P[i].t || 1))), cx = P[i].x + (P[i + 1].x - P[i].x) * u, cz = P[i].z + (P[i + 1].z - P[i].z) * u;
+      const fade = t > P[P.length - 1].t ? Math.max(0, 1 - (t - P[P.length - 1].t) / 3) : 1, rho = fl.rho ?? 1.2, cd = fl.cd ?? 1.1, infl = fl.inflow ?? 0.35, upd = fl.updraft ?? 0.5, rmax = fl.core * 7;
+      for (const { b, rb } of live) {
+        const p = rb.translation(), dx = p.x - cx, dz = p.z - cz, r = Math.hypot(dx, dz);
+        if (r > rmax) continue;
+        const nx = dx / (r || 1), nz = dz / (r || 1), vt = tornadoWind(r, fl.vmax, fl.core, 10) * fade, hf = Math.min(1.35, Math.pow(Math.max(p.y, 3) / 10, 0.2));
+        const wx = (nz * vt - nx * vt * infl) * hf, wz = (-nx * vt - nz * vt * infl) * hf, wy = fl.vmax * upd * Math.exp(-((r / fl.core) ** 2)) * fade * Math.max(0, 1 - p.y / (fl.core * 12));
+        const v = rb.linvel(), rx = wx - v.x, ry = wy - v.y, rz = wz - v.z, sp = Math.hypot(rx, ry, rz);
+        if (sp < 1e-3) continue;
+        const sh = b.def.shape, A = sh.kind === "box" ? (sh.size[0] * sh.size[1] + sh.size[1] * sh.size[2] + sh.size[0] * sh.size[2]) / 2 : Math.PI * sh.r * sh.r;
+        const m = rb.mass(), k = Math.min(0.9 / sp, (0.5 * rho * cd * A * sp / m) * dt); // fraction of the relative velocity closed this step
+        rb.applyImpulse({ x: rx * k * m, y: ry * k * m, z: rz * k * m }, true);
       }
     } else if (fl.kind === "attractor") {
       if ((fl.from !== undefined && t < fl.from) || (fl.until !== undefined && t > fl.until)) continue;

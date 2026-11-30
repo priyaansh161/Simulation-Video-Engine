@@ -1,0 +1,100 @@
+{
+ "duration": 7.81,
+ "words": [
+  {
+   "w": "Meanwhile",
+   "start": 0.046,
+   "end": 0.58
+  },
+  {
+   "w": "the",
+   "start": 0.627,
+   "end": 0.731
+  },
+  {
+   "w": "ring",
+   "start": 0.801,
+   "end": 0.964
+  },
+  {
+   "w": "is",
+   "start": 1.01,
+   "end": 1.08
+  },
+  {
+   "w": "already",
+   "start": 1.126,
+   "end": 1.428
+  },
+  {
+   "w": "forming",
+   "start": 1.498,
+   "end": 2.055
+  },
+  {
+   "w": "Billions",
+   "start": 2.566,
+   "end": 3.019
+  },
+  {
+   "w": "of",
+   "start": 3.053,
+   "end": 3.111
+  },
+  {
+   "w": "fragments",
+   "start": 3.158,
+   "end": 3.808
+  },
+  {
+   "w": "each",
+   "start": 3.924,
+   "end": 4.133
+  },
+  {
+   "w": "on",
+   "start": 4.18,
+   "end": 4.249
+  },
+  {
+   "w": "its",
+   "start": 4.307,
+   "end": 4.435
+  },
+  {
+   "w": "own",
+   "start": 4.493,
+   "end": 4.702
+  },
+  {
+   "w": "orbit",
+   "start": 4.772,
+   "end": 5.317
+  },
+  {
+   "w": "spreading",
+   "start": 5.492,
+   "end": 5.921
+  },
+  {
+   "w": "into",
+   "start": 5.968,
+   "end": 6.118
+  },
+  {
+   "w": "a",
+   "start": 6.188,
+   "end": 6.223
+  },
+  {
+   "w": "flat",
+   "start": 6.293,
+   "end": 6.548
+  },
+  {
+   "w": "disc",
+   "start": 6.629,
+   "end": 7.187
+  }
+ ]
+}

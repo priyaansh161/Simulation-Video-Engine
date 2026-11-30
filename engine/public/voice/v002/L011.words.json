@@ -1,0 +1,75 @@
+{
+ "duration": 5.91,
+ "words": [
+  {
+   "w": "Thirty-two",
+   "start": 0.046,
+   "end": 0.569
+  },
+  {
+   "w": "metres",
+   "start": 0.65,
+   "end": 0.987
+  },
+  {
+   "w": "per",
+   "start": 1.033,
+   "end": 1.149
+  },
+  {
+   "w": "second",
+   "start": 1.196,
+   "end": 1.73
+  },
+  {
+   "w": "That's",
+   "start": 2.171,
+   "end": 2.438
+  },
+  {
+   "w": "a",
+   "start": 2.473,
+   "end": 2.496
+  },
+  {
+   "w": "cheetah's",
+   "start": 2.554,
+   "end": 2.926
+  },
+  {
+   "w": "top",
+   "start": 2.972,
+   "end": 3.17
+  },
+  {
+   "w": "speed",
+   "start": 3.239,
+   "end": 3.669
+  },
+  {
+   "w": "and",
+   "start": 3.704,
+   "end": 3.843
+  },
+  {
+   "w": "Fred",
+   "start": 3.913,
+   "end": 4.133
+  },
+  {
+   "w": "just",
+   "start": 4.18,
+   "end": 4.354
+  },
+  {
+   "w": "passed",
+   "start": 4.4,
+   "end": 4.702
+  },
+  {
+   "w": "one",
+   "start": 4.772,
+   "end": 5.224
+  }
+ ]
+}

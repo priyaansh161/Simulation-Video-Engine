@@ -1,0 +1,95 @@
+{
+ "duration": 6.28,
+ "words": [
+  {
+   "w": "Now",
+   "start": 0.046,
+   "end": 0.267
+  },
+  {
+   "w": "he's",
+   "start": 0.337,
+   "end": 0.488
+  },
+  {
+   "w": "travelling",
+   "start": 0.534,
+   "end": 0.882
+  },
+  {
+   "w": "at",
+   "start": 0.929,
+   "end": 0.998
+  },
+  {
+   "w": "ninety-nine",
+   "start": 1.068,
+   "end": 1.614
+  },
+  {
+   "w": "point",
+   "start": 1.66,
+   "end": 1.892
+  },
+  {
+   "w": "nine",
+   "start": 1.974,
+   "end": 2.206
+  },
+  {
+   "w": "nine",
+   "start": 2.252,
+   "end": 2.45
+  },
+  {
+   "w": "percent",
+   "start": 2.496,
+   "end": 2.868
+  },
+  {
+   "w": "of",
+   "start": 2.914,
+   "end": 2.961
+  },
+  {
+   "w": "the",
+   "start": 3.007,
+   "end": 3.077
+  },
+  {
+   "w": "speed",
+   "start": 3.111,
+   "end": 3.367
+  },
+  {
+   "w": "of",
+   "start": 3.413,
+   "end": 3.46
+  },
+  {
+   "w": "light",
+   "start": 3.541,
+   "end": 3.971
+  },
+  {
+   "w": "And",
+   "start": 4.574,
+   "end": 4.714
+  },
+  {
+   "w": "he",
+   "start": 4.76,
+   "end": 4.807
+  },
+  {
+   "w": "can't",
+   "start": 4.853,
+   "end": 5.097
+  },
+  {
+   "w": "stop",
+   "start": 5.155,
+   "end": 5.677
+  }
+ ]
+}

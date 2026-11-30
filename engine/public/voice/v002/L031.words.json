@@ -1,0 +1,60 @@
+{
+ "duration": 4.89,
+ "words": [
+  {
+   "w": "One",
+   "start": 0.046,
+   "end": 0.255
+  },
+  {
+   "w": "percent",
+   "start": 0.302,
+   "end": 0.662
+  },
+  {
+   "w": "of",
+   "start": 0.708,
+   "end": 0.755
+  },
+  {
+   "w": "the",
+   "start": 0.801,
+   "end": 0.871
+  },
+  {
+   "w": "speed",
+   "start": 0.906,
+   "end": 1.161
+  },
+  {
+   "w": "of",
+   "start": 1.196,
+   "end": 1.254
+  },
+  {
+   "w": "light",
+   "start": 1.324,
+   "end": 1.718
+  },
+  {
+   "w": "Three",
+   "start": 1.927,
+   "end": 2.392
+  },
+  {
+   "w": "Six",
+   "start": 2.508,
+   "end": 2.949
+  },
+  {
+   "w": "Eleven",
+   "start": 3.019,
+   "end": 3.46
+  },
+  {
+   "w": "Twenty-two",
+   "start": 3.495,
+   "end": 4.272
+  }
+ ]
+}

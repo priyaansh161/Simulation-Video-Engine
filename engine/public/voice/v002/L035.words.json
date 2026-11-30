@@ -1,0 +1,60 @@
+{
+ "duration": 4.66,
+ "words": [
+  {
+   "w": "Step",
+   "start": 0.012,
+   "end": 0.279
+  },
+  {
+   "w": "twenty-seven",
+   "start": 0.337,
+   "end": 1.161
+  },
+  {
+   "w": "Eighty-nine",
+   "start": 1.405,
+   "end": 1.927
+  },
+  {
+   "w": "point",
+   "start": 1.974,
+   "end": 2.171
+  },
+  {
+   "w": "five",
+   "start": 2.241,
+   "end": 2.496
+  },
+  {
+   "w": "percent",
+   "start": 2.531,
+   "end": 2.914
+  },
+  {
+   "w": "of",
+   "start": 2.961,
+   "end": 3.019
+  },
+  {
+   "w": "the",
+   "start": 3.053,
+   "end": 3.123
+  },
+  {
+   "w": "speed",
+   "start": 3.158,
+   "end": 3.402
+  },
+  {
+   "w": "of",
+   "start": 3.437,
+   "end": 3.495
+  },
+  {
+   "w": "light",
+   "start": 3.576,
+   "end": 4.029
+  }
+ ]
+}

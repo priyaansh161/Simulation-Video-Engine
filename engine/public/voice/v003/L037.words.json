@@ -1,0 +1,115 @@
+{
+ "duration": 7.3,
+ "words": [
+  {
+   "w": "Think",
+   "start": 0.012,
+   "end": 0.221
+  },
+  {
+   "w": "about",
+   "start": 0.255,
+   "end": 0.43
+  },
+  {
+   "w": "what",
+   "start": 0.464,
+   "end": 0.58
+  },
+  {
+   "w": "that",
+   "start": 0.615,
+   "end": 0.766
+  },
+  {
+   "w": "means",
+   "start": 0.836,
+   "end": 1.324
+  },
+  {
+   "w": "Fourteen",
+   "start": 1.567,
+   "end": 2.032
+  },
+  {
+   "w": "Earths",
+   "start": 2.113,
+   "end": 2.403
+  },
+  {
+   "w": "of",
+   "start": 2.45,
+   "end": 2.508
+  },
+  {
+   "w": "rock",
+   "start": 2.589,
+   "end": 2.914
+  },
+  {
+   "w": "squeezed",
+   "start": 3.007,
+   "end": 3.448
+  },
+  {
+   "w": "into",
+   "start": 3.483,
+   "end": 3.622
+  },
+  {
+   "w": "the",
+   "start": 3.68,
+   "end": 3.75
+  },
+  {
+   "w": "same",
+   "start": 3.796,
+   "end": 4.063
+  },
+  {
+   "w": "size",
+   "start": 4.11,
+   "end": 4.423
+  },
+  {
+   "w": "ball",
+   "start": 4.47,
+   "end": 4.865
+  },
+  {
+   "w": "and",
+   "start": 4.934,
+   "end": 5.085
+  },
+  {
+   "w": "your",
+   "start": 5.132,
+   "end": 5.248
+  },
+  {
+   "w": "weight",
+   "start": 5.294,
+   "end": 5.492
+  },
+  {
+   "w": "is",
+   "start": 5.538,
+   "end": 5.619
+  },
+  {
+   "w": "over",
+   "start": 5.689,
+   "end": 5.944
+  },
+  {
+   "w": "a",
+   "start": 6.002,
+   "end": 6.026
+  },
+  {
+   "w": "tonne",
+   "start": 6.084,
+   "end": 6.618
+  }
+ ]
+}

@@ -36,7 +36,7 @@ const build = () => {
       for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
         if (rnd(`ho${id}${side}${k}`) < t * 0.55) continue; // thin out toward the rim
         const hx = bx - 21 + k * 14 + (rnd(`jx${id}${side}${k}`) - 0.5) * 2, hz = bz + side * 17, w = 8.5 + rnd(`hw${id}${side}${k}`) * 2, dd = 7 + rnd(`hd${id}${side}${k}`) * 1.2, h = 4.6 + rnd(`hh${id}${side}${k}`) * 1.4, yaw = side > 0 ? Math.PI : 0;
-        bodies.push({ p: [hx, h / 2, hz], s: [w, h, dd], c: WALLS[Math.floor(rnd(`hc${id}${side}${k}`) * 6)] });
+        bodies.push({ p: [hx, h / 2, hz], s: [w, h, dd], c: WALLS[Math.floor(rnd(`hc${id}${side}${k}`) * 6)], meta: ROOFS[Math.floor(rnd(`hr${id}${side}${k}`) * 4)] });
         roofs.push({ p: [hx, h + 1.5, hz], s: [w * 0.78, 3, dd * 0.88], c: ROOFS[Math.floor(rnd(`hr${id}${side}${k}`) * 4)], ry: yaw });
         if (k % 2 === 0) { const th = 3.5 + rnd(`th${id}${side}${k}`) * 2.5; trunks.push({ p: [hx + 6, th / 2, hz + side * 7], s: [0.3, th, 0.3], c: PAL.brown }); crowns.push({ p: [hx + 6, th + 1.4, hz + side * 7], s: [2.2, 3.8, 2.2], c: LEAF[(k + i) & 1 ? 0 : 1] }); }
         if (k === 1 && rnd(`hg${id}${side}`) > 0.5) hedges.push({ p: [hx, 0.5, hz + side * 9.4], s: [9, 1, 0.8], c: "#2f7a38" });
@@ -86,8 +86,8 @@ export const CityRing: React.FC = () => {
   return (
     <group>
       {P(d.lawns, 0.025, 0.7)}{P(d.drives, 0.028, 0.8)}{P(d.shoulder, 0.03, 0.9)}{P(d.asphalt, 0.04, 1.0)}
-      <Instanced items={d.bodies} facade="house" /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.shops} facade="shop" /><Instanced items={d.hedges} />
-      <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" /><Instanced items={d.cars} /><Instanced items={d.details} /><Instanced items={d.fence} />
+      <Instanced cls="house" items={d.bodies} facade="house" /><Instanced cls="house" items={d.roofs} kind="cone" /><Instanced cls="building" items={d.shops} facade="shop" /><Instanced cls="tree" items={d.hedges} />
+      <Instanced cls="tree" items={d.trunks} kind="cyl" /><Instanced cls="tree" items={d.crowns} kind="cone" /><Instanced cls="car" items={d.cars} /><Instanced cls="house" items={d.details} /><Instanced cls="tree" items={d.fence} />
     </group>
   );
 };

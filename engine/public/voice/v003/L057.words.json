@@ -1,0 +1,80 @@
+{
+ "duration": 5.21,
+ "words": [
+  {
+   "w": "Almost",
+   "start": 0.023,
+   "end": 0.441
+  },
+  {
+   "w": "there",
+   "start": 0.488,
+   "end": 0.929
+  },
+  {
+   "w": "Two",
+   "start": 1.138,
+   "end": 1.324
+  },
+  {
+   "w": "ticks",
+   "start": 1.393,
+   "end": 1.649
+  },
+  {
+   "w": "left",
+   "start": 1.707,
+   "end": 2.09
+  },
+  {
+   "w": "and",
+   "start": 2.171,
+   "end": 2.322
+  },
+  {
+   "w": "gravity",
+   "start": 2.392,
+   "end": 2.775
+  },
+  {
+   "w": "is",
+   "start": 2.821,
+   "end": 2.902
+  },
+  {
+   "w": "already",
+   "start": 2.961,
+   "end": 3.262
+  },
+  {
+   "w": "within",
+   "start": 3.297,
+   "end": 3.529
+  },
+  {
+   "w": "a",
+   "start": 3.564,
+   "end": 3.599
+  },
+  {
+   "w": "whisker",
+   "start": 3.657,
+   "end": 3.959
+  },
+  {
+   "w": "of",
+   "start": 4.005,
+   "end": 4.063
+  },
+  {
+   "w": "the",
+   "start": 4.11,
+   "end": 4.18
+  },
+  {
+   "w": "Sun's",
+   "start": 4.226,
+   "end": 4.783
+  }
+ ]
+}

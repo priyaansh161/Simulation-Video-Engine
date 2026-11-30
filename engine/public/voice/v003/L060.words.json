@@ -1,0 +1,60 @@
+{
+ "duration": 4.42,
+ "words": [
+  {
+   "w": "Suddenly",
+   "start": 0.023,
+   "end": 0.546
+  },
+  {
+   "w": "nine",
+   "start": 0.604,
+   "end": 0.848
+  },
+  {
+   "w": "point",
+   "start": 0.882,
+   "end": 1.08
+  },
+  {
+   "w": "eight",
+   "start": 1.138,
+   "end": 1.3
+  },
+  {
+   "w": "metres",
+   "start": 1.335,
+   "end": 1.649
+  },
+  {
+   "w": "per",
+   "start": 1.695,
+   "end": 1.811
+  },
+  {
+   "w": "second",
+   "start": 1.869,
+   "end": 2.194
+  },
+  {
+   "w": "squared",
+   "start": 2.252,
+   "end": 2.717
+  },
+  {
+   "w": "feels",
+   "start": 2.798,
+   "end": 3.1
+  },
+  {
+   "w": "pretty",
+   "start": 3.158,
+   "end": 3.402
+  },
+  {
+   "w": "generous",
+   "start": 3.46,
+   "end": 4.04
+  }
+ ]
+}

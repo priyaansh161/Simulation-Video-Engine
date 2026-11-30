@@ -1,0 +1,85 @@
+{
+ "duration": 5.96,
+ "words": [
+  {
+   "w": "At",
+   "start": 0.023,
+   "end": 0.186
+  },
+  {
+   "w": "twenty-two",
+   "start": 0.209,
+   "end": 0.685
+  },
+  {
+   "w": "percent",
+   "start": 0.755,
+   "end": 1.254
+  },
+  {
+   "w": "Fred",
+   "start": 1.37,
+   "end": 1.614
+  },
+  {
+   "w": "is",
+   "start": 1.66,
+   "end": 1.73
+  },
+  {
+   "w": "carrying",
+   "start": 1.788,
+   "end": 2.183
+  },
+  {
+   "w": "almost",
+   "start": 2.252,
+   "end": 2.612
+  },
+  {
+   "w": "as",
+   "start": 2.659,
+   "end": 2.74
+  },
+  {
+   "w": "much",
+   "start": 2.821,
+   "end": 3.03
+  },
+  {
+   "w": "energy",
+   "start": 3.1,
+   "end": 3.448
+  },
+  {
+   "w": "as",
+   "start": 3.518,
+   "end": 3.611
+  },
+  {
+   "w": "the",
+   "start": 3.669,
+   "end": 3.738
+  },
+  {
+   "w": "biggest",
+   "start": 3.785,
+   "end": 4.087
+  },
+  {
+   "w": "bomb",
+   "start": 4.156,
+   "end": 4.389
+  },
+  {
+   "w": "ever",
+   "start": 4.458,
+   "end": 4.667
+  },
+  {
+   "w": "tested",
+   "start": 4.725,
+   "end": 5.341
+  }
+ ]
+}

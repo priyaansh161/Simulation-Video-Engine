@@ -1,0 +1,120 @@
+{
+ "duration": 9.02,
+ "words": [
+  {
+   "w": "His",
+   "start": 0.012,
+   "end": 0.197
+  },
+  {
+   "w": "clock",
+   "start": 0.255,
+   "end": 0.522
+  },
+  {
+   "w": "and",
+   "start": 0.58,
+   "end": 0.673
+  },
+  {
+   "w": "Earth's",
+   "start": 0.755,
+   "end": 1.01
+  },
+  {
+   "w": "clock",
+   "start": 1.045,
+   "end": 1.289
+  },
+  {
+   "w": "stop",
+   "start": 1.358,
+   "end": 1.625
+  },
+  {
+   "w": "agreeing",
+   "start": 1.683,
+   "end": 2.276
+  },
+  {
+   "w": "At",
+   "start": 2.786,
+   "end": 2.949
+  },
+  {
+   "w": "ninety-nine",
+   "start": 3.019,
+   "end": 3.553
+  },
+  {
+   "w": "point",
+   "start": 3.599,
+   "end": 3.796
+  },
+  {
+   "w": "nine",
+   "start": 3.866,
+   "end": 4.063
+  },
+  {
+   "w": "nine",
+   "start": 4.11,
+   "end": 4.296
+  },
+  {
+   "w": "percent",
+   "start": 4.331,
+   "end": 4.876
+  },
+  {
+   "w": "one",
+   "start": 5.05,
+   "end": 5.271
+  },
+  {
+   "w": "second",
+   "start": 5.317,
+   "end": 5.619
+  },
+  {
+   "w": "for",
+   "start": 5.666,
+   "end": 5.782
+  },
+  {
+   "w": "Fred",
+   "start": 5.828,
+   "end": 6.118
+  },
+  {
+   "w": "is",
+   "start": 6.188,
+   "end": 6.339
+  },
+  {
+   "w": "seventy-one",
+   "start": 6.385,
+   "end": 6.989
+  },
+  {
+   "w": "seconds",
+   "start": 7.036,
+   "end": 7.396
+  },
+  {
+   "w": "for",
+   "start": 7.442,
+   "end": 7.546
+  },
+  {
+   "w": "everyone",
+   "start": 7.605,
+   "end": 7.976
+  },
+  {
+   "w": "else",
+   "start": 8.011,
+   "end": 8.417
+  }
+ ]
+}

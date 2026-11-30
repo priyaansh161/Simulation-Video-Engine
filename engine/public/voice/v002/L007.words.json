@@ -1,0 +1,90 @@
+{
+ "duration": 7.86,
+ "words": [
+  {
+   "w": "Rule",
+   "start": 0.035,
+   "end": 0.313
+  },
+  {
+   "w": "three",
+   "start": 0.348,
+   "end": 0.836
+  },
+  {
+   "w": "Everything",
+   "start": 1.01,
+   "end": 1.382
+  },
+  {
+   "w": "else",
+   "start": 1.44,
+   "end": 1.625
+  },
+  {
+   "w": "is",
+   "start": 1.66,
+   "end": 1.741
+  },
+  {
+   "w": "real",
+   "start": 1.823,
+   "end": 2.043
+  },
+  {
+   "w": "physics",
+   "start": 2.101,
+   "end": 2.763
+  },
+  {
+   "w": "A",
+   "start": 3.146,
+   "end": 3.228
+  },
+  {
+   "w": "flat",
+   "start": 3.309,
+   "end": 3.529
+  },
+  {
+   "w": "world",
+   "start": 3.587,
+   "end": 4.029
+  },
+  {
+   "w": "normal",
+   "start": 4.156,
+   "end": 4.493
+  },
+  {
+   "w": "air",
+   "start": 4.563,
+   "end": 5.062
+  },
+  {
+   "w": "and",
+   "start": 5.236,
+   "end": 5.387
+  },
+  {
+   "w": "Fred",
+   "start": 5.468,
+   "end": 5.666
+  },
+  {
+   "w": "weighs",
+   "start": 5.712,
+   "end": 5.933
+  },
+  {
+   "w": "seventy",
+   "start": 5.968,
+   "end": 6.327
+  },
+  {
+   "w": "kilograms",
+   "start": 6.385,
+   "end": 7.163
+  }
+ ]
+}

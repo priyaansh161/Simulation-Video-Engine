@@ -1,0 +1,120 @@
+{
+ "duration": 8.42,
+ "words": [
+  {
+   "w": "At",
+   "start": 0.012,
+   "end": 0.174
+  },
+  {
+   "w": "two",
+   "start": 0.197,
+   "end": 0.348
+  },
+  {
+   "w": "hundred",
+   "start": 0.406,
+   "end": 0.639
+  },
+  {
+   "w": "and",
+   "start": 0.673,
+   "end": 0.743
+  },
+  {
+   "w": "fifty-six",
+   "start": 0.789,
+   "end": 1.347
+  },
+  {
+   "w": "metres",
+   "start": 1.428,
+   "end": 1.741
+  },
+  {
+   "w": "per",
+   "start": 1.8,
+   "end": 1.916
+  },
+  {
+   "w": "second",
+   "start": 1.962,
+   "end": 2.426
+  },
+  {
+   "w": "nine",
+   "start": 2.67,
+   "end": 2.891
+  },
+  {
+   "w": "hundred",
+   "start": 2.926,
+   "end": 3.158
+  },
+  {
+   "w": "and",
+   "start": 3.193,
+   "end": 3.262
+  },
+  {
+   "w": "twenty",
+   "start": 3.297,
+   "end": 3.576
+  },
+  {
+   "w": "kilometres",
+   "start": 3.634,
+   "end": 4.098
+  },
+  {
+   "w": "an",
+   "start": 4.145,
+   "end": 4.203
+  },
+  {
+   "w": "hour",
+   "start": 4.249,
+   "end": 4.656
+  },
+  {
+   "w": "each",
+   "start": 5.039,
+   "end": 5.248
+  },
+  {
+   "w": "footstep",
+   "start": 5.306,
+   "end": 5.759
+  },
+  {
+   "w": "lands",
+   "start": 5.851,
+   "end": 6.2
+  },
+  {
+   "w": "with",
+   "start": 6.235,
+   "end": 6.362
+  },
+  {
+   "w": "over",
+   "start": 6.409,
+   "end": 6.571
+  },
+  {
+   "w": "two",
+   "start": 6.618,
+   "end": 6.78
+  },
+  {
+   "w": "million",
+   "start": 6.85,
+   "end": 7.129
+  },
+  {
+   "w": "joules",
+   "start": 7.21,
+   "end": 7.814
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "duration": 8.42,
+ "words": [
+  {
+   "w": "The",
+   "start": 0.046,
+   "end": 0.163
+  },
+  {
+   "w": "next",
+   "start": 0.221,
+   "end": 0.418
+  },
+  {
+   "w": "step",
+   "start": 0.441,
+   "end": 0.697
+  },
+  {
+   "w": "would",
+   "start": 0.766,
+   "end": 0.929
+  },
+  {
+   "w": "be",
+   "start": 0.964,
+   "end": 1.033
+  },
+  {
+   "w": "ninety-nine",
+   "start": 1.091,
+   "end": 1.614
+  },
+  {
+   "w": "point",
+   "start": 1.672,
+   "end": 1.881
+  },
+  {
+   "w": "nine",
+   "start": 1.939,
+   "end": 2.125
+  },
+  {
+   "w": "nine",
+   "start": 2.171,
+   "end": 2.357
+  },
+  {
+   "w": "five",
+   "start": 2.415,
+   "end": 2.647
+  },
+  {
+   "w": "percent",
+   "start": 2.682,
+   "end": 3.228
+  },
+  {
+   "w": "Then",
+   "start": 3.553,
+   "end": 3.738
+  },
+  {
+   "w": "half",
+   "start": 3.808,
+   "end": 4.005
+  },
+  {
+   "w": "the",
+   "start": 4.063,
+   "end": 4.133
+  },
+  {
+   "w": "gap",
+   "start": 4.168,
+   "end": 4.354
+  },
+  {
+   "w": "again",
+   "start": 4.4,
+   "end": 4.83
+  },
+  {
+   "w": "Then",
+   "start": 5.039,
+   "end": 5.224
+  },
+  {
+   "w": "again",
+   "start": 5.271,
+   "end": 5.735
+  },
+  {
+   "w": "Closer",
+   "start": 5.886,
+   "end": 6.351
+  },
+  {
+   "w": "and",
+   "start": 6.374,
+   "end": 6.502
+  },
+  {
+   "w": "closer",
+   "start": 6.571,
+   "end": 7.117
+  },
+  {
+   "w": "and",
+   "start": 7.187,
+   "end": 7.338
+  },
+  {
+   "w": "never",
+   "start": 7.396,
+   "end": 7.593
+  },
+  {
+   "w": "there",
+   "start": 7.639,
+   "end": 8.046
+  }
+ ]
+}

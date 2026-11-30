@@ -1,0 +1,85 @@
+{
+ "duration": 6.84,
+ "words": [
+  {
+   "w": "Proxima",
+   "start": 0.046,
+   "end": 0.511
+  },
+  {
+   "w": "Centauri",
+   "start": 0.546,
+   "end": 1.173
+  },
+  {
+   "w": "the",
+   "start": 1.231,
+   "end": 1.335
+  },
+  {
+   "w": "nearest",
+   "start": 1.393,
+   "end": 1.73
+  },
+  {
+   "w": "star",
+   "start": 1.8,
+   "end": 2.206
+  },
+  {
+   "w": "is",
+   "start": 2.229,
+   "end": 2.357
+  },
+  {
+   "w": "four",
+   "start": 2.426,
+   "end": 2.624
+  },
+  {
+   "w": "years",
+   "start": 2.682,
+   "end": 2.914
+  },
+  {
+   "w": "away",
+   "start": 2.949,
+   "end": 3.181
+  },
+  {
+   "w": "for",
+   "start": 3.239,
+   "end": 3.344
+  },
+  {
+   "w": "Earth",
+   "start": 3.413,
+   "end": 3.855
+  },
+  {
+   "w": "For",
+   "start": 4.296,
+   "end": 4.447
+  },
+  {
+   "w": "Fred",
+   "start": 4.493,
+   "end": 4.841
+  },
+  {
+   "w": "it's",
+   "start": 4.865,
+   "end": 5.039
+  },
+  {
+   "w": "twenty-two",
+   "start": 5.074,
+   "end": 5.526
+  },
+  {
+   "w": "days",
+   "start": 5.596,
+   "end": 6.142
+  }
+ ]
+}

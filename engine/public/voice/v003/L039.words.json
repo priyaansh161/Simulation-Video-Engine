@@ -1,0 +1,100 @@
+{
+ "duration": 6.84,
+ "words": [
+  {
+   "w": "Fred",
+   "start": 0.046,
+   "end": 0.325
+  },
+  {
+   "w": "rises",
+   "start": 0.395,
+   "end": 0.743
+  },
+  {
+   "w": "into",
+   "start": 0.789,
+   "end": 0.94
+  },
+  {
+   "w": "low",
+   "start": 1.022,
+   "end": 1.173
+  },
+  {
+   "w": "orbit",
+   "start": 1.254,
+   "end": 1.718
+  },
+  {
+   "w": "From",
+   "start": 1.892,
+   "end": 2.055
+  },
+  {
+   "w": "up",
+   "start": 2.113,
+   "end": 2.218
+  },
+  {
+   "w": "here",
+   "start": 2.287,
+   "end": 2.519
+  },
+  {
+   "w": "Earth",
+   "start": 2.589,
+   "end": 2.821
+  },
+  {
+   "w": "looks",
+   "start": 2.868,
+   "end": 3.053
+  },
+  {
+   "w": "like",
+   "start": 3.077,
+   "end": 3.216
+  },
+  {
+   "w": "a",
+   "start": 3.239,
+   "end": 3.274
+  },
+  {
+   "w": "glowing",
+   "start": 3.332,
+   "end": 3.646
+  },
+  {
+   "w": "orange",
+   "start": 3.715,
+   "end": 4.052
+  },
+  {
+   "w": "furnace",
+   "start": 4.098,
+   "end": 4.586
+  },
+  {
+   "w": "cracked",
+   "start": 4.737,
+   "end": 5.074
+  },
+  {
+   "w": "with",
+   "start": 5.108,
+   "end": 5.248
+  },
+  {
+   "w": "red",
+   "start": 5.317,
+   "end": 5.503
+  },
+  {
+   "w": "seams",
+   "start": 5.561,
+   "end": 6.142
+  }
+ ]
+}

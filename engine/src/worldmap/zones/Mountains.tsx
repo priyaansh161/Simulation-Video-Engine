@@ -86,8 +86,8 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
         <mesh position={[-3, 2.6, 3.8]} material={flatMat("#f4d98a")}><boxGeometry args={[1.5, 1.3, 0.15]} /></mesh>
       </group>
       <mesh position={[48, 0.9, -96]} castShadow material={flatMat("#c0392b")}><boxGeometry args={[5, 1.8, 2.2]} /></mesh>
-      <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.low} kind="cone" /><Instanced items={d.mid} kind="cone" /><Instanced items={d.top} kind="cone" />
-      <Instanced items={d.aspenT} kind="cyl" /><Instanced items={d.aspen} kind="cone" /><Instanced items={d.rocks} />
+      <Instanced cls="tree" items={d.trunks} kind="cyl" /><Instanced cls="tree" items={d.low} kind="cone" /><Instanced cls="tree" items={d.mid} kind="cone" /><Instanced cls="tree" items={d.top} kind="cone" />
+      <Instanced cls="tree" items={d.aspenT} kind="cyl" /><Instanced cls="tree" items={d.aspen} kind="cone" /><Instanced items={d.rocks} />
     </group>
   );
 };

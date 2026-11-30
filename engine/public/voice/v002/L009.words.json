@@ -1,0 +1,40 @@
+{
+ "duration": 3.86,
+ "words": [
+  {
+   "w": "Two",
+   "start": 0.023,
+   "end": 0.209
+  },
+  {
+   "w": "metres",
+   "start": 0.279,
+   "end": 0.604
+  },
+  {
+   "w": "per",
+   "start": 0.662,
+   "end": 0.789
+  },
+  {
+   "w": "second",
+   "start": 0.836,
+   "end": 1.324
+  },
+  {
+   "w": "Four",
+   "start": 1.602,
+   "end": 2.055
+  },
+  {
+   "w": "Eight",
+   "start": 2.171,
+   "end": 2.543
+  },
+  {
+   "w": "Sixteen",
+   "start": 2.717,
+   "end": 3.437
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "duration": 7.63,
+ "words": [
+  {
+   "w": "Tick",
+   "start": 0.046,
+   "end": 0.313
+  },
+  {
+   "w": "one",
+   "start": 0.383,
+   "end": 0.546
+  },
+  {
+   "w": "hundred",
+   "start": 0.58,
+   "end": 0.824
+  },
+  {
+   "w": "and",
+   "start": 0.859,
+   "end": 0.929
+  },
+  {
+   "w": "eight",
+   "start": 0.987,
+   "end": 1.405
+  },
+  {
+   "w": "Two",
+   "start": 1.788,
+   "end": 1.962
+  },
+  {
+   "w": "hundred",
+   "start": 2.02,
+   "end": 2.264
+  },
+  {
+   "w": "and",
+   "start": 2.287,
+   "end": 2.357
+  },
+  {
+   "w": "seventy-four",
+   "start": 2.415,
+   "end": 3.019
+  },
+  {
+   "w": "metres",
+   "start": 3.077,
+   "end": 3.39
+  },
+  {
+   "w": "per",
+   "start": 3.437,
+   "end": 3.553
+  },
+  {
+   "w": "second",
+   "start": 3.599,
+   "end": 3.901
+  },
+  {
+   "w": "squared--the",
+   "start": 3.959,
+   "end": 5.132
+  },
+  {
+   "w": "surface",
+   "start": 5.19,
+   "end": 5.573
+  },
+  {
+   "w": "gravity",
+   "start": 5.608,
+   "end": 6.014
+  },
+  {
+   "w": "of",
+   "start": 6.084,
+   "end": 6.165
+  },
+  {
+   "w": "the",
+   "start": 6.223,
+   "end": 6.293
+  },
+  {
+   "w": "Sun",
+   "start": 6.351,
+   "end": 6.85
+  }
+ ]
+}

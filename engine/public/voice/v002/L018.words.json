@@ -1,0 +1,115 @@
+{
+ "duration": 8.0,
+ "words": [
+  {
+   "w": "Anyone",
+   "start": 0.046,
+   "end": 0.453
+  },
+  {
+   "w": "watching",
+   "start": 0.488,
+   "end": 0.789
+  },
+  {
+   "w": "from",
+   "start": 0.836,
+   "end": 0.952
+  },
+  {
+   "w": "the",
+   "start": 0.998,
+   "end": 1.068
+  },
+  {
+   "w": "shore",
+   "start": 1.115,
+   "end": 1.486
+  },
+  {
+   "w": "would",
+   "start": 1.567,
+   "end": 1.765
+  },
+  {
+   "w": "see",
+   "start": 1.8,
+   "end": 1.95
+  },
+  {
+   "w": "Fred",
+   "start": 2.009,
+   "end": 2.252
+  },
+  {
+   "w": "arrive",
+   "start": 2.287,
+   "end": 2.647
+  },
+  {
+   "w": "before",
+   "start": 2.682,
+   "end": 2.937
+  },
+  {
+   "w": "they",
+   "start": 2.972,
+   "end": 3.088
+  },
+  {
+   "w": "hear",
+   "start": 3.158,
+   "end": 3.332
+  },
+  {
+   "w": "him",
+   "start": 3.402,
+   "end": 3.808
+  },
+  {
+   "w": "First",
+   "start": 4.319,
+   "end": 4.609
+  },
+  {
+   "w": "the",
+   "start": 4.656,
+   "end": 4.725
+  },
+  {
+   "w": "flash",
+   "start": 4.783,
+   "end": 5.271
+  },
+  {
+   "w": "then",
+   "start": 5.387,
+   "end": 5.538
+  },
+  {
+   "w": "the",
+   "start": 5.584,
+   "end": 5.654
+  },
+  {
+   "w": "footsteps",
+   "start": 5.689,
+   "end": 6.339
+  },
+  {
+   "w": "then",
+   "start": 6.432,
+   "end": 6.606
+  },
+  {
+   "w": "the",
+   "start": 6.653,
+   "end": 6.722
+  },
+  {
+   "w": "boom",
+   "start": 6.757,
+   "end": 7.21
+  }
+ ]
+}

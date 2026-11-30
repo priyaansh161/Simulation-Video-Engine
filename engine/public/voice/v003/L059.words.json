@@ -1,0 +1,85 @@
+{
+ "duration": 6.56,
+ "words": [
+  {
+   "w": "One",
+   "start": 0.023,
+   "end": 0.209
+  },
+  {
+   "w": "hundred",
+   "start": 0.244,
+   "end": 0.511
+  },
+  {
+   "w": "and",
+   "start": 0.534,
+   "end": 0.604
+  },
+  {
+   "w": "eight",
+   "start": 0.65,
+   "end": 0.824
+  },
+  {
+   "w": "ticks",
+   "start": 0.859,
+   "end": 1.335
+  },
+  {
+   "w": "Four",
+   "start": 1.509,
+   "end": 1.765
+  },
+  {
+   "w": "seconds",
+   "start": 1.823,
+   "end": 2.206
+  },
+  {
+   "w": "each",
+   "start": 2.276,
+   "end": 2.717
+  },
+  {
+   "w": "One",
+   "start": 2.961,
+   "end": 3.181
+  },
+  {
+   "w": "quiet",
+   "start": 3.239,
+   "end": 3.564
+  },
+  {
+   "w": "street",
+   "start": 3.622,
+   "end": 3.971
+  },
+  {
+   "w": "turned",
+   "start": 4.122,
+   "end": 4.493
+  },
+  {
+   "w": "into",
+   "start": 4.528,
+   "end": 4.679
+  },
+  {
+   "w": "a",
+   "start": 4.76,
+   "end": 4.795
+  },
+  {
+   "w": "ringed",
+   "start": 4.876,
+   "end": 5.19
+  },
+  {
+   "w": "furnace",
+   "start": 5.248,
+   "end": 5.898
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "duration": 8.97,
+ "words": [
+  {
+   "w": "Four",
+   "start": 0.012,
+   "end": 0.255
+  },
+  {
+   "w": "g",
+   "start": 0.337,
+   "end": 0.685
+  },
+  {
+   "w": "Even",
+   "start": 0.894,
+   "end": 1.207
+  },
+  {
+   "w": "geostationary",
+   "start": 1.277,
+   "end": 2.067
+  },
+  {
+   "w": "satellites",
+   "start": 2.125,
+   "end": 2.635
+  },
+  {
+   "w": "are",
+   "start": 2.67,
+   "end": 2.763
+  },
+  {
+   "w": "falling",
+   "start": 2.798,
+   "end": 3.309
+  },
+  {
+   "w": "and",
+   "start": 3.437,
+   "end": 3.587
+  },
+  {
+   "w": "sea-level",
+   "start": 3.669,
+   "end": 4.122
+  },
+  {
+   "w": "air",
+   "start": 4.203,
+   "end": 4.458
+  },
+  {
+   "w": "is",
+   "start": 4.528,
+   "end": 4.621
+  },
+  {
+   "w": "four",
+   "start": 4.69,
+   "end": 4.911
+  },
+  {
+   "w": "atmospheres--like",
+   "start": 4.981,
+   "end": 6.2
+  },
+  {
+   "w": "breathing",
+   "start": 6.235,
+   "end": 6.618
+  },
+  {
+   "w": "thirty",
+   "start": 6.676,
+   "end": 6.966
+  },
+  {
+   "w": "metres",
+   "start": 7.036,
+   "end": 7.361
+  },
+  {
+   "w": "underwater",
+   "start": 7.43,
+   "end": 8.278
+  }
+ ]
+}

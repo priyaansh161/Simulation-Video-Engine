@@ -1,0 +1,308 @@
+[
+ {
+  "id": "L001",
+  "text": "This is Fred. A few minutes ago, he was walking down a quiet road, on his way to nowhere in particular.",
+  "section": "1. COLD OPEN (about 0:25)",
+  "duration": 6.65
+ },
+ {
+  "id": "L002",
+  "text": "Now he's travelling at ninety-nine point nine nine percent of the speed of light. And he can't stop.",
+  "section": "1. COLD OPEN (about 0:25)",
+  "duration": 6.28
+ },
+ {
+  "id": "L003",
+  "text": "Let's go back to the beginning.",
+  "section": "1. COLD OPEN (about 0:25)",
+  "duration": 1.73
+ },
+ {
+  "id": "L004",
+  "text": "Here's the experiment. We're looking through Fred's eyes.",
+  "section": "2. THE RULES (about 0:45)",
+  "duration": 3.73
+ },
+ {
+  "id": "L005",
+  "text": "Rule one. Every four seconds, Fred's speed doubles. Not in jumps, smoothly, all the time. He starts at two metres per second, a brisk walk.",
+  "section": "2. THE RULES (about 0:45)",
+  "duration": 10.41
+ },
+ {
+  "id": "L006",
+  "text": "Rule two. Fred cannot be hurt, and Fred cannot stop. The road, the air, and the planet are not so lucky.",
+  "section": "2. THE RULES (about 0:45)",
+  "duration": 7.81
+ },
+ {
+  "id": "L007",
+  "text": "Rule three. Everything else is real physics. A flat world, normal air, and Fred weighs seventy kilograms.",
+  "section": "2. THE RULES (about 0:45)",
+  "duration": 7.86
+ },
+ {
+  "id": "L008",
+  "text": "Fred. Whenever you're ready.",
+  "section": "2. THE RULES (about 0:45)",
+  "duration": 1.87
+ },
+ {
+  "id": "L009",
+  "text": "Two metres per second. Four. Eight. Sixteen.",
+  "section": "3. WALK TO SPRINT (about 0:45) \u00b7 steps 0-3",
+  "duration": 3.86
+ },
+ {
+  "id": "L010",
+  "text": "Sixteen metres per second. That's already faster than the fastest sprint ever recorded. Fred isn't tired. He doesn't have a tired rule.",
+  "section": "3. WALK TO SPRINT (about 0:45) \u00b7 steps 0-3",
+  "duration": 8.79
+ },
+ {
+  "id": "L011",
+  "text": "Thirty-two metres per second. That's a cheetah's top speed, and Fred just passed one.",
+  "section": "4. CHEETAH TO CAR (about 0:50) \u00b7 steps 4-7",
+  "duration": 5.91
+ },
+ {
+  "id": "L012",
+  "text": "The cheetah looks up. It has never been overtaken in its life. Ahead, the street ends at a lake. Fred can't stop, and at this speed, the water has no time to get out of his way.",
+  "section": "4. CHEETAH TO CAR (about 0:50) \u00b7 steps 4-7",
+  "duration": 10.92
+ },
+ {
+  "id": "L013",
+  "text": "Sixty-four. A hundred and twenty-eight. Nearly five hundred kilometres an hour, and the city is already a long way behind him.",
+  "section": "4. CHEETAH TO CAR (about 0:50) \u00b7 steps 4-7",
+  "duration": 7.63
+ },
+ {
+  "id": "L014",
+  "text": "At two hundred and fifty-six metres per second, nine hundred and twenty kilometres an hour, each footstep lands with over two million joules.",
+  "section": "4. CHEETAH TO CAR (about 0:50) \u00b7 steps 4-7",
+  "duration": 8.42
+ },
+ {
+  "id": "L015",
+  "text": "And something is building in front of him. The air can only carry a disturbance at the speed of sound: three hundred and forty metres per second. Fred is about to catch up with his own noise.",
+  "section": "4. CHEETAH TO CAR (about 0:50) \u00b7 steps 4-7",
+  "duration": 11.2
+ },
+ {
+  "id": "L016",
+  "text": "Five hundred and twelve metres per second. Mach one point five.",
+  "section": "5. THE SOUND BARRIER (about 0:55) \u00b7 step 8",
+  "duration": 4.38
+ },
+ {
+  "id": "L017",
+  "text": "Fred has just gone faster than the sound of his own footsteps. He will never hear them again.",
+  "section": "5. THE SOUND BARRIER (about 0:55) \u00b7 step 8",
+  "duration": 5.21
+ },
+ {
+  "id": "L018",
+  "text": "Anyone watching from the shore would see Fred arrive before they hear him. First the flash, then the footsteps, then the boom.",
+  "section": "5. THE SOUND BARRIER (about 0:55) \u00b7 step 8",
+  "duration": 8.0
+ },
+ {
+  "id": "L019",
+  "text": "The boom you just heard is a wall of compressed air. Now it's trailing him in a cone, and the faster he goes, the thinner that cone gets. At Mach three it's thirty-nine degrees wide. At Mach ten, eleven.",
+  "section": "5. THE SOUND BARRIER (about 0:55) \u00b7 step 8",
+  "duration": 13.66
+ },
+ {
+  "id": "L020",
+  "text": "The air in front of him is being squeezed so hard it's heating up. Over a hundred and forty degrees Celsius already. Remember that glow. It's going to grow.",
+  "section": "5. THE SOUND BARRIER (about 0:55) \u00b7 step 8",
+  "duration": 10.04
+ },
+ {
+  "id": "L021",
+  "text": "Mach three. Mach six. Mach twelve.",
+  "section": "6. THE ROAD GIVES UP (about 0:55) \u00b7 steps 9-12",
+  "duration": 3.68
+ },
+ {
+  "id": "L022",
+  "text": "Every footstep is now an impact. At Mach twelve, a single step carries the energy of a hundred and forty kilograms of TNT.",
+  "section": "6. THE ROAD GIVES UP (about 0:55) \u00b7 steps 9-12",
+  "duration": 8.32
+ },
+ {
+  "id": "L023",
+  "text": "The air at his nose passes eight thousand kelvin. Hotter than the surface of the Sun.",
+  "section": "6. THE ROAD GIVES UP (about 0:55) \u00b7 steps 9-12",
+  "duration": 5.86
+ },
+ {
+  "id": "L024",
+  "text": "Step twelve is eight kilometres a second. On the real Earth, this is orbital speed. A runner here would stop touching the ground and start circling the planet.",
+  "section": "6. THE ROAD GIVES UP (about 0:55) \u00b7 steps 9-12",
+  "duration": 10.18
+ },
+ {
+  "id": "L025",
+  "text": "Step thirteen, sixteen kilometres a second: escape velocity. On a round Earth, Fred would be gone. We flattened the Earth, so Fred keeps running.",
+  "section": "6. THE ROAD GIVES UP (about 0:55) \u00b7 steps 9-12",
+  "duration": 10.18
+ },
+ {
+  "id": "L026",
+  "text": "Thirty-two kilometres a second. Sixty-five. A hundred and thirty-one. The scenery isn't passing Fred anymore. It's being drawn into a line.",
+  "section": "7. A SMEAR, THEN NOTHING (about 1:10) \u00b7 steps 13-20",
+  "duration": 9.25
+ },
+ {
+  "id": "L027",
+  "text": "At two thousand kilometres a second, Fred's kinetic energy passes the Hiroshima bomb. Then it doubles, and doubles again.",
+  "section": "7. A SMEAR, THEN NOTHING (about 1:10) \u00b7 steps 13-20",
+  "duration": 8.04
+ },
+ {
+  "id": "L028",
+  "text": "The air in front of him isn't air now. It's a plasma, millions of degrees, glowing white at the edge of his sight.",
+  "section": "7. A SMEAR, THEN NOTHING (about 1:10) \u00b7 steps 13-20",
+  "duration": 7.86
+ },
+ {
+  "id": "L029",
+  "text": "Nothing about this is gentle. At these speeds the molecules ahead of him are not pushed aside. They are hit, and broken apart, and thrown ahead of him as a glowing wall.",
+  "section": "7. A SMEAR, THEN NOTHING (about 1:10) \u00b7 steps 13-20",
+  "duration": 9.58
+ },
+ {
+  "id": "L030",
+  "text": "And now the world runs out of things to show. Just the water, a thin white wake, and the light ahead.",
+  "section": "7. A SMEAR, THEN NOTHING (about 1:10) \u00b7 steps 13-20",
+  "duration": 6.61
+ },
+ {
+  "id": "L031",
+  "text": "One percent of the speed of light. Three. Six. Eleven. Twenty-two.",
+  "section": "8. TSAR BOMBA AND BEYOND (about 0:50) \u00b7 steps 21-26",
+  "duration": 4.89
+ },
+ {
+  "id": "L032",
+  "text": "At twenty-two percent, Fred is carrying almost as much energy as the biggest bomb ever tested.",
+  "section": "8. TSAR BOMBA AND BEYOND (about 0:50) \u00b7 steps 21-26",
+  "duration": 5.96
+ },
+ {
+  "id": "L033",
+  "text": "At forty-five percent of light speed, Fred has the energy of a hundred and seventy-eight megatons. More than three Tsar Bombas, in a seventy-kilogram runner.",
+  "section": "8. TSAR BOMBA AND BEYOND (about 0:50) \u00b7 steps 21-26",
+  "duration": 10.09
+ },
+ {
+  "id": "L034",
+  "text": "And now something strange begins to happen. The stars ahead are drifting toward the middle of his view. Light itself is bending around his speed.",
+  "section": "8. TSAR BOMBA AND BEYOND (about 0:50) \u00b7 steps 21-26",
+  "duration": 9.07
+ },
+ {
+  "id": "L035",
+  "text": "Step twenty-seven. Eighty-nine point five percent of the speed of light.",
+  "section": "9. THE EINSTEIN RULE (about 0:45) \u00b7 step 27",
+  "duration": 4.66
+ },
+ {
+  "id": "L036",
+  "text": "And here, the first rule breaks. The next doubling would take Fred past the speed of light, and nothing with mass can do that.",
+  "section": "9. THE EINSTEIN RULE (about 0:45) \u00b7 step 27",
+  "duration": 7.44
+ },
+ {
+  "id": "L037",
+  "text": "So we add a fourth rule. From here on, each step cuts the gap to light speed in half.",
+  "section": "9. THE EINSTEIN RULE (about 0:45) \u00b7 step 27",
+  "duration": 6.0
+ },
+ {
+  "id": "L038",
+  "text": "Ninety-five percent. Ninety-seven. Ninety-nine.",
+  "section": "9. THE EINSTEIN RULE (about 0:45) \u00b7 step 27",
+  "duration": 3.96
+ },
+ {
+  "id": "L039",
+  "text": "His clock and Earth's clock stop agreeing. At ninety-nine point nine nine percent, one second for Fred is seventy-one seconds for everyone else.",
+  "section": "10. TIME AND SPACE BREAK (about 1:00) \u00b7 steps 28-38",
+  "duration": 9.02
+ },
+ {
+  "id": "L040",
+  "text": "The world ahead is squashed to one seventieth of its length. Starlight ahead is compressed into shorter and shorter waves. Green becomes X-ray. Even the cold glow left over from the Big Bang turns into a warm three hundred and eighty-five kelvin.",
+  "section": "10. TIME AND SPACE BREAK (about 1:00) \u00b7 steps 28-38",
+  "duration": 15.52
+ },
+ {
+  "id": "L041",
+  "text": "Behind him, the light is stretched, and everything goes dark red.",
+  "section": "10. TIME AND SPACE BREAK (about 1:00) \u00b7 steps 28-38",
+  "duration": 4.42
+ },
+ {
+  "id": "L042",
+  "text": "There's a strange side effect. To Fred, nearly all the light in the universe seems to be coming from straight ahead, so the whole sky shrinks into one bright circle in front of him, and behind him the sky is almost black.",
+  "section": "10. TIME AND SPACE BREAK (about 1:00) \u00b7 steps 28-38",
+  "duration": 13.8
+ },
+ {
+  "id": "L043",
+  "text": "And his body? Measured by anyone watching, Fred now has the inertia of nearly five tonnes. The faster he goes, the harder it is to speed him up, which is exactly why the gap to light speed can only ever be halved, never closed.",
+  "section": "10. TIME AND SPACE BREAK (about 1:00) \u00b7 steps 28-38",
+  "duration": 15.15
+ },
+ {
+  "id": "L044",
+  "text": "And every metre of air that Fred hits is a nuclear event. Roughly thirteen hundred megatons of energy, every metre. That's a rough estimate, not a measurement.",
+  "section": "10. TIME AND SPACE BREAK (about 1:00) \u00b7 steps 28-38",
+  "duration": 11.06
+ },
+ {
+  "id": "L045",
+  "text": "At this speed, Fred carries a hundred and five gigatons of kinetic energy. That's about two thousand Tsar Bombas, in one seventy-kilogram runner.",
+  "section": "11. THE PAYOFF (about 0:55)",
+  "duration": 9.67
+ },
+ {
+  "id": "L046",
+  "text": "He can run around the Earth in a tenth of a second. Reach the Moon in one point three seconds. Reach the Sun in eight minutes.",
+  "section": "11. THE PAYOFF (about 0:55)",
+  "duration": 7.77
+ },
+ {
+  "id": "L047",
+  "text": "Proxima Centauri, the nearest star, is four years away for Earth. For Fred, it's twenty-two days.",
+  "section": "11. THE PAYOFF (about 0:55)",
+  "duration": 6.84
+ },
+ {
+  "id": "L048",
+  "text": "That's the strange part of the trade. The faster Fred goes, the shorter the universe gets for him, and the longer it takes everyone else to see him arrive.",
+  "section": "11. THE PAYOFF (about 0:55)",
+  "duration": 9.16
+ },
+ {
+  "id": "L049",
+  "text": "In total, he has run for two minutes and twenty-eight seconds, by his own clock. By Earth's clock, fifteen minutes have passed. He's covered one point six astronomical units, already just past the orbit of Mars.",
+  "section": "11. THE PAYOFF (about 0:55)",
+  "duration": 13.62
+ },
+ {
+  "id": "L050",
+  "text": "And the rules say he can't stop.",
+  "section": "12. CALLBACK AND OUTRO (about 0:30)",
+  "duration": 2.75
+ },
+ {
+  "id": "L051",
+  "text": "The next step would be ninety-nine point nine nine five percent. Then half the gap again. Then again. Closer, and closer, and never there.",
+  "section": "12. CALLBACK AND OUTRO (about 0:30)",
+  "duration": 8.42
+ }
+]

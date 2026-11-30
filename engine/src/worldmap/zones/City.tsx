@@ -70,8 +70,8 @@ export const City: React.FC<{ t: number; center: V3 }> = () => {
           {[0, 1, 2, 3].map((k) => <mesh key={k} position={[Math.cos(k * 1.57 + 0.78) * 25, 15, Math.sin(k * 1.57 + 0.78) * 25]} material={flatMat("#8a929a")}><cylinderGeometry args={[0.4, 0.4, 14, 5]} /></mesh>)}
         </group>
       )}
-      <Instanced items={d.bodies} facade="tower" /><Instanced items={d.roofs} /><Instanced items={d.masts} />
-      <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" /><Instanced items={d.cars} /><Instanced items={d.lamps} kind="cyl" />
+      <Instanced cls="building" items={d.bodies} facade="tower" /><Instanced items={d.roofs} /><Instanced items={d.masts} />
+      <Instanced cls="tree" items={d.trunks} kind="cyl" /><Instanced cls="tree" items={d.crowns} kind="cone" /><Instanced cls="car" items={d.cars} /><Instanced items={d.lamps} kind="cyl" />
     </group>
   );
 };

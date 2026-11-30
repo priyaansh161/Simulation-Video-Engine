@@ -1,0 +1,60 @@
+{
+ "duration": 4.42,
+ "words": [
+  {
+   "w": "Behind",
+   "start": 0.046,
+   "end": 0.395
+  },
+  {
+   "w": "him",
+   "start": 0.453,
+   "end": 0.58
+  },
+  {
+   "w": "the",
+   "start": 0.604,
+   "end": 0.673
+  },
+  {
+   "w": "light",
+   "start": 0.72,
+   "end": 0.906
+  },
+  {
+   "w": "is",
+   "start": 0.952,
+   "end": 1.033
+  },
+  {
+   "w": "stretched",
+   "start": 1.08,
+   "end": 1.66
+  },
+  {
+   "w": "and",
+   "start": 1.834,
+   "end": 1.974
+  },
+  {
+   "w": "everything",
+   "start": 2.032,
+   "end": 2.345
+  },
+  {
+   "w": "goes",
+   "start": 2.392,
+   "end": 2.589
+  },
+  {
+   "w": "dark",
+   "start": 2.647,
+   "end": 2.926
+  },
+  {
+   "w": "red",
+   "start": 3.007,
+   "end": 3.541
+  }
+ ]
+}

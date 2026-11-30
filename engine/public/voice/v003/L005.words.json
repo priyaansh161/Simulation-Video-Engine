@@ -1,0 +1,55 @@
+{
+ "duration": 4.79,
+ "words": [
+  {
+   "w": "You're",
+   "start": 0.046,
+   "end": 0.244
+  },
+  {
+   "w": "looking",
+   "start": 0.267,
+   "end": 0.511
+  },
+  {
+   "w": "through",
+   "start": 0.557,
+   "end": 0.801
+  },
+  {
+   "w": "Fred's",
+   "start": 0.859,
+   "end": 1.161
+  },
+  {
+   "w": "eyes",
+   "start": 1.231,
+   "end": 1.753
+  },
+  {
+   "w": "Three",
+   "start": 1.997,
+   "end": 2.276
+  },
+  {
+   "w": "rules",
+   "start": 2.334,
+   "end": 2.624
+  },
+  {
+   "w": "for",
+   "start": 2.67,
+   "end": 2.775
+  },
+  {
+   "w": "today's",
+   "start": 2.81,
+   "end": 3.146
+  },
+  {
+   "w": "experiment",
+   "start": 3.193,
+   "end": 3.924
+  }
+ ]
+}

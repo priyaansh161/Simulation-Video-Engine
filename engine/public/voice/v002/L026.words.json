@@ -1,0 +1,110 @@
+{
+ "duration": 9.25,
+ "words": [
+  {
+   "w": "Thirty-two",
+   "start": 0.035,
+   "end": 0.511
+  },
+  {
+   "w": "kilometres",
+   "start": 0.58,
+   "end": 0.998
+  },
+  {
+   "w": "a",
+   "start": 1.045,
+   "end": 1.068
+  },
+  {
+   "w": "second",
+   "start": 1.138,
+   "end": 1.649
+  },
+  {
+   "w": "Sixty-five",
+   "start": 1.892,
+   "end": 2.74
+  },
+  {
+   "w": "A",
+   "start": 2.786,
+   "end": 2.856
+  },
+  {
+   "w": "hundred",
+   "start": 2.926,
+   "end": 3.17
+  },
+  {
+   "w": "and",
+   "start": 3.193,
+   "end": 3.262
+  },
+  {
+   "w": "thirty-one",
+   "start": 3.309,
+   "end": 4.087
+  },
+  {
+   "w": "The",
+   "start": 4.528,
+   "end": 4.644
+  },
+  {
+   "w": "scenery",
+   "start": 4.702,
+   "end": 5.108
+  },
+  {
+   "w": "isn't",
+   "start": 5.166,
+   "end": 5.399
+  },
+  {
+   "w": "passing",
+   "start": 5.457,
+   "end": 5.875
+  },
+  {
+   "w": "Fred",
+   "start": 5.933,
+   "end": 6.13
+  },
+  {
+   "w": "anymore",
+   "start": 6.165,
+   "end": 6.734
+  },
+  {
+   "w": "It's",
+   "start": 6.978,
+   "end": 7.152
+  },
+  {
+   "w": "being",
+   "start": 7.198,
+   "end": 7.419
+  },
+  {
+   "w": "drawn",
+   "start": 7.477,
+   "end": 7.744
+  },
+  {
+   "w": "into",
+   "start": 7.779,
+   "end": 7.93
+  },
+  {
+   "w": "a",
+   "start": 7.999,
+   "end": 8.022
+  },
+  {
+   "w": "line",
+   "start": 8.081,
+   "end": 8.626
+  }
+ ]
+}
