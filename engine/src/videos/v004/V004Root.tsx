@@ -2,7 +2,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { WorldMap } from "../../worldmap/WorldMap";
-import { coastZone, downtownZone, landZone, farmlandZone, desertZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
+import { coastZone, downtownZone, landZone, farmlandZone, desertZone, rainforestZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
 import type { Key } from "../../worldmap/path";
 
 // One key per second; still at frame 30*i shows view i.
@@ -25,10 +25,14 @@ const VIEWS: Key[] = [
   { t: 15, pos: [1380, 40, -80], look: [1560, 10, -300] },
   { t: 16, pos: [1500, 300, 250], look: [1500, 0, -250] },
   { t: 17, pos: [1500, 300, 250], look: [1500, 0, -250] },
+  { t: 18, pos: [-700, 10, 880], look: [-700, 14, 600] },
+  { t: 19, pos: [-560, 60, 760], look: [-760, 10, 560] },
+  { t: 20, pos: [-700, 320, 950], look: [-700, 0, 600] },
+  { t: 21, pos: [-700, 320, 950], look: [-700, 0, 600] },
 ];
-const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), mountainsZone(), farmlandZone(), desertZone()];
+const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), mountainsZone(), farmlandZone(), desertZone(), rainforestZone()];
 const ZoneTest: React.FC = () => <WorldMap keys={VIEWS} zones={ZONES()} />;
 
 export const V004Root: React.FC = () => (
-  <Composition id="ZoneTest" component={ZoneTest} durationInFrames={541} fps={30} width={1920} height={1080} />
+  <Composition id="ZoneTest" component={ZoneTest} durationInFrames={661} fps={30} width={1920} height={1080} />
 );

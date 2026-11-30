@@ -13,9 +13,9 @@ export const SHORE_Z = -940;
 const Bx: React.FC<{ p: V3; s: V3; c: string; r?: V3 }> = ({ p, s, c, r }) => <mesh position={p} rotation={r} castShadow receiveShadow material={flatMat(c)}><boxGeometry args={s} /></mesh>;
 const Cy: React.FC<{ p: V3; r: number; r2?: number; h: number; c: string; seg?: number }> = ({ p, r, r2, h, c, seg = 8 }) => <mesh position={p} castShadow receiveShadow material={flatMat(c)}><cylinderGeometry args={[r2 ?? r, r, h, seg]} /></mesh>;
 
-/** Ground for the whole land region (x +-6000, z +500 .. shoreline) + the beach slope. Mount it always (radius 1e5). */
+/** Ground for the whole land region (x +-6000, z +1500 .. shoreline) + the beach slope. Mount it always (radius 1e5). */
 export const Land: React.FC<{ t: number; center: V3 }> = () => {
-  const depth = 500 - SHORE_Z, zc = (500 + SHORE_Z) / 2 - 0; // map coords; this zone is centred at the origin
+  const depth = 1500 - SHORE_Z, zc = (1500 + SHORE_Z) / 2 - 0; // map coords; this zone is centred at the origin
   return (
     <group>
       <mesh position={[0, -0.15, zc]} receiveShadow material={flatMat("#4aa143")}><boxGeometry args={[12000, 0.3, depth]} /></mesh>

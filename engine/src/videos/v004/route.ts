@@ -1,5 +1,5 @@
 // Sample route over the whole map (street -> flight over suburb -> coast -> downtown -> inland to the mountains). Used by map:check.
-import { coastZone, downtownZone, desertZone, farmlandZone, landZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
+import { coastZone, downtownZone, desertZone, rainforestZone, farmlandZone, landZone, mountainsZone, neighbourhoodZone, suburbZone } from "../../worldmap/zones";
 import type { Key } from "../../worldmap/path";
 
 export const ROUTE: Key[] = [
@@ -12,4 +12,4 @@ export const ROUTE: Key[] = [
   { t: 75, pos: [-400, 60, -600], look: [-1000, 40, -400] },
   { t: 90, pos: [-1400, 30, 150], look: [-1400, 60, -300] },
 ];
-export const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), mountainsZone(), farmlandZone(), desertZone()];
+export const ZONES = () => [landZone(), neighbourhoodZone(), suburbZone(), coastZone(), downtownZone(), mountainsZone(), farmlandZone(), desertZone(), rainforestZone()];
