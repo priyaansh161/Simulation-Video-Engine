@@ -69,7 +69,7 @@ export const CityRing: React.FC = () => {
   return (
     <group>
       {P(d.lawns, 0.025, 0.7)}{P(d.shoulder, 0.03, 0.9)}{P(d.asphalt, 0.04, 1.0)}
-      <Instanced items={d.bodies} /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.shops} /><Instanced items={d.hedges} />
+      <Instanced items={d.bodies} facade="house" /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.shops} facade="shop" /><Instanced items={d.hedges} />
       <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" /><Instanced items={d.cars} />
     </group>
   );

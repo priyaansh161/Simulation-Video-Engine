@@ -145,7 +145,7 @@ export const Countryside: React.FC = () => {
       <GroundPatches items={d.patches} /><GroundPatches items={d.shoulder} y={0.04} off={0.8} /><GroundPatches items={d.roads} y={0.05} off={1.0} /><GroundPatches items={d.dashes} y={0.06} off={1.2} />
       <Instanced items={d.dunes} kind="cone" /><Instanced items={d.cactT} kind="cyl" /><Instanced items={d.cactA} />
       <Instanced items={d.rows} /><Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" />
-      <Instanced items={d.bodies} /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.bales} kind="cyl" /><Instanced items={d.rocks} />
+      <Instanced items={d.bodies} facade="house" /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.bales} kind="cyl" /><Instanced items={d.rocks} />
     </group>
   );
 };

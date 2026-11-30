@@ -4,6 +4,7 @@
 // The video adds `downtownCollapse(center, at)` to its SceneDef and draws PhysicsImpacts; this zone draws the standing towers + dust.
 import React, { useMemo } from "react";
 import { PAL, flatMat } from "../../three/Flat";
+import { facadeMaterial } from "./facade";
 import type { BodyDef, ImpactDef } from "../../physics/sim";
 import { CrossStreet, GroundRect, Instanced, Slope, Street, rnd, type Inst, type V3 } from "./common";
 
@@ -49,8 +50,7 @@ const StandingTower: React.FC<{ tw: Tower }> = ({ tw }) => {
     <group position={[tw.x, 0, tw.z]}>
       {Array.from({ length: STOREYS }, (_, j) => (
         <group key={j} position={[0, towerAt(tw)(j), 0]}>
-          <mesh castShadow receiveShadow material={flatMat(j % 2 ? tw.c : PAL.concrete)}><boxGeometry args={[tw.w, sh, tw.d]} /></mesh>
-          {[-0.22, 0.22].map((f) => <mesh key={f} position={[0, f * sh, 0]} castShadow material={flatMat(PAL.navy)}><boxGeometry args={[tw.w + 0.3, sh * 0.26, tw.d + 0.3]} /></mesh>)}
+          <mesh castShadow receiveShadow material={facadeMaterial("tower", j % 2 ? tw.c : PAL.concrete)}><boxGeometry args={[tw.w, sh, tw.d]} /></mesh>
         </group>
       ))}
       <mesh position={[0, tw.h + 0.6, 0]} castShadow material={flatMat(PAL.dark)}><boxGeometry args={[tw.w * 0.5, 1.2, tw.d * 0.5]} /></mesh>

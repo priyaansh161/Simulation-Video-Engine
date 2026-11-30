@@ -41,7 +41,7 @@ export const SuburbStrip: React.FC<{ t: number; center: V3 }> = () => {
       <Street z0={320} z1={-320} />
       {d.crossAt.map((z, i) => <CrossStreet key={i} z={z} x0={-130} x1={130} />)}
       {d.fields.map((f, i) => <GroundRect key={i} x={f.x} z={f.z} w={f.w} d={f.d} color={f.c} layer={1} y={0.01} />)}
-      <Instanced items={d.lawns} /><Instanced items={d.bodies} /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.windows} />
+      <Instanced items={d.lawns} /><Instanced items={d.bodies} facade="house" /><Instanced items={d.roofs} kind="cone" /><Instanced items={d.windows} />
       <Instanced items={d.trunks} kind="cyl" /><Instanced items={d.crowns} kind="cone" /><Instanced items={d.cars} />
     </group>
   );

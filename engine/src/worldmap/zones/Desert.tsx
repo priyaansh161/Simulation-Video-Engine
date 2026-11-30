@@ -93,7 +93,7 @@ export const Desert: React.FC<{ t: number; center: V3 }> = () => {
       <Instanced items={d.dunes} kind="cone" /><Instanced items={d.mesas} /><Instanced items={d.trunks} kind="cyl" /><Instanced items={d.arms} />
       <Instanced items={d.scrub} /><Instanced items={d.rocks} /><Instanced items={d.palmT} kind="cyl" /><Instanced items={d.palmL} />
       <Outposts />
-      <Instanced items={d.huts} /><Instanced items={d.roofs} />
+      <Instanced items={d.huts} facade="house" /><Instanced items={d.roofs} />
     </group>
   );
 };

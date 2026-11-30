@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { PAL, flatMat } from "../../three/Flat";
+import { facadeMaterial, type FacadeKind } from "./facade";
 
 export type V3 = [number, number, number];
 export const rnd = (seed: string) => random(seed);
@@ -30,11 +31,11 @@ export const Slope: React.FC<{ position: V3; w: number; len: number; drop: numbe
 
 export type Inst = { p: V3; s: V3; c: string; ry?: number };
 /** One draw call for many boxes (or 4-sided cones when kind="cone", scale = [radius, height, radius]). */
-export const Instanced: React.FC<{ items: Inst[]; kind?: "box" | "cone" | "cyl" }> = ({ items: allItems, kind = "box" }) => {
+export const Instanced: React.FC<{ items: Inst[]; kind?: "box" | "cone" | "cyl"; facade?: FacadeKind }> = ({ items: allItems, kind = "box", facade }) => {
   const items = useAliveItems(allItems);
   const mesh = useMemo(() => {
     const geo = kind === "box" ? new THREE.BoxGeometry(1, 1, 1) : kind === "cone" ? new THREE.ConeGeometry(1, 1, 4) : new THREE.CylinderGeometry(1, 1, 1, 6);
-    const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1 }), Math.max(1, items.length));
+    const im = new THREE.InstancedMesh(geo, facade ? facadeMaterial(facade) : new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1 }), Math.max(1, items.length));
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     items.forEach((it, i) => {
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), (it.ry ?? 0) + (kind === "cone" ? Math.PI / 4 : 0));
@@ -42,7 +43,7 @@ export const Instanced: React.FC<{ items: Inst[]; kind?: "box" | "cone" | "cyl" 
     });
     im.count = items.length; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.instanceMatrix.needsUpdate = true;
     return im;
-  }, [items, kind]);
+  }, [items, kind, facade]);
   return <primitive object={mesh} />;
 };
 
@@ -58,7 +59,7 @@ export const HouseP: React.FC<{ position: V3; yaw?: number; seed?: string; roofS
   return (
     <group position={position} rotation={[0, yaw, 0]}>
       <group scale={[1 + wallSquash * 0.06, sq, 1 + wallSquash * 0.06]}>
-        <Box p={[0, 2.6, 0]} s={[9, 5.2, 7]} c={wall} />
+        <mesh position={[0, 2.6, 0]} castShadow receiveShadow material={facadeMaterial("house", wall)}><boxGeometry args={[9, 5.2, 7]} /></mesh>
         <Box p={[0, 1.1, 3.55]} s={[1.3, 2.2, 0.12]} c="#5a3b2a" />
         {[-2.8, 2.8].map((x) => <Box key={x} p={[x, 3.0, 3.52]} s={[1.5, 1.4, 0.12]} c={PAL.navy} />)}
         {[-2.8, 2.8].map((x) => <Box key={`b${x}`} p={[x, 3.0, -3.52]} s={[1.5, 1.4, 0.12]} c={PAL.navy} />)}
