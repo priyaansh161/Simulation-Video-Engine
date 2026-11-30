@@ -10,7 +10,7 @@ import { BIOMES, FOOTPRINTS, LAND, biomeWeight, inFootprint } from "./layout";
 const CELL = 100;
 const FIELD = ["#c9c45a", "#8fb85a", "#6aa84f", "#d9b24a", "#4f9a46", "#b7a24a"], MEADOW = ["#5db04e", "#4aa143", "#6bb85a", "#55a84a"];
 const LEAF = ["#3f8f3a", "#58b04a", "#2f7a38", "#2f5d46"], WALLS = ["#e9e1d4", "#d8c9a8", "#c9d6e2", "#e6b9a0"], ROOFS = ["#8a3b32", "#4d5b73", "#6b4a35", "#5d3a55"];
-type Patch = { x: number; z: number; w: number; d: number; c: string; ry?: number; round?: boolean };
+type Patch = { x: number; z: number; w: number; d: number; c: string; ry?: number; round?: boolean; y?: number; off?: number };
 const PatchSet: React.FC<{ items: Patch[]; round: boolean; y: number; off: number }> = ({ items, round, y, off }) => {
   const mesh = useMemo(() => {
     const im = new THREE.InstancedMesh(round ? new THREE.CircleGeometry(0.5, 11) : new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ flatShading: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -off, polygonOffsetUnits: -off }), Math.max(1, items.length));
@@ -26,8 +26,12 @@ const PatchSet: React.FC<{ items: Patch[]; round: boolean; y: number; off: numbe
 };
 /** Instanced flat ground patches (square and round, one draw call each) with polygon offset: below zone ground layers, above the land plane. */
 export const GroundPatches: React.FC<{ items: Patch[]; y?: number; off?: number }> = ({ items, y = 0.02, off = 0.6 }) => {
-  const sq = useMemo(() => items.filter((p) => !p.round), [items]), rd = useMemo(() => items.filter((p) => p.round), [items]);
-  return <><PatchSet items={sq} round={false} y={y} off={off} />{rd.length > 0 && <PatchSet items={rd} round y={y} off={off} />}</>;
+  const groups = useMemo(() => {
+    const g = new Map<string, { y: number; off: number; sq: Patch[]; rd: Patch[] }>();
+    for (const p of items) { const yy = p.y ?? y, oo = p.off ?? off, k = `${yy}|${oo}`; if (!g.has(k)) g.set(k, { y: yy, off: oo, sq: [], rd: [] }); (p.round ? g.get(k)!.rd : g.get(k)!.sq).push(p); }
+    return [...g.values()];
+  }, [items, y, off]);
+  return <>{groups.map((g, i) => <React.Fragment key={i}>{g.sq.length > 0 && <PatchSet items={g.sq} round={false} y={g.y} off={g.off} />}{g.rd.length > 0 && <PatchSet items={g.rd} round y={g.y} off={g.off} />}</React.Fragment>)}</>;
 };
 
 export const Countryside: React.FC = () => {
@@ -66,6 +70,7 @@ export const Countryside: React.FC = () => {
         }
         continue;
       }
+      for (let q = 0, nq = 3 + Math.floor(rnd(`nt${id}`) * 6); q < nq; q++) tree(x + (rnd(`tx${id}${q}`) - 0.5) * 96, z + (rnd(`tz${id}${q}`) - 0.5) * 96, 0.8 + rnd(`ts${id}${q}`) * 0.9, LEAF[q % 4]); // no bare patches: scattered trees everywhere
       const r = rnd(`ty${id}`);
       if (r < 0.5) { // crop field with rows, hedgerow trees on two edges
         const c = FIELD[Math.floor(rnd(`c${id}`) * 6)];
@@ -97,33 +102,42 @@ export const Countryside: React.FC = () => {
       }
     }
     // roads: east-west and north-south country roads across the whole land, broken where a zone supplies its own ground
-    // highway network linking every zone: polylines between zone entrances (each zone draws its own streets inside its footprint, so
-    // segments inside a footprint are skipped). Wide shoulder + asphalt + dashed centre line; gentle waypoints so they read as roads.
+    // Highway network. Every road ends in a roundabout (never abruptly) at a zone gate, a junction with another road, or the perimeter loop.
+    // Segments inside a zone footprint are skipped (zones draw their own streets) unless `hi` (perimeter/shore roads draw above everything).
     const shoulder: Patch[] = [], dashes: Patch[] = [];
-    const road = (pts: [number, number][], wide = 1) => {
+    const road = (pts: [number, number][], hi = false) => {
+      const y0 = hi ? 0.09 : 0.04, o0 = hi ? 9 : 0.8;
       for (let p = 0; p + 1 < pts.length; p++) {
         const [x0, z0] = pts[p], [x1, z1] = pts[p + 1], len = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(len / 16), ang = Math.atan2(x1 - x0, z1 - z0);
         for (let i = 0; i < n; i++) {
           const a = (i + 0.5) / n, mx = x0 + (x1 - x0) * a, mz = z0 + (z1 - z0) * a;
-          if (inFootprint(mx, mz, -6)) continue;
-          shoulder.push({ x: mx, z: mz, w: 13 * wide, d: len / n + 1.2, c: "#a89f8a", ry: -ang }); roads.push({ x: mx, z: mz, w: 9.4 * wide, d: len / n + 1.2, c: "#4d5560", ry: -ang });
-          if (i % 2 === 0) dashes.push({ x: mx, z: mz, w: 0.5, d: len / n * 0.55, c: "#f4d35e", ry: -ang });
+          if (!hi && inFootprint(mx, mz, -6)) continue;
+          shoulder.push({ x: mx, z: mz, w: 13, d: len / n + 1.2, c: "#a89f8a", ry: -ang, y: y0, off: o0 }); roads.push({ x: mx, z: mz, w: 9.4, d: len / n + 1.2, c: "#4d5560", ry: -ang, y: y0 + 0.01, off: o0 + 0.2 });
+          if (i % 2 === 0) dashes.push({ x: mx, z: mz, w: 0.5, d: len / n * 0.55, c: "#f4d35e", ry: -ang, y: y0 + 0.02, off: o0 + 0.4 });
         }
       }
     };
-    road([[3, 105], [3, 260], [300, 400], [900, 470], [1500, 470]]);               // home street -> desert (core starts ~x 1470)
-    road([[3, 105], [-60, 330], [-200, 520]]);                                     // home street -> rainforest
-    road([[-130, -490], [-700, -440], [-1000, -250], [-1030, -120]]);              // suburb -> mountains
-    road([[140, -900], [-600, -900], [-1050, -890]]);                              // coast road west
-    road([[1310, -560], [1700, -420], [2100, -200], [2400, -30]]);                 // city -> desert north
-    road([[-1030, 780], [-1400, 700], [-1750, 760]]);                              // rainforest side -> mountains south
-    road([[-300, 960], [-800, 1090], [-1130, 1110]]);                              // rainforest/south -> farmland
-    road([[2360, -30], [2360, -900]]);                                             // desert highway north to the shore
-    road([[2360, 930], [2380, 1250], [2400, 1480]]);                               // desert highway south
-    road([[3380, 300], [2900, 300]]);                                              // east coast road
-    road([[-2980, -300], [-2800, -300]]);                                          // west coast road
-    road([[-480, 1330], [0, 1380], [900, 1300], [1500, 1380]]);                    // southern ring road
-    road([[3, 105], [-10, 40]]);
+    const ends: [number, number][] = [];
+    const rb = (x: number, z: number) => ends.push([x, z]);
+    // spine / city / zone gates
+    road([[3, 108], [3, 260], [300, 400], [900, 470], [1560, 450]]); rb(3, 108); rb(1618, 450);                 // home street -> desert west gate
+    road([[3, 260], [-60, 330], [-97, 549]]); rb(-97, 549);                                                       // -> rainforest east gate
+    road([[-130, -490], [-700, -440], [-1190, -95]]); rb(-130, -490); rb(-1190, -95);                              // suburb -> mountains east gate
+    road([[-400, -905], [-1000, -905], [-1500, -850], [-1656, -709]]); rb(-400, -905); rb(-1656, -709);            // coast road -> mountains north gate
+    road([[1215, -565], [1500, -420], [1690, 100], [1650, 440]]); rb(1215, -565);                                  // city ring -> desert west road
+    road([[-922, 770], [-1250, 700], [-1544, 577]]); rb(-922, 770); rb(-1544, 577);                                // rainforest west -> mountains south gate
+    road([[-863, 991], [-1000, 1080], [-1178, 1130]]); rb(-863, 991); rb(-1178, 1130);                             // rainforest -> farmland gate
+    road([[2360, -352], [2360, -905]]); rb(2360, -340);                                                            // desert highway north -> shore road
+    road([[2360, 1255], [2360, 1380]]); rb(2360, 1243);                                                            // desert highway south -> perimeter
+    road([[3182, 450], [3340, 450]]); rb(3182, 450);                                                               // desert east gate -> east road
+    road([[-2612, -40], [-2940, -40]]); rb(-2612, -40);                                                            // mountains west gate -> west road
+    road([[-480, 1212], [-480, 1380]]); rb(-480, 1212);                                                            // rainforest south gate -> perimeter
+    road([[3, 260], [40, 800], [40, 1380]]);                                                                       // north-south artery -> perimeter
+    // perimeter loop (west, south, east) and the shore road (split around the coast band); all draw above zone ground
+    road([[-2940, -905], [-2940, 1380], [3340, 1380], [3340, -905]], true);
+    road([[-2940, -905], [-400, -905]], true); road([[400, -905], [3340, -905]], true); rb(400, -905);
+    // roundabouts at every end
+    for (const [x, z] of ends) { roads.push({ x, z, w: 30, d: 30, c: "#4d5560", round: true, y: 0.1, off: 9.6 }); patches.push({ x, z, w: 13, d: 13, c: "#4aa143", round: true, y: 0.11, off: 9.8 }); }
     return { dunes, cactT, cactA, patches, roads, shoulder, dashes, rows, trunks, crowns, bodies, roofs, bales, rocks, fp: FOOTPRINTS.length };
   }, []);
   return (

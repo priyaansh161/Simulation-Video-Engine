@@ -71,7 +71,8 @@ export const Mountains: React.FC<{ t: number; center: V3 }> = () => {
       <mesh position={[LAKE.x, 0.18, LAKE.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={layerMat("#cfe9f5", 12)}><circleGeometry args={[LAKE.r, 9]} /></mesh>
       {[0, 1, 2].map((i) => <mesh key={i} position={[LAKE.x + (i - 1) * 9, 0.22, LAKE.z + (i - 1) * 4]} rotation={[-Math.PI / 2, 0, i * 1.1]} material={layerMat("#9ccbe0", 14)}><planeGeometry args={[LAKE.r * 1.3, 0.7]} /></mesh>)}
       {/* road from the plain climbing toward the foothills, with a log cabin and a parked truck */}
-      <mesh position={[30, 0.04, -40]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={layerMat("#6b6f73", 11)}><planeGeometry args={[8, 240]} /></mesh>
+      <mesh position={[30, 0.04, 136]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={layerMat("#6b6f73", 11)}><planeGeometry args={[8, 592]} /></mesh>
+      <mesh position={[30, 0.05, 432]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#6b6f73", 12)}><circleGeometry args={[14, 12]} /></mesh>
       <group position={[62, 0, -110]} rotation={[0, -0.35, 0]}>
         <mesh position={[0, 2.2, 0]} castShadow receiveShadow material={flatMat("#8a5a34")}><boxGeometry args={[10, 4.4, 7.5]} /></mesh>
         <mesh position={[0, 5.9, 0]} rotation={[0, Math.PI / 4, 0]} castShadow material={flatMat("#d8dde2")}><coneGeometry args={[8.2, 3.4, 4]} /></mesh>

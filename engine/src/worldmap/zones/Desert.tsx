@@ -11,14 +11,14 @@ const OASIS = { x: 120, z: 150, r: 34 }, VILLAGE = { x: -150, z: 60 }, ROAD_X = 
 const near = (x: number, z: number, cx: number, cz: number, r: number) => Math.hypot(x - cx, z - cz) < r;
 const BASE = 860, SEED = 2.3;
 const EXTRA = [{ x: -420, z: -380, r: 60, oasis: true }, { x: 420, z: -330, r: 80, oasis: false }, { x: -300, z: 420, r: 80, oasis: false }, { x: 560, z: 360, r: 60, oasis: true }, { x: -620, z: 80, r: 60, oasis: true }, { x: 160, z: -640, r: 80, oasis: false }];
-const clear = (x: number, z: number) => inBlob(x, z, BASE, SEED, 12) && !EXTRA.some((e) => near(x, z, e.x, e.z, e.r + 25)) && !near(x, z, OASIS.x, OASIS.z, OASIS.r + 30) && !near(x, z, VILLAGE.x, VILLAGE.z, 70) && Math.abs(x - ROAD_X) > 14;
+const clear = (x: number, z: number) => inBlob(x, z, BASE, SEED, 12) && !EXTRA.some((e) => near(x, z, e.x, e.z, e.r + 25)) && !(Math.abs(z) < 18 && x < ROAD_X + 14) && !near(x, z, OASIS.x, OASIS.z, OASIS.r + 30) && !near(x, z, VILLAGE.x, VILLAGE.z, 70) && Math.abs(x - ROAD_X) > 14;
 
 export const Desert: React.FC<{ t: number; center: V3 }> = () => {
   const d = useMemo(() => {
     const dunes: Inst[] = [], mesas: Inst[] = [], trunks: Inst[] = [], arms: Inst[] = [], scrub: Inst[] = [], rocks: Inst[] = [], palmT: Inst[] = [], palmL: Inst[] = [], huts: Inst[] = [], roofs: Inst[] = [];
     for (let i = 0; i < 1100; i++) { // dunes in drifting rows
       const x = (rnd(`dx${i}`) - 0.5) * 2 * HALF, z = (rnd(`dz${i}`) - 0.5) * 2 * HALF, r = 40 + rnd(`dr${i}`) * 70;
-      if (!clear(x, z) || Math.abs(x - ROAD_X) < r * 0.55 + 10 || near(x, z, OASIS.x, OASIS.z, r + 40) || near(x, z, VILLAGE.x, VILLAGE.z, r + 60) || !inBlob(x, z, BASE, SEED, r * 0.4)) continue;
+      if (!clear(x, z) || Math.abs(x - ROAD_X) < r * 0.55 + 10 || (Math.abs(z) < r * 0.5 + 16 && x < 0) || near(x, z, OASIS.x, OASIS.z, r + 40) || near(x, z, VILLAGE.x, VILLAGE.z, r + 60) || !inBlob(x, z, BASE, SEED, r * 0.4)) continue;
       dunes.push({ p: [x, r * 0.06, z], s: [r, r * 0.12, r * 0.5], c: SAND[i % 4], ry: 0.5 + rnd(`dy${i}`) * 0.4 });
     }
     for (let m = 0; m < 48; m++) { // mesas: stacked strata, each layer slightly narrower
@@ -60,8 +60,15 @@ export const Desert: React.FC<{ t: number; center: V3 }> = () => {
     <group>
       <GroundBlob base={BASE + 90} seed={SEED} colors={["#b9b46a", "#d6c27f", "#e3c98f", "#e6cf98"]} layer={1} />
       {/* highway (north-south) with dashes */}
-      <GroundRect x={ROAD_X} z={0} w={11} d={2400} color="#55595e" layer={12} y={0.04} />
-      {Array.from({ length: 90 }, (_, i) => <GroundRect key={i} x={ROAD_X} z={-1170 + i * 26} w={0.5} d={9} color={PAL.yellow} layer={13} y={0.05} />)}
+      <GroundRect x={ROAD_X} z={0} w={11} d={1562} color="#55595e" layer={12} y={0.04} />
+      <GroundRect x={(-782 + ROAD_X) / 2} z={0} w={742} d={11} color="#55595e" layer={12} y={0.04} />
+      {Array.from({ length: 60 }, (_, i) => <GroundRect key={i} x={ROAD_X} z={-770 + i * 26} w={0.5} d={9} color={PAL.yellow} layer={13} y={0.05} />)}
+      {[[ROAD_X, -781], [ROAD_X, 781], [-782, 0]].map(([x, z], i) => (
+        <group key={`rb${i}`}>
+          <mesh position={[x, 0.06, z]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#55595e", 14)}><circleGeometry args={[15, 14]} /></mesh>
+          <mesh position={[x, 0.07, z]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#6aa84f", 15)}><circleGeometry args={[6, 10]} /></mesh>
+        </group>
+      ))}
       {/* oasis */}
       <mesh position={[OASIS.x, 0.5, OASIS.z]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#3f9aa8", 10)}><circleGeometry args={[OASIS.r, 9]} /></mesh>
       <mesh position={[OASIS.x, 0.3, OASIS.z]} rotation={[-Math.PI / 2, 0, 0]} material={layerMat("#6aa84f", 9)}><circleGeometry args={[OASIS.r + 9, 9]} /></mesh>
