@@ -1,0 +1,360 @@
+{
+ "duration": 26.16,
+ "words": [
+  {
+   "w": "Welcome",
+   "start": 0.012,
+   "end": 0.418
+  },
+  {
+   "w": "to",
+   "start": 0.453,
+   "end": 0.499
+  },
+  {
+   "w": "hypothetical",
+   "start": 0.569,
+   "end": 1.231
+  },
+  {
+   "w": "E",
+   "start": 1.324,
+   "end": 1.44
+  },
+  {
+   "w": "F",
+   "start": 1.533,
+   "end": 1.649
+  },
+  {
+   "w": "six",
+   "start": 1.73,
+   "end": 2.078
+  },
+  {
+   "w": "seven",
+   "start": 2.357,
+   "end": 2.624
+  },
+  {
+   "w": "hundred",
+   "start": 2.67,
+   "end": 2.902
+  },
+  {
+   "w": "and",
+   "start": 2.926,
+   "end": 2.995
+  },
+  {
+   "w": "forty",
+   "start": 3.065,
+   "end": 3.355
+  },
+  {
+   "w": "kilometres",
+   "start": 3.413,
+   "end": 3.889
+  },
+  {
+   "w": "an",
+   "start": 3.924,
+   "end": 3.982
+  },
+  {
+   "w": "hour",
+   "start": 4.029,
+   "end": 4.458
+  },
+  {
+   "w": "Air",
+   "start": 4.678,
+   "end": 4.91
+  },
+  {
+   "w": "pressure",
+   "start": 4.98,
+   "end": 5.316
+  },
+  {
+   "w": "inside",
+   "start": 5.363,
+   "end": 5.792
+  },
+  {
+   "w": "the",
+   "start": 5.827,
+   "end": 5.897
+  },
+  {
+   "w": "core",
+   "start": 5.955,
+   "end": 6.21
+  },
+  {
+   "w": "has",
+   "start": 6.245,
+   "end": 6.361
+  },
+  {
+   "w": "dropped",
+   "start": 6.408,
+   "end": 6.686
+  },
+  {
+   "w": "to",
+   "start": 6.709,
+   "end": 6.768
+  },
+  {
+   "w": "six",
+   "start": 6.837,
+   "end": 7.046
+  },
+  {
+   "w": "hundred",
+   "start": 7.104,
+   "end": 7.36
+  },
+  {
+   "w": "and",
+   "start": 7.383,
+   "end": 7.453
+  },
+  {
+   "w": "eight",
+   "start": 7.499,
+   "end": 7.673
+  },
+  {
+   "w": "hectopascals",
+   "start": 7.731,
+   "end": 8.869
+  },
+  {
+   "w": "erasing",
+   "start": 9.089,
+   "end": 9.553
+  },
+  {
+   "w": "forty",
+   "start": 9.623,
+   "end": 9.902
+  },
+  {
+   "w": "percent",
+   "start": 9.948,
+   "end": 10.331
+  },
+  {
+   "w": "of",
+   "start": 10.378,
+   "end": 10.435
+  },
+  {
+   "w": "the",
+   "start": 10.47,
+   "end": 10.551
+  },
+  {
+   "w": "atmosphere",
+   "start": 10.609,
+   "end": 11.143
+  },
+  {
+   "w": "around",
+   "start": 11.178,
+   "end": 11.445
+  },
+  {
+   "w": "every",
+   "start": 11.515,
+   "end": 11.736
+  },
+  {
+   "w": "skyscraper",
+   "start": 11.782,
+   "end": 12.711
+  },
+  {
+   "w": "Sealed",
+   "start": 12.931,
+   "end": 13.325
+  },
+  {
+   "w": "office",
+   "start": 13.372,
+   "end": 13.639
+  },
+  {
+   "w": "towers",
+   "start": 13.674,
+   "end": 13.999
+  },
+  {
+   "w": "don't",
+   "start": 14.045,
+   "end": 14.231
+  },
+  {
+   "w": "even",
+   "start": 14.277,
+   "end": 14.452
+  },
+  {
+   "w": "wait",
+   "start": 14.51,
+   "end": 14.695
+  },
+  {
+   "w": "for",
+   "start": 14.742,
+   "end": 14.835
+  },
+  {
+   "w": "the",
+   "start": 14.87,
+   "end": 14.939
+  },
+  {
+   "w": "wind",
+   "start": 14.986,
+   "end": 15.183
+  },
+  {
+   "w": "to",
+   "start": 15.23,
+   "end": 15.288
+  },
+  {
+   "w": "hit",
+   "start": 15.346,
+   "end": 15.485
+  },
+  {
+   "w": "them",
+   "start": 15.531,
+   "end": 15.706
+  },
+  {
+   "w": "trapped",
+   "start": 15.926,
+   "end": 16.274
+  },
+  {
+   "w": "indoor",
+   "start": 16.321,
+   "end": 16.657
+  },
+  {
+   "w": "air",
+   "start": 16.739,
+   "end": 17.006
+  },
+  {
+   "w": "blasts",
+   "start": 17.075,
+   "end": 17.528
+  },
+  {
+   "w": "their",
+   "start": 17.574,
+   "end": 17.725
+  },
+  {
+   "w": "windows",
+   "start": 17.772,
+   "end": 18.12
+  },
+  {
+   "w": "outward",
+   "start": 18.19,
+   "end": 18.538
+  },
+  {
+   "w": "first",
+   "start": 18.596,
+   "end": 19.165
+  },
+  {
+   "w": "Kinetic",
+   "start": 19.385,
+   "end": 19.838
+  },
+  {
+   "w": "energy",
+   "start": 19.896,
+   "end": 20.302
+  },
+  {
+   "w": "now",
+   "start": 20.534,
+   "end": 20.732
+  },
+  {
+   "w": "equals",
+   "start": 20.813,
+   "end": 21.138
+  },
+  {
+   "w": "a",
+   "start": 21.185,
+   "end": 21.208
+  },
+  {
+   "w": "magnitude",
+   "start": 21.277,
+   "end": 21.835
+  },
+  {
+   "w": "seven",
+   "start": 21.881,
+   "end": 22.125
+  },
+  {
+   "w": "point",
+   "start": 22.183,
+   "end": 22.38
+  },
+  {
+   "w": "zero",
+   "start": 22.438,
+   "end": 22.787
+  },
+  {
+   "w": "earthquake",
+   "start": 22.868,
+   "end": 23.483
+  },
+  {
+   "w": "and",
+   "start": 23.599,
+   "end": 23.75
+  },
+  {
+   "w": "damage",
+   "start": 23.808,
+   "end": 24.168
+  },
+  {
+   "w": "reaches",
+   "start": 24.226,
+   "end": 24.551
+  },
+  {
+   "w": "forty-two",
+   "start": 24.609,
+   "end": 25.085
+  },
+  {
+   "w": "billion",
+   "start": 25.155,
+   "end": 25.48
+  },
+  {
+   "w": "dollars",
+   "start": 25.538,
+   "end": 26.083
+  }
+ ]
+}

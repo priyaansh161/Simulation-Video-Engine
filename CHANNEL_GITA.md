@@ -20,15 +20,18 @@ Supporting files: [STYLE_REFERENCE.md](STYLE_REFERENCE.md) (studies of the refer
 | Pace | Kinetic, accelerating | Calm and deliberate, a new visual beat every 4–8 s |
 | Built with | Three.js inside Remotion, Sketchfab / Mixamo / Poly Haven assets | Remotion 2D, Natural Earth maps, World Bank / FRED data |
 
-## 3. Lane A recipe (learned from refs 2 and 3)
-1. A **simple, relatable starting action** (walking, punching, dropping a ball).
-2. **One escalation rule** (keeps getting faster, doubles every time). Everything else is real physics.
-3. **A live stats panel** whose units step up as it escalates (km/h → Mach → % of light speed; J → tons of TNT → megatons).
-4. **Comparison tags** against famous benchmarks ("> TSAR BOMBA", "FASTER THAN USAIN BOLT").
-5. **Chapters named after milestones**, which double as the YouTube chapters.
-6. **Hook:** open on the climax or a montage of it (first 10–30 s), then cut back to zero.
-7. **A cosmic finale, then a quiet callback** to the opening scene.
-8. Humor from absurd contrast: an ordinary person, catastrophic consequences.
+## 3. Lane A recipe (learned from refs 2 and 3 + owner direction)
+1. A **simple, relatable starting action** (walking, punching, dropping a ball, a mild EF0 gust on a city street).
+2. **One escalation rule** (keeps getting faster, doubles every time, climbs steadily up a scale). Everything else is real physics.
+3. **Continuous, seamless stage-by-stage progression (no abrupt world cuts):** For 8–9 minute episodes, never just "make the thing bigger" in a loop. Every decimal/step on the scale must unlock a distinct physical phase, visual transformation, and real-world threshold, flowing seamlessly through one continuous POV world without jarring cuts.
+4. **POV near-miss interactions (attention anchors):** Periodically send flying debris or props (e.g., a lamppost, road sign, car hood, facade panel, or girder) whipping dangerously close across the POV lens and vanishing away — especially during camera pull-backs or phase shifts — to snap viewer attention back into the frame.
+5. **A live stats panel** whose units step up as it escalates (km/h → Mach → km/s; J → tons of TNT → megatons; EF scale + Richter energy equivalent; `$` public property damage). **Damage metrics strictly track public property & infrastructure only — never lives lost or human casualties.**
+6. **Comparison tags** against famous benchmarks ("> TSAR BOMBA", "> EL RENO 2013", "> SPEED OF SOUND").
+7. **Chapters named after milestones**, which double as the YouTube chapters.
+8. **Staged Act-by-Act production:** Break every full episode into **4–5 modular Acts** (approved storyboard + script first, then build, preview, and render Act by Act so fixes never force re-rendering the entire 8.5-minute video).
+9. **Hook:** open on the climax or a montage of it (first 10–25 s), then smoothly pull/cut back to zero.
+10. **A cosmic finale, then a quiet callback** to the opening scene.
+11. Humor from absurd contrast: an ordinary street, catastrophic consequences.
 
 ## 4. Lane B recipe (learned from ref 1)
 1. **Cold open on one concrete moment** (a person, a place, a time), then **one shocking number** shown visually (a gauge, a counter).
@@ -62,7 +65,9 @@ YouTube demonetizes content that is "mass-produced, generic, repetitive". So:
 - [ ] The hook lands in the first 10 seconds
 - [ ] Every number is verified, with its source in the description
 - [ ] Every spoken number and keyword appears on screen in sync
-- [ ] A new visual beat at least every 4–8 seconds, with no dead air
+- [ ] A new visual beat at least every 4–8 seconds, with no dead air (**no 2–4 s pauses** between full stops or shots; voice tracks tightened via `scripts/tighten_voice.py` and shot gaps <= 0.45 s via `engine/src/lib/pacing.ts`)
+- [ ] Continuous stage-by-stage progression (no abrupt biome cuts) with choreographed POV near-miss interactions (flying lampposts/props crossing the lens)
+- [ ] Damage metrics strictly public property / infrastructure only (zero lives lost / casualty counters)
 - [ ] Pronunciation checked (names, places)
 - [ ] Credits list complete; all licenses OK
 - [ ] Title and thumbnail scored (vidIQ). The title promises exactly what the video delivers, with no clickbait lies.
@@ -93,3 +98,15 @@ Topic and direction (owner) → research and fact check → concept, beats and v
 - Sound without a visual (boom, "crater") reads as a bug: every impact needs a visible, energy-scaled effect.
 - Shake the world, never the camera or the actor: a shaking mannequin reads as jitter, not impact.
 - Next video should use a fixed set + repeatable action (e.g. one runner on a track) so the engine does the work.
+
+### Video 002 (awkward-scale-02-infinite-tornado): What If a Tornado Never Stopped Growing? (Engine v4, 2026-12-01, uploaded Private)
+- **What worked:** 5 modular Acts stitched seamlessly (`9:25`, zero dead air, passed `-45 dB` silence check on first assemble); continuous single-world progression (Main Avenue → windowed `FlatCity` metropolis → Nuclear Power Plant NRC containment dome beat → Mach 1.0 → Venus-hot stratosphere → Earth escape velocity orbital ring → quiet sunny street callback); camera-space POV near-misses (`NearMissLayer`: stop sign, sheared steel lamppost, facade wall, steel girder, glowing stratospheric debris) synced to exact ElevenLabs word timestamps; `narrate.py --only L017` let us add the Nuclear Power Plant set-piece cleanly without re-narrating the other 24 lines.
+- **Engine/render gotcha fixed permanently:** `FlatCity.tsx` previously put `avoid` (an inline array literal) directly into `useMemo` deps, leaking GPU `InstancedMesh` buffers every frame and causing Chrome OOM on 4,000+ frame renders. Fixed with stable `avoidKey = JSON.stringify(avoid)` + `.dispose()` cleanup, and `--concurrency=2` rendered all 5 Acts (`16,950` 1080p frames) smoothly with zero crashes.
+- **Python gotcha:** Scripts placed inside a video folder alongside `numbers.py` shadow Python's stdlib `numbers` module (used by PIL/decimal); always pop the video folder from `sys.path` or keep helper scripts in `scripts/`.
+- **Owner review feedback (binding for Episode 03 onward):**
+  1. **Fred's POV (Minecraft-style blocky body):** The invincible protagonist is **Fred** (not anonymous "my POV"). Build a simple flat low-poly Minecraft-style Fred so POV shots can occasionally show his blocky feet, hands, or chest/torso when simulations affect the individual.
+  2. **Audio ceiling:** Reduce peak SFX / tornado roar by ~15–20% so loud moments still grab attention without ever rising above the narrator's voice.
+  3. **Continuous upward flight into space (no hard cuts):** When transitioning from city skyline to troposphere/space, fly Fred continuously upward through the clouds, lightning, and thinning sky instead of cutting between Act 3 and Act 4.
+  4. **HUD-to-narration lockstep:** Hold each milestone metric plateau while the narrator quotes it so the HUD never runs ahead of the spoken number (e.g. showing EF 10 while narrator is still on EF 8.5).
+  5. **Indian references & official Indian map:** Weave natural Indian streets/cities/landmarks into scripts (not just North American "Main Street"), and always use official Indian map boundaries (`world_ind.json`, never disputed/international versions).
+  6. **Uniform YouTube titles (small-channel CTR):** Use `"What If [Escalation]? ([Start] to [End])"` scale-jump format (e.g. `(EF0 to EF10)`, `(10 km/h to Light Speed)`) rather than leading with the channel name.

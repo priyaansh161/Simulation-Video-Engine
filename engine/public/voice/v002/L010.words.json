@@ -1,0 +1,280 @@
+{
+ "duration": 20.4,
+ "words": [
+  {
+   "w": "Two",
+   "start": 0.035,
+   "end": 0.209
+  },
+  {
+   "w": "point",
+   "start": 0.279,
+   "end": 0.488
+  },
+  {
+   "w": "five",
+   "start": 0.557,
+   "end": 0.998
+  },
+  {
+   "w": "two",
+   "start": 1.218,
+   "end": 1.381
+  },
+  {
+   "w": "hundred",
+   "start": 1.439,
+   "end": 1.682
+  },
+  {
+   "w": "and",
+   "start": 1.706,
+   "end": 1.775
+  },
+  {
+   "w": "twenty",
+   "start": 1.822,
+   "end": 2.112
+  },
+  {
+   "w": "kilometres",
+   "start": 2.17,
+   "end": 2.658
+  },
+  {
+   "w": "an",
+   "start": 2.692,
+   "end": 2.751
+  },
+  {
+   "w": "hour",
+   "start": 2.797,
+   "end": 3.319
+  },
+  {
+   "w": "Notice",
+   "start": 3.539,
+   "end": 3.899
+  },
+  {
+   "w": "how",
+   "start": 3.934,
+   "end": 4.027
+  },
+  {
+   "w": "buildings",
+   "start": 4.108,
+   "end": 4.561
+  },
+  {
+   "w": "actually",
+   "start": 4.63,
+   "end": 5.06
+  },
+  {
+   "w": "fail",
+   "start": 5.141,
+   "end": 5.478
+  },
+  {
+   "w": "when",
+   "start": 5.547,
+   "end": 5.71
+  },
+  {
+   "w": "wind",
+   "start": 5.78,
+   "end": 6.047
+  },
+  {
+   "w": "hits",
+   "start": 6.116,
+   "end": 6.349
+  },
+  {
+   "w": "two",
+   "start": 6.395,
+   "end": 6.534
+  },
+  {
+   "w": "hundred",
+   "start": 6.604,
+   "end": 7.115
+  },
+  {
+   "w": "They",
+   "start": 7.335,
+   "end": 7.486
+  },
+  {
+   "w": "don't",
+   "start": 7.52,
+   "end": 7.706
+  },
+  {
+   "w": "vanish",
+   "start": 7.764,
+   "end": 8.101
+  },
+  {
+   "w": "as",
+   "start": 8.147,
+   "end": 8.229
+  },
+  {
+   "w": "solid",
+   "start": 8.287,
+   "end": 8.589
+  },
+  {
+   "w": "blocks",
+   "start": 8.623,
+   "end": 9.204
+  },
+  {
+   "w": "First",
+   "start": 9.424,
+   "end": 9.772
+  },
+  {
+   "w": "the",
+   "start": 9.819,
+   "end": 9.888
+  },
+  {
+   "w": "roof",
+   "start": 9.946,
+   "end": 10.144
+  },
+  {
+   "w": "leaves",
+   "start": 10.225,
+   "end": 10.724
+  },
+  {
+   "w": "removing",
+   "start": 10.805,
+   "end": 11.212
+  },
+  {
+   "w": "the",
+   "start": 11.258,
+   "end": 11.328
+  },
+  {
+   "w": "structural",
+   "start": 11.374,
+   "end": 11.862
+  },
+  {
+   "w": "lid",
+   "start": 11.943,
+   "end": 12.164
+  },
+  {
+   "w": "that",
+   "start": 12.21,
+   "end": 12.338
+  },
+  {
+   "w": "braces",
+   "start": 12.384,
+   "end": 12.744
+  },
+  {
+   "w": "the",
+   "start": 12.802,
+   "end": 12.872
+  },
+  {
+   "w": "walls",
+   "start": 12.918,
+   "end": 13.464
+  },
+  {
+   "w": "Seconds",
+   "start": 13.684,
+   "end": 14.078
+  },
+  {
+   "w": "later",
+   "start": 14.136,
+   "end": 14.531
+  },
+  {
+   "w": "the",
+   "start": 14.612,
+   "end": 14.717
+  },
+  {
+   "w": "exterior",
+   "start": 14.787,
+   "end": 15.309
+  },
+  {
+   "w": "walls",
+   "start": 15.367,
+   "end": 15.715
+  },
+  {
+   "w": "peel",
+   "start": 15.785,
+   "end": 16.064
+  },
+  {
+   "w": "outward",
+   "start": 16.133,
+   "end": 16.493
+  },
+  {
+   "w": "one",
+   "start": 16.563,
+   "end": 16.76
+  },
+  {
+   "w": "slab",
+   "start": 16.807,
+   "end": 17.039
+  },
+  {
+   "w": "at",
+   "start": 17.085,
+   "end": 17.155
+  },
+  {
+   "w": "a",
+   "start": 17.19,
+   "end": 17.225
+  },
+  {
+   "w": "time",
+   "start": 17.283,
+   "end": 17.736
+  },
+  {
+   "w": "leaving",
+   "start": 17.898,
+   "end": 18.223
+  },
+  {
+   "w": "bare",
+   "start": 18.281,
+   "end": 18.525
+  },
+  {
+   "w": "concrete",
+   "start": 18.571,
+   "end": 19.036
+  },
+  {
+   "w": "foundations",
+   "start": 19.071,
+   "end": 19.64
+  },
+  {
+   "w": "behind",
+   "start": 19.698,
+   "end": 20.325
+  }
+ ]
+}

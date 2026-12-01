@@ -1,0 +1,90 @@
+{
+ "duration": 5.44,
+ "words": [
+  {
+   "w": "Let's",
+   "start": 0.023,
+   "end": 0.267
+  },
+  {
+   "w": "stand",
+   "start": 0.302,
+   "end": 0.604
+  },
+  {
+   "w": "right",
+   "start": 0.685,
+   "end": 0.894
+  },
+  {
+   "w": "here",
+   "start": 0.94,
+   "end": 1.149
+  },
+  {
+   "w": "on",
+   "start": 1.219,
+   "end": 1.335
+  },
+  {
+   "w": "Main",
+   "start": 1.405,
+   "end": 1.602
+  },
+  {
+   "w": "Avenue",
+   "start": 1.66,
+   "end": 2.113
+  },
+  {
+   "w": "and",
+   "start": 2.194,
+   "end": 2.357
+  },
+  {
+   "w": "watch",
+   "start": 2.415,
+   "end": 2.612
+  },
+  {
+   "w": "what",
+   "start": 2.647,
+   "end": 2.775
+  },
+  {
+   "w": "happens",
+   "start": 2.833,
+   "end": 3.251
+  },
+  {
+   "w": "when",
+   "start": 3.367,
+   "end": 3.541
+  },
+  {
+   "w": "a",
+   "start": 3.587,
+   "end": 3.611
+  },
+  {
+   "w": "tornado",
+   "start": 3.657,
+   "end": 4.145
+  },
+  {
+   "w": "never",
+   "start": 4.226,
+   "end": 4.435
+  },
+  {
+   "w": "stops",
+   "start": 4.493,
+   "end": 4.795
+  },
+  {
+   "w": "growing",
+   "start": 4.841,
+   "end": 5.364
+  }
+ ]
+}

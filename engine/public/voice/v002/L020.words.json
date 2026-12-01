@@ -1,0 +1,515 @@
+{
+ "duration": 40.78,
+ "words": [
+  {
+   "w": "E",
+   "start": 0.023,
+   "end": 0.255
+  },
+  {
+   "w": "F",
+   "start": 0.325,
+   "end": 0.464
+  },
+  {
+   "w": "eight",
+   "start": 0.557,
+   "end": 0.766
+  },
+  {
+   "w": "point",
+   "start": 0.824,
+   "end": 1.045
+  },
+  {
+   "w": "zero",
+   "start": 1.103,
+   "end": 1.556
+  },
+  {
+   "w": "three",
+   "start": 1.776,
+   "end": 2.054
+  },
+  {
+   "w": "thousand",
+   "start": 2.101,
+   "end": 2.484
+  },
+  {
+   "w": "four",
+   "start": 2.565,
+   "end": 2.774
+  },
+  {
+   "w": "hundred",
+   "start": 2.82,
+   "end": 3.099
+  },
+  {
+   "w": "kilometres",
+   "start": 3.134,
+   "end": 3.61
+  },
+  {
+   "w": "an",
+   "start": 3.645,
+   "end": 3.714
+  },
+  {
+   "w": "hour",
+   "start": 3.761,
+   "end": 4.167
+  },
+  {
+   "w": "nearly",
+   "start": 4.33,
+   "end": 4.62
+  },
+  {
+   "w": "Mach",
+   "start": 4.69,
+   "end": 4.933
+  },
+  {
+   "w": "three",
+   "start": 4.992,
+   "end": 5.572
+  },
+  {
+   "w": "Now",
+   "start": 5.792,
+   "end": 6.001
+  },
+  {
+   "w": "physics",
+   "start": 6.071,
+   "end": 6.454
+  },
+  {
+   "w": "adds",
+   "start": 6.512,
+   "end": 6.779
+  },
+  {
+   "w": "fire",
+   "start": 6.837,
+   "end": 7.139
+  },
+  {
+   "w": "to",
+   "start": 7.174,
+   "end": 7.243
+  },
+  {
+   "w": "wind",
+   "start": 7.313,
+   "end": 7.824
+  },
+  {
+   "w": "Air",
+   "start": 8.044,
+   "end": 8.323
+  },
+  {
+   "w": "compressed",
+   "start": 8.381,
+   "end": 8.903
+  },
+  {
+   "w": "at",
+   "start": 8.938,
+   "end": 9.019
+  },
+  {
+   "w": "Mach",
+   "start": 9.089,
+   "end": 9.356
+  },
+  {
+   "w": "two",
+   "start": 9.414,
+   "end": 9.588
+  },
+  {
+   "w": "point",
+   "start": 9.67,
+   "end": 9.879
+  },
+  {
+   "w": "seven",
+   "start": 9.937,
+   "end": 10.192
+  },
+  {
+   "w": "five",
+   "start": 10.262,
+   "end": 10.529
+  },
+  {
+   "w": "heats",
+   "start": 10.575,
+   "end": 10.819
+  },
+  {
+   "w": "through",
+   "start": 10.854,
+   "end": 11.098
+  },
+  {
+   "w": "friction",
+   "start": 11.132,
+   "end": 11.539
+  },
+  {
+   "w": "to",
+   "start": 11.736,
+   "end": 11.852
+  },
+  {
+   "w": "four",
+   "start": 11.933,
+   "end": 12.119
+  },
+  {
+   "w": "hundred",
+   "start": 12.154,
+   "end": 12.409
+  },
+  {
+   "w": "and",
+   "start": 12.444,
+   "end": 12.514
+  },
+  {
+   "w": "sixty-four",
+   "start": 12.56,
+   "end": 13.094
+  },
+  {
+   "w": "degrees",
+   "start": 13.141,
+   "end": 13.477
+  },
+  {
+   "w": "Celsius",
+   "start": 13.512,
+   "end": 14.174
+  },
+  {
+   "w": "matching",
+   "start": 14.336,
+   "end": 14.719
+  },
+  {
+   "w": "the",
+   "start": 14.766,
+   "end": 14.836
+  },
+  {
+   "w": "surface",
+   "start": 14.882,
+   "end": 15.265
+  },
+  {
+   "w": "of",
+   "start": 15.3,
+   "end": 15.346
+  },
+  {
+   "w": "Venus",
+   "start": 15.404,
+   "end": 15.973
+  },
+  {
+   "w": "Concrete",
+   "start": 16.193,
+   "end": 16.681
+  },
+  {
+   "w": "pulverizes",
+   "start": 16.715,
+   "end": 17.54
+  },
+  {
+   "w": "asphalt",
+   "start": 17.679,
+   "end": 18.155
+  },
+  {
+   "w": "melts",
+   "start": 18.225,
+   "end": 18.654
+  },
+  {
+   "w": "and",
+   "start": 18.747,
+   "end": 18.898
+  },
+  {
+   "w": "the",
+   "start": 18.945,
+   "end": 19.014
+  },
+  {
+   "w": "entire",
+   "start": 19.061,
+   "end": 19.479
+  },
+  {
+   "w": "two-hundred-kilometre",
+   "start": 19.525,
+   "end": 20.5
+  },
+  {
+   "w": "dust",
+   "start": 20.547,
+   "end": 20.814
+  },
+  {
+   "w": "shroud",
+   "start": 20.872,
+   "end": 21.267
+  },
+  {
+   "w": "begins",
+   "start": 21.464,
+   "end": 21.812
+  },
+  {
+   "w": "to",
+   "start": 21.859,
+   "end": 21.917
+  },
+  {
+   "w": "glow",
+   "start": 21.975,
+   "end": 22.184
+  },
+  {
+   "w": "orange",
+   "start": 22.253,
+   "end": 22.88
+  },
+  {
+   "w": "Even",
+   "start": 23.1,
+   "end": 23.379
+  },
+  {
+   "w": "forty-five",
+   "start": 23.448,
+   "end": 24.04
+  },
+  {
+   "w": "kilometres",
+   "start": 24.087,
+   "end": 24.586
+  },
+  {
+   "w": "up",
+   "start": 24.702,
+   "end": 24.876
+  },
+  {
+   "w": "in",
+   "start": 24.946,
+   "end": 25.004
+  },
+  {
+   "w": "the",
+   "start": 25.05,
+   "end": 25.12
+  },
+  {
+   "w": "black",
+   "start": 25.155,
+   "end": 25.375
+  },
+  {
+   "w": "stratosphere",
+   "start": 25.422,
+   "end": 26.304
+  },
+  {
+   "w": "glowing",
+   "start": 26.571,
+   "end": 26.943
+  },
+  {
+   "w": "fragments",
+   "start": 27.012,
+   "end": 27.523
+  },
+  {
+   "w": "still",
+   "start": 27.639,
+   "end": 27.918
+  },
+  {
+   "w": "whip",
+   "start": 27.976,
+   "end": 28.162
+  },
+  {
+   "w": "past",
+   "start": 28.22,
+   "end": 28.522
+  },
+  {
+   "w": "our",
+   "start": 28.568,
+   "end": 28.673
+  },
+  {
+   "w": "camera",
+   "start": 28.731,
+   "end": 29.3
+  },
+  {
+   "w": "This",
+   "start": 29.52,
+   "end": 29.729
+  },
+  {
+   "w": "single",
+   "start": 29.787,
+   "end": 30.123
+  },
+  {
+   "w": "vortex",
+   "start": 30.17,
+   "end": 30.646
+  },
+  {
+   "w": "now",
+   "start": 30.715,
+   "end": 30.901
+  },
+  {
+   "w": "carries",
+   "start": 30.982,
+   "end": 31.331
+  },
+  {
+   "w": "more",
+   "start": 31.4,
+   "end": 31.598
+  },
+  {
+   "w": "energy",
+   "start": 31.656,
+   "end": 32.062
+  },
+  {
+   "w": "than",
+   "start": 32.225,
+   "end": 32.387
+  },
+  {
+   "w": "the",
+   "start": 32.422,
+   "end": 32.492
+  },
+  {
+   "w": "magnitude",
+   "start": 32.538,
+   "end": 33.095
+  },
+  {
+   "w": "nine",
+   "start": 33.142,
+   "end": 33.351
+  },
+  {
+   "w": "point",
+   "start": 33.397,
+   "end": 33.583
+  },
+  {
+   "w": "five",
+   "start": 33.653,
+   "end": 33.92
+  },
+  {
+   "w": "Chile",
+   "start": 33.966,
+   "end": 34.245
+  },
+  {
+   "w": "earthquake",
+   "start": 34.314,
+   "end": 34.988
+  },
+  {
+   "w": "the",
+   "start": 35.208,
+   "end": 35.313
+  },
+  {
+   "w": "largest",
+   "start": 35.371,
+   "end": 35.777
+  },
+  {
+   "w": "quake",
+   "start": 35.847,
+   "end": 36.137
+  },
+  {
+   "w": "ever",
+   "start": 36.184,
+   "end": 36.393
+  },
+  {
+   "w": "recorded",
+   "start": 36.451,
+   "end": 37.031
+  },
+  {
+   "w": "and",
+   "start": 37.194,
+   "end": 37.345
+  },
+  {
+   "w": "infrastructure",
+   "start": 37.426,
+   "end": 38.099
+  },
+  {
+   "w": "damage",
+   "start": 38.134,
+   "end": 38.494
+  },
+  {
+   "w": "crosses",
+   "start": 38.54,
+   "end": 38.9
+  },
+  {
+   "w": "two",
+   "start": 38.947,
+   "end": 39.098
+  },
+  {
+   "w": "point",
+   "start": 39.168,
+   "end": 39.365
+  },
+  {
+   "w": "four",
+   "start": 39.435,
+   "end": 39.655
+  },
+  {
+   "w": "trillion",
+   "start": 39.713,
+   "end": 40.096
+  },
+  {
+   "w": "dollars",
+   "start": 40.155,
+   "end": 40.7
+  }
+ ]
+}

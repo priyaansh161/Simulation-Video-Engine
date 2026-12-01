@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 
 from env import ROOT, load_env
+from tighten_voice import tighten_audio_and_words
 
 ap = argparse.ArgumentParser()
 ap.add_argument("script")
@@ -23,6 +24,9 @@ ap.add_argument("--final", action="store_true")
 ap.add_argument("--voice")
 ap.add_argument("--model", default="eleven_multilingual_v2")
 ap.add_argument("--only")
+ap.add_argument("--speed", type=float, default=1.05, help="ElevenLabs speech speed (default 1.05 for tight YouTube pacing)")
+ap.add_argument("--max-pause", type=float, default=0.28, help="Compress internal full-stop pauses longer than this (s)")
+ap.add_argument("--raw", action="store_true", help="Skip automatic dead-air pause tightening")
 a = ap.parse_args()
 
 env = load_env()
@@ -67,7 +71,7 @@ for i, ln in enumerate(lines):
     if only and ln["id"] not in only:
         continue
     body = {"text": ln["text"], "model_id": a.model,
-            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True},
+            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "speed": a.speed, "use_speaker_boost": True},
             "previous_text": lines[i - 1]["text"] if i > 0 else None,
             "next_text": lines[i + 1]["text"] if i + 1 < len(lines) else None}
     req = urllib.request.Request(
@@ -82,11 +86,18 @@ for i, ln in enumerate(lines):
                 sys.exit(f"{ln['id']} failed: {e.code} {e.read()[:200]!r}")
             time.sleep(3)
     al = data.get("normalized_alignment") or data["alignment"]
-    (out / f"{ln['id']}.mp3").write_bytes(base64.b64decode(data["audio_base64"]))
-    dur = round(al["character_end_times_seconds"][-1] + 0.15, 2)
-    (out / f"{ln['id']}.words.json").write_text(json.dumps({"duration": dur, "words": words_from(al)}, indent=1), encoding="utf-8")
+    mp3_file = out / f"{ln['id']}.mp3"
+    mp3_file.write_bytes(base64.b64decode(data["audio_base64"]))
+    words = words_from(al)
+    if a.raw:
+        dur = round((words[-1]["end"] if words else al["character_end_times_seconds"][-1]) + 0.08, 2)
+        saved = 0.0
+    else:
+        dur, words, saved = tighten_audio_and_words(mp3_file, words, max_pause=a.max_pause)
+    (out / f"{ln['id']}.words.json").write_text(json.dumps({"duration": dur, "words": words}, indent=1), encoding="utf-8")
     ln["duration"] = dur
-    print(f"  {ln['id']} {dur:5.2f}s  {ln['text'][:70]}")
+    trim_note = f" (-{saved:.2f}s)" if saved >= 0.06 else ""
+    print(f"  {ln['id']} {dur:5.2f}s{trim_note:10s} {ln['text'][:70]}")
 
 manifest_path = out / "manifest.json"
 old = {x["id"]: x for x in json.loads(manifest_path.read_text())} if manifest_path.exists() else {}

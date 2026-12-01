@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 
 from env import ROOT, load_env
+from tighten_voice import tighten_audio_and_words
 
 ap = argparse.ArgumentParser()
 ap.add_argument("script")
@@ -21,6 +22,9 @@ ap.add_argument("name")
 ap.add_argument("--voice")
 ap.add_argument("--model", default="eleven_multilingual_v2")
 ap.add_argument("--final", action="store_true", help="use the Creator-plan workspace key (final narration for upload)")
+ap.add_argument("--speed", type=float, default=1.05, help="ElevenLabs speech speed (default 1.05)")
+ap.add_argument("--max-pause", type=float, default=0.28, help="Compress internal pauses longer than this (s)")
+ap.add_argument("--raw", action="store_true", help="Skip automatic dead-air pause tightening")
 a = ap.parse_args()
 
 env = load_env()
@@ -34,7 +38,7 @@ text = open(a.script, encoding="utf-8").read().strip()
 req = urllib.request.Request(
     f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128",
     data=json.dumps({"text": text, "model_id": a.model,
-                     "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15}}).encode(),
+                     "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "speed": a.speed}}).encode(),
     headers={"xi-api-key": key, "Content-Type": "application/json"}, method="POST")
 try:
     data = json.loads(urllib.request.urlopen(req, timeout=180).read())
@@ -60,7 +64,12 @@ if cur:
 
 out = ROOT / "engine" / "public" / "voice"
 out.mkdir(parents=True, exist_ok=True)
-(out / f"{a.name}.mp3").write_bytes(base64.b64decode(data["audio_base64"]))
-dur = round(ends[-1] + 0.3, 2)
+mp3_file = out / f"{a.name}.mp3"
+mp3_file.write_bytes(base64.b64decode(data["audio_base64"]))
+if a.raw:
+    dur = round((words[-1]["end"] if words else ends[-1]) + 0.08, 2)
+    saved = 0.0
+else:
+    dur, words, saved = tighten_audio_and_words(mp3_file, words, max_pause=a.max_pause)
 (out / f"{a.name}.words.json").write_text(json.dumps({"duration": dur, "words": words}, indent=1), encoding="utf-8")
-print(f"[OK] {a.name}: {len(words)} words, {dur}s, {len(text)} characters used")
+print(f"[OK] {a.name}: {len(words)} words, {dur}s (trimmed {saved:.2f}s dead air), {len(text)} characters used")

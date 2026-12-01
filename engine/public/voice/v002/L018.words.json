@@ -1,0 +1,420 @@
+{
+ "duration": 32.34,
+ "words": [
+  {
+   "w": "E",
+   "start": 0.035,
+   "end": 0.197
+  },
+  {
+   "w": "F",
+   "start": 0.255,
+   "end": 0.372
+  },
+  {
+   "w": "seven",
+   "start": 0.441,
+   "end": 0.708
+  },
+  {
+   "w": "point",
+   "start": 0.766,
+   "end": 0.975
+  },
+  {
+   "w": "zero",
+   "start": 1.033,
+   "end": 1.591
+  },
+  {
+   "w": "Twelve",
+   "start": 1.811,
+   "end": 2.148
+  },
+  {
+   "w": "hundred",
+   "start": 2.183,
+   "end": 2.438
+  },
+  {
+   "w": "and",
+   "start": 2.473,
+   "end": 2.543
+  },
+  {
+   "w": "thirty-five",
+   "start": 2.601,
+   "end": 3.193
+  },
+  {
+   "w": "kilometres",
+   "start": 3.228,
+   "end": 3.716
+  },
+  {
+   "w": "an",
+   "start": 3.75,
+   "end": 3.808
+  },
+  {
+   "w": "hour",
+   "start": 3.855,
+   "end": 4.273
+  },
+  {
+   "w": "Mach",
+   "start": 4.493,
+   "end": 4.784
+  },
+  {
+   "w": "one",
+   "start": 4.877,
+   "end": 5.283
+  },
+  {
+   "w": "The",
+   "start": 5.445,
+   "end": 5.55
+  },
+  {
+   "w": "tornado",
+   "start": 5.608,
+   "end": 6.026
+  },
+  {
+   "w": "just",
+   "start": 6.107,
+   "end": 6.316
+  },
+  {
+   "w": "broke",
+   "start": 6.363,
+   "end": 6.618
+  },
+  {
+   "w": "the",
+   "start": 6.641,
+   "end": 6.711
+  },
+  {
+   "w": "speed",
+   "start": 6.746,
+   "end": 7.013
+  },
+  {
+   "w": "of",
+   "start": 7.059,
+   "end": 7.117
+  },
+  {
+   "w": "sound",
+   "start": 7.187,
+   "end": 7.733
+  },
+  {
+   "w": "A",
+   "start": 7.953,
+   "end": 8.035
+  },
+  {
+   "w": "permanent",
+   "start": 8.128,
+   "end": 8.534
+  },
+  {
+   "w": "white",
+   "start": 8.592,
+   "end": 8.859
+  },
+  {
+   "w": "condensation",
+   "start": 8.905,
+   "end": 9.614
+  },
+  {
+   "w": "shock",
+   "start": 9.683,
+   "end": 9.915
+  },
+  {
+   "w": "ring",
+   "start": 9.973,
+   "end": 10.171
+  },
+  {
+   "w": "locks",
+   "start": 10.403,
+   "end": 10.682
+  },
+  {
+   "w": "around",
+   "start": 10.717,
+   "end": 10.984
+  },
+  {
+   "w": "the",
+   "start": 11.03,
+   "end": 11.099
+  },
+  {
+   "w": "entire",
+   "start": 11.169,
+   "end": 11.564
+  },
+  {
+   "w": "twenty-eight-kilometre",
+   "start": 11.598,
+   "end": 12.527
+  },
+  {
+   "w": "funnel",
+   "start": 12.574,
+   "end": 13.038
+  },
+  {
+   "w": "turning",
+   "start": 13.201,
+   "end": 13.549
+  },
+  {
+   "w": "wind",
+   "start": 13.619,
+   "end": 13.874
+  },
+  {
+   "w": "into",
+   "start": 13.944,
+   "end": 14.106
+  },
+  {
+   "w": "a",
+   "start": 14.176,
+   "end": 14.199
+  },
+  {
+   "w": "continuous",
+   "start": 14.257,
+   "end": 14.814
+  },
+  {
+   "w": "deafening",
+   "start": 14.872,
+   "end": 15.279
+  },
+  {
+   "w": "sonic",
+   "start": 15.36,
+   "end": 15.662
+  },
+  {
+   "w": "boom",
+   "start": 15.732,
+   "end": 16.289
+  },
+  {
+   "w": "Core",
+   "start": 16.509,
+   "end": 16.788
+  },
+  {
+   "w": "air",
+   "start": 16.823,
+   "end": 16.974
+  },
+  {
+   "w": "pressure",
+   "start": 17.032,
+   "end": 17.357
+  },
+  {
+   "w": "has",
+   "start": 17.392,
+   "end": 17.508
+  },
+  {
+   "w": "plunged",
+   "start": 17.566,
+   "end": 17.914
+  },
+  {
+   "w": "to",
+   "start": 17.949,
+   "end": 18.007
+  },
+  {
+   "w": "two",
+   "start": 18.077,
+   "end": 18.228
+  },
+  {
+   "w": "hundred",
+   "start": 18.297,
+   "end": 18.541
+  },
+  {
+   "w": "and",
+   "start": 18.576,
+   "end": 18.646
+  },
+  {
+   "w": "forty-four",
+   "start": 18.704,
+   "end": 19.273
+  },
+  {
+   "w": "hectopascals",
+   "start": 19.342,
+   "end": 20.434
+  },
+  {
+   "w": "thinner",
+   "start": 20.701,
+   "end": 20.979
+  },
+  {
+   "w": "than",
+   "start": 21.014,
+   "end": 21.13
+  },
+  {
+   "w": "the",
+   "start": 21.165,
+   "end": 21.235
+  },
+  {
+   "w": "summit",
+   "start": 21.281,
+   "end": 21.583
+  },
+  {
+   "w": "of",
+   "start": 21.629,
+   "end": 21.676
+  },
+  {
+   "w": "Mount",
+   "start": 21.734,
+   "end": 21.943
+  },
+  {
+   "w": "Everest",
+   "start": 22.001,
+   "end": 22.593
+  },
+  {
+   "w": "Energy",
+   "start": 22.813,
+   "end": 23.196
+  },
+  {
+   "w": "now",
+   "start": 23.266,
+   "end": 23.416
+  },
+  {
+   "w": "matches",
+   "start": 23.498,
+   "end": 23.858
+  },
+  {
+   "w": "a",
+   "start": 23.916,
+   "end": 23.939
+  },
+  {
+   "w": "magnitude",
+   "start": 24.02,
+   "end": 24.601
+  },
+  {
+   "w": "eight",
+   "start": 24.671,
+   "end": 24.856
+  },
+  {
+   "w": "point",
+   "start": 24.903,
+   "end": 25.123
+  },
+  {
+   "w": "one",
+   "start": 25.181,
+   "end": 25.379
+  },
+  {
+   "w": "earthquake",
+   "start": 25.437,
+   "end": 26.087
+  },
+  {
+   "w": "and",
+   "start": 26.226,
+   "end": 26.366
+  },
+  {
+   "w": "public",
+   "start": 26.435,
+   "end": 26.726
+  },
+  {
+   "w": "property",
+   "start": 26.772,
+   "end": 27.12
+  },
+  {
+   "w": "damage",
+   "start": 27.178,
+   "end": 27.643
+  },
+  {
+   "w": "reaches",
+   "start": 27.782,
+   "end": 28.119
+  },
+  {
+   "w": "one",
+   "start": 28.188,
+   "end": 28.339
+  },
+  {
+   "w": "hundred",
+   "start": 28.374,
+   "end": 28.606
+  },
+  {
+   "w": "and",
+   "start": 28.63,
+   "end": 28.699
+  },
+  {
+   "w": "eighty-five",
+   "start": 28.746,
+   "end": 29.303
+  },
+  {
+   "w": "billion",
+   "start": 29.349,
+   "end": 29.663
+  },
+  {
+   "w": "dollars",
+   "start": 29.721,
+   "end": 30.255
+  },
+  {
+   "w": "eclipsing",
+   "start": 30.522,
+   "end": 31.045
+  },
+  {
+   "w": "Hurricane",
+   "start": 31.103,
+   "end": 31.544
+  },
+  {
+   "w": "Katrina",
+   "start": 31.579,
+   "end": 32.264
+  }
+ ]
+}

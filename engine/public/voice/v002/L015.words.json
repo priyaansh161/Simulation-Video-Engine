@@ -1,0 +1,290 @@
+{
+ "duration": 25.12,
+ "words": [
+  {
+   "w": "Five",
+   "start": 0.023,
+   "end": 0.313
+  },
+  {
+   "w": "point",
+   "start": 0.36,
+   "end": 0.557
+  },
+  {
+   "w": "five",
+   "start": 0.627,
+   "end": 1.103
+  },
+  {
+   "w": "five",
+   "start": 1.335,
+   "end": 1.614
+  },
+  {
+   "w": "hundred",
+   "start": 1.649,
+   "end": 1.916
+  },
+  {
+   "w": "and",
+   "start": 1.95,
+   "end": 2.02
+  },
+  {
+   "w": "eighty",
+   "start": 2.078,
+   "end": 2.334
+  },
+  {
+   "w": "kilometres",
+   "start": 2.392,
+   "end": 2.856
+  },
+  {
+   "w": "an",
+   "start": 2.902,
+   "end": 2.961
+  },
+  {
+   "w": "hour",
+   "start": 3.007,
+   "end": 3.379
+  },
+  {
+   "w": "and",
+   "start": 3.495,
+   "end": 3.634
+  },
+  {
+   "w": "four",
+   "start": 3.715,
+   "end": 3.901
+  },
+  {
+   "w": "point",
+   "start": 3.971,
+   "end": 4.18
+  },
+  {
+   "w": "three",
+   "start": 4.238,
+   "end": 4.493
+  },
+  {
+   "w": "kilometres",
+   "start": 4.551,
+   "end": 5.016
+  },
+  {
+   "w": "wide",
+   "start": 5.085,
+   "end": 5.642
+  },
+  {
+   "w": "We",
+   "start": 5.862,
+   "end": 6.002
+  },
+  {
+   "w": "just",
+   "start": 6.071,
+   "end": 6.269
+  },
+  {
+   "w": "beat",
+   "start": 6.327,
+   "end": 6.512
+  },
+  {
+   "w": "the",
+   "start": 6.559,
+   "end": 6.628
+  },
+  {
+   "w": "widest",
+   "start": 6.698,
+   "end": 7.081
+  },
+  {
+   "w": "tornado",
+   "start": 7.116,
+   "end": 7.569
+  },
+  {
+   "w": "ever",
+   "start": 7.685,
+   "end": 7.917
+  },
+  {
+   "w": "documented",
+   "start": 7.975,
+   "end": 8.788
+  },
+  {
+   "w": "the",
+   "start": 8.985,
+   "end": 9.078
+  },
+  {
+   "w": "twenty-thirteen",
+   "start": 9.125,
+   "end": 9.914
+  },
+  {
+   "w": "El",
+   "start": 10.007,
+   "end": 10.17
+  },
+  {
+   "w": "Reno",
+   "start": 10.251,
+   "end": 10.564
+  },
+  {
+   "w": "monster",
+   "start": 10.634,
+   "end": 11.284
+  },
+  {
+   "w": "At",
+   "start": 11.504,
+   "end": 11.667
+  },
+  {
+   "w": "this",
+   "start": 11.702,
+   "end": 11.853
+  },
+  {
+   "w": "diameter",
+   "start": 11.911,
+   "end": 12.596
+  },
+  {
+   "w": "a",
+   "start": 12.665,
+   "end": 12.735
+  },
+  {
+   "w": "single",
+   "start": 12.828,
+   "end": 13.165
+  },
+  {
+   "w": "funnel",
+   "start": 13.211,
+   "end": 13.478
+  },
+  {
+   "w": "becomes",
+   "start": 13.548,
+   "end": 13.861
+  },
+  {
+   "w": "unstable",
+   "start": 13.943,
+   "end": 14.686
+  },
+  {
+   "w": "and",
+   "start": 14.802,
+   "end": 14.999
+  },
+  {
+   "w": "spawns",
+   "start": 15.069,
+   "end": 15.498
+  },
+  {
+   "w": "multiple",
+   "start": 15.58,
+   "end": 16.032
+  },
+  {
+   "w": "satellite",
+   "start": 16.079,
+   "end": 16.555
+  },
+  {
+   "w": "sub-vortices",
+   "start": 16.601,
+   "end": 17.46
+  },
+  {
+   "w": "orbiting",
+   "start": 17.693,
+   "end": 18.18
+  },
+  {
+   "w": "inside",
+   "start": 18.25,
+   "end": 18.726
+  },
+  {
+   "w": "the",
+   "start": 18.761,
+   "end": 18.83
+  },
+  {
+   "w": "main",
+   "start": 18.888,
+   "end": 19.086
+  },
+  {
+   "w": "wall",
+   "start": 19.155,
+   "end": 19.689
+  },
+  {
+   "w": "grinding",
+   "start": 19.909,
+   "end": 20.385
+  },
+  {
+   "w": "whole",
+   "start": 20.444,
+   "end": 20.699
+  },
+  {
+   "w": "neighborhoods",
+   "start": 20.734,
+   "end": 21.233
+  },
+  {
+   "w": "simultaneously",
+   "start": 21.279,
+   "end": 22.336
+  },
+  {
+   "w": "Property",
+   "start": 22.556,
+   "end": 22.95
+  },
+  {
+   "w": "damage",
+   "start": 22.997,
+   "end": 23.345
+  },
+  {
+   "w": "hits",
+   "start": 23.391,
+   "end": 23.612
+  },
+  {
+   "w": "twelve",
+   "start": 23.658,
+   "end": 23.995
+  },
+  {
+   "w": "billion",
+   "start": 24.042,
+   "end": 24.378
+  },
+  {
+   "w": "dollars",
+   "start": 24.436,
+   "end": 25.04
+  }
+ ]
+}

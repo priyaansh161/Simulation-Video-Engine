@@ -1,0 +1,285 @@
+{
+ "duration": 21.1,
+ "words": [
+  {
+   "w": "Eight",
+   "start": 0.04,
+   "end": 0.249
+  },
+  {
+   "w": "point",
+   "start": 0.307,
+   "end": 0.516
+  },
+  {
+   "w": "six",
+   "start": 0.586,
+   "end": 0.923
+  },
+  {
+   "w": "six",
+   "start": 1.201,
+   "end": 1.445
+  },
+  {
+   "w": "thousand",
+   "start": 1.492,
+   "end": 1.852
+  },
+  {
+   "w": "eight",
+   "start": 1.921,
+   "end": 2.107
+  },
+  {
+   "w": "hundred",
+   "start": 2.142,
+   "end": 2.386
+  },
+  {
+   "w": "kilometres",
+   "start": 2.432,
+   "end": 2.896
+  },
+  {
+   "w": "an",
+   "start": 2.931,
+   "end": 2.989
+  },
+  {
+   "w": "hour",
+   "start": 3.036,
+   "end": 3.477
+  },
+  {
+   "w": "Mach",
+   "start": 3.697,
+   "end": 3.987
+  },
+  {
+   "w": "five",
+   "start": 4.068,
+   "end": 4.335
+  },
+  {
+   "w": "point",
+   "start": 4.382,
+   "end": 4.591
+  },
+  {
+   "w": "five",
+   "start": 4.661,
+   "end": 5.206
+  },
+  {
+   "w": "At",
+   "start": 5.438,
+   "end": 5.566
+  },
+  {
+   "w": "eight",
+   "start": 5.613,
+   "end": 5.752
+  },
+  {
+   "w": "hundred",
+   "start": 5.787,
+   "end": 5.996
+  },
+  {
+   "w": "and",
+   "start": 6.019,
+   "end": 6.089
+  },
+  {
+   "w": "fifty",
+   "start": 6.147,
+   "end": 6.402
+  },
+  {
+   "w": "kilometres",
+   "start": 6.448,
+   "end": 6.901
+  },
+  {
+   "w": "wide",
+   "start": 6.971,
+   "end": 7.412
+  },
+  {
+   "w": "the",
+   "start": 7.505,
+   "end": 7.609
+  },
+  {
+   "w": "funnel",
+   "start": 7.668,
+   "end": 7.923
+  },
+  {
+   "w": "is",
+   "start": 7.981,
+   "end": 8.051
+  },
+  {
+   "w": "no",
+   "start": 8.12,
+   "end": 8.225
+  },
+  {
+   "w": "longer",
+   "start": 8.306,
+   "end": 8.573
+  },
+  {
+   "w": "a",
+   "start": 8.631,
+   "end": 8.654
+  },
+  {
+   "w": "local",
+   "start": 8.712,
+   "end": 8.991
+  },
+  {
+   "w": "storm",
+   "start": 9.061,
+   "end": 9.479
+  },
+  {
+   "w": "it",
+   "start": 9.699,
+   "end": 9.803
+  },
+  {
+   "w": "is",
+   "start": 9.85,
+   "end": 9.92
+  },
+  {
+   "w": "a",
+   "start": 9.966,
+   "end": 9.989
+  },
+  {
+   "w": "continental",
+   "start": 10.047,
+   "end": 10.593
+  },
+  {
+   "w": "super-vortex",
+   "start": 10.662,
+   "end": 11.533
+  },
+  {
+   "w": "steered",
+   "start": 11.765,
+   "end": 12.148
+  },
+  {
+   "w": "directly",
+   "start": 12.183,
+   "end": 12.601
+  },
+  {
+   "w": "by",
+   "start": 12.659,
+   "end": 12.799
+  },
+  {
+   "w": "Earth's",
+   "start": 12.891,
+   "end": 13.182
+  },
+  {
+   "w": "rotation",
+   "start": 13.228,
+   "end": 13.96
+  },
+  {
+   "w": "The",
+   "start": 14.18,
+   "end": 14.307
+  },
+  {
+   "w": "central",
+   "start": 14.365,
+   "end": 14.714
+  },
+  {
+   "w": "eye",
+   "start": 14.795,
+   "end": 15.015
+  },
+  {
+   "w": "hits",
+   "start": 15.074,
+   "end": 15.294
+  },
+  {
+   "w": "near-total",
+   "start": 15.375,
+   "end": 15.968
+  },
+  {
+   "w": "vacuum",
+   "start": 16.026,
+   "end": 16.594
+  },
+  {
+   "w": "and",
+   "start": 16.734,
+   "end": 16.885
+  },
+  {
+   "w": "global",
+   "start": 16.943,
+   "end": 17.279
+  },
+  {
+   "w": "infrastructure",
+   "start": 17.349,
+   "end": 18.034
+  },
+  {
+   "w": "losses",
+   "start": 18.081,
+   "end": 18.44
+  },
+  {
+   "w": "climb",
+   "start": 18.673,
+   "end": 18.974
+  },
+  {
+   "w": "to",
+   "start": 19.021,
+   "end": 19.079
+  },
+  {
+   "w": "eight",
+   "start": 19.149,
+   "end": 19.358
+  },
+  {
+   "w": "point",
+   "start": 19.404,
+   "end": 19.613
+  },
+  {
+   "w": "nine",
+   "start": 19.694,
+   "end": 19.973
+  },
+  {
+   "w": "trillion",
+   "start": 20.008,
+   "end": 20.391
+  },
+  {
+   "w": "dollars",
+   "start": 20.449,
+   "end": 21.018
+  }
+ ]
+}

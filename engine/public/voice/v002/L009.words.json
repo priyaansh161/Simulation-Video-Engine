@@ -1,0 +1,285 @@
+{
+ "duration": 20.53,
+ "words": [
+  {
+   "w": "E",
+   "start": 0.023,
+   "end": 0.221
+  },
+  {
+   "w": "F",
+   "start": 0.279,
+   "end": 0.418
+  },
+  {
+   "w": "two",
+   "start": 0.476,
+   "end": 0.627
+  },
+  {
+   "w": "point",
+   "start": 0.697,
+   "end": 0.906
+  },
+  {
+   "w": "zero",
+   "start": 0.964,
+   "end": 1.37
+  },
+  {
+   "w": "one",
+   "start": 1.59,
+   "end": 1.753
+  },
+  {
+   "w": "hundred",
+   "start": 1.776,
+   "end": 2.008
+  },
+  {
+   "w": "and",
+   "start": 2.043,
+   "end": 2.112
+  },
+  {
+   "w": "ninety-five",
+   "start": 2.17,
+   "end": 2.681
+  },
+  {
+   "w": "kilometres",
+   "start": 2.716,
+   "end": 3.181
+  },
+  {
+   "w": "an",
+   "start": 3.227,
+   "end": 3.285
+  },
+  {
+   "w": "hour",
+   "start": 3.331,
+   "end": 3.761
+  },
+  {
+   "w": "Sixty-eight",
+   "start": 3.981,
+   "end": 4.526
+  },
+  {
+   "w": "metres",
+   "start": 4.573,
+   "end": 4.875
+  },
+  {
+   "w": "wide",
+   "start": 4.944,
+   "end": 5.478
+  },
+  {
+   "w": "A",
+   "start": 5.698,
+   "end": 5.779
+  },
+  {
+   "w": "parked",
+   "start": 5.861,
+   "end": 6.174
+  },
+  {
+   "w": "sedan",
+   "start": 6.232,
+   "end": 6.58
+  },
+  {
+   "w": "weighs",
+   "start": 6.638,
+   "end": 6.847
+  },
+  {
+   "w": "roughly",
+   "start": 6.905,
+   "end": 7.196
+  },
+  {
+   "w": "fifteen",
+   "start": 7.265,
+   "end": 7.602
+  },
+  {
+   "w": "hundred",
+   "start": 7.66,
+   "end": 7.915
+  },
+  {
+   "w": "kilograms",
+   "start": 7.95,
+   "end": 8.659
+  },
+  {
+   "w": "yet",
+   "start": 8.856,
+   "end": 9.042
+  },
+  {
+   "w": "aerodynamic",
+   "start": 9.111,
+   "end": 9.808
+  },
+  {
+   "w": "drag",
+   "start": 9.866,
+   "end": 10.191
+  },
+  {
+   "w": "and",
+   "start": 10.249,
+   "end": 10.33
+  },
+  {
+   "w": "core",
+   "start": 10.412,
+   "end": 10.69
+  },
+  {
+   "w": "suction",
+   "start": 10.714,
+   "end": 11.155
+  },
+  {
+   "w": "now",
+   "start": 11.387,
+   "end": 11.573
+  },
+  {
+   "w": "beat",
+   "start": 11.654,
+   "end": 11.863
+  },
+  {
+   "w": "gravity",
+   "start": 11.933,
+   "end": 12.583
+  },
+  {
+   "w": "One",
+   "start": 12.803,
+   "end": 13.012
+  },
+  {
+   "w": "by",
+   "start": 13.047,
+   "end": 13.198
+  },
+  {
+   "w": "one",
+   "start": 13.291,
+   "end": 13.616
+  },
+  {
+   "w": "the",
+   "start": 13.732,
+   "end": 13.837
+  },
+  {
+   "w": "cars",
+   "start": 13.895,
+   "end": 14.208
+  },
+  {
+   "w": "lift",
+   "start": 14.278,
+   "end": 14.498
+  },
+  {
+   "w": "off",
+   "start": 14.533,
+   "end": 14.661
+  },
+  {
+   "w": "the",
+   "start": 14.707,
+   "end": 14.777
+  },
+  {
+   "w": "street",
+   "start": 14.824,
+   "end": 15.183
+  },
+  {
+   "w": "and",
+   "start": 15.253,
+   "end": 15.404
+  },
+  {
+   "w": "enter",
+   "start": 15.462,
+   "end": 15.683
+  },
+  {
+   "w": "orbit",
+   "start": 15.752,
+   "end": 16.275
+  },
+  {
+   "w": "We",
+   "start": 16.495,
+   "end": 16.622
+  },
+  {
+   "w": "are",
+   "start": 16.669,
+   "end": 16.797
+  },
+  {
+   "w": "only",
+   "start": 16.843,
+   "end": 17.052
+  },
+  {
+   "w": "two",
+   "start": 17.098,
+   "end": 17.238
+  },
+  {
+   "w": "minutes",
+   "start": 17.284,
+   "end": 17.574
+  },
+  {
+   "w": "in",
+   "start": 17.632,
+   "end": 17.981
+  },
+  {
+   "w": "and",
+   "start": 18.178,
+   "end": 18.317
+  },
+  {
+   "w": "the",
+   "start": 18.364,
+   "end": 18.434
+  },
+  {
+   "w": "street",
+   "start": 18.48,
+   "end": 18.782
+  },
+  {
+   "w": "is",
+   "start": 18.84,
+   "end": 18.91
+  },
+  {
+   "w": "already",
+   "start": 18.956,
+   "end": 19.269
+  },
+  {
+   "w": "unrecognizable",
+   "start": 19.339,
+   "end": 20.454
+  }
+ ]
+}

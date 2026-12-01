@@ -1,0 +1,280 @@
+{
+ "duration": 21.13,
+ "words": [
+  {
+   "w": "Nine",
+   "start": 0.012,
+   "end": 0.29
+  },
+  {
+   "w": "point",
+   "start": 0.337,
+   "end": 0.557
+  },
+  {
+   "w": "six",
+   "start": 0.627,
+   "end": 0.998
+  },
+  {
+   "w": "twenty-four",
+   "start": 1.218,
+   "end": 1.752
+  },
+  {
+   "w": "thousand",
+   "start": 1.81,
+   "end": 2.194
+  },
+  {
+   "w": "kilometres",
+   "start": 2.263,
+   "end": 2.728
+  },
+  {
+   "w": "an",
+   "start": 2.774,
+   "end": 2.832
+  },
+  {
+   "w": "hour",
+   "start": 2.879,
+   "end": 3.285
+  },
+  {
+   "w": "Mach",
+   "start": 3.482,
+   "end": 3.784
+  },
+  {
+   "w": "nineteen",
+   "start": 3.854,
+   "end": 4.597
+  },
+  {
+   "w": "At",
+   "start": 4.817,
+   "end": 4.979
+  },
+  {
+   "w": "sixteen",
+   "start": 5.037,
+   "end": 5.455
+  },
+  {
+   "w": "thousand",
+   "start": 5.513,
+   "end": 5.873
+  },
+  {
+   "w": "five",
+   "start": 5.955,
+   "end": 6.233
+  },
+  {
+   "w": "hundred",
+   "start": 6.268,
+   "end": 6.523
+  },
+  {
+   "w": "kilometres",
+   "start": 6.558,
+   "end": 7.023
+  },
+  {
+   "w": "across",
+   "start": 7.069,
+   "end": 7.615
+  },
+  {
+   "w": "the",
+   "start": 7.731,
+   "end": 7.835
+  },
+  {
+   "w": "storm",
+   "start": 7.893,
+   "end": 8.172
+  },
+  {
+   "w": "is",
+   "start": 8.219,
+   "end": 8.3
+  },
+  {
+   "w": "now",
+   "start": 8.358,
+   "end": 8.497
+  },
+  {
+   "w": "wider",
+   "start": 8.59,
+   "end": 8.927
+  },
+  {
+   "w": "than",
+   "start": 8.962,
+   "end": 9.078
+  },
+  {
+   "w": "Earth",
+   "start": 9.159,
+   "end": 9.379
+  },
+  {
+   "w": "itself",
+   "start": 9.438,
+   "end": 9.902
+  },
+  {
+   "w": "and",
+   "start": 10.064,
+   "end": 10.262
+  },
+  {
+   "w": "wider",
+   "start": 10.343,
+   "end": 10.68
+  },
+  {
+   "w": "than",
+   "start": 10.715,
+   "end": 10.831
+  },
+  {
+   "w": "Jupiter's",
+   "start": 10.9,
+   "end": 11.376
+  },
+  {
+   "w": "Great",
+   "start": 11.435,
+   "end": 11.667
+  },
+  {
+   "w": "Red",
+   "start": 11.748,
+   "end": 11.911
+  },
+  {
+   "w": "Spot",
+   "start": 11.969,
+   "end": 12.479
+  },
+  {
+   "w": "There",
+   "start": 12.699,
+   "end": 12.873
+  },
+  {
+   "w": "is",
+   "start": 12.908,
+   "end": 12.978
+  },
+  {
+   "w": "no",
+   "start": 13.036,
+   "end": 13.129
+  },
+  {
+   "w": "longer",
+   "start": 13.21,
+   "end": 13.454
+  },
+  {
+   "w": "a",
+   "start": 13.5,
+   "end": 13.535
+  },
+  {
+   "w": "city",
+   "start": 13.593,
+   "end": 14.023
+  },
+  {
+   "w": "a",
+   "start": 14.115,
+   "end": 14.185
+  },
+  {
+   "w": "coastline",
+   "start": 14.266,
+   "end": 14.893
+  },
+  {
+   "w": "or",
+   "start": 14.928,
+   "end": 15.068
+  },
+  {
+   "w": "a",
+   "start": 15.126,
+   "end": 15.149
+  },
+  {
+   "w": "quiet",
+   "start": 15.207,
+   "end": 15.532
+  },
+  {
+   "w": "hemisphere",
+   "start": 15.59,
+   "end": 16.112
+  },
+  {
+   "w": "left",
+   "start": 16.159,
+   "end": 16.368
+  },
+  {
+   "w": "to",
+   "start": 16.391,
+   "end": 16.461
+  },
+  {
+   "w": "swallow",
+   "start": 16.53,
+   "end": 17.134
+  },
+  {
+   "w": "Sixty-five",
+   "start": 17.354,
+   "end": 18.016
+  },
+  {
+   "w": "trillion",
+   "start": 18.05,
+   "end": 18.399
+  },
+  {
+   "w": "dollars",
+   "start": 18.468,
+   "end": 18.782
+  },
+  {
+   "w": "in",
+   "start": 18.828,
+   "end": 18.898
+  },
+  {
+   "w": "global",
+   "start": 18.956,
+   "end": 19.281
+  },
+  {
+   "w": "infrastructure",
+   "start": 19.351,
+   "end": 20.094
+  },
+  {
+   "w": "is",
+   "start": 20.152,
+   "end": 20.28
+  },
+  {
+   "w": "airborne",
+   "start": 20.338,
+   "end": 21.046
+  }
+ ]
+}

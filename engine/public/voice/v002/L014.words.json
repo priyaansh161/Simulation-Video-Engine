@@ -1,0 +1,440 @@
+{
+ "duration": 33.39,
+ "words": [
+  {
+   "w": "E",
+   "start": 0.04,
+   "end": 0.238
+  },
+  {
+   "w": "F",
+   "start": 0.319,
+   "end": 0.458
+  },
+  {
+   "w": "five",
+   "start": 0.598,
+   "end": 0.876
+  },
+  {
+   "w": "point",
+   "start": 0.923,
+   "end": 1.132
+  },
+  {
+   "w": "zero",
+   "start": 1.19,
+   "end": 1.631
+  },
+  {
+   "w": "four",
+   "start": 1.851,
+   "end": 2.071
+  },
+  {
+   "w": "hundred",
+   "start": 2.118,
+   "end": 2.397
+  },
+  {
+   "w": "and",
+   "start": 2.42,
+   "end": 2.489
+  },
+  {
+   "w": "eighty-six",
+   "start": 2.536,
+   "end": 3.07
+  },
+  {
+   "w": "kilometres",
+   "start": 3.128,
+   "end": 3.592
+  },
+  {
+   "w": "an",
+   "start": 3.627,
+   "end": 3.685
+  },
+  {
+   "w": "hour",
+   "start": 3.732,
+   "end": 4.196
+  },
+  {
+   "w": "That",
+   "start": 4.416,
+   "end": 4.671
+  },
+  {
+   "w": "matches",
+   "start": 4.741,
+   "end": 5.113
+  },
+  {
+   "w": "the",
+   "start": 5.171,
+   "end": 5.24
+  },
+  {
+   "w": "fastest",
+   "start": 5.298,
+   "end": 5.763
+  },
+  {
+   "w": "tornado",
+   "start": 5.798,
+   "end": 6.216
+  },
+  {
+   "w": "wind",
+   "start": 6.285,
+   "end": 6.541
+  },
+  {
+   "w": "ever",
+   "start": 6.657,
+   "end": 6.889
+  },
+  {
+   "w": "measured",
+   "start": 6.947,
+   "end": 7.249
+  },
+  {
+   "w": "on",
+   "start": 7.295,
+   "end": 7.377
+  },
+  {
+   "w": "Earth",
+   "start": 7.446,
+   "end": 7.864
+  },
+  {
+   "w": "recorded",
+   "start": 8.027,
+   "end": 8.468
+  },
+  {
+   "w": "near",
+   "start": 8.514,
+   "end": 8.654
+  },
+  {
+   "w": "Bridge",
+   "start": 8.7,
+   "end": 8.944
+  },
+  {
+   "w": "Creek",
+   "start": 8.979,
+   "end": 9.269
+  },
+  {
+   "w": "Oklahoma",
+   "start": 9.315,
+   "end": 9.908
+  },
+  {
+   "w": "in",
+   "start": 9.977,
+   "end": 10.082
+  },
+  {
+   "w": "nineteen",
+   "start": 10.14,
+   "end": 10.488
+  },
+  {
+   "w": "ninety-nine",
+   "start": 10.534,
+   "end": 11.324
+  },
+  {
+   "w": "At",
+   "start": 11.544,
+   "end": 11.718
+  },
+  {
+   "w": "two",
+   "start": 11.753,
+   "end": 11.915
+  },
+  {
+   "w": "point",
+   "start": 11.973,
+   "end": 12.182
+  },
+  {
+   "w": "one",
+   "start": 12.264,
+   "end": 12.473
+  },
+  {
+   "w": "kilometres",
+   "start": 12.507,
+   "end": 12.972
+  },
+  {
+   "w": "wide",
+   "start": 13.042,
+   "end": 13.494
+  },
+  {
+   "w": "core",
+   "start": 13.692,
+   "end": 13.994
+  },
+  {
+   "w": "air",
+   "start": 14.028,
+   "end": 14.214
+  },
+  {
+   "w": "pressure",
+   "start": 14.272,
+   "end": 14.609
+  },
+  {
+   "w": "has",
+   "start": 14.655,
+   "end": 14.771
+  },
+  {
+   "w": "plunged",
+   "start": 14.841,
+   "end": 15.236
+  },
+  {
+   "w": "to",
+   "start": 15.271,
+   "end": 15.317
+  },
+  {
+   "w": "eight",
+   "start": 15.387,
+   "end": 15.596
+  },
+  {
+   "w": "hundred",
+   "start": 15.631,
+   "end": 15.874
+  },
+  {
+   "w": "and",
+   "start": 15.909,
+   "end": 15.979
+  },
+  {
+   "w": "thirteen",
+   "start": 16.037,
+   "end": 16.559
+  },
+  {
+   "w": "hectopascals",
+   "start": 16.641,
+   "end": 17.755
+  },
+  {
+   "w": "lower",
+   "start": 17.975,
+   "end": 18.276
+  },
+  {
+   "w": "than",
+   "start": 18.323,
+   "end": 18.451
+  },
+  {
+   "w": "Typhoon",
+   "start": 18.52,
+   "end": 18.938
+  },
+  {
+   "w": "Tip",
+   "start": 19.008,
+   "end": 19.403
+  },
+  {
+   "w": "the",
+   "start": 19.565,
+   "end": 19.67
+  },
+  {
+   "w": "deepest",
+   "start": 19.728,
+   "end": 20.088
+  },
+  {
+   "w": "hurricane",
+   "start": 20.146,
+   "end": 20.645
+  },
+  {
+   "w": "ever",
+   "start": 20.691,
+   "end": 20.924
+  },
+  {
+   "w": "recorded",
+   "start": 20.993,
+   "end": 21.643
+  },
+  {
+   "w": "Property",
+   "start": 21.863,
+   "end": 22.246
+  },
+  {
+   "w": "damage",
+   "start": 22.293,
+   "end": 22.653
+  },
+  {
+   "w": "hits",
+   "start": 22.688,
+   "end": 22.885
+  },
+  {
+   "w": "three",
+   "start": 22.931,
+   "end": 23.152
+  },
+  {
+   "w": "point",
+   "start": 23.198,
+   "end": 23.407
+  },
+  {
+   "w": "four",
+   "start": 23.477,
+   "end": 23.709
+  },
+  {
+   "w": "billion",
+   "start": 23.767,
+   "end": 24.115
+  },
+  {
+   "w": "dollars",
+   "start": 24.173,
+   "end": 24.742
+  },
+  {
+   "w": "surpassing",
+   "start": 24.94,
+   "end": 25.509
+  },
+  {
+   "w": "Joplin",
+   "start": 25.578,
+   "end": 26.019
+  },
+  {
+   "w": "two",
+   "start": 26.078,
+   "end": 26.252
+  },
+  {
+   "w": "thousand",
+   "start": 26.321,
+   "end": 26.658
+  },
+  {
+   "w": "eleven",
+   "start": 26.728,
+   "end": 27.169
+  },
+  {
+   "w": "the",
+   "start": 27.308,
+   "end": 27.401
+  },
+  {
+   "w": "costliest",
+   "start": 27.471,
+   "end": 27.97
+  },
+  {
+   "w": "tornado",
+   "start": 28.005,
+   "end": 28.458
+  },
+  {
+   "w": "in",
+   "start": 28.539,
+   "end": 28.609
+  },
+  {
+   "w": "history",
+   "start": 28.667,
+   "end": 29.235
+  },
+  {
+   "w": "On",
+   "start": 29.455,
+   "end": 29.606
+  },
+  {
+   "w": "the",
+   "start": 29.641,
+   "end": 29.711
+  },
+  {
+   "w": "official",
+   "start": 29.769,
+   "end": 30.152
+  },
+  {
+   "w": "scale",
+   "start": 30.21,
+   "end": 30.686
+  },
+  {
+   "w": "there",
+   "start": 30.756,
+   "end": 30.93
+  },
+  {
+   "w": "is",
+   "start": 30.965,
+   "end": 31.034
+  },
+  {
+   "w": "nothing",
+   "start": 31.104,
+   "end": 31.359
+  },
+  {
+   "w": "above",
+   "start": 31.406,
+   "end": 31.661
+  },
+  {
+   "w": "this",
+   "start": 31.696,
+   "end": 32.114
+  },
+  {
+   "w": "So",
+   "start": 32.334,
+   "end": 32.462
+  },
+  {
+   "w": "we",
+   "start": 32.52,
+   "end": 32.59
+  },
+  {
+   "w": "keep",
+   "start": 32.648,
+   "end": 32.81
+  },
+  {
+   "w": "going",
+   "start": 32.868,
+   "end": 33.31
+  }
+ ]
+}

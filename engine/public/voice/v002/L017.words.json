@@ -1,0 +1,490 @@
+{
+ "duration": 35.28,
+ "words": [
+  {
+   "w": "Six",
+   "start": 0.035,
+   "end": 0.279
+  },
+  {
+   "w": "point",
+   "start": 0.337,
+   "end": 0.546
+  },
+  {
+   "w": "five",
+   "start": 0.604,
+   "end": 1.022
+  },
+  {
+   "w": "nine",
+   "start": 1.254,
+   "end": 1.474
+  },
+  {
+   "w": "hundred",
+   "start": 1.509,
+   "end": 1.753
+  },
+  {
+   "w": "and",
+   "start": 1.788,
+   "end": 1.858
+  },
+  {
+   "w": "eighty",
+   "start": 1.916,
+   "end": 2.148
+  },
+  {
+   "w": "kilometres",
+   "start": 2.206,
+   "end": 2.705
+  },
+  {
+   "w": "an",
+   "start": 2.74,
+   "end": 2.81
+  },
+  {
+   "w": "hour",
+   "start": 2.856,
+   "end": 3.251
+  },
+  {
+   "w": "faster",
+   "start": 3.413,
+   "end": 3.82
+  },
+  {
+   "w": "than",
+   "start": 3.855,
+   "end": 3.971
+  },
+  {
+   "w": "a",
+   "start": 4.005,
+   "end": 4.029
+  },
+  {
+   "w": "commercial",
+   "start": 4.087,
+   "end": 4.516
+  },
+  {
+   "w": "airliner",
+   "start": 4.586,
+   "end": 5.05
+  },
+  {
+   "w": "at",
+   "start": 5.097,
+   "end": 5.166
+  },
+  {
+   "w": "cruise",
+   "start": 5.213,
+   "end": 5.77
+  },
+  {
+   "w": "Right",
+   "start": 5.99,
+   "end": 6.222
+  },
+  {
+   "w": "on",
+   "start": 6.269,
+   "end": 6.338
+  },
+  {
+   "w": "the",
+   "start": 6.373,
+   "end": 6.443
+  },
+  {
+   "w": "edge",
+   "start": 6.513,
+   "end": 6.687
+  },
+  {
+   "w": "of",
+   "start": 6.71,
+   "end": 6.768
+  },
+  {
+   "w": "the",
+   "start": 6.803,
+   "end": 6.872
+  },
+  {
+   "w": "skyline",
+   "start": 6.919,
+   "end": 7.488
+  },
+  {
+   "w": "stands",
+   "start": 7.523,
+   "end": 7.813
+  },
+  {
+   "w": "a",
+   "start": 7.836,
+   "end": 7.871
+  },
+  {
+   "w": "nuclear",
+   "start": 7.929,
+   "end": 8.312
+  },
+  {
+   "w": "power",
+   "start": 8.37,
+   "end": 8.637
+  },
+  {
+   "w": "plant",
+   "start": 8.684,
+   "end": 9.16
+  },
+  {
+   "w": "Under",
+   "start": 9.38,
+   "end": 9.624
+  },
+  {
+   "w": "real",
+   "start": 9.694,
+   "end": 9.903
+  },
+  {
+   "w": "safety",
+   "start": 9.984,
+   "end": 10.32
+  },
+  {
+   "w": "standards",
+   "start": 10.378,
+   "end": 10.936
+  },
+  {
+   "w": "its",
+   "start": 11.052,
+   "end": 11.214
+  },
+  {
+   "w": "one-point-two-metre",
+   "start": 11.284,
+   "end": 12.329
+  },
+  {
+   "w": "reinforced",
+   "start": 12.387,
+   "end": 13.002
+  },
+  {
+   "w": "concrete",
+   "start": 13.06,
+   "end": 13.478
+  },
+  {
+   "w": "containment",
+   "start": 13.513,
+   "end": 14.012
+  },
+  {
+   "w": "dome",
+   "start": 14.059,
+   "end": 14.384
+  },
+  {
+   "w": "is",
+   "start": 14.523,
+   "end": 14.674
+  },
+  {
+   "w": "built",
+   "start": 14.732,
+   "end": 14.941
+  },
+  {
+   "w": "to",
+   "start": 14.976,
+   "end": 15.034
+  },
+  {
+   "w": "survive",
+   "start": 15.092,
+   "end": 15.487
+  },
+  {
+   "w": "a",
+   "start": 15.522,
+   "end": 15.545
+  },
+  {
+   "w": "direct",
+   "start": 15.591,
+   "end": 15.893
+  },
+  {
+   "w": "E",
+   "start": 16.009,
+   "end": 16.125
+  },
+  {
+   "w": "F",
+   "start": 16.195,
+   "end": 16.311
+  },
+  {
+   "w": "five",
+   "start": 16.381,
+   "end": 16.648
+  },
+  {
+   "w": "tornado",
+   "start": 16.683,
+   "end": 17.368
+  },
+  {
+   "w": "Watch",
+   "start": 17.588,
+   "end": 17.855
+  },
+  {
+   "w": "closely",
+   "start": 17.901,
+   "end": 18.4
+  },
+  {
+   "w": "the",
+   "start": 18.62,
+   "end": 18.713
+  },
+  {
+   "w": "turbine",
+   "start": 18.771,
+   "end": 19.189
+  },
+  {
+   "w": "hall",
+   "start": 19.223,
+   "end": 19.421
+  },
+  {
+   "w": "strips",
+   "start": 19.49,
+   "end": 19.792
+  },
+  {
+   "w": "away",
+   "start": 19.827,
+   "end": 20.117
+  },
+  {
+   "w": "and",
+   "start": 20.187,
+   "end": 20.303
+  },
+  {
+   "w": "both",
+   "start": 20.373,
+   "end": 20.582
+  },
+  {
+   "w": "cooling",
+   "start": 20.64,
+   "end": 20.965
+  },
+  {
+   "w": "towers",
+   "start": 21.023,
+   "end": 21.336
+  },
+  {
+   "w": "crumble",
+   "start": 21.394,
+   "end": 21.801
+  },
+  {
+   "w": "ring",
+   "start": 21.87,
+   "end": 22.056
+  },
+  {
+   "w": "by",
+   "start": 22.126,
+   "end": 22.254
+  },
+  {
+   "w": "ring",
+   "start": 22.335,
+   "end": 22.741
+  },
+  {
+   "w": "yet",
+   "start": 22.961,
+   "end": 23.112
+  },
+  {
+   "w": "the",
+   "start": 23.146,
+   "end": 23.216
+  },
+  {
+   "w": "dome",
+   "start": 23.274,
+   "end": 23.541
+  },
+  {
+   "w": "actually",
+   "start": 23.588,
+   "end": 23.959
+  },
+  {
+   "w": "holds",
+   "start": 24.017,
+   "end": 24.575
+  },
+  {
+   "w": "right",
+   "start": 24.807,
+   "end": 25.028
+  },
+  {
+   "w": "up",
+   "start": 25.086,
+   "end": 25.178
+  },
+  {
+   "w": "until",
+   "start": 25.236,
+   "end": 25.469
+  },
+  {
+   "w": "wind",
+   "start": 25.538,
+   "end": 25.724
+  },
+  {
+   "w": "pressure",
+   "start": 25.794,
+   "end": 26.107
+  },
+  {
+   "w": "hits",
+   "start": 26.154,
+   "end": 26.374
+  },
+  {
+   "w": "four",
+   "start": 26.432,
+   "end": 26.653
+  },
+  {
+   "w": "and",
+   "start": 26.688,
+   "end": 26.757
+  },
+  {
+   "w": "a",
+   "start": 26.792,
+   "end": 26.815
+  },
+  {
+   "w": "half",
+   "start": 26.885,
+   "end": 27.071
+  },
+  {
+   "w": "metric",
+   "start": 27.152,
+   "end": 27.524
+  },
+  {
+   "w": "tons",
+   "start": 27.593,
+   "end": 27.942
+  },
+  {
+   "w": "per",
+   "start": 28.0,
+   "end": 28.127
+  },
+  {
+   "w": "square",
+   "start": 28.162,
+   "end": 28.452
+  },
+  {
+   "w": "metre",
+   "start": 28.487,
+   "end": 28.917
+  },
+  {
+   "w": "and",
+   "start": 29.033,
+   "end": 29.254
+  },
+  {
+   "w": "cracks",
+   "start": 29.335,
+   "end": 29.66
+  },
+  {
+   "w": "even",
+   "start": 29.73,
+   "end": 29.997
+  },
+  {
+   "w": "humanity's",
+   "start": 30.055,
+   "end": 30.624
+  },
+  {
+   "w": "toughest",
+   "start": 30.682,
+   "end": 31.065
+  },
+  {
+   "w": "concrete",
+   "start": 31.123,
+   "end": 31.587
+  },
+  {
+   "w": "shell",
+   "start": 31.622,
+   "end": 32.144
+  },
+  {
+   "w": "Ninety-five",
+   "start": 32.364,
+   "end": 33.049
+  },
+  {
+   "w": "billion",
+   "start": 33.095,
+   "end": 33.409
+  },
+  {
+   "w": "dollars",
+   "start": 33.467,
+   "end": 33.78
+  },
+  {
+   "w": "in",
+   "start": 33.815,
+   "end": 33.885
+  },
+  {
+   "w": "infrastructure",
+   "start": 33.955,
+   "end": 34.651
+  },
+  {
+   "w": "gone",
+   "start": 34.698,
+   "end": 35.197
+  }
+ ]
+}

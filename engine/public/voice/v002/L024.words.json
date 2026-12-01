@@ -1,0 +1,370 @@
+{
+ "duration": 28.15,
+ "words": [
+  {
+   "w": "E",
+   "start": 0.035,
+   "end": 0.348
+  },
+  {
+   "w": "F",
+   "start": 0.372,
+   "end": 0.534
+  },
+  {
+   "w": "ten",
+   "start": 0.604,
+   "end": 0.836
+  },
+  {
+   "w": "point",
+   "start": 0.917,
+   "end": 1.149
+  },
+  {
+   "w": "zero",
+   "start": 1.207,
+   "end": 1.823
+  },
+  {
+   "w": "Forty",
+   "start": 2.043,
+   "end": 2.379
+  },
+  {
+   "w": "thousand",
+   "start": 2.426,
+   "end": 2.844
+  },
+  {
+   "w": "three",
+   "start": 2.902,
+   "end": 3.111
+  },
+  {
+   "w": "hundred",
+   "start": 3.146,
+   "end": 3.389
+  },
+  {
+   "w": "and",
+   "start": 3.413,
+   "end": 3.482
+  },
+  {
+   "w": "twenty",
+   "start": 3.529,
+   "end": 3.842
+  },
+  {
+   "w": "kilometres",
+   "start": 3.9,
+   "end": 4.411
+  },
+  {
+   "w": "an",
+   "start": 4.446,
+   "end": 4.516
+  },
+  {
+   "w": "hour",
+   "start": 4.585,
+   "end": 5.085
+  },
+  {
+   "w": "Eleven",
+   "start": 5.305,
+   "end": 5.677
+  },
+  {
+   "w": "point",
+   "start": 5.746,
+   "end": 5.967
+  },
+  {
+   "w": "two",
+   "start": 6.013,
+   "end": 6.211
+  },
+  {
+   "w": "kilometres",
+   "start": 6.28,
+   "end": 6.78
+  },
+  {
+   "w": "per",
+   "start": 6.826,
+   "end": 6.954
+  },
+  {
+   "w": "second",
+   "start": 6.989,
+   "end": 7.581
+  },
+  {
+   "w": "That",
+   "start": 7.801,
+   "end": 8.033
+  },
+  {
+   "w": "is",
+   "start": 8.091,
+   "end": 8.195
+  },
+  {
+   "w": "Earth's",
+   "start": 8.312,
+   "end": 8.671
+  },
+  {
+   "w": "escape",
+   "start": 8.718,
+   "end": 9.078
+  },
+  {
+   "w": "velocity",
+   "start": 9.113,
+   "end": 9.844
+  },
+  {
+   "w": "At",
+   "start": 10.064,
+   "end": 10.226
+  },
+  {
+   "w": "this",
+   "start": 10.261,
+   "end": 10.401
+  },
+  {
+   "w": "exact",
+   "start": 10.47,
+   "end": 10.83
+  },
+  {
+   "w": "threshold",
+   "start": 10.877,
+   "end": 11.515
+  },
+  {
+   "w": "gravity",
+   "start": 11.678,
+   "end": 12.13
+  },
+  {
+   "w": "loses",
+   "start": 12.2,
+   "end": 12.548
+  },
+  {
+   "w": "the",
+   "start": 12.606,
+   "end": 12.676
+  },
+  {
+   "w": "tug",
+   "start": 12.722,
+   "end": 12.92
+  },
+  {
+   "w": "of",
+   "start": 12.966,
+   "end": 13.024
+  },
+  {
+   "w": "war",
+   "start": 13.094,
+   "end": 13.581
+  },
+  {
+   "w": "Earth's",
+   "start": 13.801,
+   "end": 14.173
+  },
+  {
+   "w": "entire",
+   "start": 14.219,
+   "end": 14.649
+  },
+  {
+   "w": "atmosphere",
+   "start": 14.695,
+   "end": 15.369
+  },
+  {
+   "w": "ocean",
+   "start": 15.508,
+   "end": 15.833
+  },
+  {
+   "w": "vapor",
+   "start": 15.903,
+   "end": 16.321
+  },
+  {
+   "w": "and",
+   "start": 16.344,
+   "end": 16.495
+  },
+  {
+   "w": "one",
+   "start": 16.576,
+   "end": 16.739
+  },
+  {
+   "w": "hundred",
+   "start": 16.773,
+   "end": 17.029
+  },
+  {
+   "w": "and",
+   "start": 17.064,
+   "end": 17.133
+  },
+  {
+   "w": "ten",
+   "start": 17.18,
+   "end": 17.389
+  },
+  {
+   "w": "trillion",
+   "start": 17.458,
+   "end": 17.842
+  },
+  {
+   "w": "dollars",
+   "start": 17.911,
+   "end": 18.271
+  },
+  {
+   "w": "of",
+   "start": 18.318,
+   "end": 18.387
+  },
+  {
+   "w": "pulverized",
+   "start": 18.468,
+   "end": 19.095
+  },
+  {
+   "w": "human",
+   "start": 19.142,
+   "end": 19.409
+  },
+  {
+   "w": "architecture",
+   "start": 19.467,
+   "end": 20.268
+  },
+  {
+   "w": "spiral",
+   "start": 20.5,
+   "end": 21.011
+  },
+  {
+   "w": "outward",
+   "start": 21.081,
+   "end": 21.417
+  },
+  {
+   "w": "into",
+   "start": 21.464,
+   "end": 21.626
+  },
+  {
+   "w": "orbit",
+   "start": 21.708,
+   "end": 22.079
+  },
+  {
+   "w": "and",
+   "start": 22.137,
+   "end": 22.265
+  },
+  {
+   "w": "never",
+   "start": 22.323,
+   "end": 22.509
+  },
+  {
+   "w": "come",
+   "start": 22.555,
+   "end": 22.718
+  },
+  {
+   "w": "back",
+   "start": 22.753,
+   "end": 22.903
+  },
+  {
+   "w": "down",
+   "start": 22.973,
+   "end": 23.484
+  },
+  {
+   "w": "leaving",
+   "start": 23.704,
+   "end": 24.006
+  },
+  {
+   "w": "a",
+   "start": 24.053,
+   "end": 24.076
+  },
+  {
+   "w": "silent",
+   "start": 24.146,
+   "end": 24.517
+  },
+  {
+   "w": "bare",
+   "start": 24.587,
+   "end": 24.854
+  },
+  {
+   "w": "planet",
+   "start": 24.889,
+   "end": 25.26
+  },
+  {
+   "w": "wearing",
+   "start": 25.458,
+   "end": 25.806
+  },
+  {
+   "w": "its",
+   "start": 25.852,
+   "end": 25.969
+  },
+  {
+   "w": "former",
+   "start": 26.027,
+   "end": 26.329
+  },
+  {
+   "w": "skyline",
+   "start": 26.387,
+   "end": 26.967
+  },
+  {
+   "w": "as",
+   "start": 27.002,
+   "end": 27.072
+  },
+  {
+   "w": "a",
+   "start": 27.118,
+   "end": 27.141
+  },
+  {
+   "w": "glowing",
+   "start": 27.199,
+   "end": 27.536
+  },
+  {
+   "w": "ring",
+   "start": 27.629,
+   "end": 28.07
+  }
+ ]
+}

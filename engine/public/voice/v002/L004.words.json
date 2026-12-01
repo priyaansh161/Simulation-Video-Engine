@@ -1,0 +1,250 @@
+{
+ "duration": 20.02,
+ "words": [
+  {
+   "w": "Two",
+   "start": 0.023,
+   "end": 0.232
+  },
+  {
+   "w": "ground",
+   "start": 0.313,
+   "end": 0.615
+  },
+  {
+   "w": "rules",
+   "start": 0.685,
+   "end": 1.207
+  },
+  {
+   "w": "First",
+   "start": 1.405,
+   "end": 1.858
+  },
+  {
+   "w": "you",
+   "start": 1.927,
+   "end": 2.02
+  },
+  {
+   "w": "are",
+   "start": 2.078,
+   "end": 2.206
+  },
+  {
+   "w": "invincible",
+   "start": 2.241,
+   "end": 2.937
+  },
+  {
+   "w": "anchored",
+   "start": 3.077,
+   "end": 3.448
+  },
+  {
+   "w": "to",
+   "start": 3.471,
+   "end": 3.529
+  },
+  {
+   "w": "this",
+   "start": 3.587,
+   "end": 3.715
+  },
+  {
+   "w": "camera",
+   "start": 3.785,
+   "end": 4.168
+  },
+  {
+   "w": "with",
+   "start": 4.214,
+   "end": 4.342
+  },
+  {
+   "w": "an",
+   "start": 4.389,
+   "end": 4.447
+  },
+  {
+   "w": "unobstructed",
+   "start": 4.528,
+   "end": 5.201
+  },
+  {
+   "w": "front-row",
+   "start": 5.271,
+   "end": 5.712
+  },
+  {
+   "w": "seat",
+   "start": 5.793,
+   "end": 6.293
+  },
+  {
+   "w": "Second",
+   "start": 6.513,
+   "end": 7.001
+  },
+  {
+   "w": "everything",
+   "start": 7.036,
+   "end": 7.396
+  },
+  {
+   "w": "around",
+   "start": 7.454,
+   "end": 7.721
+  },
+  {
+   "w": "you",
+   "start": 7.779,
+   "end": 7.86
+  },
+  {
+   "w": "obeys",
+   "start": 7.93,
+   "end": 8.278
+  },
+  {
+   "w": "real",
+   "start": 8.371,
+   "end": 8.615
+  },
+  {
+   "w": "atmospheric",
+   "start": 8.708,
+   "end": 9.311
+  },
+  {
+   "w": "physics",
+   "start": 9.369,
+   "end": 9.799
+  },
+  {
+   "w": "and",
+   "start": 9.845,
+   "end": 9.962
+  },
+  {
+   "w": "structural",
+   "start": 10.031,
+   "end": 10.519
+  },
+  {
+   "w": "limits",
+   "start": 10.577,
+   "end": 11.134
+  },
+  {
+   "w": "We'll",
+   "start": 11.354,
+   "end": 11.575
+  },
+  {
+   "w": "track",
+   "start": 11.609,
+   "end": 11.83
+  },
+  {
+   "w": "wind",
+   "start": 11.9,
+   "end": 12.097
+  },
+  {
+   "w": "speed",
+   "start": 12.155,
+   "end": 12.666
+  },
+  {
+   "w": "the",
+   "start": 12.759,
+   "end": 12.875
+  },
+  {
+   "w": "Enhanced",
+   "start": 12.921,
+   "end": 13.328
+  },
+  {
+   "w": "Fujita",
+   "start": 13.374,
+   "end": 13.804
+  },
+  {
+   "w": "scale",
+   "start": 13.85,
+   "end": 14.349
+  },
+  {
+   "w": "the",
+   "start": 14.465,
+   "end": 14.57
+  },
+  {
+   "w": "earthquake",
+   "start": 14.64,
+   "end": 15.104
+  },
+  {
+   "w": "energy",
+   "start": 15.15,
+   "end": 15.475
+  },
+  {
+   "w": "equivalent",
+   "start": 15.522,
+   "end": 16.137
+  },
+  {
+   "w": "and",
+   "start": 16.335,
+   "end": 16.486
+  },
+  {
+   "w": "public",
+   "start": 16.555,
+   "end": 16.845
+  },
+  {
+   "w": "property",
+   "start": 16.904,
+   "end": 17.229
+  },
+  {
+   "w": "damage",
+   "start": 17.287,
+   "end": 17.635
+  },
+  {
+   "w": "as",
+   "start": 17.67,
+   "end": 17.763
+  },
+  {
+   "w": "every",
+   "start": 17.844,
+   "end": 18.157
+  },
+  {
+   "w": "single",
+   "start": 18.215,
+   "end": 18.541
+  },
+  {
+   "w": "decimal",
+   "start": 18.587,
+   "end": 18.97
+  },
+  {
+   "w": "point",
+   "start": 19.04,
+   "end": 19.272
+  },
+  {
+   "w": "climbs",
+   "start": 19.33,
+   "end": 19.945
+  }
+ ]
+}

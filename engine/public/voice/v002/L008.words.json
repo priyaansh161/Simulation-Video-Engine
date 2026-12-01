@@ -1,0 +1,275 @@
+{
+ "duration": 18.66,
+ "words": [
+  {
+   "w": "One",
+   "start": 0.04,
+   "end": 0.249
+  },
+  {
+   "w": "point",
+   "start": 0.296,
+   "end": 0.528
+  },
+  {
+   "w": "six",
+   "start": 0.598,
+   "end": 0.934
+  },
+  {
+   "w": "one",
+   "start": 1.19,
+   "end": 1.352
+  },
+  {
+   "w": "hundred",
+   "start": 1.387,
+   "end": 1.631
+  },
+  {
+   "w": "and",
+   "start": 1.666,
+   "end": 1.735
+  },
+  {
+   "w": "seventy-two",
+   "start": 1.794,
+   "end": 2.316
+  },
+  {
+   "w": "kilometres",
+   "start": 2.397,
+   "end": 2.862
+  },
+  {
+   "w": "an",
+   "start": 2.896,
+   "end": 2.966
+  },
+  {
+   "w": "hour",
+   "start": 3.013,
+   "end": 3.419
+  },
+  {
+   "w": "Trees",
+   "start": 3.639,
+   "end": 4.045
+  },
+  {
+   "w": "lose",
+   "start": 4.115,
+   "end": 4.359
+  },
+  {
+   "w": "every",
+   "start": 4.405,
+   "end": 4.649
+  },
+  {
+   "w": "leaf",
+   "start": 4.707,
+   "end": 4.893
+  },
+  {
+   "w": "first",
+   "start": 4.951,
+   "end": 5.508
+  },
+  {
+   "w": "turning",
+   "start": 5.624,
+   "end": 5.949
+  },
+  {
+   "w": "the",
+   "start": 5.996,
+   "end": 6.065
+  },
+  {
+   "w": "funnel",
+   "start": 6.112,
+   "end": 6.39
+  },
+  {
+   "w": "bright",
+   "start": 6.46,
+   "end": 6.716
+  },
+  {
+   "w": "green",
+   "start": 6.774,
+   "end": 7.168
+  },
+  {
+   "w": "before",
+   "start": 7.261,
+   "end": 7.551
+  },
+  {
+   "w": "their",
+   "start": 7.586,
+   "end": 7.737
+  },
+  {
+   "w": "trunks",
+   "start": 7.772,
+   "end": 8.097
+  },
+  {
+   "w": "snap",
+   "start": 8.132,
+   "end": 8.422
+  },
+  {
+   "w": "cleanly",
+   "start": 8.492,
+   "end": 8.875
+  },
+  {
+   "w": "in",
+   "start": 8.945,
+   "end": 9.026
+  },
+  {
+   "w": "two",
+   "start": 9.096,
+   "end": 9.537
+  },
+  {
+   "w": "And",
+   "start": 9.757,
+   "end": 9.896
+  },
+  {
+   "w": "right",
+   "start": 9.966,
+   "end": 10.175
+  },
+  {
+   "w": "there",
+   "start": 10.21,
+   "end": 10.546
+  },
+  {
+   "w": "a",
+   "start": 10.593,
+   "end": 10.663
+  },
+  {
+   "w": "steel",
+   "start": 10.744,
+   "end": 11.046
+  },
+  {
+   "w": "lamppost",
+   "start": 11.127,
+   "end": 11.65
+  },
+  {
+   "w": "gives",
+   "start": 11.708,
+   "end": 11.917
+  },
+  {
+   "w": "way",
+   "start": 11.963,
+   "end": 12.149
+  },
+  {
+   "w": "at",
+   "start": 12.195,
+   "end": 12.265
+  },
+  {
+   "w": "its",
+   "start": 12.311,
+   "end": 12.427
+  },
+  {
+   "w": "bolts",
+   "start": 12.485,
+   "end": 12.834
+  },
+  {
+   "w": "and",
+   "start": 12.88,
+   "end": 13.008
+  },
+  {
+   "w": "whips",
+   "start": 13.066,
+   "end": 13.287
+  },
+  {
+   "w": "past",
+   "start": 13.333,
+   "end": 13.681
+  },
+  {
+   "w": "at",
+   "start": 13.728,
+   "end": 13.809
+  },
+  {
+   "w": "highway",
+   "start": 13.867,
+   "end": 14.192
+  },
+  {
+   "w": "speed",
+   "start": 14.262,
+   "end": 14.819
+  },
+  {
+   "w": "Public",
+   "start": 15.039,
+   "end": 15.364
+  },
+  {
+   "w": "property",
+   "start": 15.41,
+   "end": 15.758
+  },
+  {
+   "w": "damage",
+   "start": 15.817,
+   "end": 16.234
+  },
+  {
+   "w": "just",
+   "start": 16.397,
+   "end": 16.618
+  },
+  {
+   "w": "crossed",
+   "start": 16.664,
+   "end": 16.931
+  },
+  {
+   "w": "one",
+   "start": 16.989,
+   "end": 17.152
+  },
+  {
+   "w": "point",
+   "start": 17.198,
+   "end": 17.395
+  },
+  {
+   "w": "two",
+   "start": 17.442,
+   "end": 17.593
+  },
+  {
+   "w": "million",
+   "start": 17.663,
+   "end": 17.941
+  },
+  {
+   "w": "dollars",
+   "start": 17.999,
+   "end": 18.58
+  }
+ ]
+}

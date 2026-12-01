@@ -16,10 +16,24 @@ import { ModelGallery } from "./videos/ModelGallery";
 import { V2Proof, V2_DURATION_S } from "./videos/V2Proof";
 import { StyleSample } from "./videos/StyleSample";
 import { LandmarkCheck } from "./videos/v001/LandmarkCheck";
+import { TornadoDemo, TornadoDesert, TornadoRainforest, TORNADO_DEMO_SECONDS } from "./videos/TornadoDemo";
+import { V002Act1, ACT1_DURATION as V002_ACT1_DUR } from "./videos/v002/Act1";
+import { V002Act2, ACT2_DURATION as V002_ACT2_DUR } from "./videos/v002/Act2";
+import { V002Act3, ACT3_DURATION as V002_ACT3_DUR } from "./videos/v002/Act3";
+import { V002Act4, ACT4_DURATION as V002_ACT4_DUR } from "./videos/v002/Act4";
+import { V002Act5, ACT5_DURATION as V002_ACT5_DUR } from "./videos/v002/Act5";
 import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="V002-Act1" component={V002Act1} durationInFrames={Math.ceil(V002_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V002-Act2" component={V002Act2} durationInFrames={Math.ceil(V002_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V002-Act3" component={V002Act3} durationInFrames={Math.ceil(V002_ACT3_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V002-Act4" component={V002Act4} durationInFrames={Math.ceil(V002_ACT4_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V002-Act5" component={V002Act5} durationInFrames={Math.ceil(V002_ACT5_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="TornadoDemo" component={TornadoDemo} durationInFrames={Math.ceil(TORNADO_DEMO_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="TornadoDesert" component={TornadoDesert} durationInFrames={Math.ceil(TORNADO_DEMO_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="TornadoRainforest" component={TornadoRainforest} durationInFrames={Math.ceil(TORNADO_DEMO_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="EngineDemo" component={EngineDemo} durationInFrames={Math.ceil(DEMO_DURATION_S * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="SpeedTest3D" component={SpeedTest3D} durationInFrames={SPEED3D_DURATION_S * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="FinalSample" component={FinalSample} durationInFrames={Math.ceil(FINAL_DURATION_S * FPS)} fps={FPS} width={1920} height={1080} />
