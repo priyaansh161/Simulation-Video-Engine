@@ -68,12 +68,47 @@ function pieceHash(s: string): number {
 /**
  * Renders every BakedPiece in `sim.pieces` at time `t` (seconds).
  * Intact pieces gently rattle/sway as local field stress rises; broken pieces follow their baked Rapier rigid-body transforms.
+ * Optional `heat` (0..1) + `heatOrigin` + `heatRadius` smoothly heats nearby streetlamps, cars & buildings
+ * cherry-red -> molten orange -> white-hot emissive and shrinks them as they disintegrate past melting point!
  */
-export const DestructiblePieces: React.FC<{ sim: Baked; t: number }> = ({ sim, t }) => {
+export const DestructiblePieces: React.FC<{
+  sim: Baked;
+  t: number;
+  heat?: number;
+  heatOrigin?: V3;
+  heatRadius?: number;
+  /** Optional black-hole swallow funnel: once a broken piece enters consumeRadiusAt(t), it spaghettifies & vanishes forever! */
+  consumeOriginAt?: (t: number) => V3;
+  consumeRadiusAt?: (t: number) => number;
+}> = ({ sim, t, heat = 0, heatOrigin = [0, 2, -16], heatRadius = 60, consumeOriginAt, consumeRadiusAt }) => {
   const pieces = sim.pieces ?? [];
 
+  // Pre-compute deterministic first-swallow frame per broken piece so swallowed objects NEVER bounce back out!
+  const swallowFrames = useMemo(() => {
+    const arr = new Int32Array(pieces.length).fill(-1);
+    if (!consumeOriginAt || !consumeRadiusAt) return arr;
+    for (let i = 0; i < pieces.length; i++) {
+      const bp = pieces[i];
+      if (bp.breakFrame < 0 || !bp.data) continue;
+      for (let k = 0; k < bp.frames; k++) {
+        const tk = (bp.breakFrame + k) / sim.fps;
+        const c = consumeOriginAt(tk);
+        const rCap = consumeRadiusAt(tk);
+        const o = k * 7;
+        const dx = bp.data[o] - c[0];
+        const dy = bp.data[o + 1] - c[1];
+        const dz = bp.data[o + 2] - c[2];
+        if (dx * dx + dy * dy + dz * dz <= rCap * rCap) {
+          arr[i] = bp.breakFrame + k;
+          break;
+        }
+      }
+    }
+    return arr;
+  }, [pieces, sim.fps, consumeOriginAt, consumeRadiusAt]);
+
   // Build static slot layout + InstancedMeshes once per baked simulation
-  const { meshes, slots, pieceSeeds } = useMemo(() => {
+  const { meshes, slots, pieceSeeds, matStd } = useMemo(() => {
     const counts: Record<BucketKey, number> = { box: 0, glow: 0, ico: 0, cone4: 0, cone7: 0, cyl6: 0, cyl8: 0, taper6: 0 };
     const slotList: DrawSlot[] = [];
     const seeds = new Float32Array(pieces.length);
@@ -138,29 +173,59 @@ export const DestructiblePieces: React.FC<{ sim: Baked; t: number }> = ({ sim, t
       if (im && im.instanceColor) im.instanceColor.needsUpdate = true;
     }
 
-    return { meshes: built, slots: slotList, pieceSeeds: seeds };
+    return { meshes: built, slots: slotList, pieceSeeds: seeds, matStd };
   }, [pieces]);
 
   // Scratch math objects reused across frames
   const scratch = useMemo(() => ({
     pieceMats: Array.from({ length: pieces.length }, () => new THREE.Matrix4()),
+    pieceHeat: new Float32Array(pieces.length),
     pos: new THREE.Vector3(),
     quat: new THREE.Quaternion(),
     rattleQ: new THREE.Quaternion(),
     rattleE: new THREE.Euler(),
-    one: new THREE.Vector3(1, 1, 1),
+    scl: new THREE.Vector3(1, 1, 1),
     outMat: new THREE.Matrix4(),
+    baseCol: new THREE.Color(),
+    redCol: new THREE.Color("#e8240c"),
+    oraCol: new THREE.Color("#ff7b14"),
+    whtCol: new THREE.Color("#fff0a8"),
   }), [pieces.length]);
 
   useLayoutEffect(() => {
     if (pieces.length === 0) return;
     const f = Math.max(0, Math.round(t * sim.fps));
-    const { pieceMats, pos, quat, rattleQ, rattleE, one, outMat } = scratch;
+    const { pieceMats, pieceHeat, pos, quat, rattleQ, rattleE, scl, outMat, baseCol, redCol, oraCol, whtCol } = scratch;
+    const hGlob = Math.max(0, Math.min(1, heat));
+    const [hx, hy, hz] = heatOrigin;
+    const invR = 1 / Math.max(1, heatRadius);
 
-    // 1. Compute world matrix for each piece once
+    // Subtle global thermal emissive boost when scene reaches thousands of degrees
+    if (hGlob > 0.02) {
+      matStd.emissive.set("#ff3b0a");
+      matStd.emissiveIntensity = hGlob * 0.42;
+    } else {
+      matStd.emissive.set("#000000");
+      matStd.emissiveIntensity = 0;
+    }
+
+    // 1. Compute world matrix + local thermal intensity + black-hole swallow/spaghettification for each piece once
+    const bhNow = consumeOriginAt ? consumeOriginAt(t) : null;
     for (let i = 0; i < pieces.length; i++) {
       const bp: BakedPiece = pieces[i];
       const d = bp.def;
+      const sfSwallow = swallowFrames[i];
+
+      // Already swallowed by event horizon -> permanently vanished!
+      if (sfSwallow >= 0 && f >= sfSwallow) {
+        pieceHeat[i] = 1;
+        pos.set(0, -9999, 0);
+        quat.identity();
+        scl.setScalar(0.0001);
+        pieceMats[i].compose(pos, quat, scl);
+        continue;
+      }
+
       if (bp.breakFrame >= 0 && f >= bp.breakFrame && bp.data) {
         const k = Math.min(bp.frames - 1, f - bp.breakFrame);
         const o = k * 7;
@@ -188,21 +253,62 @@ export const DestructiblePieces: React.FC<{ sim: Baked; t: number }> = ({ sim, t
           quat.multiply(rattleQ);
         }
       }
-      pieceMats[i].compose(pos, quat, one);
+
+      // Compute local heat (cherry-red -> orange -> melt-shrink past 0.84)
+      let lh = 0;
+      if (hGlob > 0.01) {
+        const dist = Math.hypot(pos.x - hx, pos.y - hy, pos.z - hz);
+        const prox = Math.max(0, Math.min(1, 1.25 - dist * invR));
+        lh = Math.min(1, hGlob * (0.35 + 0.85 * prox));
+      }
+      pieceHeat[i] = lh;
+      const meltShrink = lh > 0.82 ? Math.max(0.001, 1 - ((lh - 0.82) / 0.18)) : 1;
+
+      // Smooth inward pull + pinch-stretch spaghettification during final 14 frames (~0.46s) before swallowed!
+      if (sfSwallow >= 0 && bhNow && f >= sfSwallow - 14) {
+        const u = Math.max(0, Math.min(1, (f - (sfSwallow - 14)) / 14));
+        const pull = u * u;
+        pos.x = pos.x + (bhNow[0] - pos.x) * pull * 0.85;
+        pos.y = pos.y + (bhNow[1] - pos.y) * pull * 0.85;
+        pos.z = pos.z + (bhNow[2] - pos.z) * pull * 0.85;
+        const shrink = Math.max(0.001, (1 - pull) * meltShrink);
+        scl.set(shrink * (1 - pull * 0.45), shrink * (1 + pull * 1.35), shrink * (1 - pull * 0.45));
+      } else {
+        scl.setScalar(meltShrink);
+      }
+      pieceMats[i].compose(pos, quat, scl);
     }
 
-    // 2. Write every slot's composed matrix into its InstancedMesh
+    // 2. Write every slot's composed matrix + thermal color into its InstancedMesh
     for (let i = 0; i < slots.length; i++) {
       const sl = slots[i];
       outMat.multiplyMatrices(pieceMats[sl.pieceIdx], sl.localMat);
-      meshes[sl.bucket]!.setMatrixAt(sl.slotIdx, outMat);
+      const im = meshes[sl.bucket]!;
+      im.setMatrixAt(sl.slotIdx, outMat);
+      if (hGlob > 0.01 && sl.bucket !== "glow") {
+        const lh = pieceHeat[sl.pieceIdx];
+        baseCol.set(sl.color);
+        if (lh > 0.04) {
+          if (lh < 0.45) {
+            baseCol.lerp(redCol, lh / 0.45);
+          } else if (lh < 0.78) {
+            baseCol.copy(redCol).lerp(oraCol, (lh - 0.45) / 0.33);
+          } else {
+            baseCol.copy(oraCol).lerp(whtCol, (lh - 0.78) / 0.22);
+          }
+        }
+        im.setColorAt(sl.slotIdx, baseCol);
+      }
     }
 
     for (const k of BUCKET_KEYS) {
       const im = meshes[k];
-      if (im) im.instanceMatrix.needsUpdate = true;
+      if (im) {
+        im.instanceMatrix.needsUpdate = true;
+        if (hGlob > 0.01 && im.instanceColor) im.instanceColor.needsUpdate = true;
+      }
     }
-  }, [pieces, sim.fps, t, meshes, slots, scratch, pieceSeeds]);
+  }, [pieces, sim.fps, t, meshes, slots, scratch, pieceSeeds, heat, heatOrigin[0], heatOrigin[1], heatOrigin[2], heatRadius, matStd, swallowFrames, consumeOriginAt]);
 
   return (
     <>

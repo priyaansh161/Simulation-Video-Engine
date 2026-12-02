@@ -244,15 +244,20 @@ function lerpHex(a: string, b: string, k: number): string {
 export const SandboxCityBackdrop: React.FC<{
   focus?: [number, number, number];
   storm?: number;
+  night?: number;
+  groundHeat?: number;
   sunExtent?: number;
-}> = ({ focus = [0, 0, -35], storm = 0, sunExtent = 95 }) => {
+  hideGround?: boolean;
+}> = ({ focus = [0, 0, -35], storm = 0, night = 0, groundHeat = 0, sunExtent = 95, hideGround = false }) => {
   const s = Math.max(0, Math.min(1, storm));
-  const skyTop = lerpHex("#3a87d6", "#1d2a3d", s);
-  const skyHor = lerpHex("#cfe6f6", "#5e6d7e", s);
-  const fogCol = lerpHex("#c8e2f4", "#556475", s);
-  const sunCol = lerpHex("#fff3d1", "#c5d4e6", s);
-  const sunInt = 2.4 - s * 0.95;
-  const hemiInt = 1.25 - s * 0.3;
+  const n = Math.max(0, Math.min(1, night));
+  const h = Math.max(0, Math.min(1, groundHeat));
+  const skyTop = lerpHex(lerpHex("#3a87d6", "#1d2a3d", s), "#040814", n);
+  const skyHor = lerpHex(lerpHex("#cfe6f6", "#5e6d7e", s), h > 0.2 ? "#3d1f16" : "#0b1426", n);
+  const fogCol = lerpHex(lerpHex("#c8e2f4", "#556475", s), h > 0.2 ? "#2e1712" : "#0a1222", n);
+  const sunCol = lerpHex(lerpHex("#fff3d1", "#c5d4e6", s), "#ff8c42", n * 0.65);
+  const sunInt = Math.max(0.45, (2.4 - s * 0.95) * (1 - n * 0.62));
+  const hemiInt = Math.max(0.32, (1.25 - s * 0.3) * (1 - n * 0.55));
 
   // Dashed lane lines along Main Avenue (avoiding intersection z = -34..-22)
   const dashes = useMemo(() => {
@@ -281,11 +286,19 @@ export const SandboxCityBackdrop: React.FC<{
       <hemisphereLight args={[lerpHex("#bfe0ff", "#768a9e", s), "#47783b", hemiInt]} />
       <SunRig target={[focus[0], 0, focus[2]]} offset={[-55, 68, 45]} extent={sunExtent} intensity={sunInt} color={sunCol} />
 
-      {/* Base lush green city ground */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-        <planeGeometry args={[4000, 4000]} />
-        <meshStandardMaterial color="#44993d" flatShading roughness={1} />
-      </mesh>
+      {/* Base lush green city ground (scorches dark-ember when heated; hidden when curved planet takes over!) */}
+      {!hideGround && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
+          <planeGeometry args={[4000, 4000]} />
+          <meshStandardMaterial
+            color={lerpHex("#44993d", "#2a1b18", h)}
+            emissive="#ff3b0a"
+            emissiveIntensity={h * 0.14}
+            flatShading
+            roughness={1}
+          />
+        </mesh>
+      )}
 
       {/* Main Avenue sidewalks (raised 14 cm curbs) */}
       <mesh position={[-8.5, 0.07, -120]} receiveShadow>

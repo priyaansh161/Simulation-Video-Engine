@@ -1,10 +1,12 @@
-// AWKWARD SCALE 03 · ACT 2: "DOWNTOWN ACCRETION FURNACE" (L009..L013)
-// Seamless handoff from Act 1 (y = 4.8 m -> 115 m):
-//   - S06 (8e15 kg, 4,304 C): Hollow houses & Sintex rooftop water tanks peel wall-by-wall (5.8 G tidal gauge!)
-//   - S07 (4e16 kg, 10,407 C): 12-ton city buses & downtown mid-rises shred into blue-white plasma (> 2x Sun surface)
-//   - S08 (2.5e17 kg, 27,585 C): NEAR-MISS #3 (waterTankFacade: blue windowed facade + rooftop tank + antenna)
-//   - S09 (2e18 kg, 85,431 C): Downtown stripped to bare plinths (> Tsar Bomba 50 Mt)
-//   - S10 (5e18 kg, 150,762 C): Mount Everest mass inside 14.9 nm -> Fractal BedrockFissures & LiftingCrustSlabs crack open!
+// AWKWARD SCALE 03 · PART 2: "DOWNTOWN THERMAL FURNACE & BEDROCK FRACTURE" (L009..L013)
+// Seamless zero-cut continuation from Part 1:
+//   - Starts at EXACT Part 1 end state: camPos=[-2, 9.5, 22], camLook=[0, 3.6, -16], bhPos=[0, 3.6, -16],
+//     bhRadius=1.65, storm=0.92, night=0.28, groundHeat=0.22 on the SAME IndianSandboxCity + FlatCity skyline!
+//   - Showcases EXTREME HEAT (1,644 C -> 10,407 C -> 151K C): streetlights, vehicles & downtown towers glow cherry-red
+//     -> molten orange -> white-hot emissive, then shrink & disintegrate into 700 glowing `ThermalMeltCubes` spiraling into the black hole!
+//   - Exact Seam 2->3 handoff at t = ACT2_DURATION: camPos=[0, 44, 34], camLook=[0, 12.5, -16], bhPos=[0, 12.5, -16],
+//     bhRadius=2.6, storm=1.0, night=0.84, groundHeat=0.94, Fred already lifting upward (`float` pose)!
+//   - Zero "ACT 2" HUD labels; 100% original grounded Episode 03 audio (zero v002 tornado sounds).
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
@@ -15,11 +17,13 @@ import type { SceneDef, V3 } from "../../physics/sim";
 import { DestructiblePieces } from "../../destructible/DestructibleWorld";
 import { buildIndianSandboxCityPieces, IndianSandboxBackdrop } from "../../worlds/IndianSandboxCity";
 import { BlackHoleFX } from "../../three/BlackHoleFX";
-import { BedrockFissures, LiftingCrustSlabs } from "../../three/CrustAndSkyFX";
+import { PovFredRig, type FredPose } from "../../three/BlockyFred";
+import { ThermalMeltCubes, VoxelExplosion } from "../../three/VoxelFX";
+import { BedrockFissures, LiftingCrustSlabs, StormCloudDeck } from "../../three/CrustAndSkyFX";
 import { NearMissLayer, nearMissBuffet, type NearMissEvent } from "../../three/NearMiss";
 import { PostFX } from "../../three/PostFX";
 import { FrameKick } from "../../three/SpaceKit";
-import { SoundBed, blipCue, boomCue, type Cue } from "../../kit/SoundBed";
+import { SoundBed, type Cue } from "../../kit/SoundBed";
 import { isSpeaking } from "../../lib/pacing";
 import { at } from "../../lib/voice";
 import {
@@ -44,78 +48,41 @@ const S_S09 = shotOf(ACT2_SEQ.shots, "s09_plinths");
 const S_S10 = shotOf(ACT2_SEQ.shots, "s10_everest");
 
 const L11 = linePlacement(ACT2_SEQ.lines, "L011");
-const FACADE_AT = L11.start + at(VO_TRACKS.L011, "tumble") + 0.18;
+const FACADE_AT = L11.start + at(VO_TRACKS.L011, "tumble");
 
 const ACT2_NEAR_MISSES: NearMissEvent[] = [
-  { id: "nm-tank-facade", kind: "waterTankFacade", at: FACADE_AT, dur: 1.55, side: 1 },
+  { id: "nm-tank-facade", kind: "waterTankFacade", at: FACADE_AT, dur: 1.75, side: -1 },
 ];
-
-const SIM_DUR = Math.ceil(ACT2_DURATION + 2);
-const BH_Z_SIM: [number, number][] = [
-  [0, -10.5], [S_S07.start, -22], [S_S08.start, -34], [S_S09.start, -42], [SIM_DUR, -48],
-];
-const BH_Y_SIM: [number, number][] = [
-  [0, 4.0], [S_S07.start, 7.5], [S_S08.start, 11.5], [S_S09.start, 14.5], [SIM_DUR, 16.5],
-];
-const BH_GM_SIM: [number, number][] = [
-  [0, 14000], [S_S07.start, 38000], [S_S08.start, 95000], [S_S09.start, 220000], [SIM_DUR, 420000],
-];
-
-let ACT2_SCENE_CACHE: SceneDef | null = null;
-function getAct2Scene(): SceneDef {
-  if (!ACT2_SCENE_CACHE) {
-    ACT2_SCENE_CACHE = {
-      key: "v003-act2-downtown-furnace-v1",
-      duration: SIM_DUR,
-      fps: 30,
-      gravity: 9.81,
-      substeps: 1,
-      ground: { top: 0.05, radius: 5000 },
-      pieces: buildIndianSandboxCityPieces(),
-      fields: [
-        attractorField({
-          id: "act2-bh",
-          center: (st) => [0, sampleKeys(BH_Y_SIM, st), sampleKeys(BH_Z_SIM, st)],
-          strength: (st) => sampleLogKeys(BH_GM_SIM, st),
-          swirl: 0.45,
-          softening: 2.2,
-          maxAccel: 210,
-        }),
-      ],
-    };
-  }
-  return ACT2_SCENE_CACHE;
-}
 
 const seg = (s: { start: number; dur: number }, val: number) => ({ start: s.start, end: s.start + s.dur, val });
 
 const K_MASS = buildPlateauKeys([
-  seg(S_S06, 8.0e15), seg(S_S07, 4.0e16), seg(S_S08, 2.5e17),
-  seg(S_S09, 2.0e18), seg(S_S10, 5.0e18),
+  seg(S_S06, 1.0e16), seg(S_S07, 8.0e16), seg(S_S08, 6.0e17),
+  seg(S_S09, 5.0e18), seg(S_S10, 4.0e19),
 ], 0.85);
 const K_DS = buildPlateauKeys([
-  seg(S_S06, 2.38e-11), seg(S_S07, 1.19e-10), seg(S_S08, 7.43e-10),
-  seg(S_S09, 5.94e-9), seg(S_S10, 1.49e-8),
+  seg(S_S06, 2.97e-11), seg(S_S07, 2.38e-10), seg(S_S08, 1.78e-9),
+  seg(S_S09, 1.485e-8), seg(S_S10, 1.188e-7),
 ], 0.85);
 const K_G = buildPlateauKeys([
-  seg(S_S06, 13610), seg(S_S07, 68060), seg(S_S08, 425400),
-  seg(S_S09, 3.40e6), seg(S_S10, 8.51e6),
+  seg(S_S06, 1.70e4), seg(S_S07, 1.36e5), seg(S_S08, 1.02e6),
+  seg(S_S09, 8.51e6), seg(S_S10, 6.81e7),
 ], 0.85);
 const K_DMG = buildPlateauKeys([
-  seg(S_S06, 24e6), seg(S_S07, 110e6), seg(S_S08, 680e6),
-  seg(S_S09, 4.2e9), seg(S_S10, 18e9),
-], 0.9);
+  seg(S_S06, 240e6), seg(S_S07, 2.8e9), seg(S_S08, 18e9),
+  seg(S_S09, 95e9), seg(S_S10, 620e9),
+], 0.85);
 const K_RICHTER = buildPlateauKeys([
-  seg(S_S06, 5.58), seg(S_S07, 6.50), seg(S_S08, 7.40),
-  seg(S_S09, 8.33), seg(S_S10, 8.92),
+  seg(S_S06, 5.8), seg(S_S07, 6.8), seg(S_S08, 7.8),
+  seg(S_S09, 8.6), seg(S_S10, 9.4),
 ], 0.85);
 const K_TEMP = buildPlateauKeys([
-  seg(S_S06, 4304), seg(S_S07, 10407), seg(S_S08, 27585),
-  seg(S_S09, 85431), seg(S_S10, 150762),
+  seg(S_S06, 10407), seg(S_S07, 29705), seg(S_S08, 70353),
+  seg(S_S09, 151181), seg(S_S10, 280000),
 ], 0.85);
 const K_PROG = buildPlateauKeys([
-  seg(S_S06, 0.27), seg(S_S07, 0.32), seg(S_S08, 0.37),
-  seg(S_S09, 0.42), seg(S_S10, 0.47),
+  seg(S_S06, 0.28), seg(S_S07, 0.34), seg(S_S08, 0.40),
+  seg(S_S09, 0.46), seg(S_S10, 0.50),
 ], 0.85);
 
 function snapAct2(t: number): BlackHoleMetricsSnapshot {
@@ -131,103 +98,170 @@ function snapAct2(t: number): BlackHoleMetricsSnapshot {
   };
 }
 
+function bhPosAt(t: number): V3 {
+  // Smoothly rises from street level (3.6 -> 12.5) so by end of Part 2 the plasma disk clears bedrock cleanly for Part 3!
+  const y = sampleKeys([[0, 3.6], [S_S07.start, 6.0], [S_S09.start, 9.2], [ACT2_DURATION, 12.5]], t);
+  return [0, y, -16];
+}
+
+function consumeRadiusAct2(t: number): number {
+  return sampleKeys([[0, 4.5], [S_S08.start, 6.2], [ACT2_DURATION, 8.5]], t);
+}
+
+function buildAct2Scene(): SceneDef {
+  // Exact same Indian city layout as Part 1 (minus collapsed houseW1)
+  const pieces = buildIndianSandboxCityPieces().filter((p) => p.groupId !== "houseW1");
+  return {
+    key: "v003-act2-melt-v6",
+    duration: ACT2_DURATION,
+    fps: 30,
+    pieces,
+    fields: [
+      attractorField({
+        center: bhPosAt,
+        strength: (t) => sampleLogKeys([[0, 26000], [S_S07.start, 65000], [S_S09.start, 160000], [ACT2_DURATION, 340000]], t),
+        softening: 3.5,
+        swirl: 0.28,
+      }),
+    ],
+  };
+}
+
 export const V003Act2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
 
-  const sceneDef = useMemo(() => getAct2Scene(), []);
-  const sim = usePhysics(sceneDef);
+  const scene = useMemo(buildAct2Scene, []);
+  const sim = usePhysics(scene);
 
-  // Seamless continuous climb from Act 1 end (y = 4.8 m, z = 29) -> Act 3 start (y = 115 m, z = 118)!
-  const camY = sampleKeys([
-    [0, 4.8], [S_S07.start, 18], [S_S08.start, 42], [S_S09.start, 76], [ACT2_DURATION, 115],
-  ], t);
-  const camZ = sampleKeys([
-    [0, 29], [S_S07.start, 46], [S_S08.start, 68], [S_S09.start, 92], [ACT2_DURATION, 118],
-  ], t);
+  const bhPos = bhPosAt(t);
   const buffet = nearMissBuffet(ACT2_NEAR_MISSES, t);
-  const camPos: V3 = [
-    Math.sin(t * 0.7) * 2.5 + Math.sin(t * 42) * buffet,
-    camY,
-    camZ,
-  ];
-  const bhPos: V3 = [0, sampleKeys(BH_Y_SIM, t), sampleKeys(BH_Z_SIM, t)];
-  const camLook: V3 = [0, bhPos[1] + 2, bhPos[2] - 8];
 
-  const bhRadius = sampleKeys([
-    [0, 1.4], [S_S07.start, 2.2], [S_S08.start, 3.2], [S_S09.start, 4.4], [ACT2_DURATION, 5.6],
-  ], t);
+  // EXACT Seam 1->2 start ([-2, 9.5, 22]) -> smooth climb -> EXACT Seam 2->3 end ([0, 44, 34])!
+  const camX = sampleKeys([[0, -2.0], [S_S08.start, -0.8], [ACT2_DURATION, 0]], t);
+  const camY = sampleKeys([[0, 9.5], [S_S07.start, 15.5], [S_S08.start, 22.0], [S_S09.start, 31.5], [ACT2_DURATION, 44.0]], t);
+  const camZ = sampleKeys([[0, 22.0], [S_S07.start, 25.0], [S_S09.start, 29.5], [ACT2_DURATION, 34.0]], t);
+  const camPos: V3 = [camX + Math.sin(t * 42) * buffet, camY + Math.cos(t * 38) * buffet * 0.6, camZ];
+  const camLook: V3 = [0, bhPos[1], -16];
+
+  // Smooth continuous darkening from Part 1 dusk (night 0.28 -> 0.84) — ZERO day-to-night cut!
+  const storm = sampleKeys([[0, 0.92], [S_S07.start, 1.0], [ACT2_DURATION, 1.0]], t);
+  const night = sampleKeys([[0, 0.28], [S_S07.start, 0.48], [S_S09.start, 0.68], [ACT2_DURATION, 0.84]], t);
+  const heat = sampleKeys([[0, 0.28], [S_S06.start + 3, 0.64], [S_S08.start, 0.84], [ACT2_DURATION, 0.96]], t);
+  const groundHeat = sampleKeys([[0, 0.22], [S_S07.start, 0.52], [S_S09.start, 0.78], [ACT2_DURATION, 0.94]], t);
+
+  const bhRadius = sampleKeys([[0, 1.65], [S_S07.start, 1.9], [S_S09.start, 2.25], [ACT2_DURATION, 2.6]], t);
+  const crackProg = sampleKeys([[0, 0], [S_S08.start, 0.14], [S_S09.start, 0.52], [S_S10.start, 0.82], [ACT2_DURATION, 1.0]], t);
+  const cloudIntro = sampleKeys([[0, 0], [S_S09.start + 4, 0], [ACT2_DURATION, 1.0]], t);
+
+  // Magma eruption VoxelExplosion right as bedrock fractures open at S10!
+  const bedrockBlastK = Math.max(0, t - (S_S10.start + 1.5));
+
+  // Fred POV: braces defensively on waterTankFacade near-miss, floats/kicks boots as he climbs above downtown!
+  const fredPose: FredPose =
+    buffet > 0.01 ? "brace" :
+    t > S_S08.start ? "float" :
+    "idle";
+
   const sNow = snapAct2(t);
-  const storminess = sampleKeys([[0, 0.56], [S_S08.start, 0.82], [ACT2_DURATION, 1.0]], t);
-  const crackProg = sampleKeys([[S_S09.start + 4, 0], [S_S10.start + 2, 0.55], [ACT2_DURATION, 1.0]], t);
-  const jetStr = sampleKeys([[S_S08.start, 0], [S_S09.start, 0.35], [ACT2_DURATION, 0.65]], t);
 
   const tags: HudTagDef[] = [
-    { id: "t-sun-surf", text: "2× SURFACE OF THE SUN", sub: "10,407 °C IONIZED PLASMA RING", at: S_S07.start + 4, until: S_S08.start - 0.3, tone: "cyan" },
-    { id: "t-tsar", text: "TSAR BOMBA ENERGY (50 MT)", sub: "DOWNTOWN STRIPPED TO PLINTHS · M 8.3", at: S_S09.start + 4, until: S_S10.start - 0.3, tone: "danger" },
-    { id: "t-everest", text: "MOUNT EVEREST MASS", sub: "5×10¹⁸ kg INSIDE 14.9 nm SPECK", at: S_S10.start + 2.5, until: ACT2_DURATION - 0.4, tone: "danger" },
+    { id: "t-sun", text: "10,407 °C > SURFACE OF THE SUN", sub: "STREETLAMPS & STEEL MELT INTO GLOWING PLASMA", at: S_S06.start + 1.8, until: S_S07.start - 0.3, tone: "danger" },
+    { id: "t-tidal", text: "TIDAL GRADIENT Δg: SPAGHETTIFICATION", sub: "HEAD VS FEET GRAVITY DIFFERENCE ON FRED", at: S_S08.start + 2.5, until: S_S09.start - 0.3, tone: "pink" },
+    { id: "t-everest", text: "> MOUNT EVEREST MASS", sub: "5×10¹⁸ kg · BIGGER THAN TSAR BOMBA", at: S_S09.start + 2.0, until: S_S10.start - 0.3, tone: "cyan" },
+    { id: "t-tohoku", text: "M 9.4 > 2011 TOHOKU QUAKE", sub: "BEDROCK FISSURES SPLIT BENEATH DOWNTOWN", at: S_S10.start + 2.0, until: ACT2_DURATION - 0.3, tone: "danger" },
   ];
 
   const gauge = (tt: number): MiniGaugeDef | null => {
-    if (tt >= S_S06.start && tt < S_S09.start) {
-      const tidal = sampleKeys([[S_S06.start, 5.8], [S_S07.start, 7.6], [S_S08.start, 9.7]], tt);
-      return {
-        title: "FRED TIDAL GRADIENT (HEAD-TO-TOE)",
-        leftLabel: `${tidal.toFixed(1)} G DIFFERENTIAL`,
-        rightLabel: "STRETCHING WALLS",
-        fill: Math.min(1, tidal / 12),
-        hot: tidal >= 7.0,
-      };
-    }
-    return null;
+    if (tt < S_S08.start - 1) return null;
+    const fill = sampleKeys([[S_S08.start, 0.32], [S_S09.start, 0.68], [ACT2_DURATION, 0.96]], tt);
+    return {
+      title: "FRED TIDAL GRADIENT (HEAD VS FEET Δg)",
+      leftLabel: "1 G",
+      rightLabel: "EXTREME STRETCH",
+      fill,
+      hot: tt >= S_S09.start,
+    };
   };
+
+  const stageLabel =
+    t < S_S08.start ? "DOWNTOWN FURNACE · 10,407 °C+" :
+    t < S_S10.start ? "EVEREST MASS · THERMAL MELT" :
+    "BEDROCK FRACTURE · M 9.4";
 
   const speaking = isSpeaking(ACT2_SEQ.lines);
   const cues: Cue[] = [
-    blipCue(S_S07.start + 4),
-    { at: FACADE_AT - 0.35, src: "sfx/v002_near_miss_metal.mp3", vol: 0.54, len: 1.6 },
-    { ...boomCue(S_S09.start + 4), vol: 0.52 },
-    { ...boomCue(S_S10.start + 3), vol: 0.56 },
+    { at: S_S10.start + 1.2, src: "sfx/v003_structural_groan.mp3", vol: 0.32, len: 3.8 },
   ];
 
   return (
-    <AbsoluteFill style={{ background: "#243145" }}>
+    <AbsoluteFill style={{ background: "#141d2e" }}>
       <ThreeCanvas width={width} height={height} shadows dpr={1}>
         <FrameKick />
-        <PerspectiveCamera makeDefault position={camPos} fov={56} near={0.2} far={6000} onUpdate={(c) => c.lookAt(...camLook)} />
-        <IndianSandboxBackdrop storm={storminess} focus={[0, 0, bhPos[2]]} />
-        {sim && <DestructiblePieces sim={sim} t={t} />}
+        <PerspectiveCamera makeDefault position={camPos} fov={56} near={0.15} far={2000} onUpdate={(c) => c.lookAt(...camLook)} />
 
-        {/* Fractal cracking bedrock & lifting shards erupting at Mount Everest mass (S10)! */}
-        <BedrockFissures center={[0, 0.12, bhPos[2]]} radius={58} progress={crackProg} seed="a2f" />
-        <LiftingCrustSlabs center={[0, 0, bhPos[2]]} t={t} liftProgress={Math.max(0, crackProg - 0.15)} radius={48} count={280} seed="a2s" />
+        <IndianSandboxBackdrop storm={storm} night={night} groundHeat={groundHeat} focus={[0, 0, -16]} />
 
-        <BlackHoleFX
-          position={bhPos}
-          radius={bhRadius}
+        {/* Blazing furnace pointLight illuminating red-hot melting buildings & asphalt */}
+        <pointLight position={bhPos} color={t < S_S07.start ? "#ff7b1a" : "#bdf2ff"} intensity={42 + heat * 55} distance={140} decay={1.6} />
+
+        {/* Destructible streetlights, vehicles & downtown towers turning cherry-red -> orange -> swallowed/melting! */}
+        {sim && (
+          <DestructiblePieces
+            sim={sim}
+            t={t}
+            heat={heat}
+            heatOrigin={bhPos}
+            heatRadius={72}
+            consumeOriginAt={bhPosAt}
+            consumeRadiusAt={consumeRadiusAct2}
+          />
+        )}
+
+        {/* 700 glowing incandescent melting cubes peeling straight off streetlights & towers into the plasma disk! */}
+        <ThermalMeltCubes
+          origin={[0, 3.0, -28]}
+          bhPos={bhPos}
           t={t}
-          tempC={sNow.tempC}
-          hawkingStrength={0}
-          diskStrength={1}
-          lensingStrength={0.95}
-          jetStrength={jetStr}
-          seed="a2bh"
+          intensity={heat}
+          spreadRadius={42}
+          maxHeight={34}
+          count={720}
+          seed="tmc2"
         />
 
+        {/* Fractal glowing bedrock cracks splitting straight through the scorched asphalt below downtown */}
+        {crackProg > 0.02 && (
+          <>
+            <BedrockFissures center={[0, 0.18, -16]} radius={46} progress={crackProg} seed="a2f" />
+            <LiftingCrustSlabs center={[0, 0, -16]} t={t} liftProgress={crackProg} radius={38} count={260} seed="a2s" />
+          </>
+        )}
+
+        {/* Approved VoxelExplosion: molten bedrock rupture blast at S10! */}
+        {bedrockBlastK > 0 && bedrockBlastK < 4.0 && (
+          <VoxelExplosion origin={[0, 2.0, -16]} k={bedrockBlastK} scale={3.6} life={3.8} palette="fire" seed="br2" />
+        )}
+
+        {/* Incoming orange-underlit storm clouds forming overhead in final seconds so Seam 2->3 is 100% seamless! */}
+        {cloudIntro > 0.05 && (
+          <StormCloudDeck center={[0, 0, -16]} t={t * 1.4} baseY={22} thickness={26} radius={32} underGlow={0.9 * cloudIntro} count={130} seed="a3c" />
+        )}
+
+        <BlackHoleFX position={bhPos} radius={bhRadius} t={t} tempC={sNow.tempC} diskStrength={1} lensingStrength={0.95} jetStrength={0.55 + t * 0.002} seed="a2bh" />
+        <PovFredRig camPos={camPos} camLook={camLook} pose={fredPose} t={t} pull={1} />
         <NearMissLayer events={ACT2_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
-        <PostFX strength={0.7} radius={0.44} threshold={0.75} />
+        <PostFX strength={0.95 + heat * 0.35} />
       </ThreeCanvas>
 
-      <V003Hud t={t} chapter="ACT 2 · DOWNTOWN FURNACE" snap={snapAct2} lines={ACT2_SEQ.lines} tags={tags} gauge={gauge} />
+      <V003Hud t={t} chapter={stageLabel} snap={snapAct2} lines={ACT2_SEQ.lines} tags={tags} gauge={gauge} />
       <V003Voice lines={ACT2_SEQ.lines} />
-      <SoundBed
-        music={[{ from: 0, to: ACT2_DURATION, src: "music/v002_storm_bed.mp3", vol: 0.65 }]}
-        musicVol={0.18}
-        voiceActive={speaking}
-        cues={cues}
-      />
-      <Audio src={staticFile("sfx/v003_gravity_hum.mp3")} loop volume={(f) => (speaking(f / fps) ? 0.13 : 0.21)} />
+
+      {/* Grounded thermal plasma furnace hum + deep gravity drone (ZERO v002 tornado sounds!) */}
+      <Audio src={staticFile("sfx/v003_plasma_furnace.mp3")} loop volume={(f) => (speaking(f / fps) ? 0.08 : 0.16)} />
+      <Audio src={staticFile("sfx/v003_gravity_hum.mp3")} loop volume={(f) => (speaking(f / fps) ? 0.09 : 0.17)} />
+      <SoundBed music={[]} cues={cues} voiceActive={speaking} />
     </AbsoluteFill>
   );
 };

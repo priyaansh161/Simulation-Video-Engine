@@ -315,12 +315,17 @@ export const SunBinarySiphon: React.FC<{
         <icosahedronGeometry args={[sunRadius, 3]} />
         <meshBasicMaterial color="#ffcf4d" toneMapped={false} />
       </mesh>
-      <mesh scale={1.12}>
+      {/* Directional tidal teardrop bulge pulling toward the black hole (KtoefCOBcgg 5:13 inspiration!) */}
+      <mesh position={[sunRadius * 0.65, 0, 0]} scale={[1.35, 0.72, 0.72]}>
+        <icosahedronGeometry args={[sunRadius * 0.68, 2]} />
+        <meshBasicMaterial color="#ffe57f" toneMapped={false} />
+      </mesh>
+      <mesh scale={1.14}>
         <icosahedronGeometry args={[sunRadius, 2]} />
         <meshBasicMaterial
           color="#ff7b1a"
           transparent
-          opacity={0.32}
+          opacity={0.34}
           toneMapped={false}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
@@ -329,7 +334,7 @@ export const SunBinarySiphon: React.FC<{
     </group>
 
     <TidalPlasmaStream
-      from={[sunPos[0] + sunRadius * 0.85, sunPos[1], sunPos[2]]}
+      from={[sunPos[0] + sunRadius * 1.05, sunPos[1], sunPos[2]]}
       to={bhPos}
       arch={[0, sunRadius * 0.9, sunRadius * 0.5]}
       t={t}
@@ -353,3 +358,202 @@ export const SunBinarySiphon: React.FC<{
     />
   </group>
 );
+
+/**
+ * Curved Earth horizon centered directly under the Indian subcontinent (official world_ind.json boundaries!).
+ * Replaces any flat square ground box during high-altitude atmospheric ascent so the viewer watches the city
+ * shrink smoothly into India, with the Arabian Sea & Bay of Bengal flanking both coasts and a heated amber limb!
+ */
+export const CurvedIndiaPlanet: React.FC<{
+  radius?: number;
+  centerY?: number;
+  centerZ?: number;
+  heat?: number;
+  t: number;
+}> = ({ radius = 580, centerY = -580.4, centerZ = -16, heat = 0.5, t }) => {
+  const earthTex = useMemo(() => procEarthTexture(), []);
+  const h = clamp01(heat);
+  // Sphere UV mapping: lon 78°E (central India), lat 21°N placed right at the North pole (+Y) zenith!
+  // Base sphere has +Y = 90°N; pitch X by -(90°-21°)=-69° (-1.204 rad) & rotate Y so India sits squarely under [0,0,-16]!
+  return (
+    <group position={[0, centerY, centerZ]}>
+      <mesh rotation={[-1.20, -2.92 + t * 0.0005, 0.05]}>
+        <sphereGeometry args={[radius, 56, 40]} />
+        <meshStandardMaterial
+          map={earthTex}
+          roughness={0.88}
+          emissive="#ff4e14"
+          emissiveIntensity={h * 0.24}
+        />
+      </mesh>
+      {/* Heated amber-orange atmospheric horizon limb (KtoefCOBcgg 3:03 inspiration!) */}
+      <mesh scale={1.012}>
+        <sphereGeometry args={[radius, 40, 28]} />
+        <meshBasicMaterial
+          color={h > 0.35 ? "#ff7b24" : "#4ea8de"}
+          transparent
+          opacity={0.14 + h * 0.16}
+          side={THREE.BackSide}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  );
+};
+
+/**
+ * Earth Devoured From the Surface / Inside Out (Engine v4.5 — physically continuous!):
+ * The black hole NEVER teleports outside an intact Earth. It sits EMBEDDED inside India / Earth's core,
+ * cracking the entire planet with glowing orange magma fissures, boiling the Arabian Sea & Bay of Bengal
+ * inward, and collapsing fractured molten continental chunks & lava spirals directly into the blazing horizon!
+ */
+export const EarthSurfaceDevour: React.FC<{
+  center?: V3;
+  earthRadius?: number;
+  bhRadius: number;
+  t: number;
+  /** 0 = embedded on India surface boiling oceans; 0.5 = half-sunk cracking entire globe; 1.0 = Earth collapsed into horizon! */
+  consumption: number;
+  tempC?: number;
+  seed?: string;
+}> = ({ center = [0, 0, 0], earthRadius = 6.2, bhRadius, t, consumption, tempC = 32_700_000, seed = "esd" }) => {
+  const earthTex = useMemo(() => procEarthTexture(), []);
+  const chunkRef = useRef<THREE.InstancedMesh>(null!);
+  const c = clamp01(consumption);
+
+  // Singularity sinks continuously from the Indian surface (+0.85 * R) straight into Earth's core (0) as c goes 0 -> 0.55!
+  const sinkFrac = Math.max(0, 1 - c * 1.85);
+  const bhLocal: V3 = [0, earthRadius * 0.72 * sinkFrac, earthRadius * 0.42 * sinkFrac];
+  // Earth radius collapses dramatically once consumption crosses 0.45 (Earth Roche/core collapse -> 0 at c=1!)
+  const earthScale = c < 0.42 ? 1 - c * 0.16 : Math.max(0.001, (1 - (c - 0.42) / 0.58) * 0.93);
+
+  const CHUNK_N = 520;
+  const { chunkGeo, chunkMat, chunks } = useMemo(() => {
+    const g = new THREE.BoxGeometry(1, 1, 1);
+    const m = new THREE.MeshBasicMaterial({ toneMapped: false });
+    const arr = Array.from({ length: CHUNK_N }, (_, i) => {
+      const th = random(`${seed}t${i}`) * Math.PI * 2;
+      const ph = Math.acos(2 * random(`${seed}p${i}`) - 1);
+      return {
+        dir: [Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)] as V3,
+        phase: random(`${seed}q${i}`),
+        spd: 0.35 + random(`${seed}s${i}`) * 0.55,
+        sz: 0.08 + random(`${seed}z${i}`) * 0.22,
+        kind: i % 5,
+      };
+    });
+    return { chunkGeo: g, chunkMat: m, chunks: arr };
+  }, [seed]);
+
+  useEffect(() => () => { chunkGeo.dispose(); chunkMat.dispose(); }, [chunkGeo, chunkMat]);
+
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const col = useMemo(() => new THREE.Color(), []);
+
+  useLayoutEffect(() => {
+    if (!chunkRef.current) return;
+    const bx = bhLocal[0], by = bhLocal[1], bz = bhLocal[2];
+    for (let i = 0; i < CHUNK_N; i++) {
+      const ch = chunks[i];
+      const u = (ch.phase + t * ch.spd) % 1;
+      const pull = u * u;
+      // Start on Earth's surface shell (at current earthRadius * earthScale), spiral straight into embedded black hole!
+      const startR = earthRadius * Math.max(0.32, earthScale) * (1.02 + (1 - pull) * 0.28);
+      const sx = ch.dir[0] * startR;
+      const sy = ch.dir[1] * startR;
+      const sz = ch.dir[2] * startR;
+
+      const swirl = pull * 4.4;
+      const cosA = Math.cos(swirl), sinA = Math.sin(swirl);
+      const dx = sx - bx, dz = sz - bz;
+      const rx = dx * cosA - dz * sinA;
+      const rz = dx * sinA + dz * cosA;
+
+      const px = bx + rx * (1 - pull * 0.94);
+      const py = by + (sy - by) * (1 - pull * 0.94);
+      const pz = bz + rz * (1 - pull * 0.94);
+
+      const fade = u < 0.08 ? u / 0.08 : u > 0.88 ? (1 - u) / 0.12 : 1;
+      const vis = c > 0.96 ? (1 - c) / 0.04 : 1;
+      const sc = ch.sz * fade * vis * (0.6 + c * 0.75);
+
+      dummy.position.set(px, py, pz);
+      dummy.lookAt(bx, by, bz);
+      dummy.scale.set(sc * (1 - pull * 0.5), sc * (1 - pull * 0.5), sc * (1.2 + pull * 5.2));
+      dummy.updateMatrix();
+      chunkRef.current.setMatrixAt(i, dummy.matrix);
+
+      // Ocean cyan steam early -> fiery molten orange/red crust chunks -> white-hot plasma near horizon!
+      if (u > 0.86) col.set("#ffffff");
+      else if (c < 0.35 && ch.kind === 0) col.set("#7fe9ff"); // boiling Arabian Sea / Bay of Bengal vapor!
+      else if (ch.kind < 3) col.set("#ff6a14");
+      else if (ch.kind === 3) col.set("#ffd25a");
+      else col.set("#b91c1c");
+      chunkRef.current.setColorAt(i, col);
+    }
+    chunkRef.current.instanceMatrix.needsUpdate = true;
+    if (chunkRef.current.instanceColor) chunkRef.current.instanceColor.needsUpdate = true;
+  }, [bhLocal[0], bhLocal[1], bhLocal[2], earthRadius, earthScale, t, c, chunks, dummy, col]);
+
+  return (
+    <group position={center}>
+      {/* Earth globe (world_ind.json India facing the embedded singularity) cracking & collapsing inward! */}
+      {earthScale > 0.015 && (
+        <group scale={earthScale} rotation={[0.26, -2.92 + t * 0.03, 0.05]}>
+          <mesh>
+            <sphereGeometry args={[earthRadius, 48, 34]} />
+            <meshStandardMaterial
+              map={earthTex}
+              roughness={0.82}
+              emissive="#ff440e"
+              emissiveIntensity={0.18 + c * 0.95}
+            />
+          </mesh>
+          {/* Emissive glowing orange magma fracture web spreading over Earth's crust (KtoefCOBcgg 3:03 & 5:54!) */}
+          <mesh scale={1.012}>
+            <icosahedronGeometry args={[earthRadius, 3]} />
+            <meshBasicMaterial
+              color="#ff781a"
+              wireframe
+              transparent
+              opacity={Math.min(0.85, 0.14 + c * 0.85)}
+              toneMapped={false}
+            />
+          </mesh>
+          {/* Heated amber-orange atmospheric limb */}
+          <mesh scale={1.055}>
+            <sphereGeometry args={[earthRadius, 36, 24]} />
+            <meshBasicMaterial
+              color={c > 0.3 ? "#ff7b24" : "#67c8ff"}
+              transparent
+              opacity={0.22 + c * 0.22}
+              side={THREE.BackSide}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {/* 520 molten crust slabs + boiling ocean plasma spiraling straight into the embedded singularity */}
+      <instancedMesh ref={chunkRef} args={[chunkGeo, chunkMat, CHUNK_N]} frustumCulled={false} />
+
+      {/* The Black Hole embedded RIGHT inside India -> sinking into Earth's core! */}
+      <BlackHoleFX
+        position={bhLocal}
+        radius={bhRadius}
+        t={t}
+        tempC={tempC}
+        hawkingStrength={0}
+        diskStrength={1}
+        lensingStrength={1}
+        jetStrength={0.72 + c * 0.28}
+        diskTilt={[0.28, 0, -0.18]}
+        seed={`${seed}bh`}
+      />
+    </group>
+  );
+};

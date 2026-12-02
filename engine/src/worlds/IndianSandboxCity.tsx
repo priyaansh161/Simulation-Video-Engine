@@ -154,10 +154,13 @@ export function buildIndianSandboxCityPieces(): DestructiblePieceDef[] {
 /** Indian Avenue visual backdrop: SandboxCityBackdrop + black-and-white striped kerbs & Indian avenue sign gantry. */
 export const IndianSandboxBackdrop: React.FC<{
   storm?: number;
+  night?: number;
+  groundHeat?: number;
+  hideGround?: boolean;
   focus?: V3;
-}> = ({ storm = 0, focus }) => (
+}> = ({ storm = 0, night = 0, groundHeat = 0, hideGround = false, focus }) => (
   <group>
-    <SandboxCityBackdrop storm={storm} focus={focus} />
+    <SandboxCityBackdrop storm={storm} night={night} groundHeat={groundHeat} hideGround={hideGround} focus={focus} />
     {/* Iconic Indian black-and-white striped roadside kerbs along both sides of Main Avenue */}
     {Array.from({ length: 28 }, (_, i) => {
       const z = 18 - i * 3.2;

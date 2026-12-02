@@ -263,15 +263,15 @@ export const BlackHoleFX: React.FC<BlackHoleFXProps> = ({
           </>
         )}
 
-        {/* 5. BENT EINSTEIN-RING GRAVITATIONAL LENSING ARCHES */}
+        {/* 5. BENT EINSTEIN-RING GRAVITATIONAL LENSING ARCHES (cool cyan upper + warm amber lower contrast!) */}
         {lensingStrength > 0.02 && (
           <group>
             <mesh>
-              <torusGeometry args={[r * 2.02, r * 0.19, 8, 42, Math.PI]} />
+              <torusGeometry args={[r * 2.02, r * 0.20, 8, 42, Math.PI]} />
               <meshBasicMaterial
-                color={cols.mid}
+                color="#bdf2ff"
                 transparent
-                opacity={0.58 * lensingStrength}
+                opacity={0.64 * lensingStrength}
                 toneMapped={false}
                 blending={THREE.AdditiveBlending}
                 depthWrite={false}
@@ -280,9 +280,9 @@ export const BlackHoleFX: React.FC<BlackHoleFXProps> = ({
             <mesh rotation={[0, 0, Math.PI]}>
               <torusGeometry args={[r * 1.94, r * 0.16, 8, 42, Math.PI]} />
               <meshBasicMaterial
-                color={cols.outer}
+                color="#ff9c3b"
                 transparent
-                opacity={0.44 * lensingStrength}
+                opacity={0.48 * lensingStrength}
                 toneMapped={false}
                 blending={THREE.AdditiveBlending}
                 depthWrite={false}

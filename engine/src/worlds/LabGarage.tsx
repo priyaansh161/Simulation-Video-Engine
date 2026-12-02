@@ -29,76 +29,91 @@ function makeDetailedEmitterMachine(id: string, lx: number, lz: number, aimZSign
   // aimZSign = +1 (north tower at z = -3.8 aiming +Z toward center), -1 (south tower at z = +3.8 aiming -Z toward center)
   const out: DestructiblePieceDef[] = [];
 
-  // 1. Heavy anchored steel base pedestal with hazard stripes, junction box & pressure gauge
+  // 1. Heavy bolted steel base pedestal with hazard stripes, cooling manifold, junction cabinet & dual analog gauges
   out.push({
     id: `${id}:base`,
     groupId: id,
-    shape: { kind: "box", size: [1.9, 0.72, 1.6] },
-    pos: labPos(lx, 0.41, lz),
-    color: "#262e3b",
+    shape: { kind: "box", size: [2.1, 0.78, 1.8] },
+    pos: labPos(lx, 0.44, lz),
+    color: "#222936",
     mass: 420,
     area: 3.0,
-    breakForce: 3200,
+    // Calibrated to mass * a_break (420 * 165) -> stays ROCK-SOLID through S01-S03, rips loose & swallowed in S04!
+    breakForce: 69300,
     subParts: [
-      { shape: { kind: "box", size: [2.15, 0.16, 1.85] }, pos: [0, -0.28, 0], color: "#181d26" },
+      { shape: { kind: "box", size: [2.4, 0.18, 2.05] }, pos: [0, -0.30, 0], color: "#151922" },
+      // Floor anchor bolts
+      { shape: { kind: "cyl", r: 0.08, h: 0.14, seg: 6 }, pos: [-1.05, -0.22, -0.85], color: "#94a3b8" },
+      { shape: { kind: "cyl", r: 0.08, h: 0.14, seg: 6 }, pos: [-1.05, -0.22, 0.85], color: "#94a3b8" },
+      { shape: { kind: "cyl", r: 0.08, h: 0.14, seg: 6 }, pos: [1.05, -0.22, -0.85], color: "#94a3b8" },
+      { shape: { kind: "cyl", r: 0.08, h: 0.14, seg: 6 }, pos: [1.05, -0.22, 0.85], color: "#94a3b8" },
       // Hazard yellow-black bumper rails
-      { shape: { kind: "box", size: [0.35, 0.14, 1.66] }, pos: [-0.6, -0.1, 0], color: PAL.yellow },
-      { shape: { kind: "box", size: [0.35, 0.14, 1.66] }, pos: [0.6, -0.1, 0], color: PAL.yellow },
-      // Heavy power junction cabinet + glowing red/green status LEDs facing camera (-X)
-      { shape: { kind: "box", size: [0.22, 0.44, 0.72] }, pos: [-0.96, 0.08, 0], color: "#384252" },
-      { shape: { kind: "box", size: [0.06, 0.09, 0.09] }, pos: [-1.08, 0.18, -0.18], color: "#22c55e", glow: true },
-      { shape: { kind: "box", size: [0.06, 0.09, 0.09] }, pos: [-1.08, 0.18, 0.0], color: "#f59e0b", glow: true },
-      { shape: { kind: "box", size: [0.06, 0.09, 0.09] }, pos: [-1.08, 0.18, 0.18], color: PAL.red, glow: true },
-      // Circular white analog pressure dial facing camera (-X)
-      { shape: { kind: "cyl", r: 0.14, h: 0.06, seg: 8 }, pos: [-1.06, -0.05, -0.16], rot: [0, 0, Math.PI / 2], color: PAL.white },
-      { shape: { kind: "box", size: [0.04, 0.11, 0.03] }, pos: [-1.10, -0.02, -0.16], color: PAL.red },
-      // Floor power conduit pipe
-      { shape: { kind: "cyl", r: 0.12, h: 1.4, seg: 6 }, pos: [0, -0.22, aimZSign * 0.95], rot: [Math.PI / 2, 0, 0], color: "#d9822b" },
+      { shape: { kind: "box", size: [0.38, 0.14, 1.86] }, pos: [-0.62, -0.1, 0], color: PAL.yellow },
+      { shape: { kind: "box", size: [0.38, 0.14, 1.86] }, pos: [0.62, -0.1, 0], color: PAL.yellow },
+      // Heavy power junction cabinet + standby status LEDs facing Fred (-X) (lit sequentially by LabIgnitionSequence!)
+      { shape: { kind: "box", size: [0.24, 0.50, 0.82] }, pos: [-1.08, 0.08, 0], color: "#343e4f" },
+      { shape: { kind: "box", size: [0.06, 0.09, 0.09] }, pos: [-1.21, 0.20, -0.22], color: "#1c2b22" },
+      { shape: { kind: "box", size: [0.06, 0.09, 0.09] }, pos: [-1.21, 0.20, 0.0], color: "#2b2518" },
+      { shape: { kind: "box", size: [0.06, 0.09, 0.09] }, pos: [-1.21, 0.20, 0.22], color: "#2e1818" },
+      // Dual circular white analog pressure dials with red indicator needles facing Fred (-X)
+      { shape: { kind: "cyl", r: 0.14, h: 0.06, seg: 8 }, pos: [-1.18, -0.06, -0.18], rot: [0, 0, Math.PI / 2], color: PAL.white },
+      { shape: { kind: "box", size: [0.04, 0.11, 0.03] }, pos: [-1.22, -0.03, -0.18], color: PAL.red },
+      { shape: { kind: "cyl", r: 0.14, h: 0.06, seg: 8 }, pos: [-1.18, -0.06, 0.18], rot: [0, 0, Math.PI / 2], color: PAL.white },
+      { shape: { kind: "box", size: [0.04, 0.11, 0.03] }, pos: [-1.22, -0.03, 0.18], rot: [0.5, 0, 0], color: "#22c55e" },
+      // Armored floor cryo/power conduit pipes running inward toward central pedestal
+      { shape: { kind: "cyl", r: 0.12, h: 1.5, seg: 6 }, pos: [-0.25, -0.24, aimZSign * 1.0], rot: [Math.PI / 2, 0, 0], color: "#d9822b" },
+      { shape: { kind: "cyl", r: 0.09, h: 1.5, seg: 6 }, pos: [0.25, -0.24, aimZSign * 1.0], rot: [Math.PI / 2, 0, 0], color: "#64748b" },
     ],
   });
 
-  // 2. Detailed Spider-Man 2–inspired Magnetic Containment Emitter Tower
+  // 2. Detailed Spider-Man 2–inspired Magnetic Containment Emitter Tower (4 tapered copper rings + A-frame struts + plasma rails)
   const towerSubs: PieceSubPart[] = [
-    // Ribbed dark-steel structural spine & diagonal support struts
-    { shape: { kind: "box", size: [0.22, 2.55, 0.22] }, pos: [-0.46, 0, -aimZSign * 0.38], color: "#1f2630" },
-    { shape: { kind: "box", size: [0.22, 2.55, 0.22] }, pos: [0.46, 0, -aimZSign * 0.38], color: "#1f2630" },
-    { shape: { kind: "box", size: [0.16, 1.85, 0.16] }, pos: [-0.48, -0.45, -aimZSign * 0.65], rot: [aimZSign * 0.36, 0, 0], color: "#4d596b" },
-    { shape: { kind: "box", size: [0.16, 1.85, 0.16] }, pos: [0.48, -0.45, -aimZSign * 0.65], rot: [aimZSign * 0.36, 0, 0], color: "#4d596b" },
-    // Glowing cyan vertical plasma capacitor bars (left & right of spine)
-    { shape: { kind: "box", size: [0.14, 1.95, 0.14] }, pos: [-0.46, 0.05, aimZSign * 0.32], color: "#7fe9ff", glow: true },
-    { shape: { kind: "box", size: [0.14, 1.95, 0.14] }, pos: [0.46, 0.05, aimZSign * 0.32], color: "#7fe9ff", glow: true },
-    // Side-mounted telemetry readout screen & circular gauges facing Fred (-X)!
-    { shape: { kind: "box", size: [0.10, 0.56, 0.68] }, pos: [-0.56, 0.52, 0], color: "#1c222b" },
-    { shape: { kind: "box", size: [0.05, 0.38, 0.52] }, pos: [-0.62, 0.56, 0], color: "#38bdf8", glow: true },
-    { shape: { kind: "cyl", r: 0.14, h: 0.06, seg: 8 }, pos: [-0.58, -0.45, -0.22], rot: [0, 0, Math.PI / 2], color: PAL.white },
-    { shape: { kind: "cyl", r: 0.14, h: 0.06, seg: 8 }, pos: [-0.58, -0.45, 0.22], rot: [0, 0, Math.PI / 2], color: PAL.yellow },
-    // 3 stacked heavy copper/gold Spider-Man 2 induction coils aiming along Z toward singularity!
-    { shape: { kind: "cyl", r: 0.68, h: 0.16, seg: 8 }, pos: [0, -0.15, aimZSign * 0.54], rot: [Math.PI / 2, 0, 0], color: "#d9822b" },
-    { shape: { kind: "cyl", r: 0.58, h: 0.16, seg: 8 }, pos: [0, -0.15, aimZSign * 0.84], rot: [Math.PI / 2, 0, 0], color: "#b86b24" },
-    { shape: { kind: "cyl", r: 0.48, h: 0.16, seg: 8 }, pos: [0, -0.15, aimZSign * 1.12], rot: [Math.PI / 2, 0, 0], color: "#d9822b" },
-    // Dark steel heat-sink fins between coils
-    { shape: { kind: "box", size: [1.28, 0.12, 0.12] }, pos: [0, -0.15, aimZSign * 0.69], color: "#1f2630" },
-    { shape: { kind: "box", size: [1.10, 0.12, 0.12] }, pos: [0, -0.15, aimZSign * 0.98], color: "#1f2630" },
-    // Glowing cyan magnetic accelerator nozzle + 4 focusing claw vanes!
-    { shape: { kind: "cyl", r: 0.34, h: 0.22, seg: 8 }, pos: [0, -0.15, aimZSign * 1.32], rot: [Math.PI / 2, 0, 0], color: "#bff6ff", glow: true },
-    { shape: { kind: "box", size: [0.12, 0.42, 0.46] }, pos: [0, 0.28, aimZSign * 1.38], color: "#4d596b" },
-    { shape: { kind: "box", size: [0.12, 0.42, 0.46] }, pos: [0, -0.58, aimZSign * 1.38], color: "#4d596b" },
-    { shape: { kind: "box", size: [0.42, 0.12, 0.46] }, pos: [-0.42, -0.15, aimZSign * 1.38], color: "#4d596b" },
-    { shape: { kind: "box", size: [0.42, 0.12, 0.46] }, pos: [0.42, -0.15, aimZSign * 1.38], color: "#4d596b" },
-    // Overhead warning beacon + top cooling array
-    { shape: { kind: "box", size: [1.1, 0.22, 1.2] }, pos: [0, 1.32, 0], color: "#2b3340" },
-    { shape: { kind: "cyl", r: 0.15, h: 0.22, seg: 8 }, pos: [0, 1.52, 0], color: "#ff9e2c", glow: true },
+    // Heavy A-frame dark-steel structural gantry columns & diagonal stabilizer struts
+    { shape: { kind: "box", size: [0.24, 2.75, 0.24] }, pos: [-0.52, 0.05, -aimZSign * 0.42], color: "#1c222d" },
+    { shape: { kind: "box", size: [0.24, 2.75, 0.24] }, pos: [0.52, 0.05, -aimZSign * 0.42], color: "#1c222d" },
+    { shape: { kind: "box", size: [0.18, 2.05, 0.18] }, pos: [-0.54, -0.40, -aimZSign * 0.72], rot: [aimZSign * 0.38, 0, 0], color: "#4d596b" },
+    { shape: { kind: "box", size: [0.18, 2.05, 0.18] }, pos: [0.54, -0.40, -aimZSign * 0.72], rot: [aimZSign * 0.38, 0, 0], color: "#4d596b" },
+    // Cross-braced steel truss ribs
+    { shape: { kind: "box", size: [1.18, 0.14, 0.16] }, pos: [0, 0.92, -aimZSign * 0.42], color: "#475569" },
+    { shape: { kind: "box", size: [1.18, 0.14, 0.16] }, pos: [0, -0.78, -aimZSign * 0.42], color: "#475569" },
+    // Standby vertical plasma capacitor housings (charged bottom-to-top by LabContainmentBeams!)
+    { shape: { kind: "box", size: [0.15, 2.1, 0.15] }, pos: [-0.52, 0.08, aimZSign * 0.34], color: "#1c2c38" },
+    { shape: { kind: "box", size: [0.15, 2.1, 0.15] }, pos: [0.52, 0.08, aimZSign * 0.34], color: "#1c2c38" },
+    // Side-mounted telemetry oscilloscope & dial bank facing Fred (-X)!
+    { shape: { kind: "box", size: [0.12, 0.68, 0.78] }, pos: [-0.62, 0.56, 0], color: "#161b24" },
+    { shape: { kind: "box", size: [0.05, 0.46, 0.62] }, pos: [-0.69, 0.60, 0], color: "#142a3a" },
+    { shape: { kind: "cyl", r: 0.16, h: 0.06, seg: 8 }, pos: [-0.64, -0.42, -0.24], rot: [0, 0, Math.PI / 2], color: PAL.white },
+    { shape: { kind: "cyl", r: 0.16, h: 0.06, seg: 8 }, pos: [-0.64, -0.42, 0.24], rot: [0, 0, Math.PI / 2], color: PAL.yellow },
+    // 4 graduated copper-gold Spider-Man 2 tritium-reactor induction coils aiming along Z toward singularity!
+    { shape: { kind: "cyl", r: 0.78, h: 0.16, seg: 8 }, pos: [0, -0.15, aimZSign * 0.48], rot: [Math.PI / 2, 0, 0], color: "#d9822b" },
+    { shape: { kind: "cyl", r: 0.68, h: 0.16, seg: 8 }, pos: [0, -0.15, aimZSign * 0.74], rot: [Math.PI / 2, 0, 0], color: "#b86b24" },
+    { shape: { kind: "cyl", r: 0.58, h: 0.16, seg: 8 }, pos: [0, -0.15, aimZSign * 1.00], rot: [Math.PI / 2, 0, 0], color: "#d9822b" },
+    { shape: { kind: "cyl", r: 0.48, h: 0.16, seg: 8 }, pos: [0, -0.15, aimZSign * 1.24], rot: [Math.PI / 2, 0, 0], color: "#e59a42" },
+    // Dark steel heat-sink cooling rings between coils
+    { shape: { kind: "box", size: [1.46, 0.12, 0.10] }, pos: [0, -0.15, aimZSign * 0.61], color: "#1c222d" },
+    { shape: { kind: "box", size: [1.26, 0.12, 0.10] }, pos: [0, -0.15, aimZSign * 0.87], color: "#1c222d" },
+    { shape: { kind: "box", size: [1.08, 0.12, 0.10] }, pos: [0, -0.15, aimZSign * 1.12], color: "#1c222d" },
+    // Standby accelerator nozzle housing (energized by LabContainmentBeams) + 4 sleek focusing claw vanes!
+    { shape: { kind: "cyl", r: 0.34, h: 0.24, seg: 8 }, pos: [0, -0.15, aimZSign * 1.44], rot: [Math.PI / 2, 0, 0], color: "#2b4252" },
+    { shape: { kind: "box", size: [0.12, 0.48, 0.52] }, pos: [0, 0.30, aimZSign * 1.48], color: "#526074" },
+    { shape: { kind: "box", size: [0.12, 0.48, 0.52] }, pos: [0, -0.60, aimZSign * 1.48], color: "#526074" },
+    { shape: { kind: "box", size: [0.48, 0.12, 0.52] }, pos: [-0.46, -0.15, aimZSign * 1.48], color: "#526074" },
+    { shape: { kind: "box", size: [0.48, 0.12, 0.52] }, pos: [0.46, -0.15, aimZSign * 1.48], color: "#526074" },
+    // Overhead beacon dome housing (lights amber during power-up, flashes CRIMSON RED on failure!)
+    { shape: { kind: "box", size: [1.25, 0.24, 1.32] }, pos: [0, 1.42, 0], color: "#27303e" },
+    { shape: { kind: "cyl", r: 0.16, h: 0.24, seg: 8 }, pos: [0, 1.64, 0], color: "#3d241c" },
   ];
 
   out.push({
     id: `${id}:tower`,
     groupId: id,
-    shape: { kind: "box", size: [1.05, 2.6, 0.95] },
-    pos: labPos(lx, 2.05, lz),
-    color: "#384354",
+    shape: { kind: "box", size: [1.14, 2.75, 1.02] },
+    pos: labPos(lx, 2.12, lz),
+    color: "#364152",
     mass: 260,
     area: 3.6,
-    breakForce: 1850,
+    // Calibrated to mass * 140 -> holds steady while tools/lights break in S01-S03, rips inward & swallowed in S04!
+    breakForce: 36400,
     supportId: `${id}:base`,
     subParts: towerSubs,
   });
@@ -121,7 +136,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
   out.push(...makeDetailedEmitterMachine("emN", 2.7, -3.85, 1));
   out.push(...makeDetailedEmitterMachine("emS", 2.7, 3.85, -1));
 
-  // 2. CENTRAL STEEL CONTAINMENT FLOOR PEDESTAL RING (at lx = +2.7, lz = 0)
+  // 2. CENTRAL STEEL CONTAINMENT FLOOR PEDESTAL RING (at lx = +2.7, lz = 0) + OVERHEAD REACTOR GANTRY BRIDGE!
   out.push({
     id: "lab:pedestal",
     groupId: "lab",
@@ -130,10 +145,26 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
     color: "#2b3340",
     mass: 520,
     area: 2.2,
-    breakForce: 5400,
+    breakForce: 91000, // mass * 175 -> holds until S04 collapse!
     subParts: [
       { shape: { kind: "cyl", r: 1.08, h: 0.08, seg: 8 }, pos: [0, 0.14, 0], color: "#7fe9ff", glow: true },
       { shape: { kind: "cyl", r: 1.65, h: 0.06, seg: 8 }, pos: [0, -0.06, 0], color: PAL.yellow },
+    ],
+  });
+  // Overhead steel magnetic-stabilizer arch linking the two emitter towers (Spider-Man 2 tritium reactor silhouette!)
+  out.push({
+    id: "lab:gantryArch",
+    groupId: "lab",
+    shape: { kind: "box", size: [0.55, 0.36, 7.8] },
+    pos: labPos(2.7, 3.68, 0),
+    color: "#222936",
+    mass: 180,
+    area: 4.0,
+    breakForce: 25200, // mass * 140 -> collapses with emitter towers in S04!
+    subParts: [
+      { shape: { kind: "cyl", r: 0.65, h: 0.28, seg: 8 }, pos: [0, -0.22, 0], color: "#d9822b" },
+      { shape: { kind: "cyl", r: 0.42, h: 0.16, seg: 8 }, pos: [0, -0.36, 0], color: "#7fe9ff", glow: true },
+      { shape: { kind: "box", size: [0.64, 0.08, 7.6] }, pos: [0, 0.18, 0], color: PAL.yellow },
     ],
   });
 
@@ -146,7 +177,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
     color: "#3f4a5a",
     mass: 115,
     area: 2.8,
-    breakForce: 1400,
+    breakForce: 8050, // mass * 70 -> tears loose in S03!
     subParts: [
       { shape: { kind: "box", size: [1.04, 0.08, 2.92] }, pos: [0, 0.48, 0], color: "#232b36" },
       // Slanted instrument panel with glowing cyan/amber/red status buttons & dial array!
@@ -159,7 +190,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
       { shape: { kind: "box", size: [0.06, 0.28, 0.06] }, pos: [-0.15, 0.78, 0.95], rot: [0, 0, -0.25], color: PAL.white },
     ],
   });
-  // Dual glowing telemetry & oscilloscope monitors (rip off at S02!)
+  // Dual glowing telemetry & oscilloscope monitors (rip off & swallowed cleanly at S02!)
   out.push({
     id: "lab:mon1",
     groupId: "lab:console",
@@ -168,7 +199,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
     color: "#1f2630",
     mass: 9,
     area: 0.65,
-    breakForce: 95,
+    breakForce: 126, // mass * 14 -> S02!
     subParts: [
       { shape: { kind: "box", size: [0.04, 0.44, 0.76] }, pos: [-0.06, 0, 0], color: "#0b2540" },
       { shape: { kind: "box", size: [0.05, 0.05, 0.62] }, pos: [-0.08, 0.08, 0], color: "#7fe9ff", glow: true },
@@ -183,7 +214,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
     color: "#1f2630",
     mass: 8,
     area: 0.6,
-    breakForce: 85,
+    breakForce: 112, // mass * 14 -> S02!
     subParts: [
       { shape: { kind: "box", size: [0.04, 0.36, 0.66] }, pos: [-0.06, 0, 0], color: "#2a1215" },
       { shape: { kind: "box", size: [0.05, 0.07, 0.52] }, pos: [-0.08, 0.04, 0], color: "#ff9e2c", glow: true },
@@ -200,13 +231,13 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
     color: PAL.brown,
     mass: 95,
     area: 3.0,
-    breakForce: 1200,
+    breakForce: 6650, // mass * 70 -> S03!
     subParts: [
       { shape: { kind: "box", size: [3.28, 0.08, 1.18] }, pos: [0, 0.46, 0], color: PAL.tan },
     ],
   });
-  out.push({ id: "lab:toolbox1", groupId: "lab:tools", shape: { kind: "box", size: [0.38, 0.36, 0.68] }, pos: labPos(0.3, 1.16, 4.9), color: PAL.red, mass: 12, area: 0.45, breakForce: 110 });
-  out.push({ id: "lab:toolbox2", groupId: "lab:tools", shape: { kind: "box", size: [0.36, 0.34, 0.62] }, pos: labPos(-0.5, 0.24, -4.6), color: PAL.red, mass: 11, area: 0.45, breakForce: 100 });
+  out.push({ id: "lab:toolbox1", groupId: "lab:tools", shape: { kind: "box", size: [0.38, 0.36, 0.68] }, pos: labPos(0.3, 1.16, 4.9), color: PAL.red, mass: 12, area: 0.45, breakForce: 168 });
+  out.push({ id: "lab:toolbox2", groupId: "lab:tools", shape: { kind: "box", size: [0.36, 0.34, 0.62] }, pos: labPos(-0.5, 0.24, -4.6), color: PAL.red, mass: 11, area: 0.45, breakForce: 154 });
   out.push({
     id: "lab:shelfN",
     groupId: "lab:shelf",
@@ -215,7 +246,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
     color: "#525e6e",
     mass: 55,
     area: 4.5,
-    breakForce: 280,
+    breakForce: 770, // mass * 14 -> S02!
     subParts: [
       { shape: { kind: "box", size: [0.72, 0.48, 0.65] }, pos: [-0.5, 0.75, 0.05], color: PAL.tan },
       { shape: { kind: "box", size: [0.65, 0.42, 0.62] }, pos: [0.45, 0.05, 0.05], color: PAL.blue },
@@ -258,18 +289,19 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
       color: i === 1 ? "#8a98a8" : "#9ba8b8",
       mass: 65,
       area: 9.2,
-      breakForce: 1450 + i * 200,
+      // mass * 55..65 -> buckles cleanly during S03 (85 G) while walls/roof still stand!
+      breakForce: 3600 + i * 320,
       subParts: [
         { shape: { kind: "box", size: [0.24, 0.08, 8.3] }, pos: [0, 0.35, 0], color: "#5c6878" },
         { shape: { kind: "box", size: [0.24, 0.08, 8.3] }, pos: [0, -0.35, 0], color: "#5c6878" },
       ],
     });
   });
-  out.push({ id: "lab:pierN", groupId: "lab:walls", shape: { kind: "box", size: [0.42, 4.4, 2.2] }, pos: labPos(5.9, 2.2, -5.4), color: "#d4cec2", mass: 420, area: 9.5, breakForce: 4800 });
-  out.push({ id: "lab:pierS", groupId: "lab:walls", shape: { kind: "box", size: [0.42, 4.4, 2.2] }, pos: labPos(5.9, 2.2, 5.4), color: "#d4cec2", mass: 420, area: 9.5, breakForce: 4800 });
-  out.push({ id: "lab:lintel", groupId: "lab:walls", shape: { kind: "box", size: [0.42, 0.72, 8.6] }, pos: labPos(5.9, 4.18, 0), color: "#c4bdb0", mass: 340, area: 6.2, breakForce: 4500 });
+  out.push({ id: "lab:pierN", groupId: "lab:walls", shape: { kind: "box", size: [0.42, 4.4, 2.2] }, pos: labPos(5.9, 2.2, -5.4), color: "#d4cec2", mass: 420, area: 9.5, breakForce: 63000 });
+  out.push({ id: "lab:pierS", groupId: "lab:walls", shape: { kind: "box", size: [0.42, 4.4, 2.2] }, pos: labPos(5.9, 2.2, 5.4), color: "#d4cec2", mass: 420, area: 9.5, breakForce: 63000 });
+  out.push({ id: "lab:lintel", groupId: "lab:walls", shape: { kind: "box", size: [0.42, 0.72, 8.6] }, pos: labPos(5.9, 4.18, 0), color: "#c4bdb0", mass: 340, area: 6.2, breakForce: 51000 });
 
-  // 6. SIDE CONCRETE GARAGE WALLS (peel away right on S04, exposing the Indian Avenue & neighboring houses!)
+  // 6. SIDE CONCRETE GARAGE WALLS (mass * 145 -> stay 100% enclosed through S01-S03, cave in & swallowed at S04!)
   [4.0, 0.6, -2.8].forEach((lx, i) => {
     out.push({
       id: `lab:wallN_${i}`,
@@ -279,7 +311,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
       color: "#dfd9cd",
       mass: 460,
       area: 14.8,
-      breakForce: 4400 + i * 450,
+      breakForce: 66000 + i * 3200,
       subParts: i === 1 ? [
         { shape: { kind: "box", size: [0.9, 0.7, 0.06] }, pos: [0, 0.4, 0.22], color: PAL.yellow },
         { shape: { kind: "box", size: [0.7, 0.35, 0.08] }, pos: [0, 0.4, 0.23], color: PAL.red },
@@ -293,11 +325,11 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
       color: "#dfd9cd",
       mass: 460,
       area: 14.8,
-      breakForce: 4400 + i * 450,
+      breakForce: 66000 + i * 3200,
     });
   });
 
-  // 7. CEILING FLUORESCENT LIGHTS (shatter at S03) & ROOF SLABS (peel away at S04!)
+  // 7. CEILING FLUORESCENT LIGHTS (shatter FIRST at S03: mass 8 * 42 = 336!) & ROOF SLABS (hold until S04: mass 620 * 155 = 96,100!)
   [3.6, 0.6, -2.4].forEach((lx, i) => {
     out.push({
       id: `lab:light_${i}`,
@@ -308,7 +340,7 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
       glow: true,
       mass: 8,
       area: 1.0,
-      breakForce: 950 + i * 120,
+      breakForce: 336 + i * 35,
     });
   });
   [4.0, 0.6, -2.8].forEach((lx, i) => {
@@ -320,7 +352,8 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
       color: "#6b7685",
       mass: 620,
       area: 44,
-      breakForce: 4200 + i * 450,
+      // mass * 155 -> NEVER drops early at 1.7 G! Roof stays solidly overhead until S04 collapse, then gets swallowed!
+      breakForce: 96000 + i * 4500,
     });
   });
 
@@ -341,43 +374,179 @@ export const LabGarageFloor: React.FC = () => (
 );
 
 /**
- * Spider-Man 2–inspired twin cyan magnetic containment beams firing along Z from the two opposing
- * emitter nozzles straight into the hovering central singularity at LAB_SINGULARITY!
+ * Theatrical Sequential Machine Ignition, Twin Extending Containment Beams,
+ * Pinpoint Singularity Birth Light & Flashing Crimson Failure Alarm Beacons (Engine v4.5)!
+ *   - `powerUp` (0..1): sequentially wakes up base LEDs -> cyan capacitor bars bottom-to-top -> telemetry screens -> nozzle glow!
+ *   - `beamExtend` (0..1): fires both cyan containment beams inward from left & right nozzles until they collide dead-center!
+ *   - `birthSpark` (0..1): dazzling pinpoint of white-cyan energy flaring at center right before the black hole core materializes!
+ *   - `alarm` (0..1): flips beacons & overhead warning strobes to PULSING CRIMSON RED when containment fails!
  */
 export const LabContainmentBeams: React.FC<{
   t: number;
   strength: number;
+  powerUp?: number;
+  beamExtend?: number;
+  birthSpark?: number;
+  alarm?: number;
   target?: V3;
-}> = ({ t, strength, target = LAB_SINGULARITY }) => {
-  if (strength <= 0.02) return null;
-  const flicker = 0.78 + 0.22 * Math.sin(t * 38) * Math.cos(t * 17);
+}> = ({
+  t,
+  strength,
+  powerUp = 1,
+  beamExtend = 1,
+  birthSpark = 0,
+  alarm = 0,
+  target = LAB_SINGULARITY,
+}) => {
+  const pu = Math.max(0, Math.min(1, powerUp));
+  const be = Math.max(0, Math.min(1, beamExtend));
+  const bs = Math.max(0, Math.min(1, birthSpark));
+  const al = Math.max(0, Math.min(1, alarm));
+
+  const flicker = 0.84 + 0.16 * Math.sin(t * 38) * Math.cos(t * 17);
   const op = Math.min(1, strength * flicker);
-  const halfSpan = 2.45;
+  const fullHalfSpan = 2.42;
+  const curSpan = fullHalfSpan * be;
+  // Crisp pulsing red alarm strobe (2.8 Hz) once containment fails!
+  const alarmPulse = al > 0.02 ? (0.5 + 0.5 * Math.sin(t * 17.5)) * al : 0;
 
   return (
     <group>
-      <pointLight position={labPos(0.8, 3.7, 0)} color="#e8f4ff" intensity={6.2 * strength} distance={20} decay={1.5} />
-      <pointLight position={target} color="#7fe9ff" intensity={8.0 * op} distance={15} decay={1.6} />
+      {/* Overhead warm lab lighting (dims slightly as red containment failure strobe takes over!) */}
+      <pointLight position={labPos(0.8, 3.7, 0)} color="#e8f4ff" intensity={5.6 * (1 - alarmPulse * 0.45)} distance={20} decay={1.5} />
 
-      {[-1, 1].map((side) => (
-        <group key={side} position={[target[0], target[1], target[2] + side * (halfSpan * 0.5 + 0.12)]}>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.045, 0.045, halfSpan, 8]} />
-            <meshBasicMaterial color="#ffffff" transparent opacity={op} toneMapped={false} />
+      {/* PULSING CRIMSON CONTAINMENT FAILURE ALARM LIGHTING across the garage! */}
+      {alarmPulse > 0.03 && (
+        <>
+          <pointLight position={labPos(2.7, 3.5, -3.85)} color="#ff1e2d" intensity={24 * alarmPulse} distance={18} decay={1.6} />
+          <pointLight position={labPos(2.7, 3.5, 3.85)} color="#ff1e2d" intensity={24 * alarmPulse} distance={18} decay={1.6} />
+          <pointLight position={labPos(-1.2, 2.2, 0)} color="#ff1e2d" intensity={14 * alarmPulse} distance={14} decay={1.8} />
+        </>
+      )}
+
+      {/* SEQUENTIAL MACHINE LIGHT-UP CASCADE on BOTH opposing emitter towers (north z=-3.85, south z=+3.85) */}
+      {pu > 0.02 && ([-1, 1] as const).map((side, sIdx) => {
+        const zTower = 5.0 + side * 3.85;
+        const aimZ = -side;
+        // Slight stagger: north emitter wakes 0.08s ahead of south emitter for mechanical realism!
+        const pLocal = Math.max(0, Math.min(1, (pu - sIdx * 0.08) / 0.92));
+        const capFill = Math.max(0, Math.min(1, (pLocal - 0.22) / 0.45));
+        const screenOn = pLocal > 0.48;
+        const nozzleOn = pLocal > 0.72;
+        const beaconCol = alarmPulse > 0.15 ? "#ff1e2d" : pLocal > 0.6 ? "#ffaa2b" : "#22c55e";
+
+        return (
+          <group key={side}>
+            {/* Step 1: Base status LEDs lighting up one-by-one */}
+            {pLocal > 0.06 && (
+              <mesh position={[-16.8 - 1.22, 0.64, zTower - 0.22]}>
+                <boxGeometry args={[0.07, 0.10, 0.10]} />
+                <meshBasicMaterial color="#22c55e" toneMapped={false} />
+              </mesh>
+            )}
+            {pLocal > 0.16 && (
+              <mesh position={[-16.8 - 1.22, 0.64, zTower]}>
+                <boxGeometry args={[0.07, 0.10, 0.10]} />
+                <meshBasicMaterial color={alarmPulse > 0.2 ? "#ff1e2d" : "#f59e0b"} toneMapped={false} />
+              </mesh>
+            )}
+            {pLocal > 0.26 && (
+              <mesh position={[-16.8 - 1.22, 0.64, zTower + 0.22]}>
+                <boxGeometry args={[0.07, 0.10, 0.10]} />
+                <meshBasicMaterial color={alarmPulse > 0.1 ? "#ff1e2d" : "#7fe9ff"} toneMapped={false} />
+              </mesh>
+            )}
+
+            {/* Step 2: Vertical cyan plasma capacitor bars charging smoothly bottom -> top! */}
+            {capFill > 0.02 && [-0.52, 0.52].map((ox) => (
+              <mesh
+                key={ox}
+                position={[-16.8 + ox, 1.15 + capFill * 1.05, zTower + aimZ * 0.34]}
+              >
+                <boxGeometry args={[0.165, 2.1 * capFill, 0.165]} />
+                <meshBasicMaterial color={alarmPulse > 0.35 ? "#ff4757" : "#7fe9ff"} toneMapped={false} />
+              </mesh>
+            ))}
+
+            {/* Step 3: Side telemetry screen snapping alive */}
+            {screenOn && (
+              <mesh position={[-16.8 - 0.70, 2.72, zTower]}>
+                <boxGeometry args={[0.06, 0.46, 0.62]} />
+                <meshBasicMaterial color={alarmPulse > 0.25 ? "#ff2a3c" : "#38bdf8"} toneMapped={false} />
+              </mesh>
+            )}
+
+            {/* Step 4: Accelerator nozzle glowing bright right before firing! */}
+            {nozzleOn && (
+              <mesh position={[-16.8, 1.97, zTower + aimZ * 1.45]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.35, 0.35, 0.26, 8]} />
+                <meshBasicMaterial color={alarmPulse > 0.4 ? "#ff9e5e" : "#ccf8ff"} toneMapped={false} />
+              </mesh>
+            )}
+
+            {/* Step 5: Top rotating/pulsing warning beacon (green -> amber -> FLASHING RED FAILURE!) */}
+            {pLocal > 0.35 && (
+              <mesh position={[-16.8, 3.76, zTower]}>
+                <cylinderGeometry args={[0.19, 0.19, 0.28, 8]} />
+                <meshBasicMaterial color={beaconCol} toneMapped={false} />
+              </mesh>
+            )}
+          </group>
+        );
+      })}
+
+      {/* TWIN CONTAINMENT BEAMS SHOOTING INWARD FROM BOTH NOZZLES TOWARD CENTER! */}
+      {strength > 0.02 && be > 0.02 && (
+        <>
+          <pointLight position={target} color={alarmPulse > 0.3 ? "#ff5c33" : "#7fe9ff"} intensity={9.5 * op * be} distance={16} decay={1.6} />
+          {([-1, 1] as const).map((side) => {
+            // Starts at nozzle (`target[2] + side * fullHalfSpan`) and extends inward by `curSpan`!
+            const nozzleZ = target[2] + side * fullHalfSpan;
+            const beamCenterZ = nozzleZ - side * (curSpan * 0.5);
+            return (
+              <group key={side} position={[target[0], target[1], beamCenterZ]}>
+                <mesh rotation={[Math.PI / 2, 0, 0]}>
+                  <cylinderGeometry args={[0.048, 0.048, curSpan, 8]} />
+                  <meshBasicMaterial color="#ffffff" transparent opacity={op} toneMapped={false} />
+                </mesh>
+                <mesh rotation={[Math.PI / 2, 0, 0]}>
+                  <cylinderGeometry args={[0.15 * (0.9 + 0.2 * flicker), 0.15, curSpan, 8]} />
+                  <meshBasicMaterial
+                    color={alarmPulse > 0.35 ? "#ff7b54" : "#7fe9ff"}
+                    transparent
+                    opacity={op * 0.45}
+                    toneMapped={false}
+                    blending={THREE.AdditiveBlending}
+                    depthWrite={false}
+                  />
+                </mesh>
+              </group>
+            );
+          })}
+        </>
+      )}
+
+      {/* INITIAL DAZZLING PINPOINT LIGHT WHERE BEAMS COLLIDE -> GRADUALLY BIRTHS THE BLACK HOLE! */}
+      {bs > 0.02 && (
+        <group position={target}>
+          <pointLight color="#ffffff" intensity={18 * bs} distance={14} decay={2} />
+          <mesh scale={0.08 + bs * 0.24}>
+            <icosahedronGeometry args={[1, 2]} />
+            <meshBasicMaterial color="#ffffff" toneMapped={false} />
           </mesh>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.14 * (0.9 + 0.2 * flicker), 0.14, halfSpan, 8]} />
+          <mesh scale={0.20 + bs * 0.52}>
+            <icosahedronGeometry args={[1, 2]} />
             <meshBasicMaterial
               color="#7fe9ff"
               transparent
-              opacity={op * 0.42}
+              opacity={0.48 * bs}
               toneMapped={false}
               blending={THREE.AdditiveBlending}
               depthWrite={false}
             />
           </mesh>
         </group>
-      ))}
+      )}
     </group>
   );
 };

@@ -95,8 +95,8 @@ const BlackHoleScaleBar: React.FC<{ progress: number; chapter: string; hot?: boo
         }} />
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 5, fontFamily: FONT.mono, fontSize: 11, color: C.textDim, opacity: 0.78 }}>
-        <span>STREET</span>
-        <span>DOWNTOWN</span>
+        <span>GARAGE</span>
+        <span>AVENUE</span>
         <span>CRUST</span>
         <span style={{ color: hot ? C.danger : C.text }}>1 COIN (M⊕)</span>
         <span>SOLAR SYS</span>

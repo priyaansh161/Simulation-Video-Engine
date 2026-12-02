@@ -346,3 +346,93 @@ export const InfallPlasmaSwarm: React.FC<{
     </group>
   );
 };
+
+/**
+ * Thermal Melting Disintegration Swarm (Engine v4.5):
+ * Hundreds of tiny glowing red -> molten orange -> white-hot flat cubes peeling straight off
+ * overheated streetlights, vehicles & downtown towers and spiraling upward into the black hole!
+ */
+export const ThermalMeltCubes: React.FC<{
+  origin: V3;
+  bhPos: V3;
+  t: number;
+  intensity: number;
+  spreadRadius?: number;
+  maxHeight?: number;
+  count?: number;
+  seed?: string;
+}> = ({ origin, bhPos, t, intensity, spreadRadius = 34, maxHeight = 28, count = 650, seed = "tmc" }) => {
+  const ref = useRef<THREE.InstancedMesh>(null!);
+  const { geo, mat, seeds } = useMemo(() => {
+    const g = new THREE.BoxGeometry(1, 1, 1);
+    const m = new THREE.MeshBasicMaterial({ toneMapped: false });
+    const arr = Array.from({ length: count }, (_, i) => {
+      const a = random(`${seed}a${i}`) * Math.PI * 2;
+      const r = (0.14 + Math.pow(random(`${seed}r${i}`), 0.7) * 0.86) * spreadRadius;
+      return {
+        sx: Math.cos(a) * r,
+        sy: 0.4 + random(`${seed}y${i}`) * maxHeight,
+        sz: Math.sin(a) * r,
+        phase: random(`${seed}p${i}`),
+        spd: 0.28 + random(`${seed}s${i}`) * 0.45,
+        sz0: 0.12 + random(`${seed}z${i}`) * 0.28,
+        spin: (random(`${seed}w${i}`) - 0.5) * 6,
+      };
+    });
+    return { geo: g, mat: m, seeds: arr };
+  }, [count, spreadRadius, maxHeight, seed]);
+
+  useEffect(() => () => { geo.dispose(); mat.dispose(); }, [geo, mat]);
+
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const col = useMemo(() => new THREE.Color(), []);
+
+  useLayoutEffect(() => {
+    if (!ref.current) return;
+    const k = clamp01(intensity);
+    const [ox, oy, oz] = origin;
+    const [bx, by, bz] = bhPos;
+
+    for (let i = 0; i < count; i++) {
+      const s = seeds[i];
+      if (k <= 0.02 || i / count > k * 1.05) {
+        dummy.scale.setScalar(0.0001);
+        dummy.updateMatrix();
+        ref.current.setMatrixAt(i, dummy.matrix);
+        continue;
+      }
+      const u = (s.phase + t * s.spd) % 1;
+      const pull = u * u;
+      // Spiral inward from heated building/streetlight spot -> blazing accretion core
+      const swirlAng = pull * 3.8 + s.phase * 6.28;
+      const rx = ox + s.sx - bx;
+      const rz = oz + s.sz - bz;
+      const rad = Math.hypot(rx, rz) * (1 - pull * 0.92);
+      const baseAng = Math.atan2(rz, rx) + swirlAng;
+
+      const px = bx + Math.cos(baseAng) * rad;
+      const pz = bz + Math.sin(baseAng) * rad;
+      const py = (oy + s.sy) * (1 - pull) + by * pull + Math.sin(u * Math.PI) * 3.5;
+
+      const fade = u < 0.08 ? u / 0.08 : u > 0.88 ? (1 - u) / 0.12 : 1;
+      const sc = s.sz0 * fade * (0.55 + k * 0.65);
+      dummy.position.set(px, py, pz);
+      dummy.rotation.set(t * s.spin, t * s.spin * 0.7, t * s.spin * 0.4);
+      dummy.scale.set(sc, sc, sc * (1 + pull * 2.4));
+      dummy.updateMatrix();
+      ref.current.setMatrixAt(i, dummy.matrix);
+
+      // Heat ramp: cherry red -> molten orange -> white-hot yellow as cube accelerates into accretion disk
+      if (u < 0.25) col.set("#dc2626");
+      else if (u < 0.55) col.set("#ff6a14");
+      else if (u < 0.82) col.set("#ffd25a");
+      else col.set("#ffffff");
+      ref.current.setColorAt(i, col);
+    }
+    ref.current.instanceMatrix.needsUpdate = true;
+    if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
+  }, [origin[0], origin[1], origin[2], bhPos[0], bhPos[1], bhPos[2], t, intensity, count, seeds, dummy, col]);
+
+  if (intensity <= 0.02) return null;
+  return <instancedMesh ref={ref} args={[geo, mat, count]} frustumCulled={false} />;
+};

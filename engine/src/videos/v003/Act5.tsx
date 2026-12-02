@@ -1,26 +1,26 @@
-// AWKWARD SCALE 03 · ACT 5: "SOLAR SYSTEM SWALLOWED, QUIET GARAGE CALLBACK & OUTRO" (L022..L026 + 6 s Outro)
-//   - S19 (1.99e30 kg = 1 Solar Mass, d_s = 5.91 km): Gauge shifts cleanly to 1 AU ORBIT! Binary Sun siphon + polar jets!
-//   - S20 (4.69e35 kg = 236k M_sun, d_s = 1.39M km Sun Diameter): Mercury & Venus plunge inward; 143 G at 1 AU!
-//   - S21 (3.02e39 kg = 1.52B M_sun, d_s = 60 AU Neptune Orbit): Horizon sweeps Mars, Jupiter, Saturn's rings & Neptune!
-//   - Quiet Callback (L025-L026): Serene cross-dissolve back into Fred's quiet, intact residential garage lab
-//     (detailed Spider-Man 2 machines powered OFF, sunny Indian avenue & intact 5-rupee coin peaceful!) -> Outro.tsx (6 s)
+// AWKWARD SCALE 03 · PART 5: "SOLAR SYSTEM SWALLOWED & QUIET SUNNY GARAGE CALLBACK + OUTRO" (L022..L026)
+// Seamless zero-cut continuation from Part 4:
+//   - Starts at EXACT Part 4 end state: camPos=[0, 7.5, 31.0], camLook=[0, 0.3, 0], BlackHoleFX at [0, 0.3, 0], radius=2.0!
+//   - Smoothly pulls back & pans to reveal the Sun developing a directional tidal teardrop bulge (`SunBinarySiphon`) ->
+//     1.39M km Sun-diameter horizon (partial-arc colossal scale framing!) -> 60 AU Solar System swallowed ->
+//     warm dissolve back inside Fred's sunlit residential garage lab (Fred checking his wristwatch next to the intact coin!) + Outro.
+//   - Zero "ACT 5" HUD labels; 100% original grounded Episode 03 audio (zero v002 tornado sounds).
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { PerspectiveCamera } from "@react-three/drei";
+import { BlackHoleFX } from "../../three/BlackHoleFX";
+import { PovFredRig } from "../../three/BlockyFred";
+import { CosmicStarfield, SunBinarySiphon } from "../../three/CosmicDestructionFX";
+import { buildIndianSandboxCityPieces, IndianSandboxBackdrop } from "../../worlds/IndianSandboxCity";
+import { buildLabGaragePieces, LabGarageFloor } from "../../worlds/LabGarage";
+import { DestructiblePieces } from "../../destructible/DestructibleWorld";
 import { usePhysics } from "../../physics/Physics";
 import type { SceneDef, V3 } from "../../physics/sim";
-import { DestructiblePieces } from "../../destructible/DestructibleWorld";
-import { buildIndianSandboxCityPieces, IndianSandboxBackdrop } from "../../worlds/IndianSandboxCity";
-import { buildLabGaragePieces, LabGarageFloor, LAB_SINGULARITY } from "../../worlds/LabGarage";
-import { BlackHoleFX } from "../../three/BlackHoleFX";
-import { CosmicStarfield, SunBinarySiphon } from "../../three/CosmicDestructionFX";
 import { PostFX } from "../../three/PostFX";
 import { FrameKick } from "../../three/SpaceKit";
-import { Outro, OUTRO_SECONDS } from "../../kit/Outro";
-import { SoundBed, blipCue, boomCue, type Cue } from "../../kit/SoundBed";
-import { flatMat, PAL } from "../../three/Flat";
+import { Outro } from "../../kit/Outro";
 import { isSpeaking } from "../../lib/pacing";
 import {
   ACT5_SEQ,
@@ -33,244 +33,234 @@ import {
 import { V003Hud, type HudTagDef } from "./Hud";
 import { V003Voice } from "./VoiceTrack";
 
-export const ACT5_BODY_DUR = ACT5_SEQ.duration;
-export const ACT5_DURATION = ACT5_BODY_DUR + OUTRO_SECONDS;
+const OUTRO_SEC = 6.0;
+export const ACT5_DURATION = ACT5_SEQ.duration + OUTRO_SEC;
 
 const S_S19 = shotOf(ACT5_SEQ.shots, "s19_sun");
 const S_S20 = shotOf(ACT5_SEQ.shots, "s20_sunwide");
 const S_S21 = shotOf(ACT5_SEQ.shots, "s21_60au");
-const S_CB  = shotOf(ACT5_SEQ.shots, "callback");
-
-// Pristine static residential garage + Indian street for quiet callback (zero forces!)
-let CALM_LAB_CACHE: SceneDef | null = null;
-function getCalmLab(): SceneDef {
-  if (!CALM_LAB_CACHE) {
-    const streetPieces = buildIndianSandboxCityPieces().filter((p) => {
-      if (p.groupId === "houseW1" || p.groupId === "fenceW1" || p.id === "mbW1") return false;
-      const [px, , pz] = p.pos;
-      if (px < -11.2 && px > -26.5 && pz > -2.5 && pz < 12.5) return false;
-      return true;
-    });
-    // Open the front roll-up garage door in the callback so sunny morning daylight pours into the quiet lab!
-    const labPieces = buildLabGaragePieces().filter((p) => p.groupId !== "lab:door");
-    CALM_LAB_CACHE = {
-      key: "v003-act5-calm-garage-v1",
-      duration: 1,
-      fps: 30,
-      gravity: 9.81,
-      substeps: 1,
-      ground: { top: 0.05, radius: 5000 },
-      pieces: [...streetPieces, ...labPieces],
-      fields: [],
-    };
-  }
-  return CALM_LAB_CACHE;
-}
+const S_CB = shotOf(ACT5_SEQ.shots, "callback");
 
 const seg = (s: { start: number; dur: number }, val: number) => ({ start: s.start, end: s.start + s.dur, val });
 
 const K_MASS = buildPlateauKeys([
-  seg(S_S19, 1.9885e30), seg(S_S20, 4.688e35), seg(S_S21, 3.022e39),
+  seg(S_S19, 1.9885e30), seg(S_S20, 4.71e35), seg(S_S21, 3.03e39), seg(S_CB, 0.005),
 ], 0.85);
 const K_DS = buildPlateauKeys([
-  seg(S_S19, 5910), seg(S_S20, 1.393e9), seg(S_S21, 8.976e12),
+  seg(S_S19, 5906), seg(S_S20, 1.393e9), seg(S_S21, 60.0 * 1.495978707e11), seg(S_CB, 1e-29),
 ], 0.85);
 const K_G = buildPlateauKeys([
-  seg(S_S19, 0.0006), seg(S_S20, 143), seg(S_S21, 454),
+  seg(S_S19, 0.0006), seg(S_S20, 143.0), seg(S_S21, 454.0), seg(S_CB, 1.0),
+], 0.85);
+const K_DMG = buildPlateauKeys([
+  seg(S_S19, 110e12), seg(S_S20, 110e12), seg(S_S21, 110e12), seg(S_CB, 0),
 ], 0.85);
 const K_RICHTER = buildPlateauKeys([
-  seg(S_S19, 24.37), seg(S_S20, 26.74), seg(S_S21, 27.58),
+  seg(S_S19, 22.3), seg(S_S20, 25.0), seg(S_S21, 27.6), seg(S_CB, 0),
 ], 0.85);
 const K_TEMP = buildPlateauKeys([
-  seg(S_S19, 406.4e6), seg(S_S20, 819.2e6), seg(S_S21, 1.538e9),
+  seg(S_S19, 406e6), seg(S_S20, 820e6), seg(S_S21, 1.54e9), seg(S_CB, 26),
 ], 0.85);
 const K_PROG = buildPlateauKeys([
-  seg(S_S19, 0.91), seg(S_S20, 0.96), seg(S_S21, 1.0),
+  seg(S_S19, 0.90), seg(S_S20, 0.95), seg(S_S21, 1.0), seg(S_CB, 0.0),
 ], 0.85);
 
 function snapAct5(t: number): BlackHoleMetricsSnapshot {
-  if (t >= S_CB.start) {
-    return {
-      massKg: 0.005,
-      dsMeters: 1.49e-29,
-      gPull: 1.0,
-      gaugeLabel: "EARTH SURFACE GRAVITY",
-      damageUsd: 0,
-      richter: 0,
-      tempC: 25,
-      scaleProgress: 0,
-    };
-  }
+  const gaugeLabel =
+    t < S_S20.start ? "ORBITAL PULL AT 1 AU" :
+    t < S_S21.start ? "ORBITAL PULL AT 1 AU" :
+    t < S_CB.start ? "ORBITAL PULL AT 45 AU" :
+    "EARTH SURFACE GRAVITY";
   return {
     massKg: sampleLogKeys(K_MASS, t),
     dsMeters: sampleLogKeys(K_DS, t),
     gPull: sampleLogKeys(K_G, t),
-    gaugeLabel: t >= S_S21.start ? "AT 45 AU OUTER EDGE" : "AT 1 AU EARTH ORBIT",
-    damageUsd: 110e12,
+    gaugeLabel,
+    damageUsd: sampleLogKeys(K_DMG, t),
     richter: sampleKeys(K_RICHTER, t),
     tempC: sampleLogKeys(K_TEMP, t),
     scaleProgress: sampleKeys(K_PROG, t),
   };
 }
 
-/** Solar System outer planets (Mars, Jupiter, Saturn with rings, Neptune) spiraling into the 60 AU horizon! */
-const SolarSystemSweep: React.FC<{ t: number; progress: number }> = ({ t, progress }) => {
-  const planets = [
-    { name: "mars", r: 9.5, sz: 0.55, col: "#d95b38", spd: 0.9 },
-    { name: "jupiter", r: 14.5, sz: 1.55, col: "#d9a066", spd: 0.6 },
-    { name: "saturn", r: 19.5, sz: 1.25, col: "#e6c78c", spd: 0.45, ring: true },
-    { name: "neptune", r: 25.0, sz: 0.95, col: "#3b82f6", spd: 0.32 },
-  ];
-  const bhR = 2.6 + progress * 6.8;
+function buildQuietStreetScene(): SceneDef {
+  const cityPieces = buildIndianSandboxCityPieces().filter((p) => p.groupId !== "houseW1");
+  const labPieces = buildLabGaragePieces();
+  return {
+    key: "v003-act5-quiet-lab-v5",
+    duration: 4,
+    fps: 30,
+    pieces: [...labPieces, ...cityPieces],
+    fields: [],
+  };
+}
 
-  return (
-    <group>
-      {/* Orbital guide rings */}
-      {planets.map((p) => (
-        <mesh key={`orb-${p.name}`} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[p.r * (1 - progress * 0.42) - 0.08, p.r * (1 - progress * 0.42) + 0.08, 64]} />
-          <meshBasicMaterial color="#7fe9ff" transparent opacity={0.22 * (1 - progress * 0.5)} side={THREE.DoubleSide} toneMapped={false} />
-        </mesh>
-      ))}
-
-      {/* Planets spiraling inward & vanishing as the 60 AU event horizon overtakes their orbits! */}
-      {planets.map((p, i) => {
-        const curR = p.r * (1 - progress * 0.65);
-        if (curR < bhR * 0.95) return null;
-        const ang = i * 1.65 + t * p.spd;
-        const px = Math.cos(ang) * curR;
-        const pz = Math.sin(ang) * curR;
-        return (
-          <group key={p.name} position={[px, 0, pz]}>
-            <mesh material={flatMat(p.col)}>
-              <icosahedronGeometry args={[p.sz, 2]} />
-            </mesh>
-            {p.ring && (
-              <mesh rotation={[Math.PI / 2.4, 0.2, 0]}>
-                <ringGeometry args={[p.sz * 1.45, p.sz * 2.35, 32]} />
-                <meshBasicMaterial color="#ebd3a0" transparent opacity={0.8} side={THREE.DoubleSide} />
-              </mesh>
-            )}
-          </group>
-        );
-      })}
-
-      <BlackHoleFX
-        position={[0, 0, 0]}
-        radius={bhR}
-        t={t}
-        tempC={1.54e9}
-        diskStrength={1}
-        lensingStrength={1}
-        jetStrength={1}
-        diskTilt={[0.25, 0, -0.15]}
-        seed="a5ss"
-      />
-    </group>
-  );
-};
+const PLANET_RINGS: [number, string, number][] = [
+  [5.5, "#b5a695", 0.35],
+  [7.8, "#e6c98c", 0.48],
+  [10.8, "#d97b54", 0.42],
+  [15.2, "#e0b36a", 0.95],
+  [19.5, "#dfd0a8", 0.82],
+  [24.0, "#7fe9ff", 0.62],
+  [28.5, "#4277d6", 0.60],
+];
 
 export const V003Act5: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
 
-  const calmDef = useMemo(() => getCalmLab(), []);
-  const calmSim = usePhysics(calmDef);
+  const quietScene = useMemo(buildQuietStreetScene, []);
+  const quietSim = usePhysics(quietScene);
 
-  if (t >= ACT5_BODY_DUR) {
-    return (
-      <Sequence from={Math.round(ACT5_BODY_DUR * fps)} durationInFrames={Math.ceil(OUTRO_SECONDS * fps)}>
-        <Outro />
-      </Sequence>
-    );
-  }
+  const inSpace = t < S_CB.start;
+  const inCallback = t >= S_CB.start && t < ACT5_SEQ.duration;
+  const inOutro = t >= ACT5_SEQ.duration;
 
-  const inCallback = t >= S_CB.start;
-  const fadeToCalm = Math.exp(-Math.pow((t - S_CB.start) / 0.55, 2));
-  const sweepProg = Math.max(0, Math.min(1, (t - S_S20.start) / Math.max(1, S_CB.start - S_S20.start)));
+  const cbFlash = Math.exp(-Math.pow((t - S_CB.start) / 0.9, 2));
+  const sNow = snapAct5(t);
 
-  const camPos: V3 = inCallback
-    ? [-23.1, 1.78, 5.0]
-    : t < S_S20.start
-      ? [Math.sin(t * 0.14) * 2.5, 6.2, 24.5]
-      : [Math.sin(t * 0.12) * 4.5, 16 + sweepProg * 14, 34 + sweepProg * 18];
-  const camLook: V3 = inCallback
-    ? [LAB_SINGULARITY[0] + 6, 1.65, LAB_SINGULARITY[2]]
-    : [0, 0, 0];
+  // ONE continuous unbroken cosmic pullback from Part 4 exact end ([0, 7.5, 31.0], bh=[0, 0.3, 0], r=2.0) -> Solar System 60 AU!
+  const sunIntro = sampleKeys([[0, 0], [3.5, 1]], t);
+  const sunSiphoned = sampleKeys([[0, 0], [S_S20.start - 3, 0], [S_S20.start + 2.5, 1]], t);
+  const sunScale = Math.max(0.001, (1 - sunSiphoned) * sunIntro);
+  const bhX = 0; // stays dead center [0, 0.3, 0] across Part 4 -> Part 5 S19 -> S20 -> S21!
+  const sunX = -16.5 + 6.5 * sunIntro + sunSiphoned * 8.5;
+  const orbitFade = sampleKeys([[0, 0], [S_S20.start - 1.5, 0], [S_S20.start + 3.0, 1]], t);
+
+  const spaceCamPos: V3 = [
+    Math.sin(t * 0.14) * 1.4 * sunIntro,
+    sampleKeys([[0, 7.5], [S_S20.start, 14.5], [S_S21.start, 24.0], [S_CB.start, 36.0]], t),
+    sampleKeys([[0, 31.0], [S_S20.start, 40.0], [S_S21.start, 56.0], [S_CB.start, 78.0]], t),
+  ];
+  const spaceCamLook: V3 = [0, sampleKeys([[0, 0.3], [S_S20.start, 0.0]], t), 0];
+  const spaceBhR = sampleKeys([[0, 2.0], [S_S20.start, 2.9], [S_S21.start, 5.4], [S_CB.start, 10.8]], t);
+
+  const cbCamPos: V3 = [-23.0, 1.9, 5.0];
+  const cbCamLook: V3 = [-16.8, 1.85, 5.0];
 
   const tags: HudTagDef[] = [
-    { id: "t-gauge", text: "GAUGE SHIFT: STREET → 1 AU ORBIT", sub: "1 SOLAR MASS · 5.91 km HORIZON", at: S_S19.start + 1.5, until: S_S20.start - 0.3, tone: "cyan" },
-    { id: "t-sunwide", text: "EVENT HORIZON = SUN DIAMETER", sub: "236,000 M☉ · 143 G AT EARTH ORBIT", at: S_S20.start + 2, until: S_S21.start - 0.3, tone: "danger" },
-    { id: "t-60au", text: "60 AU · SOLAR SYSTEM SWALLOWED", sub: "1.52B M☉ (> 300× SAGITTARIUS A*)", at: S_S21.start + 3, until: S_CB.start - 0.5, tone: "danger" },
+    { id: "t-sun-siphon", text: "GAUGE SHIFT: STREET → 1 AU ORBIT", sub: "1.0 SOLAR MASS · 5.91 km HORIZON SIPHONS THE SUN", at: S_S19.start + 3, until: S_S20.start - 0.3, tone: "cyan" },
+    { id: "t-sun-diam", text: "EVENT HORIZON = SUN DIAMETER", sub: "1.39M km · 236,000 SOLAR MASSES", at: S_S20.start + 3, until: S_S21.start - 0.3, tone: "pink" },
+    { id: "t-sgr", text: "> 300× SAGITTARIUS A*", sub: "60.0 AU · ENTIRE SOLAR SYSTEM SWALLOWED", at: S_S21.start + 3, until: S_CB.start - 0.3, tone: "danger" },
   ];
+
+  const stageLabel =
+    t < S_S20.start ? "1 SOLAR MASS · BINARY SUN SIPHON" :
+    t < S_S21.start ? "SUN-DIAMETER HORIZON · 1.39M km" :
+    inSpace ? "SOLAR SYSTEM SWALLOWED · 60 AU" :
+    "FRED'S GARAGE LAB · BACK TO NORMAL";
 
   const speaking = isSpeaking(ACT5_SEQ.lines);
-  const cues: Cue[] = [
-    { ...boomCue(S_S19.start + 2), vol: 0.52 },
-    blipCue(S_S20.start + 2),
-    { ...boomCue(S_S21.start + 3), vol: 0.55 },
-  ];
 
   return (
-    <AbsoluteFill style={{ background: inCallback ? "#89c2ea" : "#030814" }}>
-      <ThreeCanvas width={width} height={height} shadows dpr={1}>
-        <FrameKick />
-        {!inCallback ? (
-          <>
-            <color attach="background" args={["#030814"]} />
-            <PerspectiveCamera makeDefault position={camPos} fov={54} near={0.2} far={900} onUpdate={(c) => c.lookAt(...camLook)} />
-            <ambientLight intensity={0.42} />
-            <directionalLight position={[18, 28, 18]} intensity={1.35} />
-            <CosmicStarfield radius={180} count={2400} seed="a5cs" />
-            {t < S_S20.start ? (
-              <SunBinarySiphon sunPos={[-7.2, 0.3, 0]} bhPos={[6.2, 0.2, 0]} sunRadius={4.6} bhRadius={1.55} t={t} />
-            ) : (
-              <SolarSystemSweep t={t} progress={sweepProg} />
-            )}
-          </>
-        ) : (
-          <>
-            <PerspectiveCamera makeDefault position={camPos} fov={56} near={0.1} far={4000} onUpdate={(c) => c.lookAt(...camLook)} />
-            <IndianSandboxBackdrop storm={0} />
-            <LabGarageFloor />
-            <pointLight position={[-18.5, 3.6, 5.0]} color="#fff7e6" intensity={5.2} distance={18} decay={1.5} />
-            {calmSim && <DestructiblePieces sim={calmSim} t={0} />}
-            {/* Untouched 5-gram coin resting peacefully on the console desk! */}
-            <mesh position={[-20.5, 1.03, 4.75]} material={flatMat(PAL.yellow)}>
-              <cylinderGeometry args={[0.09, 0.09, 0.025, 12]} />
-            </mesh>
-          </>
-        )}
-        <PostFX strength={inCallback ? 0.35 : 0.74} radius={0.46} threshold={0.75} />
-      </ThreeCanvas>
+    <AbsoluteFill style={{ background: inCallback ? "#87c0e8" : "#030814" }}>
+      {!inOutro && (
+        <ThreeCanvas width={width} height={height} shadows dpr={1}>
+          <FrameKick />
+          {inSpace && (
+            <>
+              <color attach="background" args={["#030814"]} />
+              <PerspectiveCamera makeDefault position={spaceCamPos} fov={54} near={0.2} far={1400} onUpdate={(c) => c.lookAt(...spaceCamLook)} />
+              <ambientLight intensity={0.44} />
+              <CosmicStarfield radius={260} count={2400} seed="a5s1" />
 
-      {/* Serene luminous dissolve into quiet sunny garage callback */}
-      {fadeToCalm > 0.01 && (
-        <AbsoluteFill style={{ background: `rgba(240,248,255,${Math.min(1, fadeToCalm * 1.1).toFixed(3)})`, pointerEvents: "none" }} />
+              {/* Sun smoothly enters from left, bulges & siphons straight into center BlackHoleFX! */}
+              {sunScale > 0.02 && (
+                <group>
+                  <SunBinarySiphon
+                    sunPos={[sunX, 0.3, 0]}
+                    bhPos={[bhX, 0.3, 0]}
+                    sunRadius={4.5 * sunScale}
+                    bhRadius={spaceBhR}
+                    t={t}
+                  />
+                </group>
+              )}
+
+              {/* Once Sun is absorbed, central BlackHoleFX keeps growing smoothly right in place! */}
+              {sunScale <= 0.02 && (
+                <BlackHoleFX
+                  position={[bhX, 0.3, 0]}
+                  radius={spaceBhR}
+                  t={t}
+                  tempC={sNow.tempC}
+                  diskStrength={1}
+                  lensingStrength={1}
+                  jetStrength={1}
+                  diskTilt={[0.28, 0, -0.18]}
+                  seed="sbbh"
+                />
+              )}
+
+              {/* Planetary orbits fade in continuously around the growing singularity -> collapse inward at 60 AU! */}
+              {orbitFade > 0.02 && PLANET_RINGS.map(([r, col, sz], idx) => {
+                const sw = Math.max(0, (t - S_S21.start) / Math.max(1, S_S21.dur));
+                const curR = r * Math.max(0.06, 1 - sw * 0.94);
+                const ang = t * (0.42 - idx * 0.04) + idx * 1.1;
+                return (
+                  <group key={idx}>
+                    <mesh rotation={[-Math.PI / 2, 0, 0]}>
+                      <ringGeometry args={[curR - 0.05, curR + 0.05, 64]} />
+                      <meshBasicMaterial color="#4ec9ff" transparent opacity={0.2 * orbitFade * (1 - sw * 0.7)} side={THREE.DoubleSide} />
+                    </mesh>
+                    {curR > 2.2 && (
+                      <mesh position={[Math.cos(ang) * curR, 0.3, Math.sin(ang) * curR]}>
+                        <icosahedronGeometry args={[sz * orbitFade, 1]} />
+                        <meshBasicMaterial color={col} />
+                      </mesh>
+                    )}
+                  </group>
+                );
+              })}
+            </>
+          )}
+
+          {inCallback && (
+            <>
+              <PerspectiveCamera makeDefault position={cbCamPos} fov={56} near={0.12} far={1800} onUpdate={(c) => c.lookAt(...cbCamLook)} />
+              <IndianSandboxBackdrop storm={0} night={0} groundHeat={0} focus={[-19.5, 0, 5]} />
+              <LabGarageFloor />
+              <pointLight position={[-19.5, 4.1, 6.5]} color="#fff1d0" intensity={16} distance={18} decay={2} />
+              {quietSim && <DestructiblePieces sim={quietSim} t={0} />}
+              {/* Calm Fred checking his wristwatch back in his intact sunlit garage! */}
+              <PovFredRig camPos={cbCamPos} camLook={cbCamLook} pose="checkWatch" t={t} pull={0} />
+            </>
+          )}
+          <PostFX strength={inCallback ? 0.42 : 1.12} />
+        </ThreeCanvas>
       )}
 
-      <V003Hud
-        t={t}
-        chapter={inCallback ? "BACK IN FRED'S GARAGE LAB" : "ACT 5 · SOLAR SYSTEM"}
-        snap={snapAct5}
-        lines={ACT5_SEQ.lines}
-        tags={tags}
-        opacity={inCallback ? 0.82 : 1}
-      />
+      {cbFlash > 0.02 && (
+        <AbsoluteFill style={{ background: `rgba(255, 250, 240, ${Math.min(0.95, cbFlash)})`, pointerEvents: "none" }} />
+      )}
+
+      {!inOutro && (
+        <V003Hud
+          t={t}
+          chapter={stageLabel}
+          snap={snapAct5}
+          lines={ACT5_SEQ.lines}
+          tags={tags}
+          opacity={inCallback ? sampleKeys([[S_CB.start, 0.9], [ACT5_SEQ.duration - 1.5, 0.9], [ACT5_SEQ.duration, 0]], t) : 1}
+        />
+      )}
+
       <V003Voice lines={ACT5_SEQ.lines} />
-      <SoundBed
-        music={[
-          { from: 0, to: S_CB.start, src: "music/v001_space.mp3", vol: 0.65 },
-          { from: S_CB.start, to: ACT5_BODY_DUR, src: "music/v001_earth.mp3", vol: 0.45 },
-        ]}
-        musicVol={0.18}
-        voiceActive={speaking}
-        cues={cues}
+
+      <Sequence from={Math.round(ACT5_SEQ.duration * fps)} durationInFrames={Math.round(OUTRO_SEC * fps)}>
+        <Outro line="Next: What If Gravity Turned Off for 60 Seconds?" />
+      </Sequence>
+
+      <Audio
+        src={staticFile("sfx/v003_gravity_hum.mp3")}
+        loop
+        volume={(f) => {
+          const sec = f / fps;
+          if (sec >= S_CB.start) return 0;
+          return speaking(sec) ? 0.10 : 0.19;
+        }}
       />
-      {!inCallback && (
-        <Audio src={staticFile("sfx/v003_gravity_hum.mp3")} loop volume={(f) => (speaking(f / fps) ? 0.12 : 0.19)} />
-      )}
     </AbsoluteFill>
   );
 };
