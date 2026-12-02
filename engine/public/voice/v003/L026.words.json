@@ -1,0 +1,70 @@
+{
+ "duration": 4.44,
+ "words": [
+  {
+   "w": "Subscribe",
+   "start": 0.04,
+   "end": 0.644
+  },
+  {
+   "w": "for",
+   "start": 0.667,
+   "end": 0.76
+  },
+  {
+   "w": "the",
+   "start": 0.795,
+   "end": 0.865
+  },
+  {
+   "w": "next",
+   "start": 0.911,
+   "end": 1.132
+  },
+  {
+   "w": "simulation",
+   "start": 1.167,
+   "end": 1.794
+  },
+  {
+   "w": "where",
+   "start": 1.956,
+   "end": 2.177
+  },
+  {
+   "w": "reality",
+   "start": 2.223,
+   "end": 2.629
+  },
+  {
+   "w": "gets",
+   "start": 2.676,
+   "end": 2.85
+  },
+  {
+   "w": "pushed",
+   "start": 2.908,
+   "end": 3.21
+  },
+  {
+   "w": "until",
+   "start": 3.245,
+   "end": 3.442
+  },
+  {
+   "w": "it",
+   "start": 3.477,
+   "end": 3.535
+  },
+  {
+   "w": "gets",
+   "start": 3.57,
+   "end": 3.767
+  },
+  {
+   "w": "awkward",
+   "start": 3.825,
+   "end": 4.359
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "duration": 31.12,
+ "words": [
+  {
+   "w": "So",
+   "start": 0.023,
+   "end": 0.174
+  },
+  {
+   "w": "to",
+   "start": 0.232,
+   "end": 0.29
+  },
+  {
+   "w": "watch",
+   "start": 0.36,
+   "end": 0.604
+  },
+  {
+   "w": "every",
+   "start": 0.662,
+   "end": 0.929
+  },
+  {
+   "w": "physical",
+   "start": 0.975,
+   "end": 1.358
+  },
+  {
+   "w": "limit",
+   "start": 1.44,
+   "end": 1.707
+  },
+  {
+   "w": "unfold",
+   "start": 1.823,
+   "end": 2.392
+  },
+  {
+   "w": "step",
+   "start": 2.45,
+   "end": 2.682
+  },
+  {
+   "w": "by",
+   "start": 2.74,
+   "end": 2.879
+  },
+  {
+   "w": "step",
+   "start": 2.961,
+   "end": 3.437
+  },
+  {
+   "w": "Fred's",
+   "start": 3.704,
+   "end": 4.075
+  },
+  {
+   "w": "twin",
+   "start": 4.122,
+   "end": 4.389
+  },
+  {
+   "w": "magnetic",
+   "start": 4.481,
+   "end": 4.969
+  },
+  {
+   "w": "containment",
+   "start": 5.016,
+   "end": 5.526
+  },
+  {
+   "w": "machines",
+   "start": 5.561,
+   "end": 6.06
+  },
+  {
+   "w": "hold",
+   "start": 6.293,
+   "end": 6.536
+  },
+  {
+   "w": "a",
+   "start": 6.571,
+   "end": 6.594
+  },
+  {
+   "w": "one-trillion-kilogram",
+   "start": 6.687,
+   "end": 7.837
+  },
+  {
+   "w": "singularity",
+   "start": 7.918,
+   "end": 8.684
+  },
+  {
+   "w": "hovering",
+   "start": 8.824,
+   "end": 9.218
+  },
+  {
+   "w": "right",
+   "start": 9.288,
+   "end": 9.497
+  },
+  {
+   "w": "between",
+   "start": 9.543,
+   "end": 9.88
+  },
+  {
+   "w": "them--in",
+   "start": 9.915,
+   "end": 10.82
+  },
+  {
+   "w": "reality",
+   "start": 10.89,
+   "end": 11.424
+  },
+  {
+   "w": "it",
+   "start": 11.587,
+   "end": 11.703
+  },
+  {
+   "w": "would",
+   "start": 11.726,
+   "end": 11.865
+  },
+  {
+   "w": "slice",
+   "start": 11.9,
+   "end": 12.202
+  },
+  {
+   "w": "straight",
+   "start": 12.226,
+   "end": 12.516
+  },
+  {
+   "w": "through",
+   "start": 12.551,
+   "end": 12.795
+  },
+  {
+   "w": "the",
+   "start": 12.841,
+   "end": 12.911
+  },
+  {
+   "w": "concrete",
+   "start": 12.957,
+   "end": 13.421
+  },
+  {
+   "w": "floor",
+   "start": 13.468,
+   "end": 13.77
+  },
+  {
+   "w": "toward",
+   "start": 13.839,
+   "end": 14.246
+  },
+  {
+   "w": "Earth's",
+   "start": 14.327,
+   "end": 14.641
+  },
+  {
+   "w": "core",
+   "start": 14.699,
+   "end": 15.279
+  },
+  {
+   "w": "Its",
+   "start": 15.499,
+   "end": 15.719
+  },
+  {
+   "w": "event",
+   "start": 15.766,
+   "end": 16.033
+  },
+  {
+   "w": "horizon",
+   "start": 16.102,
+   "end": 16.578
+  },
+  {
+   "w": "is",
+   "start": 16.648,
+   "end": 16.729
+  },
+  {
+   "w": "smaller",
+   "start": 16.776,
+   "end": 17.182
+  },
+  {
+   "w": "than",
+   "start": 17.217,
+   "end": 17.333
+  },
+  {
+   "w": "an",
+   "start": 17.38,
+   "end": 17.449
+  },
+  {
+   "w": "atomic",
+   "start": 17.496,
+   "end": 17.89
+  },
+  {
+   "w": "nucleus",
+   "start": 17.96,
+   "end": 18.61
+  },
+  {
+   "w": "blazing",
+   "start": 18.749,
+   "end": 19.202
+  },
+  {
+   "w": "at",
+   "start": 19.249,
+   "end": 19.33
+  },
+  {
+   "w": "three",
+   "start": 19.376,
+   "end": 19.609
+  },
+  {
+   "w": "hundred",
+   "start": 19.655,
+   "end": 19.922
+  },
+  {
+   "w": "and",
+   "start": 19.957,
+   "end": 20.027
+  },
+  {
+   "w": "fifty-six",
+   "start": 20.096,
+   "end": 20.688
+  },
+  {
+   "w": "megawatts",
+   "start": 20.77,
+   "end": 21.304
+  },
+  {
+   "w": "of",
+   "start": 21.339,
+   "end": 21.397
+  },
+  {
+   "w": "Hawking",
+   "start": 21.455,
+   "end": 21.791
+  },
+  {
+   "w": "energy",
+   "start": 21.861,
+   "end": 22.441
+  },
+  {
+   "w": "Yet",
+   "start": 22.661,
+   "end": 22.87
+  },
+  {
+   "w": "two",
+   "start": 22.928,
+   "end": 23.091
+  },
+  {
+   "w": "metres",
+   "start": 23.16,
+   "end": 23.462
+  },
+  {
+   "w": "away",
+   "start": 23.509,
+   "end": 24.008
+  },
+  {
+   "w": "gravity",
+   "start": 24.089,
+   "end": 24.507
+  },
+  {
+   "w": "already",
+   "start": 24.577,
+   "end": 24.902
+  },
+  {
+   "w": "pulls",
+   "start": 24.96,
+   "end": 25.25
+  },
+  {
+   "w": "at",
+   "start": 25.297,
+   "end": 25.366
+  },
+  {
+   "w": "one",
+   "start": 25.436,
+   "end": 25.598
+  },
+  {
+   "w": "point",
+   "start": 25.645,
+   "end": 25.877
+  },
+  {
+   "w": "seven",
+   "start": 25.958,
+   "end": 26.272
+  },
+  {
+   "w": "G",
+   "start": 26.353,
+   "end": 26.829
+  },
+  {
+   "w": "lifting",
+   "start": 27.026,
+   "end": 27.398
+  },
+  {
+   "w": "loose",
+   "start": 27.468,
+   "end": 27.711
+  },
+  {
+   "w": "coins",
+   "start": 27.758,
+   "end": 28.246
+  },
+  {
+   "w": "keys",
+   "start": 28.362,
+   "end": 28.826
+  },
+  {
+   "w": "and",
+   "start": 28.849,
+   "end": 28.989
+  },
+  {
+   "w": "wrenches",
+   "start": 29.047,
+   "end": 29.534
+  },
+  {
+   "w": "straight",
+   "start": 29.674,
+   "end": 30.022
+  },
+  {
+   "w": "off",
+   "start": 30.057,
+   "end": 30.173
+  },
+  {
+   "w": "the",
+   "start": 30.219,
+   "end": 30.289
+  },
+  {
+   "w": "workbench",
+   "start": 30.347,
+   "end": 31.044
+  }
+ ]
+}

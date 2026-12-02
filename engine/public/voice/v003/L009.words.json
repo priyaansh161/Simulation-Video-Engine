@@ -1,0 +1,325 @@
+{
+ "duration": 26.68,
+ "words": [
+  {
+   "w": "Eight",
+   "start": 0.023,
+   "end": 0.255
+  },
+  {
+   "w": "quadrillion",
+   "start": 0.313,
+   "end": 0.848
+  },
+  {
+   "w": "kilograms",
+   "start": 0.917,
+   "end": 1.707
+  },
+  {
+   "w": "Gravity",
+   "start": 1.927,
+   "end": 2.357
+  },
+  {
+   "w": "doesn't",
+   "start": 2.403,
+   "end": 2.659
+  },
+  {
+   "w": "crush",
+   "start": 2.717,
+   "end": 3.019
+  },
+  {
+   "w": "these",
+   "start": 3.077,
+   "end": 3.286
+  },
+  {
+   "w": "hollow",
+   "start": 3.344,
+   "end": 3.611
+  },
+  {
+   "w": "concrete",
+   "start": 3.692,
+   "end": 4.145
+  },
+  {
+   "w": "houses",
+   "start": 4.191,
+   "end": 4.574
+  },
+  {
+   "w": "inward--tidal",
+   "start": 4.644,
+   "end": 5.677
+  },
+  {
+   "w": "forces",
+   "start": 5.758,
+   "end": 6.176
+  },
+  {
+   "w": "stretch",
+   "start": 6.234,
+   "end": 6.571
+  },
+  {
+   "w": "them",
+   "start": 6.629,
+   "end": 6.745
+  },
+  {
+   "w": "apart",
+   "start": 6.792,
+   "end": 7.175
+  },
+  {
+   "w": "from",
+   "start": 7.221,
+   "end": 7.361
+  },
+  {
+   "w": "top",
+   "start": 7.43,
+   "end": 7.651
+  },
+  {
+   "w": "to",
+   "start": 7.709,
+   "end": 7.779
+  },
+  {
+   "w": "bottom",
+   "start": 7.848,
+   "end": 8.382
+  },
+  {
+   "w": "Even",
+   "start": 8.602,
+   "end": 8.869
+  },
+  {
+   "w": "thirty",
+   "start": 8.927,
+   "end": 9.229
+  },
+  {
+   "w": "metres",
+   "start": 9.287,
+   "end": 9.577
+  },
+  {
+   "w": "back",
+   "start": 9.647,
+   "end": 10.042
+  },
+  {
+   "w": "Fred's",
+   "start": 10.204,
+   "end": 10.518
+  },
+  {
+   "w": "blocky",
+   "start": 10.564,
+   "end": 10.878
+  },
+  {
+   "w": "boots",
+   "start": 10.947,
+   "end": 11.226
+  },
+  {
+   "w": "feel",
+   "start": 11.284,
+   "end": 11.516
+  },
+  {
+   "w": "nearly",
+   "start": 11.574,
+   "end": 11.818
+  },
+  {
+   "w": "six",
+   "start": 11.888,
+   "end": 12.132
+  },
+  {
+   "w": "G",
+   "start": 12.201,
+   "end": 12.317
+  },
+  {
+   "w": "more",
+   "start": 12.48,
+   "end": 12.7
+  },
+  {
+   "w": "pull",
+   "start": 12.758,
+   "end": 13.037
+  },
+  {
+   "w": "than",
+   "start": 13.095,
+   "end": 13.211
+  },
+  {
+   "w": "his",
+   "start": 13.258,
+   "end": 13.351
+  },
+  {
+   "w": "shoulders",
+   "start": 13.385,
+   "end": 14.024
+  },
+  {
+   "w": "First",
+   "start": 14.244,
+   "end": 14.57
+  },
+  {
+   "w": "the",
+   "start": 14.616,
+   "end": 14.697
+  },
+  {
+   "w": "roofs",
+   "start": 14.767,
+   "end": 15.08
+  },
+  {
+   "w": "and",
+   "start": 15.127,
+   "end": 15.255
+  },
+  {
+   "w": "black",
+   "start": 15.313,
+   "end": 15.522
+  },
+  {
+   "w": "rooftop",
+   "start": 15.58,
+   "end": 15.986
+  },
+  {
+   "w": "water",
+   "start": 16.056,
+   "end": 16.357
+  },
+  {
+   "w": "tanks",
+   "start": 16.404,
+   "end": 16.729
+  },
+  {
+   "w": "peel",
+   "start": 16.81,
+   "end": 17.135
+  },
+  {
+   "w": "skyward",
+   "start": 17.217,
+   "end": 17.786
+  },
+  {
+   "w": "seconds",
+   "start": 18.006,
+   "end": 18.412
+  },
+  {
+   "w": "later",
+   "start": 18.47,
+   "end": 18.935
+  },
+  {
+   "w": "exterior",
+   "start": 19.097,
+   "end": 19.701
+  },
+  {
+   "w": "walls",
+   "start": 19.747,
+   "end": 20.096
+  },
+  {
+   "w": "strip",
+   "start": 20.142,
+   "end": 20.409
+  },
+  {
+   "w": "away",
+   "start": 20.456,
+   "end": 20.688
+  },
+  {
+   "w": "slab",
+   "start": 20.769,
+   "end": 21.048
+  },
+  {
+   "w": "by",
+   "start": 21.106,
+   "end": 21.245
+  },
+  {
+   "w": "slab",
+   "start": 21.315,
+   "end": 21.826
+  },
+  {
+   "w": "exposing",
+   "start": 21.965,
+   "end": 22.58
+  },
+  {
+   "w": "bare",
+   "start": 22.661,
+   "end": 22.952
+  },
+  {
+   "w": "rooms",
+   "start": 23.021,
+   "end": 23.463
+  },
+  {
+   "w": "before",
+   "start": 23.625,
+   "end": 23.939
+  },
+  {
+   "w": "vanishing",
+   "start": 23.985,
+   "end": 24.415
+  },
+  {
+   "w": "into",
+   "start": 24.461,
+   "end": 24.612
+  },
+  {
+   "w": "a",
+   "start": 24.682,
+   "end": 24.716
+  },
+  {
+   "w": "four-thousand-degree",
+   "start": 24.786,
+   "end": 25.738
+  },
+  {
+   "w": "plasma",
+   "start": 25.785,
+   "end": 26.168
+  },
+  {
+   "w": "ring",
+   "start": 26.214,
+   "end": 26.597
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "duration": 24.8,
+ "words": [
+  {
+   "w": "Three",
+   "start": 0.035,
+   "end": 0.29
+  },
+  {
+   "w": "hundred",
+   "start": 0.337,
+   "end": 0.592
+  },
+  {
+   "w": "trillion",
+   "start": 0.627,
+   "end": 0.998
+  },
+  {
+   "w": "kilograms--and",
+   "start": 1.068,
+   "end": 2.183
+  },
+  {
+   "w": "right",
+   "start": 2.264,
+   "end": 2.485
+  },
+  {
+   "w": "here",
+   "start": 2.531,
+   "end": 2.902
+  },
+  {
+   "w": "a",
+   "start": 2.961,
+   "end": 3.042
+  },
+  {
+   "w": "critical",
+   "start": 3.111,
+   "end": 3.483
+  },
+  {
+   "w": "threshold",
+   "start": 3.553,
+   "end": 4.029
+  },
+  {
+   "w": "flips",
+   "start": 4.087,
+   "end": 4.644
+  },
+  {
+   "w": "Past",
+   "start": 4.864,
+   "end": 5.201
+  },
+  {
+   "w": "roughly",
+   "start": 5.271,
+   "end": 5.573
+  },
+  {
+   "w": "one",
+   "start": 5.654,
+   "end": 5.817
+  },
+  {
+   "w": "hundred",
+   "start": 5.863,
+   "end": 6.118
+  },
+  {
+   "w": "trillion",
+   "start": 6.153,
+   "end": 6.49
+  },
+  {
+   "w": "kilograms",
+   "start": 6.548,
+   "end": 7.245
+  },
+  {
+   "w": "solid",
+   "start": 7.442,
+   "end": 7.802
+  },
+  {
+   "w": "rock",
+   "start": 7.86,
+   "end": 8.046
+  },
+  {
+   "w": "absorption",
+   "start": 8.104,
+   "end": 8.649
+  },
+  {
+   "w": "officially",
+   "start": 8.765,
+   "end": 9.241
+  },
+  {
+   "w": "defeats",
+   "start": 9.299,
+   "end": 9.694
+  },
+  {
+   "w": "Hawking",
+   "start": 9.752,
+   "end": 10.101
+  },
+  {
+   "w": "evaporation",
+   "start": 10.147,
+   "end": 11.064
+  },
+  {
+   "w": "Hawking",
+   "start": 11.284,
+   "end": 11.667
+  },
+  {
+   "w": "output",
+   "start": 11.736,
+   "end": 12.166
+  },
+  {
+   "w": "collapses",
+   "start": 12.224,
+   "end": 12.712
+  },
+  {
+   "w": "from",
+   "start": 12.746,
+   "end": 12.886
+  },
+  {
+   "w": "megawatts",
+   "start": 12.944,
+   "end": 13.49
+  },
+  {
+   "w": "to",
+   "start": 13.548,
+   "end": 13.64
+  },
+  {
+   "w": "four",
+   "start": 13.722,
+   "end": 13.919
+  },
+  {
+   "w": "kilowatts",
+   "start": 13.977,
+   "end": 14.662
+  },
+  {
+   "w": "locking",
+   "start": 14.825,
+   "end": 15.15
+  },
+  {
+   "w": "in",
+   "start": 15.208,
+   "end": 15.301
+  },
+  {
+   "w": "runaway",
+   "start": 15.382,
+   "end": 15.73
+  },
+  {
+   "w": "growth",
+   "start": 15.788,
+   "end": 16.299
+  },
+  {
+   "w": "A",
+   "start": 16.519,
+   "end": 16.589
+  },
+  {
+   "w": "steel",
+   "start": 16.658,
+   "end": 16.96
+  },
+  {
+   "w": "streetlamp",
+   "start": 17.042,
+   "end": 17.564
+  },
+  {
+   "w": "snaps",
+   "start": 17.634,
+   "end": 17.994
+  },
+  {
+   "w": "at",
+   "start": 18.028,
+   "end": 18.098
+  },
+  {
+   "w": "its",
+   "start": 18.144,
+   "end": 18.261
+  },
+  {
+   "w": "concrete",
+   "start": 18.319,
+   "end": 18.76
+  },
+  {
+   "w": "bolts",
+   "start": 18.806,
+   "end": 19.282
+  },
+  {
+   "w": "cartwheeling",
+   "start": 19.48,
+   "end": 20.083
+  },
+  {
+   "w": "past",
+   "start": 20.153,
+   "end": 20.478
+  },
+  {
+   "w": "Fred's",
+   "start": 20.536,
+   "end": 20.826
+  },
+  {
+   "w": "raised",
+   "start": 20.896,
+   "end": 21.221
+  },
+  {
+   "w": "hand",
+   "start": 21.268,
+   "end": 21.593
+  },
+  {
+   "w": "as",
+   "start": 21.755,
+   "end": 21.918
+  },
+  {
+   "w": "accretion",
+   "start": 21.976,
+   "end": 22.429
+  },
+  {
+   "w": "sparks",
+   "start": 22.498,
+   "end": 22.916
+  },
+  {
+   "w": "hit",
+   "start": 22.963,
+   "end": 23.137
+  },
+  {
+   "w": "nearly",
+   "start": 23.195,
+   "end": 23.427
+  },
+  {
+   "w": "six",
+   "start": 23.497,
+   "end": 23.717
+  },
+  {
+   "w": "hundred",
+   "start": 23.775,
+   "end": 24.042
+  },
+  {
+   "w": "degrees",
+   "start": 24.077,
+   "end": 24.716
+  }
+ ]
+}

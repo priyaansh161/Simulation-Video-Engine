@@ -1,0 +1,270 @@
+{
+ "duration": 21.79,
+ "words": [
+  {
+   "w": "Six",
+   "start": 0.035,
+   "end": 0.302
+  },
+  {
+   "w": "septillion",
+   "start": 0.337,
+   "end": 0.859
+  },
+  {
+   "w": "kilograms",
+   "start": 0.929,
+   "end": 1.602
+  },
+  {
+   "w": "one",
+   "start": 1.881,
+   "end": 2.125
+  },
+  {
+   "w": "full",
+   "start": 2.183,
+   "end": 2.415
+  },
+  {
+   "w": "Earth",
+   "start": 2.508,
+   "end": 2.752
+  },
+  {
+   "w": "mass",
+   "start": 2.833,
+   "end": 3.332
+  },
+  {
+   "w": "At",
+   "start": 3.552,
+   "end": 3.715
+  },
+  {
+   "w": "seventeen",
+   "start": 3.761,
+   "end": 4.191
+  },
+  {
+   "w": "point",
+   "start": 4.249,
+   "end": 4.434
+  },
+  {
+   "w": "seven",
+   "start": 4.492,
+   "end": 4.725
+  },
+  {
+   "w": "millimetres",
+   "start": 4.783,
+   "end": 5.282
+  },
+  {
+   "w": "wide",
+   "start": 5.352,
+   "end": 5.816
+  },
+  {
+   "w": "this",
+   "start": 5.932,
+   "end": 6.106
+  },
+  {
+   "w": "tiny",
+   "start": 6.164,
+   "end": 6.478
+  },
+  {
+   "w": "black",
+   "start": 6.524,
+   "end": 6.756
+  },
+  {
+   "w": "dot",
+   "start": 6.826,
+   "end": 7.07
+  },
+  {
+   "w": "sits",
+   "start": 7.14,
+   "end": 7.383
+  },
+  {
+   "w": "inside",
+   "start": 7.43,
+   "end": 7.824
+  },
+  {
+   "w": "its",
+   "start": 7.859,
+   "end": 7.975
+  },
+  {
+   "w": "own",
+   "start": 8.022,
+   "end": 8.184
+  },
+  {
+   "w": "sixteen-thousand-kilometre",
+   "start": 8.254,
+   "end": 9.589
+  },
+  {
+   "w": "tidal",
+   "start": 9.636,
+   "end": 9.961
+  },
+  {
+   "w": "Roche",
+   "start": 10.054,
+   "end": 10.367
+  },
+  {
+   "w": "limit",
+   "start": 10.414,
+   "end": 10.727
+  },
+  {
+   "w": "for",
+   "start": 10.924,
+   "end": 11.075
+  },
+  {
+   "w": "solid",
+   "start": 11.133,
+   "end": 11.458
+  },
+  {
+   "w": "rock--more",
+   "start": 11.504,
+   "end": 12.271
+  },
+  {
+   "w": "than",
+   "start": 12.294,
+   "end": 12.433
+  },
+  {
+   "w": "twice",
+   "start": 12.468,
+   "end": 12.805
+  },
+  {
+   "w": "Earth's",
+   "start": 12.863,
+   "end": 13.153
+  },
+  {
+   "w": "radius",
+   "start": 13.211,
+   "end": 13.85
+  },
+  {
+   "w": "Gravity",
+   "start": 14.07,
+   "end": 14.522
+  },
+  {
+   "w": "stretches",
+   "start": 14.592,
+   "end": 15.022
+  },
+  {
+   "w": "our",
+   "start": 15.068,
+   "end": 15.184
+  },
+  {
+   "w": "planet",
+   "start": 15.231,
+   "end": 15.59
+  },
+  {
+   "w": "into",
+   "start": 15.753,
+   "end": 16.008
+  },
+  {
+   "w": "a",
+   "start": 16.09,
+   "end": 16.113
+  },
+  {
+   "w": "glowing",
+   "start": 16.171,
+   "end": 16.508
+  },
+  {
+   "w": "tidal",
+   "start": 16.577,
+   "end": 16.949
+  },
+  {
+   "w": "ribbon",
+   "start": 17.03,
+   "end": 17.332
+  },
+  {
+   "w": "burning",
+   "start": 17.564,
+   "end": 17.947
+  },
+  {
+   "w": "at",
+   "start": 17.994,
+   "end": 18.063
+  },
+  {
+   "w": "twenty-five",
+   "start": 18.087,
+   "end": 18.714
+  },
+  {
+   "w": "million",
+   "start": 18.772,
+   "end": 19.062
+  },
+  {
+   "w": "degrees",
+   "start": 19.12,
+   "end": 19.782
+  },
+  {
+   "w": "hotter",
+   "start": 20.049,
+   "end": 20.362
+  },
+  {
+   "w": "than",
+   "start": 20.409,
+   "end": 20.525
+  },
+  {
+   "w": "the",
+   "start": 20.56,
+   "end": 20.629
+  },
+  {
+   "w": "core",
+   "start": 20.687,
+   "end": 20.978
+  },
+  {
+   "w": "of",
+   "start": 21.012,
+   "end": 21.07
+  },
+  {
+   "w": "the",
+   "start": 21.117,
+   "end": 21.186
+  },
+  {
+   "w": "Sun",
+   "start": 21.245,
+   "end": 21.709
+  }
+ ]
+}

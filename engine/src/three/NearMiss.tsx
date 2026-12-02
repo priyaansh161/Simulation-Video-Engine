@@ -8,7 +8,7 @@ import * as THREE from "three";
 import { PAL } from "./Flat";
 import type { V3 } from "../physics/sim";
 
-export type NearMissKind = "stopSign" | "lamppost" | "facadeWall" | "steelGirder" | "glowingSlab";
+export type NearMissKind = "stopSign" | "lamppost" | "facadeWall" | "waterTankFacade" | "steelGirder" | "glowingSlab" | "mantleBoulder";
 
 export type NearMissEvent = {
   id: string;
@@ -152,6 +152,40 @@ const GlowingSlabProp: React.FC = () => (
   </group>
 );
 
+const WaterTankFacadeProp: React.FC = () => (
+  <group>
+    <FacadeWallProp />
+    {/* Iconic black Sintex rooftop water tank tumbling alongside the facade slab */}
+    <mesh position={[-1.4, 1.9, 0.2]} rotation={[0.3, 0, 0.4]} castShadow>
+      <cylinderGeometry args={[0.68, 0.68, 1.35, 8]} />
+      <meshStandardMaterial color="#1f2630" flatShading roughness={1} />
+    </mesh>
+    <mesh position={[-1.4, 2.6, 0.2]} rotation={[0.3, 0, 0.4]}>
+      <cylinderGeometry args={[0.32, 0.32, 0.16, 8]} />
+      <meshStandardMaterial color="#3d4756" flatShading roughness={1} />
+    </mesh>
+  </group>
+);
+
+const MantleBoulderProp: React.FC = () => (
+  <group scale={0.42}>
+    <mesh>
+      <dodecahedronGeometry args={[0.95, 0]} />
+      <meshStandardMaterial color="#2a1d19" emissive="#d94412" emissiveIntensity={0.85} flatShading roughness={1} />
+    </mesh>
+    <mesh position={[0.45, 0.35, 0.45]}>
+      <icosahedronGeometry args={[0.65, 0]} />
+      <meshBasicMaterial color="#ffd26a" toneMapped={false} />
+    </mesh>
+    {[[-1.5, 0.25, -0.5, 0.28], [-2.3, -0.2, -1.0, 0.22], [-3.2, 0.15, -1.5, 0.15]].map(([x, y, z, s], i) => (
+      <mesh key={i} position={[x, y, z]}>
+        <boxGeometry args={[s, s, s * 2.4]} />
+        <meshBasicMaterial color={i === 0 ? "#fff4b8" : "#ff6b1a"} toneMapped={false} />
+      </mesh>
+    ))}
+  </group>
+);
+
 export const NearMissLayer: React.FC<{
   events: NearMissEvent[];
   camPos: V3;
@@ -206,8 +240,10 @@ export const NearMissLayer: React.FC<{
             {ev.kind === "stopSign" && <StopSignProp />}
             {ev.kind === "lamppost" && <LamppostProp />}
             {ev.kind === "facadeWall" && <FacadeWallProp />}
+            {ev.kind === "waterTankFacade" && <WaterTankFacadeProp />}
             {ev.kind === "steelGirder" && <SteelGirderProp />}
             {ev.kind === "glowingSlab" && <GlowingSlabProp />}
+            {ev.kind === "mantleBoulder" && <MantleBoulderProp />}
           </group>
         );
       })}

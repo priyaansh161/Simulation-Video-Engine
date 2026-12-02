@@ -13,27 +13,27 @@ Format: `**VO:**` = narrated lines parsed by `scripts/narrate.py --final`. `*[Vi
 
 *[Continuous rapid dive-rewind — zero cuts! Camera plunges backward through incandescent magma ribbons, swirling storm clouds, and reassembling downtown towers, landing softly at eye level (`y = 1.75 m`) on a sunny Indian city avenue right beside Fred's blocky Minecraft-style boots and an intact five-rupee coin on the asphalt. HUD spins smoothly down to `0.0 G · $0`.]*
 
-**VO:** Every streetlamp, every autorickshaw, every concrete tower, and every planet in the Solar System is about to follow it. So let's drop our invincible tester Fred onto a lively Indian avenue and watch what happens when a black hole starts at one coin and never stops growing.
+**VO:** Every machine in this room, every house on this street, every tower in this city, and every planet in the Solar System is about to follow it. So let's step inside Fred's garage lab on a quiet Indian avenue, watching everything through Fred's first-person P O V as we switch on an experiment that never stops growing.
 
 ---
 
-## ACT 1 · STREET LEVEL: THE COIN PARADOX & FIRST PULL (0:22–2:05)
+## ACT 1 · GARAGE LAB TO STREET: THE EXPERIMENT BREAKS LOOSE (0:22–2:05)
 
-*[Eye-level POV (`y = 1.75 m`) looking down briefly at Fred's blocky denim boots and a glinting five-rupee coin (`23 mm`, `6 g`) on the asphalt, then tilting up down a sunny Indian avenue: yellow-green autorickshaws, red sedan, striped kerbs, tea-stall awning, twin green/blue bins, red octagonal STOP sign, neem trees, and distant downtown towers with rooftop water tanks. Hovering `1.6 m` above the road ahead sits a tiny `2 cm` glowing blue-white spark.]*
+*[Interior first-person POV (`y = 1.75 m`) inside Fred's Indian home garage lab: two opposing Spider-Man 2–inspired dark-steel magnetic containment machines with glowing cyan induction rings aiming energy beams at a hovering central spark, control console desk with glowing monitors, workbench with a glinting ₹5 coin, wrenches, keys, shelves, and a shuttered garage door opening onto the Indian city avenue outside.]*
 
 **VO:** First, a quick physics catch about coin-sized black holes. If one only had the mass of a five-rupee coin, Hawking radiation would detonate it in one hundredth of a sextillionth of a second, releasing seven Hiroshima bombs of energy in an instant flash. On the other hand, a black hole whose event horizon is already one coin wide weighs more than the entire Earth, shredding this avenue before you could blink.
 
-*[S01 (`1.0×10¹² kg`, `d_s = 2.97 fm`, `1.70 G @ 2 m`, `Hawking = 356 MW`, `27 °C`). Fred extends one blocky peach-toned forearm toward the buzzing `2 cm` Hawking-plasma spark as loose ₹5 coins, brass house keys, dry neem leaves, and street wrappers slide across the pavement and lift into orbit.]*
+*[S01 (`1.0×10¹² kg`, `d_s = 2.97 fm`, `1.70 G @ 2 m`, `Hawking = 356 MW`, `27 °C`). Twin magnetic containment machines hum and fire cyan beams at the central `2 cm` Hawking-plasma spark. Loose ₹5 coins, wrenches, bolts, and brass keys lift cleanly off the workbench and orbit between the two machines!]*
 
-**VO:** So to watch every physical limit unfold step by step, we have pinned a one-trillion-kilogram singularity hovering at eye level—in reality it would slice straight through the asphalt toward Earth's core—wrapped in a glowing, coin-sized plasma halo. Its actual event horizon is smaller than an atomic nucleus, radiating three hundred and fifty-six megawatts of Hawking energy. Yet just two metres away, gravity already pulls at one point seven G, tugging loose coins, brass keys, and dry leaves straight past Fred's blocky fingers.
+**VO:** So to watch every physical limit unfold step by step, Fred's twin magnetic containment machines hold a one-trillion-kilogram singularity hovering right between them—in reality it would slice straight through the concrete floor toward Earth's core. Its event horizon is smaller than an atomic nucleus, blazing at three hundred and fifty-six megawatts of Hawking energy. Yet two metres away, gravity already pulls at one point seven G, lifting loose coins, keys, and wrenches straight off the workbench.
 
-*[S02 (`8.0×10¹² kg`, `13.6 G @ 2 m`, `41 °C`, `$4.5K`). Green and blue municipal dustbins rattle, tip over, and spiral inward; the striped tea-stall awning and wooden yard fences splinter piece by piece.]*
+*[S02 (`8.0×10¹² kg`, `13.6 G @ 2 m`, `41 °C`, `$4.5K`). Toolboxes, chairs, control monitors, and steel garage shelves tip over and slam inward toward the containment ring as the emitter coils arc with sparks!]*
 
-**VO:** Eight trillion kilograms. The gravity pull at the curb leaps past thirteen G, tipping twin municipal trash bins and tearing the striped tea-stall awning clean off its posts. Notice the fierce tug-of-war between quantum physics and gravity right now: Hawking radiation is still blasting millions of watts outward, pushing back against the street air trying to fall in.
+**VO:** Eight trillion kilograms. Gravity inside the garage leaps past thirteen G, tipping steel toolboxes, tearing monitors off the console, and bending the containment coils inward. Notice the fierce tug-of-war between quantum physics and gravity right now: Hawking radiation is still blasting millions of watts outward, fighting the air rushing in.
 
-*[S03 (`5.0×10¹³ kg`, `85.1 G @ 2 m`, `137 °C`, `$48K`). POV NEAR-MISS #1: A red octagonal STOP road sign shears off its roadside pole and slices inches past Fred's POV lens into the spinning dust ring!]*
+*[S03 (`5.0×10¹³ kg`, `85.1 G @ 2 m`, `137 °C`, `$48K`). Ceiling lights shatter, the corrugated garage door buckles inward, and POV NEAR-MISS #1 sends a sheared warning sign & metal panel slicing inches past Fred's lens!]*
 
-**VO:** Fifty trillion kilograms, and eighty-five G at the kerb. Watch the road sign—flat steel catches the violent inward rush and shears straight off its pole, whipping inches past Fred's face. Swirling grit, pebbles, and asphalt dust begin slamming together inside the tightening halo, pushing accretion friction past a hundred and thirty degrees Celsius.
+**VO:** Fifty trillion kilograms, and eighty-five G inside the room. The corrugated garage door buckles inward, ceiling lights shatter, and a warning sign shears straight off the wall, whipping inches past Fred's face. Swirling plaster, metal scraps, and dust slam together inside the tightening halo, pushing accretion friction past a hundred and thirty degrees Celsius.
 
 *[S04 (`3.0×10¹⁴ kg`, `510 G @ 2 m`, `587 °C`, `$650K`). Lower-right gauge flips: `MASS ABSORPTION > HAWKING`. Hawking output drops to `4 kW`. POV NEAR-MISS #2: A sheared dark steel streetlight snaps at its curb bolts and cartwheels straight past Fred's raised blocky hand!]*
 
