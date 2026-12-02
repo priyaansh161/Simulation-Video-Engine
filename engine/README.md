@@ -115,3 +115,12 @@ Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 b
 - No empty spaces: every world keeps props in view (street: bus stops, benches, lamps on both sides every 30 m, parked cars, bins, hydrants, mailboxes, signs, trees, houses, pigeons; roof: tanks, vents, solar panels, helipad; moon: lander, rover, flag, rocks, craters). Grass only on grass (`GrassTufts` skips road/sidewalk).
 - `opts.looks = [{ at, yaw, pitch }, ...]` = head-turn keyframes for "stand and look around". `PovScene overlay={(sim, t) => ...}` draws the HUD on top.
 - Layout preview: `Pov-layout` (annotated zones) and `Pov-tour` (street, roof, moon with HUD, tags and caption zone), source `videos/PovTour.tsx`. This is the standard layout for every video: metric columns top-left/top-right, tags below them (y 560), caption line above the bottom 150 px, bottom 150 px empty.
+
+## Engine v4.5 VFX & BlockyFred additions (2026-12-02)
+- `src/three/VolumetricKit.ts`: procedural cached FBM cloud/smoke/fire & radial glow sprite textures + vertex-shader spherical billboard `ShaderMaterial` for `InstancedMesh`.
+- `src/three/BlockyFred.tsx`: reusable Minecraft-style flat low-poly protagonist Fred (cap, wristwatch, `idle`/`lookDown`/`reach`/`brace`/`float` + tidal stretch) and camera-attached `PovFredRig`.
+- `src/three/VoxelFX.tsx`: solid 3D sculpted mushroom `VoxelExplosion` (`fire` / `hawking` palettes + dynamic `<pointLight>` + 360 micro-sparks) and 1,100-particle spaghettified `InfallPlasmaSwarm`.
+- `src/three/BlackHoleFX.tsx`: unlit `#000000` event horizon, bloom photon ring, 120 Hawking virtual-pair micro-sparks, custom GLSL Keplerian swirling plasma disk with Doppler beaming & rim redshift, Einstein lensing arches, and twin relativistic polar jets.
+- `src/three/CrustAndSkyFX.tsx`: ~700-segment fractal `BedrockFissures`, 280 fine `LiftingCrustSlabs`, sculpted 3D `StormCloudDeck`, and 26-segment forked `BranchingLightning`.
+- `src/three/CosmicDestructionFX.tsx`: 2,400-star Milky Way `CosmicStarfield`, 900-particle `TidalPlasmaStream`, `EarthRocheBreakup` (official `world_ind.json` India boundaries), and `SunBinarySiphon`.
+- Preview: `VfxShowcase` (`src/videos/VfxShowcase.tsx`).
