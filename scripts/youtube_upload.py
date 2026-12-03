@@ -12,6 +12,7 @@ Default is PRIVATE. --public only when the owner explicitly approved that specif
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from googleapiclient.discovery import build
@@ -49,6 +50,10 @@ def main():
     a = ap.parse_args()
 
     meta = json.loads(Path(a.metadata).read_text(encoding="utf-8"))
+    # YouTube policy: "<" and ">" are not allowed in the title or description (upload fails with invalidDescription)
+    bad = [k for k in ("title", "description") if any(c in meta.get(k, "") for c in "<>")]
+    if bad:
+        sys.exit(f"[STOP] {', '.join(bad)} contains '<' or '>', which YouTube rejects. Use words instead (under, over, less than, more than).")
     body = build_body(meta, a.public)
     video = Path(a.video)
     print("Awkward Scale Studio: upload plan")

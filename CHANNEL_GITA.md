@@ -112,6 +112,8 @@ YouTube demonetizes content that is "mass-produced, generic, repetitive". So:
 ## 8. Production pipeline
 Topic and direction (owner) → research and fact check → concept, beats and visual plan → script → voice (ElevenLabs, with word timestamps) → scenes in Remotion (2D or 3D) timed to the words → sound effects and music → render → thumbnail (Gemini plus code) → metadata → upload as Private → owner approves → analytics after 48 h and 7 d → lessons added to section 9.
 
+**YouTube upload policy (learned ep05, 2026-12-03):** YouTube refuses `<` and `>` anywhere in the title or description (error `invalidDescription`, the whole upload fails). Write "under", "less than", "over", "more than" instead; arrows like `->` also contain `>`, so use `→`. `scripts/youtube_upload.py` now stops before uploading if it finds them. Captions don't upload through the API (403, token scope), so the `.srt` is added by hand in Studio → Subtitles.
+
 ### 8a. Two agents, one repo (owner rule, 2026-12-03)
 The owner works with two AI agents on this channel: **Claude Code** (folder `OneDrive/Claude Projects/Awkward Scale`) and **Antigravity / Gemini** (folder `OneDrive/Gemini Projects/awkward-scale`). Both are clones of the same GitHub repo.
 - **One agent per video/task at a time.** The other agent does not look at it until the work is done.
