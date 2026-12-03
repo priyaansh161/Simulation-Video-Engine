@@ -134,6 +134,14 @@ The owner works with two AI agents on this channel: **Claude Code** (folder `One
 
 Folder numbers 02–04 clash with channel order (both agents started numbering at 02). **Next free folder number: 06.** Add a row here every time a video is published.
 
+### 8b. The 30-video audience review (owner plan, 2026-12-03)
+Right now (6 videos in the first 6 days, 28 Nov to 3 Dec 2026) views are too few to learn from, so we don't redesign the format from one video's numbers. **Once the channel reaches 25–30 published videos**, whichever agent publishes the 30th video flags it to the owner, and we run a full funnel analysis across all of them:
+- **Where viewers drop:** audience-retention curves per video. Mark the drops on each video's timeline (hook, rule explanation, slow stretches, act changes, fast-forwards, end card).
+- **The funnel:** impressions → click-through (title + thumbnail) → first 30 s kept → average view duration / % viewed → end-screen clicks → subscribers per video.
+- **What to compare:** lane (what-if vs infographic), topic, length, hook style (flash-forward vs cold open), thumbnail style, narration pacing, and which agent built it.
+- **Output:** a written report and a short list of format changes ("keep doing", "stop doing", "try next"), added to this Gita (section 3/4 recipes and section 9), then applied to the next videos.
+Until then, keep collecting: log each video's 48 h and 7 d numbers in section 9 as the pipeline says, so the review has data.
+
 ## 9. Lessons learned
 *(Add after every video: what worked, retention drops, title/thumbnail results.)*
 
