@@ -59,5 +59,13 @@ Reference: the "What If the Sun Moved One Kilometer Closer" video. Simple shapes
 - HUD: minimal, big numbers, serif-style, always-on corners (see HudV2).
 Known tuning: models whose source colour is odd (e.g. the red pine) need a `tint` override.
 
+### Low-poly is NOT low-effort (owner rule, 2026-12-03, binding)
+The blocky/low-poly/Lego style is the *shape language*, not an excuse for bare boxes. Audiences in 2026 are used to modern Minecraft-style worlds (rich particles, water, skies, lighting), so every scene must look built in 2026:
+- **Detail everywhere, at every scale:** characters wear watches, rings, buttons, collars, chappals, bags; vehicles have windows, doors, route boards, mirrors, lights, wheel hubs, livery stripes; shops have a **name board**, **labels on jars and packets**, menu boards, posters, hanging snack strips, a nimbu-mirchi charm; walls have **wood planks / brick / plaster** made from coloured blocks (pixel-texture style canvas textures are fine: Minecraft-style, crisp, nearest-filtered).
+- **The world never ends:** no visible ground edge or empty sky at street level. Surround every set with layered skylines, distant hills/towers, haze and a sky with clouds and a sun.
+- **Living atmosphere:** steam, smoke, dust motes in sunlight, birds, moving people/vehicles, flickering flames, glints. Lighting with soft shadows, bloom, warm grading.
+- **Effects are rich:** particle bursts, splashes, droplets and debris with many small pieces, like modern Minecraft explosions and water.
+- Check every set at 1.75 m eye level AND looking around 360° before rendering: if any direction looks empty or bare, add detail.
+
 ### Object rule (engine v3, binding)
 Every object follows the same construction rule: faceted primitives only (boxes, <= 8-sided cylinders/cones, low icosahedra), flat colours from `three/Flat.tsx PAL`, no textures, no bevels/grilles/relief, no smooth spheres. Cars are boxes, the pigeon is boxes, trees are cones/icosahedra. Only the character is a rigged mannequin. Impacts are flat too: faceted rings, box debris, low-poly dust blobs, dark crater with box cracks.

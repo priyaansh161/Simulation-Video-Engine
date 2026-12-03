@@ -40,6 +40,17 @@ Supporting files: [STYLE_REFERENCE.md](STYLE_REFERENCE.md) (studies of the refer
 - Decide it **per video and per beat** in the shot list, and say which mode a beat uses. Mixing is fine: a real-physics tornado can get one hand-choreographed hero moment.
 - Over-the-top never means sloppy: it still needs continuity, readable motion, impacts with sound, and no frozen frames. The HUD stays honest. If a beat is stylized, its numbers are labelled as in-world or "anime scale", never presented as real science.
 
+### 3c. Low-poly is not low-effort (owner direction, 2026-12-03)
+The art style is blocky/low-poly (Minecraft/Lego shapes), but it must look **built in 2026**, not bare. Viewers compare us with modern Minecraft-style animation (rich particles, water, sky, lighting). Every set needs small details at every scale (a watch on a wrist, labels on jars, a shop name board, wood-plank walls, route boards on buses, steam, dust, birds), a world that never ends (layered skylines and haze in every direction, no visible ground edge), and rich particle effects. Full checklist: `brand/STYLE_GUIDE.md` → "Low-poly is NOT low-effort".
+
+### 3d. Show the action: liquids flow, the camera looks, every object explains itself (owner direction, 2026-12-03, ep05 review)
+Engine rules, not just for one video:
+- **Liquids must visibly flow and react.** Never a still tube for a pour or a disc that is just "there". Use `three/FluidFX.tsx`: a pour falls on a real arc (thins as it speeds up), wobbles, has a leading edge when it starts and a falling tail when it stops, and breaks into drops at the bottom. The target fills (level rises, ripple ring, foam), drops splash out, spills spread and run, drips fall and ring the puddle. If chai ends up on the floor, the viewer sees it get there.
+- **Every key action gets framed.** If the narration or a sound points at an action (a pour, a spill, a fall), the POV camera looks at it for the whole action, and nothing big (a kettle, a hand) sits between the lens and it. Check with a still at the action's midpoint before rendering the act.
+- **No sound without its picture.** Every SFX needs a visible source on screen (ep05 had a pour sound at 1:13 with no pour).
+- **Every object that stands out gets explained.** A thin black line nobody can name is a distraction. Give it its real look (a hair is brown-black with a shine and scales, a cloth fibre is coloured) and a tag the moment it is first clearly seen. Remove dark specks that read as render bugs.
+- **Chaotic physics needs a readable picture.** Real Brownian motion tumbles a 1 µm Fred about 2 radians per second; showing that raw on the camera looks like a broken render and tires the viewer. Keep the camera steady-ish, show the cause (labelled model-view water molecules hitting him), show the result (a path trace of his random walk), and keep clutter low.
+
 ### 3b. Human narration (owner direction, 2026-12-03)
 The ElevenLabs voice sounded "AI": every pause was the same length, every line had the same energy. Real narrators pause where the meaning breaks, speed up when excited, drop low and slow when something is sad or huge.
 - **Write the pauses into the script.** Commas for short breaths, full stops for real stops, `...` for a held beat before a reveal. Short sentences. Read every line out loud once while writing it.
@@ -49,6 +60,7 @@ The ElevenLabs voice sounded "AI": every pause was the same length, every line h
 - **This is NOT a return to empty gaps.** The owner asked for the 2026-12-01 squash because long empty stretches in the narration were boring, and that goal stands: the caps still cut every pause longer than 0.6 s (0.9 s for a deliberate `...`). The fix only stops commas and full stops sounding identical. **Attention rule:** at every moment either the narration or something happening on screen must be holding the viewer. Never both idle.
 - **Test before you narrate everything:** generate 2–3 lines with `--only`, listen, adjust wording/moods, then run the rest. Optional experiment: `--model eleven_v3` with audio tags (`[whispers]`, `[excited]`) on one line, if the voice supports it.
 - Big visual beats still get their 3–5 s of silence (section 7). Pauses inside a sentence are breathing; pauses on a set piece are spectacle.
+- **Continuous quiet music bed (owner, 2026-12-03, ep05 samples):** the bare voice felt boring; a music bed under the whole video fixed it. Keep it so quiet people hardly notice it (music ~-35 to -37 LUFS vs voice -15 LUFS) at ONE steady level: an even track (soft piano/pads/strings, gentle movement, no build-ups, drops, solos or accent hits) flattened with `dynaudnorm` + compressor, and **no sidechain ducking** (it made the music pump up to narration level). Let the owner hear a sample with the bed before the full narration run.
 
 ## 4. Lane B recipe (learned from ref 1)
 1. **Cold open on one concrete moment** (a person, a place, a time), then **one shocking number** shown visually (a gauge, a counter).
@@ -202,3 +214,19 @@ Folder numbers 02–04 clash with channel order (both agents started numbering a
   2. **Frozen picture shipped:** a fully still 7.6 s at 7:29 (not even the HUD moved) plus ~3 s holds at 0:13 and 0:42. Fix on YouTube with the Studio trim editor; prevent with `check_motion.py` before upload.
   3. **Source was left uncommitted** while the video went public; it was committed afterwards (ed3a602). Section 8a now requires commit-before-publish.
   4. This video is the model for **over-the-top action** (section 3a): anime physics was the right call for a fight.
+
+### Video 005 (awkward-scale-05-shrink-by-half): What If You Shrank by Half Every 6 Seconds? (Claude, in production, notes so far)
+- **Huge textured planes turn into noise at tiny scale.** A floor plane with 2000× UV repeat shimmered when Fred stood on it at mm size. Keep giant planes below the near detailed tiles; detail near the camera comes from real tiles.
+- **JS `%` is negative for negative numbers.** `((i*7 + j*3) % 3)` silently dropped tiles (including the one under the landing). Use `((x % n) + n) % n`.
+- **Bloom spreads NaN/Inf** at very large world scales into a blank frame. `PostFX sanitize` (clamp + NaN filter right after the render pass) fixes it.
+- **Float32 runs out at S ~ 1e5–1e6.** Micro objects are placed in render space relative to Fred (`(q − p)·S` on the CPU), not inside the scaled world group. Fields that must surround a random-walking Fred are wrapped in a box that travels with him.
+- **Real events that are too fast get a labelled slow motion.** A splash lasts 1/50 s; the world, the splash and the shrink clock run on physical time τ(vt) slowed ×100, the narration and camera on video time.
+- **Owner review of Act 1/2 → section 3d:** pours and spills were invisible (camera on a face, kettle in the way, still tube stream, a puddle that was just there), a hair and a fibre read as unexplained black lines, and raw Brownian tumbling looked like it "just gets worse".
+- **Acts 3-4 (built without act previews, owner said "I trust you"):**
+  - **A thing that doubles every 6 s fills the screen in ~15 s.** Anything Fred approaches (sugar crystal, proton) needs render-distance keys that back off as it grows, or the camera ends up inside it.
+  - **Glow sprites at true size become whiteouts.** The proton "speck" sprite grew with S until the frame was white. Fade the stand-in sprite once the object's true angular size passes ~0.3 and let the real body take over.
+  - **Tubes that pass near the lens become walls.** Cap each segment's radius at ~0.022 × its distance to the camera and space segments by cosine so the ends are short. Same for any long line from far away to near Fred.
+  - **One unit per layout.** The gluon junction was written in metres while the quarks were in proton radii, so it sat 10^14 units away and the strings were invisible. Write layouts in Fred's frame (forward / up / right) and multiply by one scale once.
+  - **Real liquid density looks like a wall at molecule size.** Thin it (~1/3), keep 1 unit clear around the eye, and say "thinned" on the tag.
+  - **Structure that worked:** hook = flash-forward to the climax (falling into the proton) → full story → 10 s rewind under the closing line → the opening pour replays → end card with tagline + Up Next → outro. The boring stretch (55 halvings with nothing measurable) became a labelled ×10 fast-forward with power-of-ten rings, so the clock stays true.
+  - **Check stills from one bundle:** `engine/scripts_v005_stills.mjs <dir> <t...>` renders any composition seconds (~8 per minute); four contact-sheet rounds caught every bug above before the full render.

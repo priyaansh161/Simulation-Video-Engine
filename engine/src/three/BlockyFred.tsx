@@ -17,6 +17,8 @@ export type BlockyFredProps = {
   position?: V3;
   rotation?: V3;
   scale?: number;
+  /** Walk cycle phase in radians (legs + arms swing); omit when standing. */
+  walkPhase?: number;
 };
 
 const SKIN = "#f2c29b";
@@ -39,6 +41,7 @@ export const BlockyFred: React.FC<BlockyFredProps> = ({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  walkPhase,
 }) => {
   const breathe = Math.sin(t * 2.4) * 0.014;
   const tremor = pull > 0.15 ? Math.sin(t * 28) * 0.012 * Math.min(1, pull) : 0;
@@ -80,6 +83,11 @@ export const BlockyFred: React.FC<BlockyFredProps> = ({
     lArmZ = -0.32;
     rArmX = 1.15 + Math.cos(t * 3.1) * 0.14;
     rArmZ = 0.32;
+  }
+  if (walkPhase !== undefined) {
+    const sw = Math.sin(walkPhase) * 0.45;
+    lLegX += sw; rLegX -= sw;
+    if (pose === "idle") { lArmX -= sw * 0.6; rArmX += sw * 0.6; }
   }
 
   return (

@@ -1,0 +1,359 @@
+[
+ {
+  "id": "L001",
+  "text": "That tiny glowing speck... is a single proton. And Fred is falling into it.",
+  "section": "HOOK (0:00\u20130:20)",
+  "mood": "awe",
+  "duration": 5.39
+ },
+ {
+  "id": "L002",
+  "text": "Five minutes ago, he just wanted a cup of tea.",
+  "section": "HOOK (0:00\u20130:20)",
+  "mood": "deadpan",
+  "duration": 2.4
+ },
+ {
+  "id": "L003",
+  "text": "This is Fred, at a chai stall in Mumbai. He orders a cutting chai. That's half a glass.",
+  "section": "THE TAPRI (0:20\u20130:45)",
+  "mood": "curious",
+  "duration": 5.86
+ },
+ {
+  "id": "L004",
+  "text": "Fred took the word \"half\"... very seriously.",
+  "section": "THE TAPRI (0:20\u20130:45)",
+  "mood": "deadpan",
+  "duration": 2.87
+ },
+ {
+  "id": "L005",
+  "text": "Here's the rule. Every six seconds, Fred shrinks to half his height. He can't be hurt, he can still breathe, and he can still see. Everything else is real physics.",
+  "section": "THE TAPRI (0:20\u20130:45)",
+  "mood": "neutral",
+  "duration": 10.74
+ },
+ {
+  "id": "L006",
+  "text": "Six seconds. He's the height of a small child.",
+  "section": "SHRINKING AND THE FALL (0:45\u20131:30)",
+  "mood": "excited",
+  "duration": 2.97
+ },
+ {
+  "id": "L007",
+  "text": "Twelve seconds... the counter is a wall.",
+  "section": "SHRINKING AND THE FALL (0:45\u20131:30)",
+  "mood": "curious",
+  "duration": 2.43
+ },
+ {
+  "id": "L008",
+  "text": "At twenty-six seconds, Fred is exactly as tall as his cutting chai. Nine centimetres.",
+  "section": "SHRINKING AND THE FALL (0:45\u20131:30)",
+  "mood": "deadpan",
+  "duration": 5.58
+ },
+ {
+  "id": "L009",
+  "text": "Here's the first strange thing. Every time his height halves, his weight drops eight times. At chai-glass size, he weighed just ten grams.",
+  "section": "SHRINKING AND THE FALL (0:45\u20131:30)",
+  "mood": "curious",
+  "duration": 8.4
+ },
+ {
+  "id": "L010",
+  "text": "So when he steps off the counter...",
+  "section": "SHRINKING AND THE FALL (0:45\u20131:30)",
+  "mood": "tense",
+  "duration": 1.75
+ },
+ {
+  "id": "L011",
+  "text": "...he lands like he hopped off a chair. Small things get pushed back hard by the air. He touches down at three and a half metres per second. A mouse can survive almost any fall for the same reason.",
+  "section": "SHRINKING AND THE FALL (0:45\u20131:30)",
+  "mood": "calm",
+  "duration": 12.53
+ },
+ {
+  "id": "L012",
+  "text": "Fifty seconds. He's as big as an ant. And like an ant, he's absurdly strong. Three hundred and fifty times stronger, for his weight.",
+  "section": "THE ANT (1:30\u20131:40)",
+  "mood": "excited",
+  "duration": 8.0
+ },
+ {
+  "id": "L013",
+  "text": "Below two and a half millimetres, something wonderful happens. The skin of the chai can hold him up.",
+  "section": "WALKING ON CHAI (1:40\u20131:55)",
+  "mood": "awe",
+  "duration": 6.27
+ },
+ {
+  "id": "L014",
+  "text": "Sugar grains are boulders now. A dust mite wanders by, and doesn't notice him.",
+  "section": "DUST AND HAIR (1:55\u20132:26)",
+  "mood": "curious",
+  "duration": 4.79
+ },
+ {
+  "id": "L015",
+  "text": "That fallen tree is a human hair.",
+  "section": "DUST AND HAIR (1:55\u20132:26)",
+  "mood": "deadpan",
+  "duration": 2.14
+ },
+ {
+  "id": "L016",
+  "text": "The air feels different too. To something this light, air is thick, like honey. Fred can only sink at five centimetres per second... so the gentlest breeze lifts him away, like dust.",
+  "section": "DUST AND HAIR (1:55\u20132:26)",
+  "mood": "curious",
+  "duration": 11.78
+ },
+ {
+  "id": "L017",
+  "text": "Then a drop of chai falls from the counter... and splashes. Tiny droplets fly everywhere, each one bigger than he is.",
+  "section": "SPLASH (2:26\u20132:40)",
+  "mood": "excited",
+  "duration": 7.92
+ },
+ {
+  "id": "L018",
+  "text": "One of them swallows him whole.",
+  "section": "SPLASH (2:26\u20132:40)",
+  "mood": "tense",
+  "duration": 1.54
+ },
+ {
+  "id": "L019",
+  "text": "Inside, it's an ocean of chai. Specks of tea leaf drift past... and blobs of milk fat float by, getting bigger by the second.",
+  "section": "SPLASH (2:26\u20132:40)",
+  "mood": "awe",
+  "duration": 8.9
+ },
+ {
+  "id": "L020",
+  "text": "And the chai is still hot. Every molecule in it is racing around.",
+  "section": "SPLASH (2:26\u20132:40)",
+  "mood": "curious",
+  "duration": 3.92
+ },
+ {
+  "id": "L021",
+  "text": "Now he's being shoved. Nothing is touching him... except water molecules. Trillions of them, too small to see, hitting from every side.",
+  "section": "BROWNIAN MOTION (2:40\u20132:57)",
+  "mood": "urgent",
+  "duration": 8.23
+ },
+ {
+  "id": "L022",
+  "text": "At one micrometre, they kick Fred three times his own height... every single second.",
+  "section": "BROWNIAN MOTION (2:40\u20132:57)",
+  "mood": "curious",
+  "duration": 5.21
+ },
+ {
+  "id": "L023",
+  "text": "And then... the colours go. Fred is now smaller than one wave of violet light. From here on, what you see is a model.",
+  "section": "LIGHT GIVES UP (2:57\u20133:10)",
+  "mood": "sad",
+  "duration": 8.36
+ },
+ {
+  "id": "L024",
+  "text": "These lumpy giants are casein. Protein clumps from the milk in his chai.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "curious",
+  "duration": 4.61
+ },
+ {
+  "id": "L025",
+  "text": "They're why milk looks white. They scatter light... light that Fred is now too small to see.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "curious",
+  "duration": 5.8
+ },
+ {
+  "id": "L026",
+  "text": "Three minutes in. Fred is passing a sugar molecule... and it's bigger than he is.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "calm",
+  "duration": 4.79
+ },
+ {
+  "id": "L027",
+  "text": "Watch the water. Its molecules grab the sugar and tear it away, one molecule at a time. That's what dissolving looks like.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "curious",
+  "duration": 7.95
+ },
+ {
+  "id": "L028",
+  "text": "And they're fast. Water molecules are slamming past at two and a half thousand kilometres an hour.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "urgent",
+  "duration": 5.17
+ },
+ {
+  "id": "L029",
+  "text": "That's all heat is, down here. Hot chai just means faster molecules.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "calm",
+  "duration": 4.49
+ },
+ {
+  "id": "L030",
+  "text": "Fun fact. Fred now weighs less than one water molecule.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "deadpan",
+  "duration": 3.48
+ },
+ {
+  "id": "L031",
+  "text": "And ahead, a single hydrogen atom.",
+  "section": "MILK AND MOLECULES (3:10\u20134:09)",
+  "mood": "awe",
+  "duration": 2.62
+ },
+ {
+  "id": "L032",
+  "text": "He falls into the atom... and there's almost nothing here.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "awe",
+  "duration": 3.44
+ },
+ {
+  "id": "L033",
+  "text": "That fog is the electron. Not a little ball. More like a blur of where it might be.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "calm",
+  "duration": 5.07
+ },
+ {
+  "id": "L034",
+  "text": "Picture this atom as big as the Narendra Modi Stadium. Then the proton at its centre... is a single mustard seed, on the pitch.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "curious",
+  "duration": 7.59
+ },
+ {
+  "id": "L035",
+  "text": "Everything you've ever touched is built like this. Mostly empty space.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "calm",
+  "duration": 4.32
+ },
+ {
+  "id": "L036",
+  "text": "Squeeze the emptiness out of every person on Earth, all eight billion of us... and we'd fit inside a sugar cube.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "curious",
+  "duration": 6.72
+ },
+ {
+  "id": "L037",
+  "text": "So why don't you sink through your chair? Because electrons push away other electrons. What you feel as solid... is that push.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "curious",
+  "duration": 7.37
+ },
+ {
+  "id": "L038",
+  "text": "For a minute and a half, Fred falls... through nothing.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "awe",
+  "duration": 3.24
+ },
+ {
+  "id": "L039",
+  "text": "Almost five minutes in. The speck is growing.",
+  "section": "THE EMPTY ATOM (4:09\u20135:44)",
+  "mood": "tense",
+  "duration": 3.31
+ },
+ {
+  "id": "L040",
+  "text": "He's inside a proton. Three quarks, held together by gluons, the strongest force in nature.",
+  "section": "INSIDE THE PROTON (5:44\u20136:50)",
+  "mood": "excited",
+  "duration": 5.88
+ },
+ {
+  "id": "L041",
+  "text": "And that flickering? Pairs of quarks, popping into existence... and vanishing again.",
+  "section": "INSIDE THE PROTON (5:44\u20136:50)",
+  "mood": "curious",
+  "duration": 5.15
+ },
+ {
+  "id": "L042",
+  "text": "Here's the twist. The three quarks make up only about one percent of the proton's mass. The rest is the energy of the gluons holding them in.",
+  "section": "INSIDE THE PROTON (5:44\u20136:50)",
+  "mood": "curious",
+  "duration": 8.32
+ },
+ {
+  "id": "L043",
+  "text": "And you can't pull a quark out. Stretch a gluon string far enough and it snaps... into brand new quarks.",
+  "section": "INSIDE THE PROTON (5:44\u20136:50)",
+  "mood": "tense",
+  "duration": 7.4
+ },
+ {
+  "id": "L044",
+  "text": "At six minutes, Fred passes the smallest size anyone has ever measured. Less than one attometre.",
+  "section": "INSIDE THE PROTON (5:44\u20136:50)",
+  "mood": "tense",
+  "duration": 6.4
+ },
+ {
+  "id": "L045",
+  "text": "If quarks have a size at all, it's smaller than this. Nobody knows.",
+  "section": "INSIDE THE PROTON (5:44\u20136:50)",
+  "mood": "awe",
+  "duration": 4.65
+ },
+ {
+  "id": "L046",
+  "text": "Below here, physics has nothing to show him. So let's skip ahead. Fifty-six more halvings.",
+  "section": "THE DESERT (6:50\u20137:23)",
+  "mood": "calm",
+  "duration": 5.99
+ },
+ {
+  "id": "L047",
+  "text": "No experiment has ever reached this deep. Our best particle colliders stall out long before here.",
+  "section": "THE DESERT (6:50\u20137:23)",
+  "mood": "curious",
+  "duration": 5.7
+ },
+ {
+  "id": "L048",
+  "text": "For the record, this part takes Fred five and a half minutes.",
+  "section": "THE DESERT (6:50\u20137:23)",
+  "mood": "deadpan",
+  "duration": 3.02
+ },
+ {
+  "id": "L049",
+  "text": "The Planck length. As far as we know... the smallest length that means anything.",
+  "section": "PLANCK LENGTH (7:23\u20137:35)",
+  "mood": "awe",
+  "duration": 4.77
+ },
+ {
+  "id": "L050",
+  "text": "A hundred and sixteen halvings, from a tea stall to the edge of space itself.",
+  "section": "BACK FOR TEA (7:35\u20137:55)",
+  "mood": "calm",
+  "duration": 4.38
+ },
+ {
+  "id": "L051",
+  "text": "Next time, Fred is ordering a full chai.",
+  "section": "BACK FOR TEA (7:35\u20137:55)",
+  "mood": "deadpan",
+  "duration": 2.53
+ }
+]

@@ -124,3 +124,10 @@ Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 b
 - `src/three/CrustAndSkyFX.tsx`: ~700-segment fractal `BedrockFissures`, 280 fine `LiftingCrustSlabs`, sculpted 3D `StormCloudDeck`, and 26-segment forked `BranchingLightning`.
 - `src/three/CosmicDestructionFX.tsx`: 2,400-star Milky Way `CosmicStarfield`, 900-particle `TidalPlasmaStream`, `EarthRocheBreakup` (official `world_ind.json` India boundaries), and `SunBinarySiphon`.
 - Preview: `VfxShowcase` (`src/videos/VfxShowcase.tsx`).
+
+## Engine additions from episode 05 (2026-12-03)
+- `src/three/FluidFX.tsx` (Gita 3d: liquids must visibly flow): `PourStream` (ballistic arc spout→target, leading edge on start / falling tail on stop, necks by continuity, wobble, breaks into drops), `pourArriving`, `ImpactSplash` (seeded ballistic drops), `Ripples`, `RunSheet` (liquid front running along a path), `Drips` (gather, fall, ring + splash), `GrowingPool` (puddle spreading with an irregular rim). Pure functions of time in native metres: safe inside a scaled world and under a slowed physical clock.
+- `src/three/PixelTex.ts`: crisp nearest-filtered canvas textures (signs incl. Devanagari, menu boards, labels, planks, bricks, tiles, shutters, posters).
+- `src/three/BlockyPerson.tsx`: detailed blocky characters (watch, kada, glasses, dupatta, chappals, face detail).
+- `src/three/PostFX.tsx` `sanitize`: clamps NaN/Inf after the render pass so bloom can't blank the frame at huge world scales.
+- Micro scales: place tiny objects in render space relative to the camera owner (`(q − p)·S` on the CPU), and wrap surrounding fields in a box that travels with him (`videos/v005/Micro.tsx`).
