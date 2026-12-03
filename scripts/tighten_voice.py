@@ -5,8 +5,9 @@ Uses ElevenLabs per-word timestamps + FFmpeg to:
   2. CAP (never stretch) each internal pause by what punctuation ends the previous word:
        mid-phrase 0.24 s · comma/semicolon/dash 0.35 s · full stop/?/! 0.60 s · ellipsis 0.90 s
      Pauses already shorter than their cap are left exactly as ElevenLabs spoke them.
-     (The 2026-12-01 version squashed EVERY pause > 0.28 s to 0.22 s, which made commas, full stops
-     and dramatic beats identical. The owner heard that as robotic, "AI" delivery: 2026-12-03.)
+     (The 2026-12-01 version squashed EVERY pause > 0.28 s to 0.22 s. The owner asked for that to kill
+     boring empty gaps, and that goal stands: nothing longer than 0.6 s survives here, 0.9 s for "...".
+     But one length for commas, full stops and dramatic beats sounded robotic: 2026-12-03.)
   3. Trim trailing silence after the last spoken word to a crisp tail_pad (default 0.08 s)
   4. Shift every word's start/end timestamp to match the tightened audio to the millisecond.
 
