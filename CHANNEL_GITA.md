@@ -127,9 +127,10 @@ The owner works with two AI agents on this channel: **Claude Code** (folder `One
 | 3 | zIY8pb5Q8V8 | Tornado | `videos/awkward-scale-02-infinite-tornado` | Antigravity |
 | 4 | EfHuNKSrvqA | Black Hole | `videos/awkward-scale-03-black-hole` | Antigravity |
 | 5 | FLu7uJk6Tv4 | Gojo vs Minato | `videos/awkward-scale-04-gojo-vs-minato` | Antigravity |
+| 6 | 18RWqjPdCtI | Shrank by Half | `videos/awkward-scale-05-shrink-by-half` | Claude |
 | – | (unpublished) | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
 
-Folder numbers 02–04 clash with channel order (both agents started numbering at 02). **Next free folder number: 05.** Add a row here every time a video is published.
+Folder numbers 02–04 clash with channel order (both agents started numbering at 02). **Next free folder number: 06.** Add a row here every time a video is published.
 
 ## 9. Lessons learned
 *(Add after every video: what worked, retention drops, title/thumbnail results.)*
@@ -215,7 +216,7 @@ Folder numbers 02–04 clash with channel order (both agents started numbering a
   3. **Source was left uncommitted** while the video went public; it was committed afterwards (ed3a602). Section 8a now requires commit-before-publish.
   4. This video is the model for **over-the-top action** (section 3a): anime physics was the right call for a fight.
 
-### Video 005 (awkward-scale-05-shrink-by-half): What If You Shrank by Half Every 6 Seconds? (Claude, in production, notes so far)
+### Video 005 (awkward-scale-05-shrink-by-half): What If You Shrank by Half Every 6 Seconds? (Claude, published PUBLIC 2026-12-03 with owner approval, https://youtu.be/18RWqjPdCtI)
 - **Huge textured planes turn into noise at tiny scale.** A floor plane with 2000× UV repeat shimmered when Fred stood on it at mm size. Keep giant planes below the near detailed tiles; detail near the camera comes from real tiles.
 - **JS `%` is negative for negative numbers.** `((i*7 + j*3) % 3)` silently dropped tiles (including the one under the landing). Use `((x % n) + n) % n`.
 - **Bloom spreads NaN/Inf** at very large world scales into a blank frame. `PostFX sanitize` (clamp + NaN filter right after the render pass) fixes it.
@@ -229,4 +230,6 @@ Folder numbers 02–04 clash with channel order (both agents started numbering a
   - **One unit per layout.** The gluon junction was written in metres while the quarks were in proton radii, so it sat 10^14 units away and the strings were invisible. Write layouts in Fred's frame (forward / up / right) and multiply by one scale once.
   - **Real liquid density looks like a wall at molecule size.** Thin it (~1/3), keep 1 unit clear around the eye, and say "thinned" on the tag.
   - **Structure that worked:** hook = flash-forward to the climax (falling into the proton) → full story → 10 s rewind under the closing line → the opening pour replays → end card with tagline + Up Next → outro. The boring stretch (55 halvings with nothing measurable) became a labelled ×10 fast-forward with power-of-ten rings, so the clock stays true.
+  - **Upload gotchas:** YouTube rejects a description containing `<` or `>` ("invalidDescription"); write "under"/"over". The captions API returned 403 (token scope), so the `.srt` goes up by hand in Studio → Subtitles.
+  - **Render:** 15,090 frames at 1080p in 24.5 min (angle GL, jpeg, concurrency 3); music mixed afterwards with ffmpeg; `check_motion.py` passed first time.
   - **Check stills from one bundle:** `engine/scripts_v005_stills.mjs <dir> <t...>` renders any composition seconds (~8 per minute); four contact-sheet rounds caught every bug above before the full render.
