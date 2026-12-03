@@ -34,6 +34,21 @@ Supporting files: [STYLE_REFERENCE.md](STYLE_REFERENCE.md) (studies of the refer
 10. **A cosmic finale, then a quiet callback** to the opening scene.
 11. Humor from absurd contrast: an ordinary street, catastrophic consequences.
 
+### 3a. Real physics vs over-the-top action (owner direction, 2026-12-03)
+- **Default = honest physics.** Science "what ifs" (black holes, tornadoes, gravity, speed) run on the physics layer: real numbers drive the visuals and the HUD, effects come from the simulation, never hand-keyed. Viewers trust these videos because the science holds.
+- **Spectacle videos may go over the top on purpose.** Fights, anime/character crossovers (Gojo vs Minato) and big set pieces inside a science video (a tornado flinging a bus across the city) may use **stylized, anime-style action**: exaggerated knockbacks, slow-mo hangs, speed lines, impact frames, camera whips, choreographed debris, energy that ignores conservation.
+- Decide it **per video and per beat** in the shot list, and say which mode a beat uses. Mixing is fine: a real-physics tornado can get one hand-choreographed hero moment.
+- Over-the-top never means sloppy: it still needs continuity, readable motion, impacts with sound, and no frozen frames. The HUD stays honest. If a beat is stylized, its numbers are labelled as in-world or "anime scale", never presented as real science.
+
+### 3b. Human narration (owner direction, 2026-12-03)
+The ElevenLabs voice sounded "AI": every pause was the same length, every line had the same energy. Real narrators pause where the meaning breaks, speed up when excited, drop low and slow when something is sad or huge.
+- **Write the pauses into the script.** Commas for short breaths, full stops for real stops, `...` for a held beat before a reveal. Short sentences. Read every line out loud once while writing it.
+- **Tag each line with a mood:** `**VO (excited):** It just broke the sound barrier!` Moods in `scripts/narrate.py`: neutral, calm, curious, excited, tense, urgent, awe, sad, deadpan. Each sets stability/style/speed (lower stability + higher style = wider pitch and energy swings). Vary them through the video like a person would: curious setup, tense build, urgent climax, quiet awe, deadpan joke.
+- **Speed 1.0 by default** (1.05 sounded rushed). Mood tags nudge it per line.
+- **`tighten_voice.py` only caps over-long pauses**, by punctuation: mid-phrase 0.24 s, comma 0.35 s, full stop 0.60 s, ellipsis 0.90 s. It never flattens them to one length any more.
+- **Test before you narrate everything:** generate 2–3 lines with `--only`, listen, adjust wording/moods, then run the rest. Optional experiment: `--model eleven_v3` with audio tags (`[whispers]`, `[excited]`) on one line, if the voice supports it.
+- Big visual beats still get their 3–5 s of silence (section 7). Pauses inside a sentence are breathing; pauses on a set piece are spectacle.
+
 ## 4. Lane B recipe (learned from ref 1)
 1. **Cold open on one concrete moment** (a person, a place, a time), then **one shocking number** shown visually (a gauge, a counter).
 2. **A twist built on what didn't happen** ("No bombs. No jets.").
@@ -77,10 +92,31 @@ YouTube demonetizes content that is "mass-produced, generic, repetitive". So:
 - [ ] Title and thumbnail scored (vidIQ). The title promises exactly what the video delivers, with no clickbait lies.
 - [ ] Description: summary, chapters, sources, credits, AI-production note
 - [ ] AI-label decision made
+- [ ] `python scripts/check_motion.py <final.mp4>` passes on the FINAL file (no frozen stretch > 2 s, no dark blink frames). Ep04 went public with a 7.6 s freeze because nobody checked the final file.
+- [ ] Narration lines carry mood tags and written-in pauses (section 3b), and a sample was listened to before the full run
 - [ ] Uploaded as Private or Scheduled for owner review
 
 ## 8. Production pipeline
 Topic and direction (owner) → research and fact check → concept, beats and visual plan → script → voice (ElevenLabs, with word timestamps) → scenes in Remotion (2D or 3D) timed to the words → sound effects and music → render → thumbnail (Gemini plus code) → metadata → upload as Private → owner approves → analytics after 48 h and 7 d → lessons added to section 9.
+
+### 8a. Two agents, one repo (owner rule, 2026-12-03)
+The owner works with two AI agents on this channel: **Claude Code** (folder `OneDrive/Claude Projects/Awkward Scale`) and **Antigravity / Gemini** (folder `OneDrive/Gemini Projects/awkward-scale`). Both are clones of the same GitHub repo.
+- **One agent per video/task at a time.** The other agent does not look at it until the work is done.
+- **Git is the only handoff.** At the start of a session: `git pull`. When a piece of work is done: commit and push to `main` (with source, scripts, script/metadata files; mp4s stay gitignored). Never leave finished work uncommitted.
+- **Never read or edit the other agent's working folder.** Claude is the lead and may touch the Gemini folder only when the owner asks, and then only through git (pull/commit there, never hand-copying files around).
+- **Commit before publishing.** A video goes to YouTube only after its source is on `origin/main`.
+- **Unique numbers and asset ids.** Before starting a video, pull, then take the next free number from the table below. Voice/asset folders use that number (`engine/public/voice/v005/...`) so the two agents never overwrite each other's files.
+
+| Channel order | YouTube | Title | Repo folder | Built by |
+|---|---|---|---|---|
+| 1 | HDqBh6Qvc5E | Jump Doubled | `videos/001-twice-as-high` | Claude |
+| 2 | Pc1fTA7UHKw | Ran Twice as Fast | `videos/awkward-scale-02-fred-doubling` | Claude |
+| 3 | zIY8pb5Q8V8 | Tornado | `videos/awkward-scale-02-infinite-tornado` | Antigravity |
+| 4 | EfHuNKSrvqA | Black Hole | `videos/awkward-scale-03-black-hole` | Antigravity |
+| 5 | FLu7uJk6Tv4 | Gojo vs Minato | `videos/awkward-scale-04-gojo-vs-minato` | Antigravity |
+| – | (unpublished) | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
+
+Folder numbers 02–04 clash with channel order (both agents started numbering at 02). **Next free folder number: 05.** Add a row here every time a video is published.
 
 ## 9. Lessons learned
 *(Add after every video: what worked, retention drops, title/thumbnail results.)*
@@ -102,6 +138,29 @@ Topic and direction (owner) → research and fact check → concept, beats and v
 - Sound without a visual (boom, "crater") reads as a bug: every impact needs a visible, energy-scaled effect.
 - Shake the world, never the camera or the actor: a shaking mannequin reads as jitter, not impact.
 - Next video should use a fixed set + repeatable action (e.g. one runner on a track) so the engine does the work.
+
+*(The two Claude-built entries below were written on the `engine-v4` branch and never reached `main`; ported 2026-12-03 so both agents see them. Where a later rule says otherwise, the later rule wins and is noted.)*
+
+### Channel #2 (awkward-scale-02-fred-doubling): What If You Ran Twice as Fast Every 4 Seconds? (Claude, engine-v4, published as Pc1fTA7UHKw)
+- **Speed is an exponential, not steps:** model every effect as a smooth function of the continuous value (v = 2·2^(t/4)); nothing should switch on at a threshold. Anchor the curve to the spoken words.
+- **Numbers must come from the model that drives the visuals.** A separate step table disagreed with the continuous model (Earth clock 24 min vs 15 min). Compute narration numbers from the same code, re-record if they change.
+- **Cost trap:** streaming street props remounted every frame above ~60 m/s (5–30 s per frame). Test frame time at the fastest speed BEFORE a full render; contact sheets can't catch it.
+- **Stop and ask on creative blockers:** when performance forces a change of look/world/concept, bring options to the owner. A silent swap to blocky buildings was rejected.
+- **World changes need a visible setup** (a dock, water at the end of the street), never a fog swap.
+- **Audio:** check every generated loop for hiss with `ffmpeg volumedetect` (full band vs `highpass=3000`); a "plasma" loop was nearly pure >3 kHz noise.
+- **Render ops:** chunk renders and retry; kill orphaned chrome/remotion processes after stopping a shell; preview at 720p, not the 750 MB master. A `numbers.py` in the cwd shadows Python's stdlib (`python -I` or run from `scripts/`).
+
+### Unpublished: What If Earth's Gravity Climbed Until It Matched the Sun? (awkward-scale-03-gravity-to-sun, Claude, engine-v4)
+- **Narration budget:** George speaks ~2.4 words/s. Budget words per visual window from that; over-long lines drifted 46 s behind the visuals. Trim text, don't shift visuals. *(The old "never more than 2 s silence" rule is superseded by the 3–5 s set-piece pauses in section 7; the point still holds: no unplanned dead air.)*
+- **Science traps:** check "obvious" scalings against every coupled variable (denser air changes raindrop speed and bird power; heating changes scale height; the Moon's orbit fails before the scripted breakup).
+- **FROZEN VIDEO bug:** a cut froze 0:56–2:13 after one act was re-encoded and the join used `-c:v copy` with mixed settings. Re-encode the join if any part was re-encoded, and verify motion on the FINAL file → now `scripts/check_motion.py` (section 7).
+- **Black blinks:** ~70 single dark/half-drawn frames, deterministic per frame, cause not found. `check_motion.py` flags them; drop-and-duplicate them at assembly.
+- **ROOT CAUSE of camera "shuttering" (affected the first three Claude builds):** drei `<PerspectiveCamera onUpdate={c => c.lookAt(...)} />` only re-aims when props change, so aim depended on each render tab's history and jumped every Nth frame under `--concurrency`. **Use `three/AimedCamera.tsx`** (re-aims every render; `pov/PovScene.tsx` uses it). Never aim a camera from `onUpdate`. Test a new camera by rendering ~24 frames at concurrency 1 and 4: they must be identical.
+- **Narration cut at act boundaries:** a voice line starting in one act and ending in the next got truncated. Run a straddle check in planning and start lines after a boundary, or make the act player resume lines with `startFrom`.
+- **Keep Fred moving:** every shot needs camera motion (drift, pan, flight between places). Static hovering reads as a slideshow.
+- **No tabletop worlds:** a small square plot with four buildings looks fake. Wide land, dense blocks, curved ground, never a visible slab edge.
+- **Stutter seen on YouTube right after upload** can be playback-side while HD processing finishes; the file itself had even 33 ms frames. Recheck after processing.
+- **Co-op builds with another agent lost quality:** review at the final-video level, not per-act stills (now formalised in section 8a).
 
 ### Video 002 (awkward-scale-02-infinite-tornado): What If a Tornado Never Stopped Growing? (Engine v4, 2026-12-01, uploaded Private)
 - **What worked:** 5 modular Acts stitched seamlessly (`9:25`, zero dead air, passed `-45 dB` silence check on first assemble); continuous single-world progression (Main Avenue → windowed `FlatCity` metropolis → Nuclear Power Plant NRC containment dome beat → Mach 1.0 → Venus-hot stratosphere → Earth escape velocity orbital ring → quiet sunny street callback); camera-space POV near-misses (`NearMissLayer`: stop sign, sheared steel lamppost, facade wall, steel girder, glowing stratospheric debris) synced to exact ElevenLabs word timestamps; `narrate.py --only L017` let us add the Nuclear Power Plant set-piece cleanly without re-narrating the other 24 lines.
@@ -137,3 +196,8 @@ Topic and direction (owner) → research and fact check → concept, beats and v
   2. **100% Continuous Single-Take Dual-POV Glide Camera (`resolveSingleTakeCamera`):** Zero abrupt cuts across the entire 8:00 runtime — every switch between Gojo's eyes and Minato's eyes smoothly swoops along a 3D arc across the battlefield (showing BOTH 3D fighters mid-glide), paired with pixel-locked Act seams (`SEAMS` constants verified via 4×2 seam grid) and a seamlessly expanding/dissolving Domain Barrier sphere for Unlimited Void.
   3. **Programmatic Remotion GPU gotcha fixed:** Programmatic `renderMedia()` ignores `remotion.config.ts` and falls back to CPU SwiftShader + PNG (~10× slower!). Always pass `chromiumOptions: { gl: "angle" }`, `imageFormat: "jpeg"`, `concurrency: 3` — cut full 8-minute 1080p render from ~4 hours down to 21.7 minutes!
   4. **Anime VFX & Dual-Character Audio (`AnimePlasmaFX.tsx`, `AnimeFighters.tsx`, `polish_v004_voices.py`):** Generalized Engine v4.5's GLSL swirling plasma shader to Blue, Red, Hollow Purple, Rasengan, KCM gold, Tailed Beast Bomb, and Guiding Thunder; replaced narrator with sparse dual-character dialogue (Charlie = Gojo, Brian = Minato) enhanced with FFmpeg presence EQ + cosmic/technique reverb, NO burned-in subtitles (exported `captions.srt`).
+- **Post-release review (Claude, 2026-12-03):**
+  1. **Owner liked the panel shattering**, but the rubble kept spinning on the ground forever (spin was `age × spin`). Fixed: spin now eases out over ~0.8 s and chunks rest on the ground by their own size.
+  2. **Frozen picture shipped:** a fully still 7.6 s at 7:29 (not even the HUD moved) plus ~3 s holds at 0:13 and 0:42. Fix on YouTube with the Studio trim editor; prevent with `check_motion.py` before upload.
+  3. **Source was left uncommitted** while the video went public; it was committed afterwards (ed3a602). Section 8a now requires commit-before-publish.
+  4. This video is the model for **over-the-top action** (section 3a): anime physics was the right call for a fight.
