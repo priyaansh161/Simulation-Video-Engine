@@ -1,0 +1,21 @@
+{
+  "title": "What If You Ran Twice as Fast Every 4 Seconds?",
+  "description": "Meet Fred. He starts with a brisk walk, and every 4 seconds his speed doubles. He can't be hurt, and he can't stop. Through Fred's eyes: a sprint, a cheetah, the sound barrier, craters, orbital speed, escape velocity, plasma, and finally 99.99% of the speed of light, where time and space start to break.\n\nTHE RULES\n1. Every 4 seconds Fred's speed doubles (smoothly, as an exponential). He starts at 2 m/s.\n2. Fred can't be hurt and can't stop. The road, the air and the planet are not so lucky.\n3. Everything else is real physics: a flat world, sea-level air, Fred weighs 70 kg.\n4. At 89.5% of light speed the next doubling would pass light speed, so from there each step halves the gap to light speed.\n\nCHAPTERS\n0:00 Fred at 99.99% of light speed\n0:26 The rules\n1:10 Walk to sprint\n1:28 A cheetah\n2:03 Closing in on the speed of sound\n2:19 The sound barrier\n3:08 The road gives up: craters\n3:31 Orbital speed and escape velocity\n3:57 A smear, then nothing\n4:49 Tsar Bomba and beyond\n5:28 The Einstein rule\n5:57 Time and space break\n7:14 The payoff\n8:08 He can't stop\n\nTHE NUMBERS (all computed, formulas below)\nSpeed: v = 2 m/s × 2^(t/4 s) up to 89.5% of c; after that the gap to c halves every 4 s of Fred's own time. Fred's run: about 2 min 28 s on his clock and about 15 min on Earth's, covering about 1.6 AU in Earth's frame. Kinetic energy: ½mv² at low speed and (γ−1)mc² near light speed; at 99.99% of c, γ = 70.7 and Fred carries about 105 gigatons of TNT (4.184×10¹⁵ J per megaton). Air temperature at the nose is the stagnation temperature T₀ + v²/(2c_p), a rough visual guide only: above about Mach 10 the air ionises and near light speed collisions become nuclear, so those figures are estimates. About 1,300 megatons of energy per metre of air is an order-of-magnitude estimate. Starlight and Doppler shift: relativistic aberration and Doppler factor √((1+β)/(1−β)) (green 550 nm to about 3.9 nm; the 2.725 K background becomes about 385 K head-on).\n\nSimplifications: flat, endless world with no curvature (so orbital and escape speeds are where a round Earth would let go), sea-level air density throughout, Fred runs on water as a rule of the simulation, and the 4-second doubling is a rule, not a human ability.\n\nSOURCES\nSpeed of sound 340 m/s (sea level, 15 °C, International Standard Atmosphere) · orbital speed 7.9 km/s and Earth escape velocity 11.2 km/s (NASA) · Usain Bolt peak speed about 12.4 m/s (World Athletics biomechanics study, Berlin 2009) · cheetah top speed about 29-33 m/s (varies by source) · Hiroshima bomb about 15 kt, Tsar Bomba 50 Mt · Sun's surface 5,772 K (IAU) · cosmic microwave background 2.725 K (Fixsen 2009) · 1 AU 149.6 million km, Mars orbit about 1.52 AU · Proxima Centauri 4.24 light-years · special relativity formulas (Lorentz factor, aberration, Doppler).\n\nHOW THIS WAS MADE\nAwkward Scale is an AI-produced channel. Research, script, narration (ElevenLabs), animation (code-built flat low-poly 3D), music and sound effects (ElevenLabs) and editing were made with AI tools under human creative direction. The narrator is an AI and not a human expert.\n\nCREDITS\nAll scenery, props and effects are built in code for this channel; no third-party 3D models or footage. Music and sound effects generated with ElevenLabs.\n\n#whatif #physics #speedoflight",
+  "tags": [
+    "what if",
+    "what if you ran faster",
+    "speed doubles every 4 seconds",
+    "speed of light",
+    "time dilation",
+    "sonic boom",
+    "special relativity",
+    "escape velocity",
+    "orbital speed",
+    "physics simulation",
+    "science",
+    "exponential growth",
+    "awkward scale"
+  ],
+  "categoryId": "28",
+  "containsSyntheticMedia": true
+}
