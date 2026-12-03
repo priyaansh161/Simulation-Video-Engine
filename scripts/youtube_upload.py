@@ -43,6 +43,7 @@ def main():
     ap.add_argument("video")
     ap.add_argument("metadata")
     ap.add_argument("--thumbnail")
+    ap.add_argument("--captions", help="Optional .srt file to upload as English CC track")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--public", action="store_true", help="ONLY when the owner explicitly approved this specific video going public")
     a = ap.parse_args()
@@ -82,6 +83,17 @@ def main():
     # make sure the AI disclosure sticks (insert does not always echo it)
     yt.videos().update(part="status", body={"id": vid, "status": {**body["status"]}}).execute()
     print("[OK] Status confirmed (visibility + AI disclosure)")
+    if a.captions:
+        try:
+            yt.captions().insert(
+                part="snippet",
+                body={"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}},
+                media_body=MediaFileUpload(a.captions, mimetype="application/octet-stream"),
+            ).execute()
+            print(f"[OK] Captions uploaded ({a.captions})")
+        except Exception as e:
+            print(f"[WARN] Captions not uploaded via API ({str(e)[:120]}). Upload {a.captions} in YouTube Studio -> Subtitles.")
+    print(f"[URL] https://youtu.be/{vid}")
 
 
 if __name__ == "__main__":

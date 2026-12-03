@@ -1,0 +1,194 @@
+{
+  "title": "What If Gojo Satoru Fought Minato Namikaze in a Real City? (Dual POV Simulation)",
+  "duration_s": 480.0,
+  "acts": [
+    {
+      "id": 1,
+      "name": "First Contact: Infinity Meets the Yellow Flash",
+      "start": 0.0,
+      "dur": 96.0
+    },
+    {
+      "id": 2,
+      "name": "Vacuum vs. Speed: Blue, Red & Guiding Thunder",
+      "start": 96.0,
+      "dur": 96.0
+    },
+    {
+      "id": 3,
+      "name": "Overdrive: Sage Mode & Kurama Chakra Mode",
+      "start": 192.0,
+      "dur": 96.0
+    },
+    {
+      "id": 4,
+      "name": "Plasma Clash: Hollow Purple vs. Tailed Beast Bomb",
+      "start": 288.0,
+      "dur": 96.0
+    },
+    {
+      "id": 5,
+      "name": "Checkmate: Unlimited Void & Simulation Verdict",
+      "start": 384.0,
+      "dur": 96.0
+    }
+  ],
+  "combat_matrix": [
+    {
+      "category": "Travel & Blink Speed",
+      "weight": 12,
+      "gojo": 8.0,
+      "minato": 10.0,
+      "note": "Minato's Flying Raijin is instantaneous (0 s travel); Gojo uses Blue spatial compression."
+    },
+    {
+      "category": "Reflexes & Perception",
+      "weight": 10,
+      "gojo": 9.8,
+      "minato": 9.5,
+      "note": "Six Eyes atomic spatial processing vs. Sage + KCM sensory reflexes."
+    },
+    {
+      "category": "Battle IQ & Tactics",
+      "weight": 12,
+      "gojo": 9.5,
+      "minato": 9.8,
+      "note": "Minato decoded Obito's Kamui in seconds; Gojo improvised 0.2 s Domain & 200% Purple."
+    },
+    {
+      "category": "Defense & Spatial Hax",
+      "weight": 16,
+      "gojo": 10.0,
+      "minato": 7.5,
+      "note": "Passive always-on Infinity hard-counters physical contact & sealing tags; Guiding Thunder redirects blasts."
+    },
+    {
+      "category": "Destructive Output",
+      "weight": 12,
+      "gojo": 9.6,
+      "minato": 9.2,
+      "note": "Hollow Purple subatomic erasure vs. KCM Tailed Beast Bomb multi-block vaporization."
+    },
+    {
+      "category": "Stamina & Efficiency",
+      "weight": 10,
+      "gojo": 10.0,
+      "minato": 7.8,
+      "note": "Six Eyes reduces CE loss to ~0 (effectively infinite); Yin-Kurama KCM gives massive but finite chakra."
+    },
+    {
+      "category": "Battlefield Control",
+      "weight": 10,
+      "gojo": 9.0,
+      "minato": 9.2,
+      "note": "Minato's distributed Flying Raijin kunai network vs. Gojo's Blue gravity wells & flight."
+    },
+    {
+      "category": "Decisive Win Condition",
+      "weight": 18,
+      "gojo": 9.8,
+      "minato": 5.5,
+      "note": "Unlimited Void bypasses speed via cognitive freeze; Minato lacks a non-contact counter to Infinity."
+    }
+  ],
+  "scores": {
+    "gojo": 95.0,
+    "minato": 83.2,
+    "win_probability": {
+      "gojo": 78,
+      "minato": 16,
+      "draw": 6
+    },
+    "winner": "Gojo Satoru"
+  },
+  "milestones": [
+    {
+      "act": 1,
+      "t": 0.0,
+      "name": "Street Standoff",
+      "energy_j": 0.0,
+      "tnt_tons": 0.0,
+      "peak_mach": 0.0,
+      "damage_usd": 0.0,
+      "minato_chakra_pct": 100.0,
+      "minato_seals": 0
+    },
+    {
+      "act": 1,
+      "t": 48.0,
+      "name": "Rasengan vs. Infinity Pressure Ring",
+      "energy_j": 180000000.0,
+      "tnt_tons": 0.043,
+      "peak_mach": 2.4,
+      "damage_usd": 1400000.0,
+      "minato_chakra_pct": 88.0,
+      "minato_seals": 12
+    },
+    {
+      "act": 1,
+      "t": 84.0,
+      "name": "Lapse: Blue Street Implosion",
+      "energy_j": 4200000000.0,
+      "tnt_tons": 1.0,
+      "peak_mach": 3.1,
+      "damage_usd": 18500000.0,
+      "minato_chakra_pct": 80.0,
+      "minato_seals": 14
+    },
+    {
+      "act": 2,
+      "t": 145.0,
+      "name": "Reversal: Red & Guiding Thunder Warp",
+      "energy_j": 21000000000.0,
+      "tnt_tons": 5.02,
+      "peak_mach": 5.8,
+      "damage_usd": 145000000.0,
+      "minato_chakra_pct": 61.0,
+      "minato_seals": 11
+    },
+    {
+      "act": 2,
+      "t": 184.0,
+      "name": "Six Eyes Unmasked \u2014 Rooftop Chase",
+      "energy_j": 54000000000.0,
+      "tnt_tons": 12.91,
+      "peak_mach": 8.4,
+      "damage_usd": 410000000.0,
+      "minato_chakra_pct": 48.0,
+      "minato_seals": 8
+    },
+    {
+      "act": 3,
+      "t": 232.0,
+      "name": "Kurama Chakra Mode (KCM) Overdrive",
+      "energy_j": 180000000000.0,
+      "tnt_tons": 43.0,
+      "peak_mach": 14.5,
+      "damage_usd": 1600000000.0,
+      "minato_chakra_pct": 480.0,
+      "minato_seals": 4
+    },
+    {
+      "act": 4,
+      "t": 318.0,
+      "name": "Hollow Purple vs. Tailed Beast Bomb",
+      "energy_j": 16500000000000.0,
+      "tnt_tons": 3943.6,
+      "peak_mach": 28.0,
+      "damage_usd": 14200000000.0,
+      "minato_chakra_pct": 145.0,
+      "minato_seals": 1
+    },
+    {
+      "act": 5,
+      "t": 420.0,
+      "name": "Domain Expansion: Unlimited Void",
+      "energy_j": 24000000000000.0,
+      "tnt_tons": 5736.1,
+      "peak_mach": 32.0,
+      "damage_usd": 18400000000.0,
+      "minato_chakra_pct": 4.0,
+      "minato_seals": 0
+    }
+  ]
+}

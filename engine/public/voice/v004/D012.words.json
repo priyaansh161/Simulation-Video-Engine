@@ -1,0 +1,40 @@
+{
+ "duration": 3.93,
+ "words": [
+  {
+   "w": "Lapse",
+   "start": 0.046,
+   "end": 0.348
+  },
+  {
+   "w": "Blue",
+   "start": 0.383,
+   "end": 0.755
+  },
+  {
+   "w": "Reversal",
+   "start": 0.906,
+   "end": 1.358
+  },
+  {
+   "w": "Red",
+   "start": 1.428,
+   "end": 1.846
+  },
+  {
+   "w": "Hollow",
+   "start": 2.218,
+   "end": 2.508
+  },
+  {
+   "w": "Technique",
+   "start": 2.577,
+   "end": 3.065
+  },
+  {
+   "w": "Purple",
+   "start": 3.379,
+   "end": 3.808
+  }
+ ]
+}

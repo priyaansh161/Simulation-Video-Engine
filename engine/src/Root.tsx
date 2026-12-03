@@ -29,10 +29,20 @@ import { V003Act2, ACT2_DURATION as V003_ACT2_DUR } from "./videos/v003/Act2";
 import { V003Act3, ACT3_DURATION as V003_ACT3_DUR } from "./videos/v003/Act3";
 import { V003Act4, ACT4_DURATION as V003_ACT4_DUR } from "./videos/v003/Act4";
 import { V003Act5, ACT5_DURATION as V003_ACT5_DUR } from "./videos/v003/Act5";
+import { V004Act1, ACT1_DURATION as V004_ACT1_DUR } from "./videos/v004/Act1";
+import { V004Act2, ACT2_DURATION as V004_ACT2_DUR } from "./videos/v004/Act2";
+import { V004Act3, ACT3_DURATION as V004_ACT3_DUR } from "./videos/v004/Act3";
+import { V004Act4, ACT4_DURATION as V004_ACT4_DUR } from "./videos/v004/Act4";
+import { V004Act5, ACT5_DURATION as V004_ACT5_DUR } from "./videos/v004/Act5";
 import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="V004-Act1" component={V004Act1} durationInFrames={Math.ceil(V004_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V004-Act2" component={V004Act2} durationInFrames={Math.ceil(V004_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V004-Act3" component={V004Act3} durationInFrames={Math.ceil(V004_ACT3_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V004-Act4" component={V004Act4} durationInFrames={Math.ceil(V004_ACT4_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V004-Act5" component={V004Act5} durationInFrames={Math.ceil(V004_ACT5_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V003-Act1" component={V003Act1} durationInFrames={Math.ceil(V003_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V003-Act2" component={V003Act2} durationInFrames={Math.ceil(V003_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V003-Act3" component={V003Act3} durationInFrames={Math.ceil(V003_ACT3_DUR * FPS)} fps={FPS} width={1920} height={1080} />

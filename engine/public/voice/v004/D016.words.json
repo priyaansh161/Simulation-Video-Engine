@@ -1,0 +1,40 @@
+{
+ "duration": 3.13,
+ "words": [
+  {
+   "w": "You're",
+   "start": 0.07,
+   "end": 0.255
+  },
+  {
+   "w": "fast",
+   "start": 0.313,
+   "end": 0.836
+  },
+  {
+   "w": "Really",
+   "start": 0.952,
+   "end": 1.219
+  },
+  {
+   "w": "fast",
+   "start": 1.265,
+   "end": 1.718
+  },
+  {
+   "w": "Just",
+   "start": 1.985,
+   "end": 2.206
+  },
+  {
+   "w": "not",
+   "start": 2.264,
+   "end": 2.403
+  },
+  {
+   "w": "untouchable",
+   "start": 2.45,
+   "end": 3.007
+  }
+ ]
+}

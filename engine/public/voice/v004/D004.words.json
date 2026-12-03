@@ -1,0 +1,50 @@
+{
+ "duration": 3.32,
+ "words": [
+  {
+   "w": "Not",
+   "start": 0.046,
+   "end": 0.232
+  },
+  {
+   "w": "a",
+   "start": 0.267,
+   "end": 0.29
+  },
+  {
+   "w": "physical",
+   "start": 0.337,
+   "end": 0.673
+  },
+  {
+   "w": "shield",
+   "start": 0.731,
+   "end": 1.173
+  },
+  {
+   "w": "he's",
+   "start": 1.695,
+   "end": 1.869
+  },
+  {
+   "w": "dividing",
+   "start": 1.904,
+   "end": 2.276
+  },
+  {
+   "w": "the",
+   "start": 2.31,
+   "end": 2.38
+  },
+  {
+   "w": "space",
+   "start": 2.403,
+   "end": 2.67
+  },
+  {
+   "w": "itself",
+   "start": 2.717,
+   "end": 3.204
+  }
+ ]
+}

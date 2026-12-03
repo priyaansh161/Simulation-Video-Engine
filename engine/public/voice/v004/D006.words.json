@@ -1,0 +1,45 @@
+{
+ "duration": 3.82,
+ "words": [
+  {
+   "w": "Cute",
+   "start": 0.035,
+   "end": 0.313
+  },
+  {
+   "w": "trick",
+   "start": 0.348,
+   "end": 0.766
+  },
+  {
+   "w": "Now",
+   "start": 1.08,
+   "end": 1.219
+  },
+  {
+   "w": "dodge",
+   "start": 1.277,
+   "end": 1.474
+  },
+  {
+   "w": "the",
+   "start": 1.498,
+   "end": 1.567
+  },
+  {
+   "w": "opposite",
+   "start": 1.614,
+   "end": 2.09
+  },
+  {
+   "w": "Reversal",
+   "start": 2.403,
+   "end": 2.949
+  },
+  {
+   "w": "Red",
+   "start": 3.297,
+   "end": 3.704
+  }
+ ]
+}
