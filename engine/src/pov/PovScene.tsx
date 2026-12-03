@@ -4,7 +4,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
-import { PerspectiveCamera } from "@react-three/drei";
+import { AimedCamera } from "../three/AimedCamera";
 import { PhysicsImpacts, DeformableSlab, usePhysics } from "../physics/Physics";
 import type { Baked, SceneDef } from "../physics/sim";
 import { PostFX } from "../three/PostFX";
@@ -66,7 +66,7 @@ export const PovScene: React.FC<{
       {cues.map((c, i) => <Sequence key={i} from={Math.max(0, Math.round(c.at * fps))} durationInFrames={Math.max(1, Math.round((c.len ?? 6) * fps))}><Audio src={staticFile(c.src)} volume={c.vol ?? 1} /></Sequence>)}
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true, preserveDrawingBuffer: true }}>
         <FrameKick />
-        <PerspectiveCamera makeDefault fov={cam.fov} near={0.08} far={80000} position={cam.pos} onUpdate={(c) => { c.lookAt(...cam.look); c.rotateZ(cam.roll); }} />
+        <AimedCamera makeDefault fov={cam.fov} near={0.08} far={80000} position={cam.pos} look={cam.look} roll={cam.roll} />
         <w.Scene focus={st.p} alt={alt} />
         <PovGround sim={sim} t={t} layers={w.layers} groundTop={w.groundTop} />
         <PhysicsImpacts sim={sim} t={t} />

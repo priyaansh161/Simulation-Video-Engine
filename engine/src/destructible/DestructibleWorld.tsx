@@ -494,21 +494,28 @@ export const DestructiblePieces: React.FC<{
         const pPos = piecePos[ch.pieceIdx];
         const pQuat = pieceQuat[ch.pieceIdx];
 
-        // Start chunk on the exact fractured grid spot of the panel, then burst outward & tumble!
-        chunkLocal.set(ch.localPos[0], ch.localPos[1], ch.localPos[2]).applyQuaternion(pQuat);
-        const drift = spread * 1.85;
-        pos.set(
-          pPos.x + chunkLocal.x + ch.scatterVel[0] * drift * 0.45,
-          Math.max(0.18, pPos.y + chunkLocal.y + ch.scatterVel[1] * drift * 0.35 - age * age * 0.45),
-          pPos.z + chunkLocal.z + ch.scatterVel[2] * drift * 0.45,
-        );
-
-        chunkE.set(age * ch.spin[0], age * ch.spin[1], age * ch.spin[2]);
-        chunkQ.setFromEuler(chunkE).premultiply(pQuat);
-
         const shrink = pieceShrink[ch.pieceIdx];
         // Slight shrink on glass shards as they scatter so they twinkle delicately
         const gFade = ch.isGlass ? Math.max(0.25, 1 - age * 0.08) : 1;
+
+        // Start chunk on the exact fractured grid spot of the panel, then burst outward & tumble!
+        chunkLocal.set(ch.localPos[0], ch.localPos[1], ch.localPos[2]).applyQuaternion(pQuat);
+        const drift = spread * 1.85;
+        // Rest on the ground at roughly half the chunk's thinnest side instead of sinking to a fixed 0.18 m.
+        const floorY = Math.max(0.18, 0.5 * Math.min(ch.size[0], ch.size[1], ch.size[2]) * shrink * gFade);
+        pos.set(
+          pPos.x + chunkLocal.x + ch.scatterVel[0] * drift * 0.45,
+          Math.max(floorY, pPos.y + chunkLocal.y + ch.scatterVel[1] * drift * 0.35 - age * age * 0.45),
+          pPos.z + chunkLocal.z + ch.scatterVel[2] * drift * 0.45,
+        );
+
+        // Tumble that settles: same spin rate at the moment of breaking, then friction bleeds it off
+        // (angle = spin * tau * (1 - e^(-age/tau))), so landed rubble comes to rest instead of
+        // spinning on the street forever (owner report 2026-12-03).
+        const SPIN_TAU = 0.8;
+        const spinT = SPIN_TAU * (1 - Math.exp(-age / SPIN_TAU));
+        chunkE.set(spinT * ch.spin[0], spinT * ch.spin[1], spinT * ch.spin[2]);
+        chunkQ.setFromEuler(chunkE).premultiply(pQuat);
         scl.set(ch.size[0] * shrink * gFade, ch.size[1] * shrink * gFade, ch.size[2] * shrink * gFade);
         outMat.compose(pos, chunkQ, scl);
         targetMesh.setMatrixAt(ch.slotIdx, outMat);
