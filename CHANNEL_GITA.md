@@ -243,3 +243,6 @@ Until then, keep collecting: log each video's 48 h and 7 d numbers in section 9 
   - **Upload gotchas:** YouTube rejects a description containing `<` or `>` ("invalidDescription"); write "under"/"over". The captions API returned 403 (token scope), so the `.srt` goes up by hand in Studio → Subtitles.
   - **Render:** 15,090 frames at 1080p in 24.5 min (angle GL, jpeg, concurrency 3); music mixed afterwards with ffmpeg; `check_motion.py` passed first time.
   - **Check stills from one bundle:** `engine/scripts_v005_stills.mjs <dir> <t...>` renders any composition seconds (~8 per minute); four contact-sheet rounds caught every bug above before the full render.
+
+### Abstract math lane (new, owner direction 2026-12-07, video 06 Pi)
+Exception to the Fred-POV look: black screen, lines that draw themselves, popping points, numbers, titles + changing subheadings, main point held while narrated. Kit: `engine/src/math/` (`MathStage`, `DrawPath/DrawLine/DrawCircle`, `Dot`, `Label/Title/SubHeadings/KeyPoint`, `DigitStream/NumberCounter`). Sparks stay subtle (owner: "too much spark, tone it down"). Test card: comp `V006-MathTest`. Script follows a curious beginner's questions (see `videos/awkward-scale-06-pi/FACTS.md`).
