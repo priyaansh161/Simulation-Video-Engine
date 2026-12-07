@@ -1,7 +1,8 @@
 import React from "react";
-import { staticFile } from "remotion";
+import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { Outro } from "../../kit/Outro";
 import { MathStage } from "../../math";
-import { partWindow, VIDEO_SECONDS } from "./timeline";
+import { partWindow, VIDEO_SECONDS, OUTRO_T, OUTRO_LEN, UP_NEXT } from "./timeline";
 import { MusicBed, VoiceTrack } from "./common";
 import { P0Cold } from "./parts/P0Cold";
 import { P1What } from "./parts/P1What";
@@ -12,13 +13,16 @@ import { P5Need } from "./parts/P5Need";
 import { P6Digits } from "./parts/P6Digits";
 import { P7Everything } from "./parts/P7Everything";
 import { P8Escape } from "./parts/P8Escape";
+import { P9Three } from "./parts/P9Three";
 
 export { VIDEO_SECONDS };
 
 // Video 06: Pi. Abstract math lane (black screen, no Fred). Parts are added act by act after owner approval.
 export const Pi: React.FC = () => {
-  const p0 = partWindow("0"), p1 = partWindow("1"), p2 = partWindow("2"), p3 = partWindow("3"), p4 = partWindow("4"), p5 = partWindow("5"), p6 = partWindow("6"), p7 = partWindow("7"), p8 = partWindow("8");
+  const p0 = partWindow("0"), p1 = partWindow("1"), p2 = partWindow("2"), p3 = partWindow("3"), p4 = partWindow("4"), p5 = partWindow("5"), p6 = partWindow("6"), p7 = partWindow("7"), p8 = partWindow("8"), p9 = partWindow("9");
+  const { fps } = useVideoConfig();
   return (
+    <AbsoluteFill>
     <MathStage sounds={{ draw: staticFile("sfx/v006_pen.mp3"), pop: staticFile("sfx/v006_pop.mp3"), drawVolume: 0.18, popVolume: 0.25 }}>
       <P0Cold end={p0[1]} />
       <P1What start={p1[0]} end={p1[1]} />
@@ -29,10 +33,15 @@ export const Pi: React.FC = () => {
       <P6Digits start={p6[0]} end={p6[1]} />
       <P7Everything start={p7[0]} end={p7[1]} />
       <P8Escape start={p8[0]} end={p8[1]} />
+      <P9Three start={p9[0]} end={p9[1]} />
       <foreignObject width={0} height={0}>
         <VoiceTrack />
-        <MusicBed />
+        <MusicBed endAt={OUTRO_T} />
       </foreignObject>
     </MathStage>
+    <Sequence from={Math.round(OUTRO_T * fps)} durationInFrames={Math.round(OUTRO_LEN * fps)}>
+      <Outro line={UP_NEXT} />
+    </Sequence>
+    </AbsoluteFill>
   );
 };

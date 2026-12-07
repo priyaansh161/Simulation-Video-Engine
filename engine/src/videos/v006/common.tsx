@@ -28,6 +28,8 @@ export const VoiceTrack: React.FC = () => {
 };
 
 /** Quiet steady music bed (owner: soft electronic, ~-36 LUFS, never ducked). Loudness is finalised at assembly. */
-export const MusicBed: React.FC<{ volume?: number }> = ({ volume = 0.1 }) => (
-  <Audio src={staticFile("music/v006_bed_a.mp3")} loop volume={(f) => volume * Math.min(1, f / 45)} />
-);
+export const MusicBed: React.FC<{ volume?: number; endAt?: number }> = ({ volume = 0.1, endAt }) => {
+  const { fps } = useVideoConfig();
+  const endF = endAt === undefined ? Infinity : endAt * fps;
+  return <Audio src={staticFile("music/v006_bed_a.mp3")} loop volume={(f) => volume * Math.max(0, Math.min(1, f / 45, (endF - f) / (2 * fps)))} />;
+};
