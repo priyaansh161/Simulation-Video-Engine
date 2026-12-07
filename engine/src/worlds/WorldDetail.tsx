@@ -241,7 +241,7 @@ const CityStatic: React.FC<{ indian: boolean }> = memo(({ indian }) => (
 ));
 
 /** Life + clutter for the sandbox city (both flavours). `focus` keeps clouds/birds around the action. */
-export const CityDetail: React.FC<{ focus: V3; storm: number; night: number; indian?: boolean }> = ({ focus, storm, night, indian = false }) => {
+export const CityDetail: React.FC<{ focus: V3; storm: number; night: number; indian?: boolean; clouds?: boolean }> = ({ focus, storm, night, indian = false, clouds = true }) => {
   const vt = useVt(), calm = storm < 0.35 && night < 0.5;
   const looks = indian ? INDIAN_LOOKS : CITY_LOOKS;
   const walkers = useMemo<Walker[]>(() => Array.from({ length: 14 }, (_, i) => ({
@@ -250,7 +250,7 @@ export const CityDetail: React.FC<{ focus: V3; storm: number; night: number; ind
   })), [looks]);
   return <group>
     <CityStatic indian={indian} />
-    <Clouds at={focus} vt={vt} hide={storm * 1.5} />
+    {clouds && <Clouds at={focus} vt={vt} hide={storm * 1.5} />}
     {calm && <>
       <Walkers list={walkers} vt={vt} zc={-30} />
       <Flock at={[focus[0] - 10, 8, focus[2] - 40]} vt={vt} kind={indian ? "crow" : "pigeon"} n={7} />

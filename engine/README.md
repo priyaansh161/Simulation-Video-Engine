@@ -179,3 +179,17 @@ Low-poly is not low-effort: every world now has people, birds, signs, clutter an
 | city / indian / desert / rainforest | `worlds/WorldDetail.tsx` via the backdrops' `detail` prop (default on) | City: walkers, pigeons/crows, clouds, shop boards, kiosks, bike rack, leaves, road patches, manholes, street-name signs. Indian flavour adds chai cart, fruit cart, paan kiosk, Hindi shop boards, scooters, cows, bunting, overhead wires. Desert: telegraph poles + wires, road signs, shrubs, pebbles, tumbleweeds, vultures, bones. Rainforest: ferns, leaf litter, mushrooms, logs, river mist, butterflies, parrots. People and birds clear out as `storm` builds. |
 | lab | `LabGarageFloor detail` → `LabDetail` | Almirah, labelled shelf rack, whiteboard, matka, tool chest, extinguisher, stool, floor cables. All free-standing (walls can still peel away). |
 Ground layers (`Layer.cell`) can carry per-tile jitter. Published videos 02–04 pin `detail={false}` on their backdrops / `LabGarageFloor`, checked pixel-identical.
+
+## Engine v5.0: street-to-planet pull-out (2026-12-07, owner: "a slow pan out ... they slowly stop seeing the borders")
+
+`worlds/PlanetPullOut.tsx`: one continuous shot from a street (25 m) out to the whole Earth (22,000 km). No cuts. The calamity eats outward the whole way.
+- **Layers on one true-curvature sphere** (R = 6,371 km, planet centre at (0,-R,0)). Street kit, then the city sprawl (150 m grid), then the region map: ±160 km around the city with sea, beach, city, farms, forest, the ghat ridge, plateau, arid north, a river, highways and towns, all from the official India-view coastline. Then the country map (±2,600 km, the Thar and the Himalaya), then the globe. Each layer feathers and fades out by altitude, so you lose the detail gradually, like a climber.
+- `pullOutCam(alt, {heading})` + `altAt(t, keys)`: the camera tilts from oblique to straight down as it climbs, with log-smooth altitude keys. Dynamic near/far, so AO still works.
+- `consume={{ r, kind: "void" | "storm" }}`: every pull-out material eats the ground inside radius `r` (shared `CONSUME` uniforms).
+  - `void`: black with a hot rim.
+  - `storm`: scoured ground, plus `StormVortex`, a hurricane-style spiral cloud system 7 km up that fades in once the storm outgrows the city. Keep the hole about `0.22 × altitude` so each ring of the world is seen going.
+- Sky: `SKY_PRESETS` (noon, golden, sunrise, storm, night, eerie) and `lerpSky`. A camera-centred sky shell goes from blue to black with the horizon dip, and fog thins with altitude. The pull-out has its own soft-biome globe texture with the same official boundaries; `procEarthTexture` is unchanged.
+- Demo: comp `PullOutDemo` (36 s), props `{kind: "void" | "storm"}`. Remakes copy its altitude keys and swap in their own hero effect.
+- `SandboxCityBackdrop` / `IndianSandboxBackdrop` take `sky={false}` (no fog, dome or low clouds) so the planet sky can take over. Defaults are unchanged, and published acts render pixel-identical.
+- Textures painted into a canvas from `THREE.Color` must use `col.getRGB(o, THREE.SRGBColorSpace)`. Writing `col.r * 255` writes linear values and darkens mid-greens to near black.
+- Pre-upload: `python scripts/check_audio.py final.mp4` (−14 LUFS ±1, true peak ≤ −1 dBTP), next to `check_motion.py`.

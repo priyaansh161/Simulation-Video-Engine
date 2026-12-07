@@ -160,9 +160,10 @@ export const IndianSandboxBackdrop: React.FC<{
   focus?: V3;
   /** Engine v4.9 detail layer (people, cows, carts, boards, bunting). Published videos pin it off. */
   detail?: boolean;
-}> = ({ storm = 0, night = 0, groundHeat = 0, hideGround = false, focus, detail = true }) => (
+  sky?: boolean;
+}> = ({ storm = 0, night = 0, groundHeat = 0, hideGround = false, focus, detail = true, sky = true }) => (
   <group>
-    <SandboxCityBackdrop storm={storm} night={night} groundHeat={groundHeat} hideGround={hideGround} focus={focus} detail={detail} flavor="indian" />
+    <SandboxCityBackdrop storm={storm} night={night} groundHeat={groundHeat} hideGround={hideGround} focus={focus} detail={detail} flavor="indian" sky={sky} />
     {/* Iconic Indian black-and-white striped roadside kerbs along both sides of Main Avenue */}
     {Array.from({ length: 28 }, (_, i) => {
       const z = 18 - i * 3.2;

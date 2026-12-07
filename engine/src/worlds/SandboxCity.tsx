@@ -252,7 +252,9 @@ export const SandboxCityBackdrop: React.FC<{
   /** Engine v4.9 detail layer (people, birds, clouds, clutter). Published videos pin it off. */
   detail?: boolean;
   flavor?: "city" | "indian";
-}> = ({ focus = [0, 0, -35], storm = 0, night = 0, groundHeat = 0, sunExtent = 95, hideGround = false, detail = true, flavor = "city" }) => {
+  /** false = no fog/sky dome (PlanetPullOut brings an altitude-aware sky). */
+  sky?: boolean;
+}> = ({ focus = [0, 0, -35], storm = 0, night = 0, groundHeat = 0, sunExtent = 95, hideGround = false, detail = true, flavor = "city", sky = true }) => {
   const s = Math.max(0, Math.min(1, storm));
   const n = Math.max(0, Math.min(1, night));
   const h = Math.max(0, Math.min(1, groundHeat));
@@ -285,8 +287,8 @@ export const SandboxCityBackdrop: React.FC<{
 
   return (
     <>
-      <fog attach="fog" args={[fogCol, 85, 780 - s * 220]} />
-      <SkyDome top={skyTop} horizon={skyHor} radius={18000} />
+      {sky && <fog attach="fog" args={[fogCol, 85, 780 - s * 220]} />}
+      {sky && <SkyDome top={skyTop} horizon={skyHor} radius={18000} />}
       <hemisphereLight args={[lerpHex("#bfe0ff", "#768a9e", s), "#47783b", hemiInt]} />
       <SunRig target={[focus[0], 0, focus[2]]} offset={[-55, 68, 45]} extent={sunExtent} intensity={sunInt} color={sunCol} />
 
@@ -392,7 +394,7 @@ export const SandboxCityBackdrop: React.FC<{
           [-22, 134, 62],
         ]}
       />
-      {detail && <CityDetail focus={focus} storm={s} night={n} indian={flavor === "indian"} />}
+      {detail && <CityDetail focus={focus} storm={s} night={n} indian={flavor === "indian"} clouds={sky} />}
     </>
   );
 };
