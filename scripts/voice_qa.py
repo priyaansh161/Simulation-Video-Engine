@@ -93,8 +93,17 @@ def word_diff(ref: str, hyp: str) -> tuple[float, str]:
     import difflib
     r, h = norm(ref), norm(hyp)
     sm = difflib.SequenceMatcher(a=r, b=h)
-    bad = [f"{' '.join(r[i1:i2]) or '-'} => {' '.join(h[j1:j2]) or '-'}" for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal"]
-    return 1 - sm.ratio(), "; ".join(bad)
+    bad, miss = [], 0
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            continue
+        hyp = h[j1:j2]
+        # whisper writes numbers as digits ("1761") and pi as "pie": not a narration error
+        if hyp and all(re.fullmatch(r"[\d,.]+(st|nd|rd|th)?|pie|pi", x) for x in hyp) and op == "replace":
+            continue
+        miss += max(i2 - i1, j2 - j1)
+        bad.append(f"{' '.join(r[i1:i2]) or '-'} => {' '.join(hyp) or '-'}")
+    return miss / max(1, len(r)), "; ".join(bad)
 
 
 def main() -> None:

@@ -23,6 +23,9 @@ Status at review time: math kit + test card built; storyboard, script v2 (light,
 6. **Sound tied to drawing.** Each `DrawPath` / text write auto-places a chalk/pen SFX over its duration (event-driven, like the physics layer), ducked under voice. No hand-placed SFX.
 7. Small: measure text width properly for `KeyPoint` underlines; add a dev overlay that shows the bottom-150 px no-go zone; reusable `Outro` + tagline check.
 
+## Portraits (owner approved 2026-12-07)
+Real people appear as **self-drawing line sketches** traced from public-domain paintings (thin white/cyan strokes, same pen tip as the rest of the kit), never pasted photos. Honest label under each, e.g. "Archimedes, as imagined by Domenico Fetti, 1620" (no real likeness exists). **No invented faces:** Madhava gets Kerala lit on the official India map + a palm-leaf manuscript with his series writing itself; Zu Chongzhi gets name + counting rods (modern statues may be copyrighted); no Feynman photo (copyright). Real lifetime portraits (PD) OK for Euler (Handmann 1753), William Jones, Lambert, Lindemann. Check each file's PD status on Wikimedia Commons before use and credit it in the description.
+
 ## C. Content
 1. **Ramanujan (strong India beat, VERIFY).** His 1914 pi series are the ancestors of the Chudnovsky formula used for modern record computations. Fits part 3 "then came computers", and it's India-linked.
 2. **Indian circle example.** Use the Ashoka Chakra (24 spokes) or a chapati/roti as one of the "any circle" examples in part 1.
