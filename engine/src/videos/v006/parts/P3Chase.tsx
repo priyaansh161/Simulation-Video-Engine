@@ -1,6 +1,8 @@
 import React, { useMemo } from "react";
-import { DrawLine, DrawPath, Dot, Label, Title, SubHeadings, Tex, M, MFONT, clamp01, circlePath, polygonPath, regularPolygon, samplePath, morphPath } from "../../../math";
+import { LineSketch, DrawLine, DrawPath, Dot, Label, Title, SubHeadings, Tex, M, MFONT, clamp01, circlePath, polygonPath, regularPolygon, samplePath, morphPath } from "../../../math";
 import { INDIA_BOX, INDIA_PATH } from "../data/indiaPath";
+import { SKETCH_ARCHIMEDES } from "../data/sketch_archimedes";
+import { SKETCH_JONES } from "../data/sketch_jones";
 import { vt } from "../timeline";
 import { useT, Window } from "../common";
 
@@ -85,7 +87,8 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
         { text: "4,000 years of getting closer", t0: a12, t1: a14 - 0.2 },
         { text: "Archimedes: trap the circle", t0: a14, t1: a15 - 0.2 },
         { text: "China: seven decimals", t0: a15, t1: a16 - 0.2 },
-        { text: "Kerala: a sum that never stops", t0: a16, t1: a17 - 0.2 },
+        { text: "Kerala: a sum that never stops", t0: a16, t1: vt.end("L016") + 0.3 },
+        { text: "A name for it", t0: vt.end("L016") + 0.5, t1: a17 - 0.2 },
         { text: "Then came computers", t0: a17 },
       ]} />
 
@@ -114,10 +117,12 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
 
       {/* Archimedes squeeze */}
       <Window t0={a14 - 0.1} t1={a15 + 1.0}>
-        <DrawPath d={circlePath(620, 640, 180)} t0={a14 + 0.2} t1={a14 + 1.2} color={M.cyan} width={6} />
-        <Squeeze cx={620} cy={640} r={180} steps={steps} />
-        <Tex tex={String.raw`\frac{223}{71} < \pi < \frac{22}{7}`} x={1330} y={600} t0={c("L014", "hide") - 0.3} size={76} anchor="middle" />
-        <Label x={1330} y={760} t0={c("L014", "hide") + 0.6} size={32} anchor="middle" color={M.dim}>96 sides: 3.1408 &lt; π &lt; 3.1429</Label>
+        <DrawPath d={circlePath(470, 640, 180)} t0={a14 + 0.2} t1={a14 + 1.2} color={M.cyan} width={6} />
+        <Squeeze cx={470} cy={640} r={180} steps={steps} />
+        <LineSketch data={SKETCH_ARCHIMEDES} x={1500} y={490} height={340} t0={a14} t1={a14 + 2.6} />
+        <Label x={1640} y={838} t0={a14 + 1.0} size={22} anchor="middle" color={M.dim}>Archimedes, as imagined by Domenico Fetti, c. 1620</Label>
+        <Tex tex={String.raw`\frac{223}{71} < \pi < \frac{22}{7}`} x={1030} y={600} t0={c("L014", "hide") - 0.3} size={72} anchor="middle" />
+        <Label x={1030} y={760} t0={c("L014", "hide") + 0.6} size={32} anchor="middle" color={M.dim}>96 sides: 3.1408 &lt; π &lt; 3.1429</Label>
       </Window>
 
       {/* Zu Chongzhi */}
@@ -128,7 +133,7 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
       </Window>
 
       {/* Madhava, Kerala */}
-      <Window t0={a16 - 0.1} t1={a17 - 0.1}>
+      <Window t0={a16 - 0.1} t1={vt.end("L016") + 0.5}>
         <g transform={`translate(1180 300) scale(0.62)`} opacity={0.9}>
           <DrawPath d={INDIA_PATH} t0={a16} t1={c("L016", "around") + 0.6} color="#6A7A8C" width={2.5 / 0.62} sparks={false} silent seed="india" />
         </g>
@@ -139,7 +144,15 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
         <SeriesWalk x0={160} x1={1040} y={570} t0={c("L016", "creeps") - 0.3} t1={c("L016", "Eleven")} />
         <Label x={600} y={740} t0={c("L016", "Eleven")} size={52} anchor="middle" mono color={M.cyan}>3.14159265359</Label>
         <Label x={600} y={790} t0={c("L016", "hand")} size={30} anchor="middle" color={M.dim}>11 decimals, by hand</Label>
-        <Label x={600} y={880} t0={c("L016", "Centuries")} t1={a17 - 0.4} size={30} anchor="middle" color={M.dim}>Europe: Gregory 1671, Leibniz 1674</Label>
+        <Label x={600} y={880} t0={c("L016", "Centuries")} size={30} anchor="middle" color={M.dim}>Europe: Gregory 1671, Leibniz 1674</Label>
+      </Window>
+
+      {/* 1706: the symbol (silent beat, ~3 s) */}
+      <Window t0={vt.end("L016") + 0.4} t1={a17 - 0.1} fade={0.35}>
+        <LineSketch data={SKETCH_JONES} x={420} y={330} height={460} t0={vt.end("L016") + 0.5} t1={vt.end("L016") + 2.3} />
+        <Label x={610} y={838} t0={vt.end("L016") + 0.9} size={22} anchor="middle" color={M.dim}>William Jones, by William Hogarth, 1740</Label>
+        <Tex tex={String.raw`\pi`} x={1260} y={520} t0={vt.end("L016") + 0.8} t1={vt.end("L016") + 1.6} size={260} anchor="middle" color={M.amber} />
+        <Label x={1260} y={760} t0={vt.end("L016") + 1.2} size={40} anchor="middle">1706: the symbol π is born</Label>
       </Window>
 
       {/* computers → 314 trillion; Ramanujan on screen */}
