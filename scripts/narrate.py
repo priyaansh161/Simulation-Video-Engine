@@ -1,6 +1,12 @@
 """Narrate a video script line by line, with per-word timings, for precise pacing.
 
 Usage: python narrate.py <SCRIPT.md> <video_id> [--final] [--voice ID] [--only L012,L013]
+       python narrate.py <SCRIPT.md> <video_id> --by-section [--sections 0,1] --model eleven_v4 ...
+--by-section (recommended for eleven_v3/v4): ONE request per `##` section, then split back into line
+files at the gaps between lines using the returned character timings. Tone no longer resets at every
+line (v006 lesson, 2026-12-07). The raw section take is kept in <video_id>/sections/.
+eleven_v3/v4 ignore `style` and speaker boost: moods are sent as audio tags ("[curious] ...") plus
+stability, and the tags are stripped from the word timings.
 Reads every '**VO:** ...' line in order -> engine/public/voice/<video_id>/L001.mp3 + L001.words.json
 and writes engine/public/voice/<video_id>/manifest.json: [{id, text, duration, section, mood}]
 Neighbouring lines are sent as previous_text / next_text so the delivery flows naturally.
@@ -46,11 +52,14 @@ ap.add_argument("--only")
 ap.add_argument("--speed", type=float, default=1.0, help="Speed multiplier on top of each line's mood speed (default 1.0)")
 ap.add_argument("--max-pause", type=float, default=PAUSE_CAPS["mid"], help="Cap for mid-phrase pauses with no punctuation (s)")
 ap.add_argument("--raw", action="store_true", help="Skip automatic dead-air pause tightening")
+ap.add_argument("--by-section", action="store_true", help="One request per ## section, split into lines by timestamps")
+ap.add_argument("--resplit", action="store_true", help="With --by-section: re-cut the saved section takes, no API call")
+ap.add_argument("--sections", help="With --by-section: only these section numbers (the leading number of the ## heading, OUTRO = 'OUTRO')")
 a = ap.parse_args()
 
 env = load_env()
 key = env.get("ELEVENLABS_API_KEY_PROD") if a.final else env.get("ELEVENLABS_API_KEY")
-if not key:
+if not key and not a.resplit:
     sys.exit("Missing ElevenLabs key")
 voice = a.voice or env.get("ELEVENLABS_VOICE_ID") or "JBFqnCBsd6RMkjVDRZzb"  # George
 
@@ -70,14 +79,114 @@ out.mkdir(parents=True, exist_ok=True)
 only = set(a.only.split(",")) if a.only else None
 print(f"{len(lines)} lines, {sum(len(x['text']) for x in lines):,} characters | workspace: {'CREATOR (final)' if a.final else 'FREE (test)'}")
 
+TAG_MODELS = ("eleven_v3", "eleven_v4")
+MOOD_TAGS = {"neutral": "", "calm": "[calm]", "curious": "[curious]", "excited": "[excited]", "tense": "[serious]",
+             "urgent": "[intense]", "awe": "[in awe]", "sad": "[sad]", "deadpan": "[deadpan]"}
+uses_tags = a.model.startswith(TAG_MODELS)
+
+
+def tts(text, stab, style, spd, prev_text, next_text):
+    vs = {"stability": stab, "similarity_boost": 0.8, "speed": round(min(1.2, max(0.7, spd * a.speed)), 3)}
+    if not uses_tags:
+        vs.update(style=style, use_speaker_boost=True)
+    body = {"text": text, "model_id": a.model, "voice_settings": vs, "previous_text": prev_text, "next_text": next_text}
+    req = urllib.request.Request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128",
+        data=json.dumps(body).encode(), headers={"xi-api-key": key, "Content-Type": "application/json"}, method="POST")
+    for attempt in range(3):
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=300).read())
+        except urllib.error.HTTPError as e:
+            if attempt == 2:
+                sys.exit(f"request failed: {e.code} {e.read()[:200]!r}")
+            time.sleep(3)
+
+
+def sec_key(name):
+    m = re.match(r"(\d+|[A-Z]+)", name)
+    return m.group(1) if m else name
+
+
+if a.by_section:
+    import subprocess
+    from align_words import quiet_cut, refine_words
+    secs = []
+    for ln in lines:
+        if not secs or secs[-1][0] != ln["section"]:
+            secs.append((ln["section"], []))
+        secs[-1][1].append(ln)
+    want = set(a.sections.split(",")) if a.sections else None
+    (out / "sections").mkdir(exist_ok=True)
+    for si, (name, sl) in enumerate(secs):
+        if want and sec_key(name) not in want:
+            continue
+        parts, spans, pos = [], [], 0
+        for ln in sl:
+            tag = MOOD_TAGS[ln["mood"]] if uses_tags else ""
+            piece = (tag + " " if tag else "") + ln["text"]
+            if parts:
+                pos += 1
+            spans.append((pos + (len(tag) + 1 if tag else 0), pos + len(piece)))
+            parts.append(piece)
+            pos += len(piece)
+        text = " ".join(parts)
+        st = [MOODS[ln["mood"]] for ln in sl]
+        stab = round(sum(x[0] for x in st) / len(st), 2)
+        style = round(sum(x[1] for x in st) / len(st), 2)
+        spd = round(sum(x[2] for x in st) / len(st), 3)
+        prev_t = " ".join(x["text"] for x in secs[si - 1][1]) if si > 0 else None
+        next_t = " ".join(x["text"] for x in secs[si + 1][1]) if si + 1 < len(secs) else None
+        sk = sec_key(name)
+        sec_mp3, sec_json = out / "sections" / f"S{sk}.mp3", out / "sections" / f"S{sk}.json"
+        if a.resplit:
+            saved_take = json.loads(sec_json.read_text(encoding="utf-8"))
+            text, al = saved_take["text"], saved_take["alignment"]
+            spans = [(text.index(ln["text"]), text.index(ln["text"]) + len(ln["text"])) for ln in sl]
+        else:
+            data = tts(text, stab, style, spd, prev_t, next_t)
+            al = data["alignment"]  # raw alignment indexes match the text we sent (tags included)
+            sec_mp3.write_bytes(base64.b64decode(data["audio_base64"]))
+            sec_json.write_text(json.dumps({"text": text, "alignment": al}), encoding="utf-8")
+        chars, cs, ce = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+        if "".join(chars) != text:
+            print(f"  ! section {sk}: alignment text differs from sent text; splitting by position anyway")
+        per = []
+        for (c0, c1) in spans:
+            sub = {"characters": chars[c0:c1], "character_start_times_seconds": cs[c0:c1], "character_end_times_seconds": ce[c0:c1]}
+            per.append(words_from_alignment(sub))
+        # ElevenLabs v4 timings drift up to ~0.5 s: re-time every word from what whisper actually hears,
+        # then split lines at the real silence between them (align_words.py)
+        flat = refine_words(sec_mp3, [w for p_ in per for w in p_])
+        k0 = 0
+        for k, p_ in enumerate(per):
+            per[k], k0 = flat[k0:k0 + len(p_)], k0 + len(p_)
+        sec_end = max(ce[-1], per[-1][-1]["end"]) + 0.3
+        cuts = [0.0]
+        for k in range(len(per) - 1):
+            cuts.append(quiet_cut(sec_mp3, per[k][-1]["end"], per[k + 1][0]["start"]))
+        cuts.append(sec_end)
+        for k, ln in enumerate(sl):
+            t0, t1 = cuts[k], cuts[k + 1]
+            mp3_file = out / f"{ln['id']}.mp3"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(sec_mp3), "-af",
+                            f"atrim=start={t0:.3f}:end={t1:.3f},asetpts=PTS-STARTPTS",
+                            "-c:a", "libmp3lame", "-b:a", "128k", str(mp3_file)], check=True)
+            words = [{**w, "start": round(w["start"] - t0, 3), "end": round(w["end"] - t0, 3)} for w in per[k]]
+            dur, words, saved = tighten_audio_and_words(mp3_file, words, max_pause=a.max_pause)
+            (out / f"{ln['id']}.words.json").write_text(json.dumps({"duration": dur, "words": words}, indent=1), encoding="utf-8")
+            ln["duration"] = dur
+            print(f"  {ln['id']} {dur:5.2f}s [{ln['mood']}] {ln['text'][:62]}")
+        print(f" section {sk}: {len(text)} chars, stability {stab}, {len(sl)} lines")
+    only = {"__none__"}  # skip the per-line loop below
+
 
 for i, ln in enumerate(lines):
     if only and ln["id"] not in only:
         continue
     stab, style, spd = MOODS[ln["mood"]]
     body = {"text": ln["text"], "model_id": a.model,
-            "voice_settings": {"stability": stab, "similarity_boost": 0.8, "style": style,
-                               "speed": round(min(1.2, max(0.7, spd * a.speed)), 3), "use_speaker_boost": True},
+            "voice_settings": {"stability": stab, "similarity_boost": 0.8, "speed": round(min(1.2, max(0.7, spd * a.speed)), 3),
+                               **({} if uses_tags else {"style": style, "use_speaker_boost": True})},
             "previous_text": lines[i - 1]["text"] if i > 0 else None,
             "next_text": lines[i + 1]["text"] if i + 1 < len(lines) else None}
     req = urllib.request.Request(

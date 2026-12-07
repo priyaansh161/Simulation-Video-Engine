@@ -32,6 +32,43 @@ _WORD_CH = re.compile(r"[\w'’\.\-%,]")
 _PUNCT_CH = set(",;:—–-.?!…")
 
 
+_FR = 0.005  # envelope frame (s)
+
+
+def _envelope(mp3_path: Path):
+    """5 ms RMS envelope of the file (numpy array) or None if numpy/ffmpeg fail."""
+    try:
+        import numpy as np
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3_path), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32)
+        n = int(16000 * _FR)
+        x = x[: len(x) // n * n].reshape(-1, n)
+        return np.sqrt((x ** 2).mean(axis=1))
+    except Exception:
+        return None
+
+
+def _is_quiet(env, t0: float, t1: float) -> bool:
+    """True if [t0, t1] stays at least ~26 dB below the file's loud parts."""
+    i0, i1 = max(0, int(t0 / _FR)), min(len(env), int(t1 / _FR) + 1)
+    if i1 <= i0:
+        return True
+    loud = float(sorted(env)[int(len(env) * 0.9)]) or 1e-9
+    return float(env[i0:i1].max()) < 0.05 * loud
+
+
+def _quietest(env, t0: float, t1: float, prefer: str) -> float:
+    """Time of the quietest frame in [t0, t1]; ties (within 1.3x of the minimum) go to the late/early side."""
+    i0, i1 = max(0, int(t0 / _FR)), min(len(env), int(t1 / _FR) + 1)
+    if i1 - i0 < 2:
+        return max(0.0, t0 if prefer == "late" else t1)
+    seg = env[i0:i1]
+    ok = [i for i, v in enumerate(seg) if v <= 1.3 * seg.min() + 1e-5]
+    i = ok[-1] if prefer == "late" else ok[0]
+    return round((i0 + i) * _FR + (_FR / 2), 4)
+
+
 def words_from_alignment(al: dict) -> list[dict]:
     """ElevenLabs character alignment -> [{w, start, end, p}] where p = punctuation right after the word."""
     words: list[dict] = []
@@ -99,6 +136,12 @@ def tighten_audio_and_words(
     # Build kept speech intervals [seg_start, seg_end] separated by cuts wherever a pause exceeds its cap
     first_start = max(0.0, words[0]["start"] - lead_pad)
     last_end = min(raw_dur, words[-1]["end"] + tail_pad)
+    # Snap both file edges to the quietest 5 ms nearby, so a line never starts or ends mid-word
+    # (word timestamps can be 30-80 ms off; v006 L001/L004 still clicked with a fixed pad).
+    env = _envelope(mp3_path)
+    if env is not None:
+        first_start = _quietest(env, max(0.0, words[0]["start"] - 0.15), max(0.0, words[0]["start"] - 0.03), prefer="late")
+        last_end = min(raw_dur, _quietest(env, words[-1]["end"] + 0.04, words[-1]["end"] + 0.25, prefer="early"))
 
     segments: list[tuple[float, float]] = []
     seg_start = first_start
@@ -113,6 +156,8 @@ def tighten_audio_and_words(
             keep_before = cap * 0.45
             cut_end = min(nxt_start, w_end + keep_after)
             next_seg_start = max(cut_end, nxt_start - keep_before)
+            if env is not None and not _is_quiet(env, cut_end, next_seg_start):
+                continue  # timestamps say "pause" but there's sound there: never cut speech
             if cut_end > seg_start + 0.01:
                 segments.append((seg_start, cut_end))
             seg_start = next_seg_start
@@ -120,7 +165,7 @@ def tighten_audio_and_words(
         segments.append((seg_start, last_end))
 
     if not segments:
-        return round(raw_dur, 2), words, 0.0
+        segments = [(0.0, raw_dur)]
 
     # Map original timestamp -> tightened timeline timestamp
     def map_time(t_orig: float) -> float:
@@ -140,21 +185,22 @@ def tighten_audio_and_words(
     new_dur = round(sum(s1 - s0 for s0, s1 in segments), 2)
     saved = round(max(0.0, raw_dur - new_dur), 2)
 
-    # Skip re-encoding if nothing meaningful was trimmed (< 0.06 s)
-    if saved < 0.06 and len(segments) == 1:
-        return round(new_words[-1]["end"] + tail_pad, 2), new_words, 0.0
-
-    # Render tightened MP3 via FFmpeg atrim + brief 8 ms micro-fades to avoid clicks
+    # Always re-encode: even an untrimmed file needs its edge fades (2026-12-07: lines that started or
+    # ended mid-waveform clicked at every line join, e.g. v006 L003/L020).
+    # Render tightened MP3 via FFmpeg atrim + micro-fades on EVERY cut, including the file's own
+    # start (10 ms) and end (15 ms), so no line can start or stop mid-waveform.
     filters = []
     labels = []
     for idx, (s0, s1) in enumerate(segments):
         d = s1 - s0
         fade = min(0.008, d * 0.2)
+        f_in = min(0.010, d * 0.2) if idx == 0 else fade
+        f_out = min(0.015, d * 0.2) if idx == len(segments) - 1 else fade
         f_parts = [f"[0:a]atrim=start={s0:.4f}:end={s1:.4f},asetpts=PTS-STARTPTS"]
-        if idx > 0 and fade > 0.001:
-            f_parts.append(f"afade=t=in:d={fade:.4f}")
-        if idx < len(segments) - 1 and fade > 0.001:
-            f_parts.append(f"afade=t=out:st={max(0.0, d - fade):.4f}:d={fade:.4f}")
+        if f_in > 0.001:
+            f_parts.append(f"afade=t=in:d={f_in:.4f}")
+        if f_out > 0.001:
+            f_parts.append(f"afade=t=out:st={max(0.0, d - f_out):.4f}:d={f_out:.4f}")
         lbl = f"[a{idx}]"
         filters.append(",".join(f_parts) + lbl)
         labels.append(lbl)
