@@ -77,7 +77,7 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
   const a12 = vt.at("L012"), a14 = vt.at("L014"), a15 = vt.at("L015"), a16 = vt.at("L016"), a17 = vt.at("L017");
   const piT = a12 + 0.6;
   const steps = [c("L014", "trap"), c("L014", "Squeeze"), c("L014", "sides"), c("L014", "until"), c("L014", "hide")];
-  const kx = (lon: number) => 1250 + (lon - INDIA_BOX.lon0) * INDIA_BOX.k * 0.55, ky = (lat: number) => 480 + (INDIA_BOX.lat1 - lat) * INDIA_BOX.ky * 0.55;
+  const kx = (lon: number) => 1180 + (lon - INDIA_BOX.lon0) * INDIA_BOX.k * 0.62, ky = (lat: number) => 300 + (INDIA_BOX.lat1 - lat) * INDIA_BOX.ky * 0.62;
   return (
     <Window t0={start} t1={end}>
       <Title t0={start + 0.3}>Chasing π</Title>
@@ -89,8 +89,8 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
         { text: "Then came computers", t0: a17 },
       ]} />
 
-      {/* the number line stays up for the whole chase */}
-      <Window t0={a12 - 0.3} t1={a17 - 0.2}>
+      {/* the number line holds through Babylon, Archimedes and Zu; it clears before Kerala gets the stage */}
+      <Window t0={a12 - 0.3} t1={a16 - 0.1}>
         <DrawLine x1={NL.x0} y1={NL.y} x2={NL.x1} y2={NL.y} t0={a12 - 0.3} t1={a12 + 0.6} color={M.dim} width={3} sparks={false} />
         {[3.1, 3.11, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17].map((v, i) => (
           <g key={v}>
@@ -114,7 +114,7 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
 
       {/* Archimedes squeeze */}
       <Window t0={a14 - 0.1} t1={a15 + 1.0}>
-        <DrawPath d={circlePath(620, 640, 180)} t0={c("L014", "measure") - 0.3} t1={c("L014", "curve") + 0.2} color={M.cyan} width={6} />
+        <DrawPath d={circlePath(620, 640, 180)} t0={a14 + 0.2} t1={a14 + 1.2} color={M.cyan} width={6} />
         <Squeeze cx={620} cy={640} r={180} steps={steps} />
         <Tex tex={String.raw`\frac{223}{71} < \pi < \frac{22}{7}`} x={1330} y={600} t0={c("L014", "hide") - 0.3} size={76} anchor="middle" />
         <Label x={1330} y={760} t0={c("L014", "hide") + 0.6} size={32} anchor="middle" color={M.dim}>96 sides: 3.1408 &lt; π &lt; 3.1429</Label>
@@ -129,26 +129,27 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
 
       {/* Madhava, Kerala */}
       <Window t0={a16 - 0.1} t1={a17 - 0.1}>
-        <g transform={`translate(1250 480) scale(0.55)`} opacity={0.9}>
-          <DrawPath d={INDIA_PATH} t0={a16} t1={c("L016", "around") + 0.6} color="#6A7A8C" width={2.5 / 0.55} sparks={false} silent seed="india" />
+        <g transform={`translate(1180 300) scale(0.62)`} opacity={0.9}>
+          <DrawPath d={INDIA_PATH} t0={a16} t1={c("L016", "around") + 0.6} color="#6A7A8C" width={2.5 / 0.62} sparks={false} silent seed="india" />
         </g>
         <Dot x={kx(76.2)} y={ky(10.35)} t0={c("L016", "Kerala")} color={M.amber} r={12} />
         <Label x={kx(76.2) - 30} y={ky(10.35) + 10} t0={c("L016", "Kerala")} size={36} anchor="end" color={M.amber}>Kerala</Label>
-        <Label x={kx(76.2) - 30} y={ky(10.35) + 52} t0={c("L016", "school")} size={28} anchor="end" color={M.dim}>Madhava's school · ~1400</Label>
-        <Tex tex={String.raw`\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots`} x={640} y={470} t0={c("L016", "sum") - 0.2} size={58} anchor="middle" />
-        <SeriesWalk x0={200} x1={1080} y={720} t0={c("L016", "creeps") - 0.3} t1={c("L016", "Eleven")} />
-        <Label x={640} y={870} t0={c("L016", "Eleven")} size={52} anchor="middle" mono color={M.cyan}>3.14159265359</Label>
-        <Label x={1415} y={850} t0={c("L016", "Centuries")} t1={a17 - 0.4} size={30} anchor="middle" color={M.dim}>Europe: Gregory 1671, Leibniz 1674</Label>
+        <Label x={kx(76.2) - 30} y={ky(10.35) + 50} t0={c("L016", "school")} size={30} anchor="end" color={M.dim}>Madhava's school · ~1400</Label>
+        <Tex tex={String.raw`\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots`} x={600} y={360} t0={c("L016", "sum") - 0.2} size={58} anchor="middle" />
+        <SeriesWalk x0={160} x1={1040} y={570} t0={c("L016", "creeps") - 0.3} t1={c("L016", "Eleven")} />
+        <Label x={600} y={740} t0={c("L016", "Eleven")} size={52} anchor="middle" mono color={M.cyan}>3.14159265359</Label>
+        <Label x={600} y={790} t0={c("L016", "hand")} size={30} anchor="middle" color={M.dim}>11 decimals, by hand</Label>
+        <Label x={600} y={880} t0={c("L016", "Centuries")} t1={a17 - 0.4} size={30} anchor="middle" color={M.dim}>Europe: Gregory 1671, Leibniz 1674</Label>
       </Window>
 
       {/* computers → 314 trillion; Ramanujan on screen */}
       <Window t0={a17 - 0.1} t1={end}>
-        <DigitsRecord x={960} y={560} t0={c("L017", "computers")} t1={vt.end("L017") + 1.2} />
+        <DigitsRecord x={960} y={560} t0={c("L017", "computers")} t1={c("L017", "trillions")} />
         <Label x={960} y={650} t0={c("L017", "computers")} size={40} anchor="middle" color={M.dim}>digits of π computed</Label>
         <Label x={480} y={820} t0={c("L017", "computers") + 0.3} size={30} anchor="middle" color={M.dim}>1914 · Ramanujan's series</Label>
         <Label x={480} y={860} t0={c("L017", "computers") + 0.5} size={24} anchor="middle" color="#666">the root of today's record method</Label>
         <Label x={960} y={820} t0={c("L017", "chase")} size={30} anchor="middle" color={M.dim}>1949 · ENIAC: 2,037 digits</Label>
-        <Label x={1440} y={820} t0={vt.end("L017") + 1.0} size={30} anchor="middle" color={M.amber}>2025 · 314 trillion digits</Label>
+        <Label x={1440} y={820} t0={c("L017", "trillions")} size={30} anchor="middle" color={M.amber}>2025 · 314 trillion digits</Label>
       </Window>
     </Window>
   );
