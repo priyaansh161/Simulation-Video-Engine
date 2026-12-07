@@ -146,3 +146,13 @@ Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 b
 - `Tex`: MathJax (`mathjax-full` 3.2.2, approved by the owner) TeX → glyph paths that write themselves. Use `String.raw\`\frac{1}{2}\`` (a plain "\f" is a form feed).
 - Sounds: `<MathStage sounds={{draw, pop}}>`; every `DrawPath`/`Tex` loops `draw` while writing, every `Dot` plays `pop`. Pass `silent` to opt out.
 - Test comp: `V006-KitTest`.
+
+## Ambient occlusion (engine v4.6, 2026-12-07)
+Soft dark seams where blocks meet, under roofs/eaves/tree layers and where props touch the ground (idea from `brand/INSPIRATION_LEMO_OPUSCAR.md`). Makes flat low-poly look rich without extra modelling. Built on three's `GTAOPass` inside `three/PostFX.tsx`.
+- **Use:** `<PostFX ao={0.8} aoRadius={0.8} />` or `<PovScene ao={0.8} />`. `aoRadius` is in world units (metres at human scale; multiply by the scene scale in shrink/grow worlds). Off by default, so finished videos render unchanged (checked: V005 frame identical).
+- **New world videos should turn it on** (start at `ao={0.8}`). Flat surfaces stay untouched (measured 1.00 ratio on road/grass/wall); only corners and contacts darken.
+- **Deterministic:** the AO noise is seeded (three's own uses `Math.random`, which flickered between render tabs). Two renders of the same frame are byte-identical.
+- **Skipped automatically:** points, lines, sprites, transparent / ShaderMaterial / back-side / no-depth-write meshes (smoke, glows, sky domes) never cast AO. Opt any mesh out with `userData.noAO = true`.
+- **Not with `logarithmicDepthBuffer`** (ep05's huge-scale canvas): AO can't read that depth and is ignored with a console warning.
+- **Debug:** `aoDebug` shows the AO map alone. Before/after comp: `Pov-ao` (`--props='{"ao":0}'` vs `'{"ao":0.8}'`).
+- **Cost:** about +22% render time (90 street frames: 45 s → 55 s).

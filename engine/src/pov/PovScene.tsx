@@ -52,8 +52,8 @@ export function povCues(sim: Baked): Cue[] {
 }
 
 export const PovScene: React.FC<{
-  def: SceneDef; world?: keyof typeof WORLDS; opts?: PovOpts; body?: boolean; sound?: boolean; bloom?: boolean; children?: (sim: Baked, t: number) => React.ReactNode; overlay?: (sim: Baked, t: number) => React.ReactNode;
-}> = ({ def, world = "street", opts, body = true, sound = true, bloom = true, children, overlay }) => {
+  def: SceneDef; world?: keyof typeof WORLDS; opts?: PovOpts; body?: boolean; sound?: boolean; bloom?: boolean; ao?: number; children?: (sim: Baked, t: number) => React.ReactNode; overlay?: (sim: Baked, t: number) => React.ReactNode;
+}> = ({ def, world = "street", opts, body = true, sound = true, bloom = true, ao = 0, children, overlay }) => {
   const frame = useCurrentFrame(), { fps, width, height } = useVideoConfig(), t = frame / fps;
   const w = WORLDS[world];
   const full = useMemo<SceneDef>(() => ({ ...def, gravity: def.gravity ?? w.gravity, ground: def.ground ?? w.ground }), [def, w]);
@@ -73,7 +73,7 @@ export const PovScene: React.FC<{
         {body && <PovBody sim={sim} t={t} />}
         <SpeedStreaks sim={sim} t={t} /><BoomCone sim={sim} t={t} /><SkidDust sim={sim} t={t} />
         {children?.(sim, t)}
-        {bloom && <PostFX strength={0.25} threshold={0.92} radius={0.4} />}
+        {(bloom || ao > 0) && <PostFX strength={bloom ? 0.25 : 0} threshold={0.92} radius={0.4} ao={ao} aoRadius={0.8} />}
       </ThreeCanvas>
       <PovOverlay sim={sim} t={t} groundTop={w.groundTop} />
       {overlay?.(sim, t)}
