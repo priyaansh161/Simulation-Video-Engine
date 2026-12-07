@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L001",
+  "text": "These digits never end, and never repeat.",
+  "section": "0. COLD OPEN (0:00-0:10)",
+  "mood": "urgent",
+  "duration": 2.81
+ },
+ {
+  "id": "L002",
+  "text": "Somewhere in there is your phone number. Even a photo of your face.",
+  "section": "0. COLD OPEN (0:00-0:10)",
+  "mood": "awe",
+  "duration": 3.7
+ },
+ {
+  "id": "L003",
+  "text": "This is pi.",
+  "section": "0. COLD OPEN (0:00-0:10)",
+  "mood": "calm",
+  "duration": 1.29
+ },
+ {
+  "id": "L004",
+  "text": "Every circle you've ever seen is hiding the same number. A coin. A roti. The wheel of a bus.",
+  "section": "1. WHAT IS PI? (0:10-1:20)",
+  "mood": "curious",
+  "duration": 6.49
+ },
+ {
+  "id": "L005",
+  "text": "Go once around the edge, and you've travelled just over three times the distance straight across. Not three. Never quite three. A little extra, every time.",
+  "section": "1. WHAT IS PI? (0:10-1:20)",
+  "mood": "neutral",
+  "duration": 9.59
+ },
+ {
+  "id": "L006",
+  "text": "And it doesn't matter how big the circle is. A coin in your pocket, or a cricket stadium. Same number.",
+  "section": "1. WHAT IS PI? (0:10-1:20)",
+  "mood": "curious",
+  "duration": 5.57
+ },
+ {
+  "id": "L007",
+  "text": "That's why people mix them up. The circle is the shape. Pi is the number that comes with it.",
+  "section": "1. WHAT IS PI? (0:10-1:20)",
+  "mood": "neutral",
+  "duration": 5.35
+ },
+ {
+  "id": "L008",
+  "text": "Every circle. Every size. Every time.",
+  "section": "1. WHAT IS PI? (0:10-1:20)",
+  "mood": "awe",
+  "duration": 3.75
+ },
+ {
+  "id": "L009",
+  "text": "Straight lines are polite. A square's edge is exactly four widths. A triangle's corners add up to one-eighty. Clean numbers.",
+  "section": "2. WHY IS THIS SPECIAL? (1:35-2:15)",
+  "mood": "curious",
+  "duration": 8.19
+ },
+ {
+  "id": "L010",
+  "text": "Bend that line into a curve, and the clean number falls apart. Into a decimal that never finishes.",
+  "section": "2. WHY IS THIS SPECIAL? (1:35-2:15)",
+  "mood": "tense",
+  "duration": 6.61
+ },
+ {
+  "id": "L011",
+  "text": "One small bend. And suddenly, infinity.",
+  "section": "2. WHY IS THIS SPECIAL? (1:35-2:15)",
+  "mood": "awe",
+  "duration": 3.47
+ },
+ {
+  "id": "L012",
+  "text": "Humans have been chasing this number for four thousand years.",
+  "section": "3. THE 4,000-YEAR CHASE (2:15-3:45)",
+  "mood": "curious",
+  "duration": 3.45
+ },
+ {
+  "id": "L013",
+  "text": "Babylon settled for three and an eighth. Close enough to build with.",
+  "section": "3. THE 4,000-YEAR CHASE (2:15-3:45)",
+  "mood": "neutral",
+  "duration": 3.37
+ },
+ {
+  "id": "L014",
+  "text": "Archimedes had a cleverer idea. If you can't measure a curve, trap it. Squeeze it between shapes with more and more sides, until it has nowhere left to hide.",
+  "section": "3. THE 4,000-YEAR CHASE (2:15-3:45)",
+  "mood": "curious",
+  "duration": 9.72
+ },
+ {
+  "id": "L015",
+  "text": "Fifteen hundred years ago in China, Zu Chongzhi pinned it down to seven decimal places.",
+  "section": "3. THE 4,000-YEAR CHASE (2:15-3:45)",
+  "mood": "neutral",
+  "duration": 5.62
+ },
+ {
+  "id": "L016",
+  "text": "And in Kerala, around fourteen hundred, Madhava's school found something new. A sum that goes on forever, and creeps closer to pi with every step. Eleven decimals, by hand. Centuries before Europe found the same idea.",
+  "section": "3. THE 4,000-YEAR CHASE (2:15-3:45)",
+  "mood": "excited",
+  "duration": 13.88
+ },
+ {
+  "id": "L017",
+  "text": "Then came computers. And the chase went from a few digits to trillions.",
+  "section": "3. THE 4,000-YEAR CHASE (2:15-3:45)",
+  "mood": "awe",
+  "duration": 4.4
+ },
+ {
+  "id": "L018",
+  "text": "But if nobody can ever write all of pi, how can we say we know it exactly?",
+  "section": "4. IT NEVER ENDS, BUT WE KNOW IT EXACTLY (3:45-4:45)",
+  "mood": "curious",
+  "duration": 4.35
+ },
+ {
+  "id": "L019",
+  "text": "Think of one-third. Cut a roti into three, and take one piece. That's exact. But write it as a decimal, and it never ends.",
+  "section": "4. IT NEVER ENDS, BUT WE KNOW IT EXACTLY (3:45-4:45)",
+  "mood": "neutral",
+  "duration": 8.8
+ },
+ {
+  "id": "L020",
+  "text": "Pi is the same. The value is perfectly exact. It's only the decimals that can't finish.",
+  "section": "4. IT NEVER ENDS, BUT WE KNOW IT EXACTLY (3:45-4:45)",
+  "mood": "calm",
+  "duration": 5.94
+ },
+ {
+  "id": "L021",
+  "text": "And pi can't be a fraction at all. That was proved in seventeen sixty-one. A century later, a stronger proof settled a puzzle two thousand years old. You can never turn a circle into a square of the same area, with just a ruler and compass.",
+  "section": "4. IT NEVER ENDS, BUT WE KNOW IT EXACTLY (3:45-4:45)",
+  "mood": "awe",
+  "duration": 15.46
+ },
+ {
+  "id": "L022",
+  "text": "So how many digits do we actually need?",
+  "section": "5. HOW MUCH PI DO WE NEED? (4:45-5:25)",
+  "mood": "curious",
+  "duration": 2.52
+ },
+ {
+  "id": "L023",
+  "text": "NASA flies spacecraft with about fifteen. With about forty, you could measure a circle the size of the observable universe, and be off by less than one hydrogen atom.",
+  "section": "5. HOW MUCH PI DO WE NEED? (4:45-5:25)",
+  "mood": "neutral",
+  "duration": 9.53
+ },
+ {
+  "id": "L024",
+  "text": "The other trillions? Partly to test supercomputers. Mostly, because we can.",
+  "section": "5. HOW MUCH PI DO WE NEED? (4:45-5:25)",
+  "mood": "deadpan",
+  "duration": 4.74
+ },
+ {
+  "id": "L025",
+  "text": "Look closer, and the digits start playing tricks.",
+  "section": "6. INSIDE THE DIGITS (5:25-6:20)",
+  "mood": "curious",
+  "duration": 2.94
+ },
+ {
+  "id": "L026",
+  "text": "Digits sixty to sixty-nine use every digit exactly once. Move one step along, and it happens again.",
+  "section": "6. INSIDE THE DIGITS (5:25-6:20)",
+  "mood": "neutral",
+  "duration": 6.66
+ },
+ {
+  "id": "L027",
+  "text": "Then, at digit seven hundred and sixty-two, six nines in a row. It's called the Feynman point.",
+  "section": "6. INSIDE THE DIGITS (5:25-6:20)",
+  "mood": "awe",
+  "duration": 6.56
+ },
+ {
+  "id": "L028",
+  "text": "Rare, but not impossible. About one in twelve hundred.",
+  "section": "6. INSIDE THE DIGITS (5:25-6:20)",
+  "mood": "neutral",
+  "duration": 3.77
+ },
+ {
+  "id": "L029",
+  "text": "Here's the idea that stops people mid-sentence. If pi never ends and never repeats, maybe everything is in there.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "curious",
+  "duration": 7.81
+ },
+ {
+  "id": "L030",
+  "text": "But careful. Never ending isn't enough. A number can go on forever, never repeat, and still never contain a single seven.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "neutral",
+  "duration": 7.87
+ },
+ {
+  "id": "L031",
+  "text": "For pi to hold everything, it has to be \"normal\". Every sequence, turning up equally often. Nobody has proved that. Not even that every sequence appears at all.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "tense",
+  "duration": 9.97
+ },
+ {
+  "id": "L032",
+  "text": "What we have is evidence. Trillions of digits tested, and pi behaves like a fair ten-sided dice, rolled forever.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "neutral",
+  "duration": 7.42
+ },
+ {
+  "id": "L033",
+  "text": "And you can watch it fill in.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "excited",
+  "duration": 1.65
+ },
+ {
+  "id": "L034",
+  "text": "Every four-digit PIN you've ever used is in there, before the hundred-thousandth digit.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "awe",
+  "duration": 5.18
+ },
+ {
+  "id": "L035",
+  "text": "Pi even contains itself. Its own first six digits come back, a hundred and seventy-six thousand digits in.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "curious",
+  "duration": 6.55
+ },
+ {
+  "id": "L036",
+  "text": "Your phone number? Expected somewhere around the ten-billionth digit. We've computed over three hundred trillion. So, almost certainly, it's there.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "neutral",
+  "duration": 8.47
+ },
+ {
+  "id": "L037",
+  "text": "Now write pi in binary. Just ones and zeros, the language of every file on your phone.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "calm",
+  "duration": 5.74
+ },
+ {
+  "id": "L038",
+  "text": "A short word turns up quickly. But a photo is millions of bits long, and every extra bit doubles the search.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "curious",
+  "duration": 6.63
+ },
+ {
+  "id": "L039",
+  "text": "To find one photo, you'd have to search to a position that is itself two and a half million digits long.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "tense",
+  "duration": 5.79
+ },
+ {
+  "id": "L040",
+  "text": "And writing down where to look takes as much space as the photo itself.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "deadpan",
+  "duration": 3.5
+ },
+ {
+  "id": "L041",
+  "text": "So yes. Pi almost certainly contains every photo, every song, and the same film with one frame wrong. And your life, with a different ending.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "calm",
+  "duration": 9.22
+ },
+ {
+  "id": "L042",
+  "text": "It contains everything. Which means it tells you nothing.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "awe",
+  "duration": 3.83
+ },
+ {
+  "id": "L043",
+  "text": "And here's the strangest part. Since nineteen ninety-five, we can jump straight to a far-off digit of pi, in base sixteen, without working out the ones before it.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "curious",
+  "duration": 8.74
+ },
+ {
+  "id": "L044",
+  "text": "You can open the book on any page. You just can't know which page you want.",
+  "section": "7. DOES PI CONTAIN EVERYTHING? (6:20-9:00)",
+  "mood": "awe",
+  "duration": 4.18
+ },
+ {
+  "id": "L045",
+  "text": "Pi doesn't stay in circles. Anything that spins, swings or repeats carries it along.",
+  "section": "8. PI ESCAPES THE CIRCLE (9:00-9:50)",
+  "mood": "curious",
+  "duration": 5.9
+ },
+ {
+  "id": "L046",
+  "text": "One trip around a circle is one full wave. That's why your phone signal, your Wi-Fi and your radio all run on pi.",
+  "section": "8. PI ESCAPES THE CIRCLE (9:00-9:50)",
+  "mood": "neutral",
+  "duration": 7.29
+ },
+ {
+  "id": "L047",
+  "text": "It hides in the bell curve. It hides in a sum of simple fractions that has nothing to do with circles at all.",
+  "section": "8. PI ESCAPES THE CIRCLE (9:00-9:50)",
+  "mood": "excited",
+  "duration": 5.99
+ },
+ {
+  "id": "L048",
+  "text": "Pi counts the loops of the universe.",
+  "section": "8. PI ESCAPES THE CIRCLE (9:00-9:50)",
+  "mood": "awe",
+  "duration": 2.15
+ },
+ {
+  "id": "L049",
+  "text": "So what if pi were just three?",
+  "section": "9. WHAT IF PI WERE 3? (9:50-10:40)",
+  "mood": "curious",
+  "duration": 2.2
+ },
+ {
+  "id": "L050",
+  "text": "Then every circle would be a hexagon. Wheels would thump down the road. The Moon would have corners. And every roti would come out with six sharp edges.",
+  "section": "9. WHAT IF PI WERE 3? (9:50-10:40)",
+  "mood": "neutral",
+  "duration": 9.51
+ },
+ {
+  "id": "L051",
+  "text": "This almost became law. In eighteen ninety-seven, Indiana's House voted sixty-seven to zero for a bill that would have changed pi. The Senate dropped it.",
+  "section": "9. WHAT IF PI WERE 3? (9:50-10:40)",
+  "mood": "deadpan",
+  "duration": 9.48
+ },
+ {
+  "id": "L052",
+  "text": "Pi doesn't care what we vote. It was in the circle before the first wheel, and it'll be there long after the last digit we compute.",
+  "section": "9. WHAT IF PI WERE 3? (9:50-10:40)",
+  "mood": "awe",
+  "duration": 7.41
+ }
+]
