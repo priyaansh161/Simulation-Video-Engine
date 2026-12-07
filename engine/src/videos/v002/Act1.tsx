@@ -397,7 +397,7 @@ export const V002Act1: React.FC = () => {
               position={camPos}
               onUpdate={(c) => c.lookAt(camLook[0], camLook[1], camLook[2])}
             />
-            <SandboxCityBackdrop focus={[cx[0], 0, cx[1]]} storm={storm} sunExtent={85} />
+            <SandboxCityBackdrop detail={false} focus={[cx[0], 0, cx[1]]} storm={storm} sunExtent={85} />
             <DestructiblePieces sim={sim} t={simT} />
             {showStreetTornado && (
               <TornadoFX

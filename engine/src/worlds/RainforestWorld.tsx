@@ -3,6 +3,7 @@
 // giant multi-piece emergent canopy trees (segmented trunks + branches + detachable leaf clusters),
 // tropical palms, understory ferns, mossy boulders, hollow wooden stilt research huts, wooden dock planks,
 // expedition pickup trucks, and an endless distant jungle canopy ring. Driven by the exact same untouched physics!
+import { RainforestDetail } from "./WorldDetail";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random } from "remotion";
@@ -142,7 +143,9 @@ export const RainforestBackdrop: React.FC<{
   focus?: [number, number, number];
   storm?: number;
   sunExtent?: number;
-}> = ({ focus = [0, 0, -35], storm = 0, sunExtent = 95 }) => {
+  /** Engine v4.9 detail layer (people, birds, clouds, clutter). Published videos pin it off. */
+  detail?: boolean;
+}> = ({ focus = [0, 0, -35], storm = 0, sunExtent = 95, detail = true }) => {
   const s = Math.max(0, Math.min(1, storm));
   const skyTop = lerpHex("#358fd1", "#182c2c", s);
   const skyHor = lerpHex("#b0e3cf", "#455c58", s);
@@ -188,6 +191,7 @@ export const RainforestBackdrop: React.FC<{
       ))}
 
       <DistantCanopy />
+      {detail && <RainforestDetail focus={focus} storm={s} />}
     </>
   );
 };

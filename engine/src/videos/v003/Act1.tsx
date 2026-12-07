@@ -336,8 +336,8 @@ export const V003Act1: React.FC = () => {
         ) : (
           <>
             <PerspectiveCamera makeDefault position={camPos} fov={56} near={0.12} far={1800} onUpdate={(c) => c.lookAt(...camLook)} />
-            <IndianSandboxBackdrop storm={storm} night={night} groundHeat={groundHeat} focus={[bhPos[0], 0, bhPos[2]]} />
-            <LabGarageFloor />
+            <IndianSandboxBackdrop detail={false} storm={storm} night={night} groundHeat={groundHeat} focus={[bhPos[0], 0, bhPos[2]]} />
+            <LabGarageFloor detail={false} />
 
             {/* Warm overhead garage worklight + incandescent accretion pointLight */}
             {t < S_S04.start + 5 && (

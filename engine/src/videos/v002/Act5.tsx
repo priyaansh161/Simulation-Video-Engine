@@ -248,7 +248,7 @@ const QuietStreetCallback: React.FC<{ ct: number; sim: ReturnType<typeof usePhys
         position={[-1.5 + Math.sin(ct * 0.3) * 0.15, 1.75, 21.5]}
         onUpdate={(cam) => cam.lookAt(0.2, 3.8, -32)}
       />
-      <SandboxCityBackdrop focus={[0, 0, -24]} storm={0} sunExtent={85} />
+      <SandboxCityBackdrop detail={false} focus={[0, 0, -24]} storm={0} sunExtent={85} />
       {sim && <DestructiblePieces sim={sim} t={0} />}
       {/* Single gentle flat low-poly green leaf rolling across the sunlit asphalt and stopping */}
       <mesh position={[lx, ly, lz]} rotation={[easeStop * 4.5, easeStop * 7.2, 0.2]}>

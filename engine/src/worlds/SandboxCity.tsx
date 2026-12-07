@@ -3,6 +3,7 @@
 // + Park Trees + Street Furniture & Vehicles) built from modular destructible assemblies.
 // Reuse this world for ANY disaster simulation by passing `buildSandboxCityPieces()` to `SceneDef.pieces`
 // and mounting `<SandboxCityBackdrop />` alongside `<DestructiblePieces />`.
+import { CityDetail } from "./WorldDetail";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random } from "remotion";
@@ -248,7 +249,10 @@ export const SandboxCityBackdrop: React.FC<{
   groundHeat?: number;
   sunExtent?: number;
   hideGround?: boolean;
-}> = ({ focus = [0, 0, -35], storm = 0, night = 0, groundHeat = 0, sunExtent = 95, hideGround = false }) => {
+  /** Engine v4.9 detail layer (people, birds, clouds, clutter). Published videos pin it off. */
+  detail?: boolean;
+  flavor?: "city" | "indian";
+}> = ({ focus = [0, 0, -35], storm = 0, night = 0, groundHeat = 0, sunExtent = 95, hideGround = false, detail = true, flavor = "city" }) => {
   const s = Math.max(0, Math.min(1, storm));
   const n = Math.max(0, Math.min(1, night));
   const h = Math.max(0, Math.min(1, groundHeat));
@@ -388,6 +392,7 @@ export const SandboxCityBackdrop: React.FC<{
           [-22, 134, 62],
         ]}
       />
+      {detail && <CityDetail focus={focus} storm={s} night={n} indian={flavor === "indian"} />}
     </>
   );
 };

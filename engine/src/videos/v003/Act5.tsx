@@ -219,8 +219,8 @@ export const V003Act5: React.FC = () => {
           {inCallback && (
             <>
               <PerspectiveCamera makeDefault position={cbCamPos} fov={56} near={0.12} far={1800} onUpdate={(c) => c.lookAt(...cbCamLook)} />
-              <IndianSandboxBackdrop storm={0} night={0} groundHeat={0} focus={[-19.5, 0, 5]} />
-              <LabGarageFloor />
+              <IndianSandboxBackdrop detail={false} storm={0} night={0} groundHeat={0} focus={[-19.5, 0, 5]} />
+              <LabGarageFloor detail={false} />
               <pointLight position={[-19.5, 4.1, 6.5]} color="#fff1d0" intensity={16} distance={18} decay={2} />
               {quietSim && <DestructiblePieces sim={quietSim} t={0} />}
               {/* Calm Fred checking his wristwatch back in his intact sunlit garage! */}

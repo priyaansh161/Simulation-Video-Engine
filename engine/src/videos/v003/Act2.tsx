@@ -201,7 +201,7 @@ export const V003Act2: React.FC = () => {
         <FrameKick />
         <PerspectiveCamera makeDefault position={camPos} fov={56} near={0.15} far={2000} onUpdate={(c) => c.lookAt(...camLook)} />
 
-        <IndianSandboxBackdrop storm={storm} night={night} groundHeat={groundHeat} focus={[0, 0, -16]} />
+        <IndianSandboxBackdrop detail={false} storm={storm} night={night} groundHeat={groundHeat} focus={[0, 0, -16]} />
 
         {/* Blazing furnace pointLight illuminating red-hot melting buildings & asphalt */}
         <pointLight position={bhPos} color={t < S_S07.start ? "#ff7b1a" : "#bdf2ff"} intensity={42 + heat * 55} distance={140} decay={1.6} />

@@ -14,10 +14,12 @@ import { FlatCity } from "../kit/FlatCity";
 import { PAL } from "../three/Flat";
 import { atmosphere } from "./rig";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { FOG, MumbaiStreetLife, MumbaiStreetStatic, SkyAndClouds, STREET_TILE } from "../worlds/MumbaiStreet";
+import { Crows, FOG, MumbaiStreetLife, MumbaiStreetStatic, SkyAndClouds, STREET_TILE } from "../worlds/MumbaiStreet";
+import { MoonDetail, Orbiter } from "../worlds/MoonKit";
+import { RoofLife, RoofSkyline, RoofTerrace } from "../worlds/RooftopKit";
 import type { V3 } from "../physics/sim";
 
-export type Layer = { rect: [number, number, number, number]; y: number; color: string }; // x0 x1 z0 z1
+export type Layer = { rect: [number, number, number, number]; y: number; color: string; cell?: number }; // x0 x1 z0 z1; cell = tile size for per-tile jitter
 export type WorldDef = { layers: Layer[]; groundTop: number; gravity: number; ground: { top: number; radius: number }; Scene: React.FC<{ focus: V3; alt: number }> };
 
 const streetLayers: Layer[] = [
@@ -105,27 +107,35 @@ const DetailedStreetScene: React.FC<{ focus: V3; alt: number }> = ({ focus, alt 
   );
 };
 
+/** The roof (engine v4.9): a 120 m Mumbai tower with a lived-in terrace on top, the detailed street at its foot,
+ *  neighbour terraces with kite-flyers, kites, crows, and the haze city all round. Roof surface y = 120. */
+const ROOF_Y = 120;
+const STREET_Z = 33; // the street runs along x at the tower's south face
+const roofAvoid: [number, number, number][] = [[0, 0, 70], ...Array.from({ length: 41 }, (_, i) => [-1000 + i * 50, STREET_Z + 10, 40] as [number, number, number])];
 const RoofScene: React.FC<{ focus: V3; alt: number }> = ({ focus }) => {
-  const a = atmosphere(Math.max(0, focus[1] - 120));
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), vt = frame / fps;
+  const a = atmosphere(Math.max(0, focus[1] - ROOF_Y));
+  const k = Math.round(focus[0] / STREET_TILE);
   return (
     <>
-      <fog attach="fog" args={["#cfe6f6", 150, 6000]} />
-      <SkyDome top={a.top} horizon={a.horizon} radius={30000} />
-      <hemisphereLight args={["#bfe0ff", "#7a8a9a", 1.3]} />
-      <SunRig target={[focus[0], 120, focus[2]]} extent={60} offset={[-40, 42, 28]} />
-      <mesh position={[-2500, 1800, -3500]}><sphereGeometry args={[130, 24, 16]} /><meshBasicMaterial color="#fffbe8" fog={false} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.5, 0]} receiveShadow><planeGeometry args={[30000, 30000]} /><meshStandardMaterial color="#6f8f6a" roughness={1} /></mesh>
-      <FlatCity count={900} rInner={50} rOuter={2400} hMax={95} seed="roof" avoid={[[0, 0, 60]]} />
-      {/* roof furniture: parapet, AC boxes, stair hut, antenna */}
-      {[[-30, 0, 0.6, 60], [30, 0, 0.6, 60]].map(([x], i) => <mesh key={i} position={[x, 120.6, 0]} castShadow receiveShadow><boxGeometry args={[0.8, 1.2, 60]} /><meshStandardMaterial color="#9aa7b4" flatShading /></mesh>)}
-      {[[0, -30, 60, 0.8], [0, 30, 60, 0.8]].map(([, z, w], i) => <mesh key={i} position={[0, 120.6, z]} castShadow receiveShadow><boxGeometry args={[w, 1.2, 0.8]} /><meshStandardMaterial color="#9aa7b4" flatShading /></mesh>)}
-      {[[-18, -12], [18, 14], [-20, 18]].map(([x, z], i) => <mesh key={i} position={[x, 121.2, z]} castShadow receiveShadow><boxGeometry args={[4 + i, 2.4, 3]} /><meshStandardMaterial color={["#e0483f", "#9aa7b4", "#f4d35e"][i]} flatShading /></mesh>)}
-      <mesh position={[22, 123, -20]} castShadow><boxGeometry args={[7, 6, 7]} /><meshStandardMaterial color="#c0c8d0" flatShading /></mesh>
-      <mesh position={[-24, 133, -22]} castShadow><cylinderGeometry args={[0.15, 0.3, 26, 6]} /><meshStandardMaterial color="#e0483f" flatShading /></mesh>
-      {([["waterTank", -14, 120, -18], ["waterTank", 16, 120, 16], ["vent", 8, 120, -6], ["vent", -6, 120, 12], ["vent", 20, 120, -14], ["solar", -20, 120, 4], ["solar", -20, 120, 9], ["solar", -20, 120, 14], ["solar", 14, 120, 24]] as const).map(([n, x, y, z], i) => <Model key={i} name={n} position={[x, y + 0.04, z]} yaw={i * 0.7} />)}
-      <Model name="bench" position={[-10, 120.04, 22]} yaw={0.4} /><Model name="trashcan" position={[-12, 120.04, 22]} tint="#3b7fd4" /><Model name="lamp" position={[26, 120.04, 26]} /><Model name="lamp2" position={[-26, 120.04, -26]} />
-      <FlatBuilding position={[70, -0.5, -40]} w={30} d={30} h={150} seed="nb1" wall={3} antenna />
-      <FlatBuilding position={[-80, -0.5, 30]} w={34} d={34} h={170} seed="nb2" wall={4} antenna />
+      <color attach="background" args={[FOG]} />
+      <fog attach="fog" args={[FOG, 120, Math.max(1200, Math.min(a.fogFar, 2600))]} />
+      <SkyAndClouds vt={vt} at={[focus[0], focus[1] + 1.6, focus[2]]} />
+      <hemisphereLight args={["#dff1ff", "#b89a74", 1.05]} />
+      <ambientLight intensity={0.22} />
+      <SunRig target={[focus[0], ROOF_Y, focus[2]]} extent={60} offset={[-40, 42, 28]} intensity={2.3} color="#fff0d2" />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, 0]} receiveShadow><planeGeometry args={[30000, 30000]} /><meshStandardMaterial color="#a49883" roughness={1} /></mesh>
+      <FlatCity count={900} rInner={90} rOuter={2400} hMax={95} seed="roof" avoid={roofAvoid} />
+      {/* the tower under the roof (cap top lands just under the roof layers) + the street at its foot */}
+      <FlatBuilding position={[0, -0.5, 0]} w={60} d={60} h={ROOF_Y - 0.62} seed="roofTower" wall={2} antenna={false} />
+      {[k - 1, k, k + 1].map((i) => <group key={i} position={[i * STREET_TILE, 0, STREET_Z]}><MumbaiStreetStatic /></group>)}
+      <group position={[k * STREET_TILE, 0, STREET_Z]}><MumbaiStreetLife vt={vt} /></group>
+      <group position={[0, ROOF_Y, 0]}>
+        <RoofTerrace />
+        <RoofLife vt={vt} base={ROOF_Y} />
+        <RoofSkyline base={ROOF_Y} />
+        <group position={[-20, 8, -70]}><Crows vt={vt} /></group>
+      </group>
     </>
   );
 };
@@ -141,8 +151,12 @@ const FlatEarth: React.FC<{ position: V3; radius: number }> = ({ position, radiu
   </group>
 );
 
-const MoonScene: React.FC<{ focus: V3; alt: number }> = ({ focus }) => (
+const MoonScene: React.FC<{ focus: V3; alt: number }> = ({ focus }) => {
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), vt = frame / fps;
+  return (
   <>
+    <MoonDetail />
+    <Orbiter vt={vt} />
     <color attach="background" args={["#000000"]} />
     <hemisphereLight args={["#aab4c8", "#403c38", 0.5]} />
     <SunRig target={[focus[0], 0, focus[2]]} extent={60} offset={[60, 28, 35]} intensity={3.2} color="#fff6e6" />
@@ -153,14 +167,15 @@ const MoonScene: React.FC<{ focus: V3; alt: number }> = ({ focus }) => (
     {Array.from({ length: 34 }, (_, i) => { const a = random(`mr${i}`) * 6.283, r = 7 + random(`md${i}`) * 48; return <Model key={i} name={(["rockA", "rockB", "rockC", "rockD", "rockE"] as const)[i % 5]} height={0.5 + random(`ms${i}`) ** 2 * 3} position={[Math.cos(a) * r, 0.02, -Math.abs(Math.sin(a)) * r - 4]} yaw={i} tint="#8a8a88" />; })}
     {Array.from({ length: 10 }, (_, i) => <mesh key={i} position={[-30 + i * 7 + random(`mc${i}`) * 4, 0.04, -20 - random(`mq${i}`) * 25]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[1.2 + random(`mk${i}`) * 2, 2.4 + random(`mk${i}`) * 3, 10]} /><meshStandardMaterial color="#5f5e5b" flatShading side={2} /></mesh>)}
   </>
-);
+  );
+};
 
 export const WORLDS: Record<"street" | "plainStreet" | "roof" | "moon", WorldDef> = {
   // street = the detailed Mumbai street (default since engine v4.8). The flat layer sits under its own ground meshes,
   // only there so craters still have a surface to cut into.
   street: { layers: [{ rect: [-3000, 3000, -3000, 3000], y: -0.24, color: "#a49883" }], groundTop: 0, gravity: 9.81, ground: { top: 0, radius: 20000 }, Scene: DetailedStreetScene },
   plainStreet: { layers: streetLayers, groundTop: 0, gravity: 9.81, ground: { top: 0.05, radius: 20000 }, Scene: StreetScene }, // old engine-v3 street, kept for old samples
-  roof: { layers: [{ rect: [-30, 30, -30, 30], y: 120, color: "#aab4bf" }, { rect: [-26, 26, -26, 26], y: 120.02, color: "#b9c2cc" }, { rect: [-9, 9, -9, 9], y: 120.04, color: "#f4d35e" }, { rect: [-8, 8, -8, 8], y: 120.06, color: "#2b4570" }], groundTop: 120, gravity: 9.81, ground: { top: 120, radius: 30 }, Scene: RoofScene },
-  moon: { layers: [{ rect: [-58, 58, -58, 58], y: 0.02, color: "#8f8f8c" }], groundTop: 0.02, gravity: 1.62, ground: { top: 0.02, radius: 58 }, Scene: MoonScene },
+  roof: { layers: [{ rect: [-30, 30, -30, 30], y: 120, color: "#a9a194", cell: 0.6 }, { rect: [-26, 26, -26, 26], y: 120.02, color: "#b3ab9e", cell: 0.6 }, { rect: [-9, 9, -9, 9], y: 120.04, color: "#b5643c", cell: 0.3 }, { rect: [-8, 8, -8, 8], y: 120.06, color: "#c9c1b2", cell: 0.6 }], groundTop: 120, gravity: 9.81, ground: { top: 120, radius: 30 }, Scene: RoofScene },
+  moon: { layers: [{ rect: [-58, 58, -58, 58], y: 0.02, color: "#8f8f8c", cell: 1.4 }], groundTop: 0.02, gravity: 1.62, ground: { top: 0.02, radius: 58 }, Scene: MoonScene },
 };
 void THREE; void PAL;

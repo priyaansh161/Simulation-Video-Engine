@@ -42,3 +42,6 @@ Ranked by how much it would lift our look for the least work.
 
 ## Not for us
 Paper/crayon/watercolour/ink/print looks, pixel-sprite diorama, brick-toy (trademark-adjacent), photoreal tilt-shift, image-generator styles. They conflict with flat low-poly POV.
+
+### Detail pass (engine v4.8–4.9, 2026-12-07)
+Not from Lemo-Opuscar, but the same lesson (dense, lived-in frames): every world got a detail layer. See `engine/README.md` "every world detailed".

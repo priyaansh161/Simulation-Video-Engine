@@ -238,7 +238,7 @@ export const V002Act2: React.FC = () => {
           position={camPos}
           onUpdate={(c) => c.lookAt(camLook[0], camLook[1], camLook[2])}
         />
-        <SandboxCityBackdrop focus={[cx[0], 0, cx[1]]} storm={storm} sunExtent={sunExtent} />
+        <SandboxCityBackdrop detail={false} focus={[cx[0], 0, cx[1]]} storm={storm} sunExtent={sunExtent} />
         <DestructiblePieces sim={sim} t={simT} />
         <TornadoFX center={cx} coreRadius={rCore} windSpeed={wSpd} height={fH} t={simT} theme="storm" />
         <NearMissLayer events={ACT2_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />

@@ -192,7 +192,7 @@ export const V004Act4: React.FC = () => {
         <FrameKick />
         <PerspectiveCamera makeDefault position={cam.camPos} fov={cam.fov} near={0.08} far={900} onUpdate={(c) => c.lookAt(...cam.camLook)} />
 
-        <IndianSandboxBackdrop
+        <IndianSandboxBackdrop detail={false}
           storm={sampleKeys([[0, SEAMS.S3_4.storm], [20, 1.0], [96, SEAMS.S4_5.storm]], t)}
           night={sampleKeys([[0, SEAMS.S3_4.night], [30, 0.80], [96, SEAMS.S4_5.night]], t)}
           groundHeat={groundHeat}

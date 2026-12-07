@@ -1,5 +1,6 @@
 // PovScene: a whole first-person scene from a short description. Declare a SceneDef with a `player` (commands) and pick a world;
 // physics, camera, effects, overlays and sound cues all follow automatically. See engine/README.md "POV scenes".
+import { withJitter } from "../three/Flat";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -14,6 +15,9 @@ import { povCamera, playerAt, type PovOpts } from "./rig";
 import { BoomCone, PovBody, PovOverlay, SkidDust, SpeedStreaks } from "./Effects";
 import { WORLDS, type Layer } from "./Worlds";
 
+const layerMats = new Map<string, THREE.MeshStandardMaterial>();
+/** Layer with `cell`: per-tile lightness jitter (paving / tiles / regolith patches), same shader as flatMat. */
+const layerMat = (c: string, cell: number) => { const k = `${c}|${cell}`; if (!layerMats.has(k)) layerMats.set(k, withJitter(new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 1 }), cell)); return layerMats.get(k)!; };
 /** Ground made of flat layers with a circular hole + deformable slab per ground landing (so craters can be cut INTO the ground). */
 const PovGround: React.FC<{ sim: Baked; t: number; layers: Layer[]; groundTop: number }> = ({ sim, t, layers, groundTop }) => {
   const holes = sim.impacts.filter((i) => i.crater.show && Math.abs(i.def.pos[1] - groundTop) < 0.6 && layers[0].rect[0] < i.def.pos[0] && i.def.pos[0] < layers[0].rect[1] && layers[0].rect[2] < i.def.pos[2] && i.def.pos[2] < layers[0].rect[3]).map((i) => ({ x: i.def.pos[0], z: i.def.pos[2], R: i.crater.R * 1.7, im: i }));
@@ -26,7 +30,7 @@ const PovGround: React.FC<{ sim: Baked; t: number; layers: Layer[]; groundTop: n
   const topColor = (x: number, z: number) => { let c = layers[0].color; for (const l of layers) if (x > l.rect[0] && x < l.rect[1] && z > l.rect[2] && z < l.rect[3]) c = l.color; return c; };
   return (
     <>
-      {layers.map((l, i) => <mesh key={i} geometry={geos[i]} position={[0, l.y, 0]} receiveShadow><meshStandardMaterial color={l.color} flatShading roughness={1} /></mesh>)}
+      {layers.map((l, i) => l.cell ? <mesh key={i} geometry={geos[i]} position={[0, l.y, 0]} receiveShadow material={layerMat(l.color, l.cell)} /> : <mesh key={i} geometry={geos[i]} position={[0, l.y, 0]} receiveShadow><meshStandardMaterial color={l.color} flatShading roughness={1} /></mesh>)}
       {holes.map((h, i) => (
         <DeformableSlab key={i} radius={h.R} thickness={1.5} color={topColor(h.x, h.z)} position={[h.x, Math.max(...layers.filter((l) => h.x > l.rect[0] && h.x < l.rect[1] && h.z > l.rect[2] && h.z < l.rect[3]).map((l) => l.y)), h.z]}
           craters={[{ x: 0, z: 0, R: h.im.crater.R, depth: h.im.crater.depth, k: t - h.im.def.at }]} />

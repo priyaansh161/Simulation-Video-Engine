@@ -208,7 +208,7 @@ export const V004Act5: React.FC = () => {
             </>
           ) : (
             <>
-              <IndianSandboxBackdrop
+              <IndianSandboxBackdrop detail={false}
                 storm={t < 32 ? SEAMS.S4_5.storm : 0.48}
                 night={t < 32 ? SEAMS.S4_5.night : 0.56}
                 groundHeat={t < 32 ? SEAMS.S4_5.groundHeat : 0.22}

@@ -12,6 +12,7 @@ import React from "react";
 import * as THREE from "three";
 import type { DestructiblePieceDef, PieceSubPart, V3 } from "../physics/sim";
 import { PAL, flatMat } from "../three/Flat";
+import { LabDetail } from "./WorldDetail";
 
 // Garage origin sits on the west residential plot (x = -19.5, z = 5), facing +X toward Main Avenue (x = 0)!
 export const LAB_ORIGIN: V3 = [-19.5, 0, 5.0];
@@ -361,8 +362,9 @@ export function buildLabGaragePieces(): DestructiblePieceDef[] {
 }
 
 /** Concrete garage floor slab + driveway connecting residential garage directly to Main Avenue sidewalk! */
-export const LabGarageFloor: React.FC = () => (
+export const LabGarageFloor: React.FC<{ detail?: boolean }> = ({ detail = true }) => (
   <group>
+    {detail && <LabDetail origin={LAB_ORIGIN} />}
     <mesh position={labPos(0.6, 0.04, 0)} receiveShadow material={flatMat("#7d8694")}>
       <boxGeometry args={[11.2, 0.08, 13.2]} />
     </mesh>
