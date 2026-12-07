@@ -69,6 +69,20 @@ def _quietest(env, t0: float, t1: float, prefer: str) -> float:
     return round((i0 + i) * _FR + (_FR / 2), 4)
 
 
+def _tail_end(env, t0: float, t1: float, hold: float = 0.04) -> float | None:
+    """First time after t0 where the voice stays truly silent (~30 dB under the loud parts) for `hold` s.
+    Soft word endings ("-ly", "-s") fade slowly; whisper often ends the word before that fade does."""
+    loud = float(sorted(env)[int(len(env) * 0.9)]) or 1e-9
+    thr, need = 0.03 * loud, max(1, int(hold / _FR))
+    i0, i1 = max(0, int(t0 / _FR)), min(len(env), int(t1 / _FR) + 1)
+    run = 0
+    for i in range(i0, i1):
+        run = run + 1 if env[i] < thr else 0
+        if run >= need:
+            return round((i - need + 1) * _FR + _FR, 4)
+    return None
+
+
 def words_from_alignment(al: dict) -> list[dict]:
     """ElevenLabs character alignment -> [{w, start, end, p}] where p = punctuation right after the word."""
     words: list[dict] = []
@@ -141,7 +155,8 @@ def tighten_audio_and_words(
     env = _envelope(mp3_path)
     if env is not None:
         first_start = _quietest(env, max(0.0, words[0]["start"] - 0.15), max(0.0, words[0]["start"] - 0.03), prefer="late")
-        last_end = min(raw_dur, _quietest(env, words[-1]["end"] + 0.04, words[-1]["end"] + 0.25, prefer="early"))
+        tail = _tail_end(env, words[-1]["end"] + 0.04, words[-1]["end"] + 0.7)
+        last_end = min(raw_dur, tail if tail is not None else _quietest(env, words[-1]["end"] + 0.04, words[-1]["end"] + 0.25, prefer="early"))
 
     segments: list[tuple[float, float]] = []
     seg_start = first_start
