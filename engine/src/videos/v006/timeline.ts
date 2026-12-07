@@ -7,7 +7,7 @@ export const vt = makeVoiceTimeline(voice as VoiceLine[], {
   start: 0.9,
   gap: 0.35,
   sectionGap: 1.4,
-  pauses: { L003: 0.6, L015: 2.0, L017: 3.0, L018: 1.6, L028: 1.5, L037: 2.0, L041: 3.5 },
+  pauses: { L003: 0.6, L015: 2.0, L017: 3.0, L018: 1.6, L028: 1.5, L037: 2.0, L041: 3.5, L048: 1.5 },
 });
 
 const firstOf = (sec: string) => vt.section(sec)[0].start;
