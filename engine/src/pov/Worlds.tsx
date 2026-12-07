@@ -13,6 +13,8 @@ import { Tufts } from "../kit/Tufts";
 import { FlatCity } from "../kit/FlatCity";
 import { PAL } from "../three/Flat";
 import { atmosphere } from "./rig";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import { FOG, MumbaiStreetLife, MumbaiStreetStatic, SkyAndClouds, STREET_TILE } from "../worlds/MumbaiStreet";
 import type { V3 } from "../physics/sim";
 
 export type Layer = { rect: [number, number, number, number]; y: number; color: string }; // x0 x1 z0 z1
@@ -80,6 +82,29 @@ const StreetScene: React.FC<{ focus: V3; alt: number }> = ({ focus, alt }) => {
   );
 };
 
+/** The detailed street (engine v4.8): video 05's Mumbai street kit, turned so the street runs along -z (the POV run
+ *  direction), footpath under the player (x ~ 0), road at x 2..11, rail corridor beyond. Repeats every 540 m around the
+ *  player so the world never ends; life (traffic, trains, walkers, crows, dust) runs on video time. */
+const DetailedStreetScene: React.FC<{ focus: V3; alt: number }> = ({ focus, alt }) => {
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), vt = frame / fps;
+  const a = atmosphere(alt);
+  const k = Math.round(-focus[2] / STREET_TILE);
+  return (
+    <>
+      <color attach="background" args={[FOG]} />
+      <fog attach="fog" args={[FOG, 40, Math.max(300, Math.min(a.fogFar, 900))]} />
+      <SkyAndClouds vt={vt} at={[focus[0], focus[1] + 1.6, focus[2]]} />
+      <hemisphereLight args={["#dff1ff", "#b89a74", 1.05]} />
+      <ambientLight intensity={0.22} />
+      <SunRig target={[focus[0], 0, focus[2] - 10]} extent={45} offset={[-30, 36, 24]} intensity={2.3} color="#fff0d2" />
+      <group rotation={[0, Math.PI / 2, 0]}>
+        {[k - 1, k, k + 1].map((i) => <group key={i} position={[i * STREET_TILE, 0, 0]}><MumbaiStreetStatic /></group>)}
+        <group position={[k * STREET_TILE, 0, 0]}><MumbaiStreetLife vt={vt} /></group>
+      </group>
+    </>
+  );
+};
+
 const RoofScene: React.FC<{ focus: V3; alt: number }> = ({ focus }) => {
   const a = atmosphere(Math.max(0, focus[1] - 120));
   return (
@@ -130,8 +155,11 @@ const MoonScene: React.FC<{ focus: V3; alt: number }> = ({ focus }) => (
   </>
 );
 
-export const WORLDS: Record<"street" | "roof" | "moon", WorldDef> = {
-  street: { layers: streetLayers, groundTop: 0, gravity: 9.81, ground: { top: 0.05, radius: 20000 }, Scene: StreetScene },
+export const WORLDS: Record<"street" | "plainStreet" | "roof" | "moon", WorldDef> = {
+  // street = the detailed Mumbai street (default since engine v4.8). The flat layer sits under its own ground meshes,
+  // only there so craters still have a surface to cut into.
+  street: { layers: [{ rect: [-3000, 3000, -3000, 3000], y: -0.24, color: "#a49883" }], groundTop: 0, gravity: 9.81, ground: { top: 0, radius: 20000 }, Scene: DetailedStreetScene },
+  plainStreet: { layers: streetLayers, groundTop: 0, gravity: 9.81, ground: { top: 0.05, radius: 20000 }, Scene: StreetScene }, // old engine-v3 street, kept for old samples
   roof: { layers: [{ rect: [-30, 30, -30, 30], y: 120, color: "#aab4bf" }, { rect: [-26, 26, -26, 26], y: 120.02, color: "#b9c2cc" }, { rect: [-9, 9, -9, 9], y: 120.04, color: "#f4d35e" }, { rect: [-8, 8, -8, 8], y: 120.06, color: "#2b4570" }], groundTop: 120, gravity: 9.81, ground: { top: 120, radius: 30 }, Scene: RoofScene },
   moon: { layers: [{ rect: [-58, 58, -58, 58], y: 0.02, color: "#8f8f8c" }], groundTop: 0.02, gravity: 1.62, ground: { top: 0.02, radius: 58 }, Scene: MoonScene },
 };

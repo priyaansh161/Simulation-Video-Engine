@@ -14,14 +14,14 @@ const STAND = (key: string, world: W, start: [number, number, number], heading: 
 const LOOKS = [{ at: 0, yaw: 0, pitch: 0 }, { at: 1.5, yaw: 0, pitch: 0 }, { at: 2.8, yaw: -1.1, pitch: 0.02 }, { at: 4.2, yaw: -1.1, pitch: 0.02 }, { at: 5.6, yaw: 1.0, pitch: 0.05 }, { at: 6.6, yaw: 0.2, pitch: 0.45 }, { at: 7.8, yaw: 0, pitch: 0 }];
 
 const metrics = (world: W, g: number): Metric[] => [
-  { id: "place", label: "YOU ARE STANDING ON", value: () => ({ street: "A CITY STREET", roof: "A ROOFTOP", moon: "THE MOON" })[world], sub: () => "POV · FIRST PERSON" },
+  { id: "place", label: "YOU ARE STANDING ON", value: () => ({ street: "A CITY STREET", plainStreet: "A CITY STREET", roof: "A ROOFTOP", moon: "THE MOON" })[world], sub: () => "POV · FIRST PERSON" },
   { id: "alt", label: "ALTITUDE", unit: "m", value: () => (world === "roof" ? "120" : "0") },
   { id: "g", label: "LOCAL GRAVITY", unit: "m/s²", value: () => g.toFixed(2) },
   { id: "jump", label: "THIS JUMP", unit: "m", value: () => (0.5 * 9.81 / g * 1).toFixed(1), sub: () => "A NORMAL HUMAN JUMP" },
   { id: "e", label: "TAKE-OFF ENERGY", unit: "J", value: () => "~190" },
   { id: "air", label: "TIME IN THE AIR", unit: "s", value: () => (0.64 * 9.81 / g).toFixed(1) },
 ];
-const CAPTIONS: Record<W, string> = { street: "A normal street. Gravity 9.81. One normal jump.", roof: "120 metres up. The edge is real.", moon: "The Moon. Everything weighs a sixth." };
+const CAPTIONS: Record<W, string> = { street: "A normal street. Gravity 9.81. One normal jump.", plainStreet: "A normal street. Gravity 9.81. One normal jump.", roof: "120 metres up. The edge is real.", moon: "The Moon. Everything weighs a sixth." };
 
 const Hud: React.FC<{ world: W; t: number; legend?: boolean }> = ({ world, t, legend }) => (
   <>
