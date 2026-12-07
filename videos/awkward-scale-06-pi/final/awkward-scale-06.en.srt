@@ -1,0 +1,462 @@
+1
+00:00:00,900 --> 00:00:03,730
+These digits never end, and never repeat.
+
+2
+00:00:04,018 --> 00:00:05,968
+Somewhere in there is your phone number.
+
+3
+00:00:06,098 --> 00:00:07,688
+Even a photo of your face.
+
+4
+00:00:08,767 --> 00:00:10,118
+This is pi.
+
+5
+00:00:11,480 --> 00:00:14,930
+Every circle you've ever seen
+is hiding the same number.
+
+6
+00:00:15,200 --> 00:00:17,990
+A coin. A roti. The wheel of a bus.
+
+7
+00:00:18,327 --> 00:00:22,227
+Go once around the edge, and you've
+travelled just over three times the distance
+
+8
+00:00:22,267 --> 00:00:25,898
+straight across. Not
+three. Never quite three.
+
+9
+00:00:26,028 --> 00:00:28,038
+A little extra, every time.
+
+10
+00:00:28,208 --> 00:00:30,538
+And it doesn't matter
+how big the circle is.
+
+11
+00:00:30,588 --> 00:00:32,978
+A coin in your pocket,
+or a cricket stadium.
+
+12
+00:00:33,207 --> 00:00:34,077
+Same number.
+
+13
+00:00:34,117 --> 00:00:37,387
+That's why people mix them
+up. The circle is the shape.
+
+14
+00:00:37,898 --> 00:00:39,687
+Pi is the number that comes with it.
+
+15
+00:00:39,790 --> 00:00:43,580
+Every circle. Every size. Every time.
+
+16
+00:00:44,890 --> 00:00:49,770
+Straight lines are polite. A
+square's edge is exactly four widths.
+
+17
+00:00:49,810 --> 00:00:52,490
+A triangle's corners add up to one-eighty.
+
+18
+00:00:52,530 --> 00:00:53,530
+Clean numbers.
+
+19
+00:00:53,580 --> 00:00:57,728
+Bend that line into a curve, and
+the clean number falls apart.
+
+20
+00:00:57,978 --> 00:01:00,047
+Into a decimal that never finishes.
+
+21
+00:01:00,507 --> 00:01:03,918
+One small bend. And suddenly, infinity.
+
+22
+00:01:05,320 --> 00:01:08,850
+Humans have been chasing this
+number for four thousand years.
+
+23
+00:01:09,202 --> 00:01:11,152
+Babylon settled for three and an eighth.
+
+24
+00:01:11,222 --> 00:01:12,572
+Close enough to build with.
+
+25
+00:01:12,863 --> 00:01:14,873
+Archimedes had a cleverer idea.
+
+26
+00:01:15,183 --> 00:01:17,603
+If you can't measure a curve, trap it.
+
+27
+00:01:17,792 --> 00:01:22,152
+Squeeze it between shapes with more and
+more sides, until it has nowhere left to
+
+28
+00:01:22,192 --> 00:01:23,192
+hide.
+
+29
+00:01:24,869 --> 00:01:29,768
+Fifteen hundred years ago in China, Zu
+Chongzhi pinned it down to seven decimal
+
+30
+00:01:29,808 --> 00:01:30,767
+places.
+
+31
+00:01:30,807 --> 00:01:34,827
+And in Kerala, around fourteen hundred,
+Madhava's school found something new.
+
+32
+00:01:34,867 --> 00:01:39,653
+A sum that goes on forever, and
+creeps closer to pi with every step.
+
+33
+00:01:39,693 --> 00:01:44,778
+Eleven decimals, by hand. Centuries
+before Europe found the same idea.
+
+34
+00:01:48,003 --> 00:01:52,473
+Then came computers. And the chase
+went from a few digits to trillions.
+
+35
+00:01:55,530 --> 00:02:00,090
+But if nobody can ever write all of
+pi, how can we say we know it exactly?
+
+36
+00:02:00,527 --> 00:02:04,777
+Think of one-third. Cut a roti
+into three, and take one piece.
+
+37
+00:02:05,067 --> 00:02:09,318
+That's exact. But write it as
+a decimal, and it never ends.
+
+38
+00:02:09,727 --> 00:02:13,257
+Pi is the same. The
+value is perfectly exact.
+
+39
+00:02:13,508 --> 00:02:15,577
+It's only the decimals that can't finish.
+
+40
+00:02:15,857 --> 00:02:18,447
+And pi can't be a fraction at all.
+
+41
+00:02:18,598 --> 00:02:21,098
+That was proved in seventeen sixty-one.
+
+42
+00:02:21,138 --> 00:02:25,928
+A century later, a stronger proof
+settled a puzzle two thousand years old.
+
+43
+00:02:26,197 --> 00:02:30,698
+You can never turn a circle into a square
+of the same area, with just a ruler and
+
+44
+00:02:30,738 --> 00:02:31,738
+compass.
+
+45
+00:02:32,690 --> 00:02:35,240
+So how many digits do we actually need?
+
+46
+00:02:35,617 --> 00:02:38,318
+NASA flies spacecraft with about fifteen.
+
+47
+00:02:38,358 --> 00:02:42,178
+With about forty, you could measure a
+circle the size of the observable universe,
+
+48
+00:02:42,218 --> 00:02:45,207
+and be off by less than one hydrogen atom.
+
+49
+00:02:45,387 --> 00:02:48,417
+The other trillions? Partly
+to test supercomputers.
+
+50
+00:02:48,707 --> 00:02:50,197
+Mostly, because we can.
+
+51
+00:02:51,430 --> 00:02:54,400
+Look closer, and the digits
+start playing tricks.
+
+52
+00:02:54,802 --> 00:02:58,813
+Digits sixty to sixty-nine
+use every digit exactly once.
+
+53
+00:02:58,982 --> 00:03:01,432
+Move one step along, and it happens again.
+
+54
+00:03:01,662 --> 00:03:06,392
+Then, at digit seven hundred and
+sixty-two, six nines in a row.
+
+55
+00:03:06,663 --> 00:03:08,233
+It's called the Feynman point.
+
+56
+00:03:09,968 --> 00:03:13,957
+Rare, but not impossible.
+About one in twelve hundred.
+
+57
+00:03:15,110 --> 00:03:18,310
+Here's the idea that
+stops people mid-sentence.
+
+58
+00:03:18,350 --> 00:03:23,100
+If pi never ends and never repeats,
+maybe everything is in there.
+
+59
+00:03:23,277 --> 00:03:25,828
+But careful. Never ending isn't enough.
+
+60
+00:03:25,998 --> 00:03:31,167
+A number can go on forever, never repeat,
+and still never contain a single seven.
+
+61
+00:03:31,387 --> 00:03:34,557
+For pi to hold everything,
+it has to be "normal".
+
+62
+00:03:34,887 --> 00:03:37,338
+Every sequence, turning up equally often.
+
+63
+00:03:37,567 --> 00:03:41,458
+Nobody has proved that. Not even
+that every sequence appears at all.
+
+64
+00:03:41,673 --> 00:03:46,746
+What we have is evidence. Trillions of
+digits tested, and pi behaves like a fair
+
+65
+00:03:46,786 --> 00:03:49,122
+ten-sided dice, rolled forever.
+
+66
+00:03:49,417 --> 00:03:51,188
+And you can watch it fill in.
+
+67
+00:03:51,378 --> 00:03:56,118
+Every four-digit PIN you've ever used is
+in there, before the hundred-thousandth
+
+68
+00:03:56,158 --> 00:03:56,902
+digit.
+
+69
+00:03:56,942 --> 00:04:01,416
+Pi even contains itself. Its own first
+six digits come back, a hundred and
+
+70
+00:04:01,456 --> 00:04:03,573
+seventy-six thousand digits in.
+
+71
+00:04:03,753 --> 00:04:07,363
+Your phone number? Expected somewhere
+around the ten-billionth digit.
+
+72
+00:04:07,512 --> 00:04:10,042
+We've computed over
+three hundred trillion.
+
+73
+00:04:10,132 --> 00:04:12,442
+So, almost certainly, it's there.
+
+74
+00:04:14,540 --> 00:04:19,820
+Now write pi in binary. Just ones and
+zeros, the language of every file on your
+
+75
+00:04:19,860 --> 00:04:20,567
+phone.
+
+76
+00:04:20,607 --> 00:04:25,728
+A short word turns up quickly. But a photo
+is millions of bits long, and every extra
+
+77
+00:04:25,768 --> 00:04:27,258
+bit doubles the search.
+
+78
+00:04:27,562 --> 00:04:31,903
+To find one photo, you'd have to search to
+a position that is itself two and a half
+
+79
+00:04:31,943 --> 00:04:33,472
+million digits long.
+
+80
+00:04:33,678 --> 00:04:37,128
+And writing down where to look takes
+as much space as the photo itself.
+
+81
+00:04:41,033 --> 00:04:46,873
+So yes. Pi almost certainly contains every
+photo, every song, and the same film with
+
+82
+00:04:46,913 --> 00:04:50,362
+one frame wrong. And your
+life, with a different ending.
+
+83
+00:04:50,532 --> 00:04:54,343
+It contains everything. Which
+means it tells you nothing.
+
+84
+00:04:54,672 --> 00:04:58,789
+And here's the strangest part. Since nineteen
+ninety-five, we can jump straight to a
+
+85
+00:04:58,829 --> 00:05:03,582
+far-off digit of pi, in base sixteen,
+without working out the ones before it.
+
+86
+00:05:03,747 --> 00:05:05,918
+You can open the book on any page.
+
+87
+00:05:06,108 --> 00:05:08,017
+You just can't know which page you want.
+
+88
+00:05:09,270 --> 00:05:15,240
+Pi doesn't stay in circles. Anything that
+spins, swings or repeats carries it along.
+
+89
+00:05:15,418 --> 00:05:18,087
+One trip around a circle is one full wave.
+
+90
+00:05:18,317 --> 00:05:22,688
+That's why your phone signal, your
+Wi-Fi and your radio all run on pi.
+
+91
+00:05:23,007 --> 00:05:27,508
+It hides in the bell curve. It hides in a
+sum of simple fractions that has nothing
+
+92
+00:05:27,548 --> 00:05:29,138
+to do with circles at all.
+
+93
+00:05:30,872 --> 00:05:32,923
+Pi counts the loops of the universe.
+
+94
+00:05:34,330 --> 00:05:36,540
+So what if pi were just three?
+
+95
+00:05:36,832 --> 00:05:39,222
+Then every circle would be a hexagon.
+
+96
+00:05:39,572 --> 00:05:41,382
+Wheels would thump down the road.
+
+97
+00:05:41,572 --> 00:05:46,362
+The Moon would have corners. And every
+roti would come out with six sharp edges.
+
+98
+00:05:49,647 --> 00:05:54,687
+This almost became law. In eighteen
+ninety-seven, Indiana's House voted sixty-seven
+
+99
+00:05:54,727 --> 00:05:57,617
+to zero for a bill that
+would have changed pi.
+
+100
+00:05:57,907 --> 00:05:59,317
+The Senate dropped it.
+
+101
+00:05:59,612 --> 00:06:04,143
+Pi doesn't care what we vote. It was in the
+circle before the first wheel, and it'll
+
+102
+00:06:04,183 --> 00:06:06,872
+be there long after the
+last digit we compute.
+

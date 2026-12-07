@@ -143,7 +143,7 @@ export const P9Three: React.FC<{ start: number; end: number }> = ({ start }) => 
 
       {/* L052 + held beat: one last circle, digits pour out of it */}
       <Window t0={a52 - 0.1} t1={CARD_T - 0.1} fade={0.8}>
-        <DrawCircle cx={960} cy={560} r={190} t0={c("L052", "circle")} t1={c("L052", "compute")} color={M.white} width={6} />
+        <DrawCircle cx={960} cy={560} r={190} t0={a52 + 0.1} t1={c("L052", "compute")} color={M.white} width={6} />
         <Tex tex={String.raw`\pi`} x={960} y={560} t0={c("L052", "wheel")} size={170} anchor="middle" color={M.amber} />
         <DigitSpiral cx={960} cy={560} r={190} t0={c("L052", "last") - 0.2} />
       </Window>

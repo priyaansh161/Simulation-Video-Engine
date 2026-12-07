@@ -23,5 +23,5 @@ export const partWindow = (sec: string): [number, number] => {
 export const CARD_T = vt.end("L052") + 3.4;
 export const OUTRO_T = CARD_T + 4.5;
 export const OUTRO_LEN = 5;
-export const UP_NEXT = "(Up Next: owner to pick)";
+export const UP_NEXT = "Another simulation, pushed until it gets awkward";
 export const VIDEO_SECONDS = Math.ceil(OUTRO_T + OUTRO_LEN);

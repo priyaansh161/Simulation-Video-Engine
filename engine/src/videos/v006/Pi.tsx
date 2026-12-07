@@ -3,7 +3,8 @@ import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import { Outro } from "../../kit/Outro";
 import { MathStage } from "../../math";
 import { partWindow, VIDEO_SECONDS, OUTRO_T, OUTRO_LEN, UP_NEXT } from "./timeline";
-import { MusicBed, VoiceTrack } from "./common";
+import { MusicBed, VoiceTrack, Drift, DigitDust } from "./common";
+import { PI_DIGITS } from "./data/piDigits";
 import { P0Cold } from "./parts/P0Cold";
 import { P1What } from "./parts/P1What";
 import { P2Why } from "./parts/P2Why";
@@ -24,6 +25,8 @@ export const Pi: React.FC = () => {
   return (
     <AbsoluteFill>
     <MathStage sounds={{ draw: staticFile("sfx/v006_pen.mp3"), pop: staticFile("sfx/v006_pop.mp3"), drawVolume: 0.18, popVolume: 0.25 }}>
+      <DigitDust digits={PI_DIGITS.slice(1000, 1100)} />
+      <Drift>
       <P0Cold end={p0[1]} />
       <P1What start={p1[0]} end={p1[1]} />
       <P2Why start={p2[0]} end={p2[1]} />
@@ -34,13 +37,14 @@ export const Pi: React.FC = () => {
       <P7Everything start={p7[0]} end={p7[1]} />
       <P8Escape start={p8[0]} end={p8[1]} />
       <P9Three start={p9[0]} end={p9[1]} />
+      </Drift>
       <foreignObject width={0} height={0}>
         <VoiceTrack />
         <MusicBed endAt={OUTRO_T} />
       </foreignObject>
     </MathStage>
     <Sequence from={Math.round(OUTRO_T * fps)} durationInFrames={Math.round(OUTRO_LEN * fps)}>
-      <Outro line={UP_NEXT} />
+      <Outro line={`Up next: ${UP_NEXT}`} stingVolume={0.4} />
     </Sequence>
     </AbsoluteFill>
   );

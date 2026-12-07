@@ -246,3 +246,15 @@ Until then, keep collecting: log each video's 48 h and 7 d numbers in section 9 
 
 ### Abstract math lane (new, owner direction 2026-12-07, video 06 Pi)
 Exception to the Fred-POV look: black screen, lines that draw themselves, popping points, numbers, titles + changing subheadings, main point held while narrated. Kit: `engine/src/math/` (`MathStage`, `DrawPath/DrawLine/DrawCircle`, `Dot`, `Label/Title/SubHeadings/KeyPoint`, `DigitStream/NumberCounter`). Sparks stay subtle (owner: "too much spark, tone it down"). Test card: comp `V006-MathTest`. Script follows a curious beginner's questions (see `videos/awkward-scale-06-pi/FACTS.md`).
+
+### Video 06 (awkward-scale-06-pi): Your Phone Number Is Probably Hiding Inside Pi (Claude, math lane, 2026-12-07)
+- **Narration, show don't tell (owner):** the narrator never describes what is being drawn; viewers watch. ~925 words over 6:20, with held set pieces (3.5 s endless library, 3 s hexagon wheels, 3 s closing spiral) written in as `pauses` on the voice clock.
+- **One voice clock drives everything.** `makeVoiceTimeline` + `vt.cue(line, word)`; pauses live in `timeline.ts`. Re-cutting the narration (no API cost, `narrate.py --resplit`) moved every visual with it. Captions come from the same clock: `python scripts/math_srt.py v006 out.srt`.
+- **Line ends must wait for real silence.** Soft endings ("exactly", "-ly") fade slowly; whisper ends the word early and the old 0.25 s quietest-point snap cut inside it (owner heard it). `tighten_voice.py` now walks forward until ~30 dB under the loud parts for 40 ms.
+- **Clear the stage before the next graphic (owner caught overlaps).** Scan every preview at 1.5 s with an ffmpeg `tile` contact sheet before sending; most fixes were windows ending 0.2-0.5 s earlier.
+- **Compute every number from the real digits.** 200k decimals + 100k bits of pi in data files; PIN-grid fill, coverage milestones (32 / 606 / 8,555 / 99,849), 314159 at 176,451, "Hi" at bit 18,025, BBP hex digits (own implementation) all checked. Two numbers from AI notes were off by the start-vs-end convention.
+- **Morphs twist unless both paths start at the same point and run the same way** (`circlePath` starts left and runs via the bottom).
+- **Music beds that fade on their own can't loop.** `MusicBed` now starts a fresh copy every 160 s and crossfades 8 s.
+- **Owner: the outro sting was too loud** in a quiet math video; `Outro stingVolume` (0.4 here, default 0.8 unchanged).
+- **Metadata:** unique title (not "What If..."), short description, chapters, sources, honest AI note, no hashtags.
+- **Black-screen holds fail the motion check (44 stretches on the first render).** Fix without hiding content: `Drift` (whole stage sways ~1% zoom + a few px) and `DigitDust` (120 faint pi digits floating up behind everything) in `v006/common.tsx`; near-empty screens also need their next drawing to start as the line starts. Test only the flagged spots at full res (`--frames=A-B`) before a full re-render.
