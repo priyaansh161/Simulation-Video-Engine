@@ -1,0 +1,147 @@
+    1.7-    5.7 This is the Orion Nebula, 1300 light-years from home.
+    7.7-   11.7 Back on Earth, more than 13 centuries have passed since this trip began.
+   12.7-   14.7 For him, it's been about two weeks.
+   14.7-   18.3 And it all started with a hop.
+   23.7-   24.7 Three rules.
+   24.7-   28.7 One, every jump packs twice the energy of the one before it.
+   28.7-   30.7 Two, you can't be heard.
+   30.7-   34.7 Not by landings, not by cold, not by the vacuum of space.
+   34.7-   36.7 And you won't need food or air.
+   37.7-   39.7 Three, everything else is real physics.
+   39.7-   44.7 Real gravity, real distances, and eventually, Einstein.
+   45.7-   46.7 Jump one.
+   47.7-   48.7 Half a metre.
+   49.7-   52.7 That's an ordinary human jump. The pigeon is not impressed.
+   56.5-   58.5 Jump three, two metres.
+   58.5-   62.5 You land on the roof of a parked car in the air for just over a second.
+   63.5-   65.5 Jump four, four metres.
+   65.5-   68.5 That's a bus. The passengers would like a word.
+   68.5-   78.3 Jump seven, 32 metres.
+   78.3-   79.3 Ten floors up.
+   79.3-   82.3 You leave the ground at 90 kilometres an hour.
+   82.3-   85.3 Highway speed, from a standing start.
+   85.3-   93.0 Jump nine, 128 metres.
+   93.0-   96.0 That's higher than the Kutub Minar nearly twice over.
+   96.0-   98.0 You're in the air for 10 seconds.
+   98.0-  101.0 Long enough to look down and reconsider.
+  101.0-  108.7 Jump 11, over 500 metres.
+  108.7-  111.7 The Eiffel Tower by a comfortable margin.
+  111.7-  114.7 And take off is now 360 kilometres an hour.
+  115.7-  118.7 Jump 12, one kilometre.
+  118.7-  120.7 The tallest building on earth.
+  120.7-  128.4 Notice something. Each jump is only twice the last one.
+  128.4-  133.4 But 12 doublings later, you're 2,000 times higher than where you started.
+  133.4-  136.4 That's the thing about doubling. It looks slow.
+  136.4-  143.9 Right up until it isn't.
+  143.9-  145.9 And you land on the very tip of the Burj Khalifa.
+  145.9-  148.9 It hits like two cars slamming into a wall.
+  148.9-  150.9 Rule two says you're fine.
+  150.9-  152.9 The spire is not.
+  152.9-  157.3 Jump 13, two kilometres.
+  157.3-  160.3 You pass paragliders on their way up.
+  160.3-  163.3 One of them had a very peaceful afternoon planned.
+  163.3-  169.3 Jump 14, four kilometres.
+  169.3-  173.3 You burst through the clouds, which are mostly just fog that got ambitious.
+  173.3-  177.3 The air up here has about 60% of the oxygen you're used to.
+  177.3-  179.3 Rule two says you don't need it.
+  179.3-  185.0 Eight kilometres.
+  185.0-  187.0 Nearly the height of Mount Everest.
+  187.0-  192.0 You'd be leaving the ground at over 1,400 kilometres an hour faster than sound.
+  192.0-  195.0 Every take-off is now a sonic boom.
+  195.0-  200.5 Kilometres.
+  200.5-  202.5 Passenger jets cruise at 10 to 12.
+  202.5-  204.5 You are now above the planes.
+  204.5-  207.5 Somewhere a pilot is filing a very confusing report.
+  207.5-  213.6 33 kilometres.
+  213.6-  215.6 You're inside the ozone layer,
+  215.6-  219.6 the thin shield that stops most of the sun's ultraviolet light.
+  219.6-  222.6 Weather balloons drift up here before they burst.
+  222.6-  232.3 In 2012, Felix Baumgartner jumped from 39 kilometres,
+  232.3-  235.3 the highest skydive of its time.
+  235.3-  238.3 You just went past that height, on foot.
+  238.3-  241.3 The sky above you is black in the middle of the day.
+  241.3-  247.6 Over 130 kilometres.
+  247.6-  249.6 You've crossed the Karman Line.
+  249.6-  252.6 By the most common definition, you are now in space.
+  252.6-  260.0 270 kilometres.
+  260.0-  263.0 On the night side of the planet, you're level with the aurora.
+  263.0-  266.0 Solar wind lighting up the upper atmosphere in green and red.
+  271.5-  273.5 570 kilometres.
+  273.5-  277.5 The International Space Station orbits at around 400.
+  277.5-  279.5 You're looking down at it.
+  279.5-  281.5 Each round trip takes 12 minutes.
+  281.5-  294.0 Some kilometres.
+  294.0-  296.0 Earth is a whole ball beneath you.
+  296.0-  299.0 This one jump lasts more than two hours, up and back.
+  299.0-  307.4 Gee, as nearly 20,000 car crashes.
+  307.4-  311.3 And here's the problem.
+  311.3-  316.9 The next jump is too strong for Earth to pull you back.
+  316.9-  319.9 Jump 25, 12.8 kilometres per second.
+  319.9-  322.9 Earth's escape velocity is 11.2.
+  322.9-  326.9 Gravity slows you down, but it never turns you around.
+  326.9-  331.5 Below you, India.
+  331.5-  333.5 1.46 billion people.
+  333.5-  335.5 Every one of them now behind you.
+  335.5-  341.3 15 and a half hours later,
+  341.3-  344.3 you arrive somewhere no one has walked since 1972.
+  344.3-  349.2 The Moon.
+  349.2-  351.2 Gravity here is one-sixth of Earth's,
+  351.2-  356.4 and the dust takes its time coming down.
+  356.4-  359.4 The footprints from the Apollo missions are still here.
+  359.4-  361.4 With no wind and no rain,
+  361.4-  363.4 they could stay sharp for millions of years.
+  363.4-  365.4 Yours will too.
+  365.4-  370.8 And from here, the whole of human history fits behind your thumb.
+  370.8-  380.8 Jump 26, 18 kilometres per second.
+  380.8-  384.8 Mars is on average 225 million kilometres away.
+  384.8-  386.8 That takes about five months.
+  386.8-  389.8 You land on a red, dusty, very quiet planet.
+  389.8-  395.3 On the horizon, Olympus Mons.
+  395.3-  398.3 A volcano about two and a half times taller than Everest.
+  398.3-  401.3 And on Mars, the sunset is blue.
+  401.3-  405.3 Fine dust scatters the light the opposite way to how our sky does.
+  405.3-  411.0 27 to Jupiter.
+  411.0-  413.0 Except Jupiter has no ground,
+  413.0-  416.0 it's a ball of gas the size of 11 Earths.
+  416.0-  418.0 So you land on one of its moons.
+  418.0-  422.0 Europa, a world of ice with an ocean hidden underneath.
+  422.0-  426.9 Above you, Jupiter's great red spot.
+  426.9-  428.9 A storm wider than our entire planet,
+  428.9-  430.9 raging for centuries.
+  430.9-  436.6 But 28, Saturn.
+  436.6-  439.6 You land on Titan, the only moon with a thick atmosphere
+  439.6-  443.6 and the only other place we know of with lakes on its surface.
+  443.6-  446.6 They're made of liquid methane.
+  446.6-  448.6 Titan's air is thicker than Earth's
+  448.6-  451.6 and its gravity is weaker than the moon's.
+  451.6-  454.6 Strap on a pair of wings and you could actually fly here.
+  454.6-  456.6 Not that you need to anymore.
+  456.6-  463.0 Jump 29, 51 kilometres per second.
+  463.0-  466.0 Out here, that's faster than the sun can hold on to.
+  466.0-  468.0 You are leaving the solar system.
+  468.0-  473.4 Years later, you pass Voyager 1.
+  473.4-  475.4 Launched in 1977,
+  475.4-  478.4 it's the most distant object humans have ever built
+  478.4-  480.4 and it's still sending messages home.
+  480.4-  483.4 You are now further from Earth than anything we've ever made.
+  483.4-  490.2 From here, the stepping stones are comets,
+  490.2-  493.2 frozen leftovers drifting in the dark.
+  493.2-  496.2 Jump after jump, years pass between landings
+  496.2-  499.2 and every two jumps, your speed doubles.
+  503.0-  506.0 Jump 55, 86% of the speed of light.
+  506.0-  510.0 Proxima Centauri, the closest star to the sun.
+  510.0-  512.0 Five years have passed on Earth.
+  512.0-  514.0 For you, two and a half,
+  514.0-  517.0 time itself is starting to slow down for you.
+  517.0-  521.5 This is Einstein's special relativity
+  521.5-  523.5 and it's been measured for real.
+  523.5-  527.5 GPS satellites have to correct their clocks for it every day.
+  527.5-  529.5 The faster you move,
+  529.5-  532.5 the slower your time runs compared to everyone you left behind.
+  532.5-  541.2 Jump 70, 99.99999999% of the speed of light.
+  541.2-  543.2 For every second that passes for you,
+  543.2-  545.2 nine hours pass on Earth.
+  545.2-  551.6 1344 years on Earth, 15 days for you.
+  551.6-  557.3 70 jumps.
+  557.3-  560.3 It started with half a meter on a city street.
+  560.3-  566.7 The pigeons still isn't impressed.

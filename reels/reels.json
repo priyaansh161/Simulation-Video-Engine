@@ -1,0 +1,213 @@
+{
+ "outdir": "reels/out",
+ "reels": [
+  {
+   "id": "reel-01a-every-jump-doubles",
+   "src": "engine/out/v001_v2_FINAL.mp4",
+   "cuts": [
+    [
+     24.4,
+     28.9
+    ],
+    [
+     45.4,
+     82.6
+    ]
+   ],
+   "title": [
+    "Every jump packs",
+    "twice the energy…"
+   ],
+   "captions": "words:reels/captions/awkward-scale-01-whisper.txt",
+   "fixes": {
+    "Kutub Minar": "Qutub Minar",
+    "Karman": "Kármán",
+    "meter ": "metre "
+   }
+  },
+  {
+   "id": "reel-01b-doubling-looks-slow",
+   "src": "engine/out/v001_v2_FINAL.mp4",
+   "cuts": [
+    [
+     115.4,
+     153.2
+    ]
+   ],
+   "title": [
+    "Doubling looks slow.",
+    "Until it isn't."
+   ],
+   "captions": "words:reels/captions/awkward-scale-01-whisper.txt",
+   "fixes": {
+    "Kutub Minar": "Qutub Minar",
+    "Karman": "Kármán",
+    "meter ": "metre "
+   }
+  },
+  {
+   "id": "reel-01c-jumping-off-earth",
+   "src": "engine/out/v001_v2_FINAL.mp4",
+   "cuts": [
+    [
+     307.2,
+     344.6
+    ]
+   ],
+   "title": [
+    "One jump too strong",
+    "for Earth to pull back"
+   ],
+   "captions": "words:reels/captions/awkward-scale-01-whisper.txt",
+   "fixes": {
+    "Kutub Minar": "Qutub Minar",
+    "Karman": "Kármán",
+    "meter ": "metre "
+   }
+  },
+  {
+   "id": "reel-01d-1344-years-15-days",
+   "src": "engine/out/v001_v2_FINAL.mp4",
+   "cuts": [
+    [
+     532.4,
+     567.0
+    ]
+   ],
+   "title": [
+    "1,344 years on Earth.",
+    "15 days for you."
+   ],
+   "captions": "words:reels/captions/awkward-scale-01-whisper.txt",
+   "fixes": {
+    "Kutub Minar": "Qutub Minar",
+    "Karman": "Kármán",
+    "meter ": "metre "
+   }
+  },
+  {
+   "id": "reel-02a-speed-doubles",
+   "src": "videos/awkward-scale-02-fred-doubling/awkward-scale-02-final.mp4",
+   "cuts": [
+    [
+     62.0,
+     98.4
+    ]
+   ],
+   "title": [
+    "Your speed doubles",
+    "every 4 seconds…"
+   ],
+   "captions": "none"
+  },
+  {
+   "id": "reel-02b-outrunning-sound",
+   "src": "videos/awkward-scale-02-fred-doubling/awkward-scale-02-final.mp4",
+   "cuts": [
+    [
+     122.7,
+     158.6
+    ]
+   ],
+   "title": [
+    "Running faster than",
+    "your own footsteps"
+   ],
+   "captions": "none"
+  },
+  {
+   "id": "reel-05a-shrink-ant-strength",
+   "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+   "cuts": [
+    [
+     65.8,
+     104.4
+    ]
+   ],
+   "title": [
+    "You shrink by half",
+    "every 6 seconds…"
+   ],
+   "captions": "srt:videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.en.srt"
+  },
+  {
+   "id": "reel-05b-inside-an-atom",
+   "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+   "cuts": [
+    [
+     254.9,
+     293.6
+    ]
+   ],
+   "title": [
+    "Falling into",
+    "a single atom"
+   ],
+   "captions": "srt:videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.en.srt"
+  },
+  {
+   "id": "reel-05c-inside-a-proton",
+   "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+   "cuts": [
+    [
+     351.2,
+     389.6
+    ]
+   ],
+   "title": [
+    "What's inside",
+    "a proton?"
+   ],
+   "captions": "srt:videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.en.srt"
+  },
+  {
+   "id": "reel-06a-phone-number-in-pi",
+   "src": "videos/awkward-scale-06-pi/final/awkward-scale-06.mp4",
+   "cuts": [
+    [
+     0.5,
+     10.4
+    ],
+    [
+     229.1,
+     253.0
+    ]
+   ],
+   "title": [
+    "Your phone number",
+    "is hiding in pi"
+   ],
+   "captions": "srt:videos/awkward-scale-06-pi/final/awkward-scale-06.en.srt"
+  },
+  {
+   "id": "reel-06b-how-many-digits",
+   "src": "videos/awkward-scale-06-pi/final/awkward-scale-06.mp4",
+   "cuts": [
+    [
+     152.4,
+     194.3
+    ]
+   ],
+   "title": [
+    "How many digits",
+    "of pi do we need?"
+   ],
+   "captions": "srt:videos/awkward-scale-06-pi/final/awkward-scale-06.en.srt"
+  },
+  {
+   "id": "reel-06c-what-if-pi-were-3",
+   "src": "videos/awkward-scale-06-pi/final/awkward-scale-06.mp4",
+   "cuts": [
+    [
+     334.0,
+     367.6
+    ]
+   ],
+   "title": [
+    "What if pi",
+    "were just 3?"
+   ],
+   "captions": "srt:videos/awkward-scale-06-pi/final/awkward-scale-06.en.srt"
+  }
+ ]
+}
