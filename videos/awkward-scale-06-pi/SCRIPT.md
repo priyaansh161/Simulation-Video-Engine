@@ -1,146 +1,124 @@
-# awkward-scale-06: Script v1
+# awkward-scale-06: Script v2 (light narration)
 **"Pi: The Number That Never Ends (and Might Contain Everything)"**
-Abstract math lane, black screen, no Fred. Target ~9:00. Budget ~2.4 words/s.
+Abstract math lane, black screen, no Fred. Target ~11:00. Narration is LIGHT on purpose (credit budget + owner direction 2026-12-07): the voice carries the hook, the reveals and the big ideas; **numbers, dates, formulas and key points live on screen** as titles, subheadings and drawn text. English only for now. Voice: Brandon (Eleven v4). Chalk/pen SFX under the draws; SFX alone during the silent beats.
 `**VO (mood):**` = spoken (parsed by `scripts/narrate.py`). *[...]* = on screen. ⏸ = silence carried by visuals + SFX (3-5 s, set pieces only).
-Facts and sources: `FACTS.md` + `STORYBOARD.md` status table. Anything marked [VERIFY] must be re-checked on the day we narrate.
-Rules: the narrator never claims to be a human expert. No burned-in subtitles. Tagline on the outro.
+Fact sources: `FACTS.md`, `STORYBOARD.md` table, `SCRIPT_v1_full.md` (the long version, kept for reference). Re-check the record-digits number before final.
 
 ---
 
 ## 0. COLD OPEN (0:00-0:25)
 
-*[Black. Digits of pi stream across the screen faster and faster, a blur. HUD: DIGITS SHOWN counter spinning.]*
+*[Black. Digits of pi stream faster and faster. HUD: DIGITS SHOWN spinning.]*
 
-**VO (urgent):** These digits never end. They never repeat. And they never settle into a pattern.
+**VO (urgent):** These digits never end. They never repeat.
 *[Everything stops. One line of digits hangs in the dark.]*
-**VO (awe):** And somewhere in there... is your phone number. Your birthday. A photo of your face.
+**VO (awe):** And somewhere in there, hidden in the noise, is your phone number. Your birthday. Even a photo of your face.
 ⏸ *[2 s. Digits drift, dim.]*
 **VO (calm):** This is pi.
 
-## 1. WHAT IS PI? (0:25-1:40)
+## 1. WHAT IS PI? (0:25-1:35)
 
-*[Title: "What is pi?" Subheadings swap. The circle draws itself, a diameter line, then the edge unrolls (test card).]*
+*[Title: "What is pi?" Subheadings: "Take any circle" / "Measure across: the diameter" / "Unroll the edge and compare". Unroll animation (test card). Right side: circumference = pi x d, pi ≈ 3.14159...]*
 
-**VO (curious):** Take any circle. A coin, a plate, a wheel. Measure straight across it. That's the diameter.
-**VO (neutral):** Now wrap a string around the edge, and lay it flat. It's always three diameters... plus a little bit more.
-*[Three blue segments, then a short coral one: 0.14.]*
-**VO (awe):** About one-seventh of a diameter, every single time. Three point one four one five nine... and on.
-**VO (curious):** So, is pi the circle? Not quite. The circle is the shape. Pi is the number hiding inside every circle.
-*[Coin / bowl / stadium rows: 1 cm to 3.14 cm, 10 cm to 31.4 cm, 100 m to 314 m.]*
-**VO (neutral):** Make the circle bigger, or smaller... the ratio doesn't move. A one-centimetre coin, a stadium: same number.
+**VO (curious):** Take any circle. Measure straight across it. That's the diameter.
+**VO (neutral):** Now unroll the edge. It's always three diameters, plus a little extra. About point one four.
+*[Rows build: 1 cm coin -> 3.14 cm, 10 cm bowl -> 31.4 cm, 100 m stadium -> 314 m. Text: "The circle is the shape. Pi is the number."]*
+**VO (awe):** Every circle. Every size. Every time.
 
-## 2. WHY IS THIS SPECIAL? (1:40-2:35)
+## 2. WHY IS THIS SPECIAL? (1:35-2:10)
 
-*[A square draws itself, perimeter segments count 1, 2, 3, 4. A triangle: three angles sum to 180.]*
+*[Square: edge segments count 1, 2, 3, 4. Triangle angles: 180 degrees. Text: "Straight lines give tidy numbers."]*
 
-**VO (curious):** Other shapes have rules too. A square's edge is always four times its width. A triangle's angles always add to a hundred and eighty degrees.
-**VO (neutral):** Straight lines give you clean, tidy numbers. Whole numbers.
-*[The square bends and rounds into a circle; the tidy 4 turns into 3.14159... and digits spill.]*
-**VO (tense):** Now bend that line into a curve... and the tidy number falls apart. Into a decimal that can never be finished.
-**VO (awe):** That's what's strange about pi. It's not just a number. It's what happens when a straight line... curves.
+**VO (curious):** A square's edge is always four widths. Straight lines give tidy numbers.
+*[The square bends and rounds into a circle; the 4 turns into 3.14159... and digits spill.]*
+**VO (tense):** Bend the line into a curve, and the tidy number falls apart. Into a decimal that never finishes.
 
-## 3. THE 4,000-YEAR CHASE (2:35-4:00)
+## 3. THE 4,000-YEAR CHASE (2:10-3:35)
 
-*[Title: "Chasing pi". A horizontal number line from 3.0 to 3.2, a dot lands for each civilisation with its value and date.]*
+*[Title: "Chasing pi". Number line 3.0 to 3.2; one dot per era, each with value and date drawn beside it: Babylon ~1900-1680 BCE 3.125 (25/8) · Egypt ~1650 BCE 3.16 · Archimedes 96 sides: 223/71 < pi < 22/7 · Zu Chongzhi 355/113 · Aryabhata 499 CE 3.1416 · Madhava ~1400s Kerala, 21 terms, 11 decimals · Jones 1706 symbol · Euler 1737.]*
 
-**VO (curious):** People have been chasing this number for about four thousand years.
-**VO (neutral):** A Babylonian tablet says twenty-five over eight. That's three point one two five. The Egyptians, around sixteen fifty BCE, used about three point one six.
-*[Archimedes: a hexagon in a circle becomes 12, 24, 48, 96 sides; the gap closes. Bounds 3.1408 and 3.1429.]*
-**VO (curious):** Then Archimedes had an idea. Trap the circle between two shapes. Squeeze it, with six sides, then twelve, twenty-four, forty-eight... ninety-six. And he caught pi between three point one four oh eight, and three point one four two nine.
-**VO (neutral):** In China, Zu Chongzhi squeezed it to seven decimal places, and gave us the fraction three fifty-five over a hundred and thirteen.
-**VO (excited):** In India, Aryabhata gave three point one four one six, in the year four ninety-nine. And around the fourteen-hundreds, in Kerala, Madhava and his school found something new: an infinite series. A sum that goes on forever, and creeps up on pi. They used twenty-one terms, to reach eleven decimal places.
-*[Series draws term by term: + 1/3, − 1/5 ... dot walks to pi on the line.]*
-**VO (neutral):** The symbol itself is young. A Welsh mathematician, William Jones, used the Greek letter in seventeen oh six. Euler made it famous in seventeen thirty-seven.
-**VO (awe):** Then came computers. And the chase went from digits... to trillions.
-*[Counter climbs: 1,000... a million... a trillion... "300 trillion+" [VERIFY exact record].]*
+**VO (curious):** People have chased this number for four thousand years.
+**VO (neutral):** Babylon guessed three and an eighth. Archimedes trapped it between shapes, up to ninety-six sides. China found a fraction, three fifty-five over one thirteen.
+*[Hexagon -> 12 -> 24 -> 48 -> 96 sides squeezes the circle.]*
+**VO (excited):** And in Kerala, around fourteen hundred, Madhava's school found an infinite series that creeps up on pi. Eleven decimals, by hand.
+*[Series draws term by term; dot walks along the line toward pi.]*
+**VO (awe):** Then came computers. And the digits went to trillions.
+*[Counter climbs: 1,000 ... a million ... a trillion ... "300 trillion+" [VERIFY exact record].]*
 
-## 4. IT NEVER ENDS, BUT WE KNOW IT EXACTLY (4:00-5:00)
+## 4. IT NEVER ENDS, BUT WE KNOW IT EXACTLY (3:35-4:35)
 
 *[Title: "Can we ever write it all down?"]*
 
-**VO (curious):** So here's a fair question. If nobody can write all of pi, how can mathematicians say they know its exact value?
-**VO (neutral):** Think about one-third. You know it exactly. A pizza cut in three, you take one slice. But try writing it as a decimal.
-*[0.3333... streams, never ends.]*
-**VO (calm):** Zero point three, three, three... forever. The number is exact. It's the decimal that can't finish.
-**VO (neutral):** Pi is the same. The formula is the exact value. The decimals are just our attempt to write it down.
-*[Four times (1 − 1/3 + 1/5 − 1/7 ...) builds, dot approaching pi.]*
-**VO (awe):** And it's stranger than a fraction. Pi can't be a fraction at all. That was proved in seventeen sixty-one. And in eighteen eighty-two, it was proved that pi isn't the answer to any ordinary equation either... which is why you can never build a square with the same area as a circle, using only a ruler and compass.
+**VO (curious):** If nobody can write all of pi, how do we know it exactly?
+*[0.3333... streams, never ends. Text: "1/3 is exact. Its decimal never ends."]*
+**VO (neutral):** One-third is exact. But as a decimal, it never ends. Pi is the same. The formula is the value. The decimals are just our attempt to write it down.
+*[4 x (1 - 1/3 + 1/5 - 1/7 ...) builds, dot approaching pi.]*
+**VO (awe):** And pi can't be a fraction at all. That was proved in seventeen sixty-one.
+*[Text: "1761: not a fraction (Lambert)" / "1882: not a solution to any ordinary equation (Lindemann), so a circle can't be squared with ruler and compass".]*
 
-## 5. HOW MUCH PI DO WE NEED? (5:00-5:45)
+## 5. HOW MUCH PI DO WE NEED? (4:35-5:15)
 
-*[Number: 3.141592653589793 highlighted, 15 digits. A spacecraft path, then a huge circle.]*
+*[3.141592653589793 highlighted, 15 digits. Spacecraft path, then a huge circle.]*
 
-**VO (curious):** So how many digits do we actually use?
-**VO (neutral):** NASA's navigators use about fifteen decimal places, even for spacecraft flying across the solar system.
-**VO (awe):** And with about forty digits, you could measure a circle the size of the entire observable universe... to within the width of a hydrogen atom.
-**VO (deadpan):** So why compute hundreds of trillions? Partly to stress-test computers. And partly... because we can.
+**VO (curious):** So how many digits do we need?
+**VO (neutral):** NASA uses about fifteen. For a circle the size of the observable universe, about forty digits gets you within the width of a hydrogen atom.
+**VO (deadpan):** The other trillions? Mostly because we can.
 
-## 6. INSIDE THE DIGITS (5:45-6:50)
+## 6. INSIDE THE DIGITS (5:15-6:15)
 
-*[Digits scroll steadily. Patterns light up.]*
+*[Digits scroll steadily; patterns light up with labels: "digits 60-69: all ten digits, once each" then "61-70: again"; "153: 111", "177: 555", "601: 000".]*
 
-**VO (curious):** Let's look inside. Digits sixty to sixty-nine are four, five, nine, two, three, zero, seven, eight, one, six. All ten digits, no repeats. And the very next ten do it again.
-**VO (excited):** At digit one-fifty-three, you get three ones in a row. At one-seventy-seven, three fives. At six-oh-one, three zeros.
-*[999999 flashes at 762.]*
-**VO (awe):** And at digit seven hundred and sixty-two... six nines, in a row. It's called the Feynman point, after the physicist, who supposedly joked that he'd like to recite pi up to there... and then say "nine nine nine nine nine nine, and so on." Nobody can prove he actually said it. But the nines are real.
-**VO (neutral):** Odds of six nines that early? About one in twelve hundred. Rare. Not impossible.
+**VO (curious):** Look inside. Digits sixty to sixty-nine use every digit exactly once. Then the next ten do it again.
+*[999999 flashes at position 762.]*
+**VO (awe):** And at digit seven hundred and sixty-two, six nines in a row. It's called the Feynman point.
+*[Text: "Named after Richard Feynman. The famous joke is folklore: nobody can show he said it."]*
+**VO (neutral):** Rare, but not impossible. About one in twelve hundred.
 
-## 7. DOES PI CONTAIN EVERYTHING? (6:50-9:10)
+## 7. DOES PI CONTAIN EVERYTHING? (6:15-8:45)
 
 *[Title: "Does pi contain everything?"]*
 
-**VO (curious):** Here's the idea that stops people mid-sentence. Pi never ends, and it never repeats. So maybe... everything is in there.
-**VO (neutral):** Every phone number. Every date. Every distance to the Sun, or the Moon, written as digits.
-**VO (tense):** But careful. Never ending, and never repeating, is not enough.
-*[0.01001000100001... draws; digits 7 and 11 shown crossed out.]*
-**VO (neutral):** Look at this number. It's infinite. It never repeats. And it will never, ever contain a seven.
-**VO (curious):** For pi to hold everything, it would need to be what mathematicians call "normal". Every digit, every pair, every sequence, turning up equally often, like a fair ten-sided die rolled forever.
-**VO (awe):** Here's the honest part. Nobody has proved pi is normal. It isn't even proved that pi contains every sequence at all. Tests on twenty-two trillion digits show nothing strange. It's just... a very strong bet.
-*[Counter over streaming digits: found-set fills.]*
-**VO (excited):** And you can watch it happen. Every single digit is in pi by digit thirty-two. Every pair, by digit six hundred and five. All a thousand three-digit numbers, by digit eight thousand, five hundred and fifty-three.
-**VO (awe):** Every four-digit PIN, by digit ninety-nine thousand, eight hundred and forty-six.
-**VO (neutral):** Pick any six digits. In just the first two hundred thousand digits of pi, about eighteen percent of all six-digit numbers have turned up. Exactly what pure chance predicts.
-**VO (curious):** And pi even contains itself. Three, one, four, one, five, nine... shows up again at digit one hundred seventy-six thousand, four hundred and fifty-one.
-**VO (neutral):** Your phone number is ten digits. You'd expect it somewhere around the ten-billionth digit. We've computed over three hundred trillion. So... almost certainly, it's there.
+**VO (curious):** Here's the idea that stops people mid-sentence. If pi never ends and never repeats, maybe everything is in there.
+*[Phone numbers, dates, Sun and Moon distances flicker as digit strings.]*
+**VO (neutral):** But careful. Never ending isn't enough.
+*[0.01001000100001... draws; the digits 7 and 11 shown crossed out. Text: "Infinite. Never repeats. Never contains a 7."]*
+**VO (tense):** For pi to hold everything, it has to be "normal". Every sequence, turning up equally often. Nobody has proved that. Not even that every sequence appears at all.
+*[Text: "Tested on 22.4 trillion digits: nothing strange." / "0.123456789101112... IS proven to contain everything."]*
+**VO (excited):** But you can watch it fill in.
+*[Counter over streaming digits, found-set filling: "all 10 digits by digit 32" / "all 100 pairs by 605" / "all 1,000 triples by 8,553" / "every 4-digit PIN by 99,846" / "18.1% of all six-digit numbers in the first 200,000 digits" / "314159 appears at digit 176,451: pi contains itself". Text: "0123456789 first appears at digit 17,387,594,880".]*
+**VO (neutral):** Your phone number? Expected somewhere around the ten-billionth digit. We've computed over three hundred trillion. So almost certainly, it's there.
 ⏸ *[2 s. Digits drift.]*
-**VO (calm):** Now change the alphabet. Computers only use ones and zeros. Write pi in binary and it begins: eleven, point, zero zero one, zero zero one, zero zero zero zero...
-*[Binary pi streams. "Hi" in ASCII bits highlights at place 18,025; "Pi" at 45,038.]*
-**VO (curious):** Spell a word in computer code. The letters H and I, sixteen bits. They first appear in pi, at binary place eighteen thousand and twenty-five. Each extra bit doubles the wait.
-**VO (tense):** So what about a photograph? One megabyte, about eight and a half million bits.
-*[A number appears: "~2,500,000 digits long" next to "atoms in the universe: ~80 digits".]*
-**VO (awe):** You'd expect to search to a position... that is a number two and a half million digits long. The number of atoms in the observable universe has about eighty.
-**VO (deadpan):** And writing down where to look... takes about a megabyte. As big as the photo itself.
-⏸ *[3-4 s, held visual: a glowing library of infinite shelves of digits, no catalogue. SFX swell.]*
-**VO (calm):** So yes. Pi almost certainly contains every photo, every song, every film. And also the same film with one frame wrong. And your life story, with a different ending. And static.
-**VO (awe):** It contains everything... which means it tells you nothing. A library with no catalogue.
-**VO (curious):** One more thing. Since nineteen ninety-five, there's a formula that lets you jump to any spot in pi's hexadecimal digits... without computing the ones before it. You can open the book anywhere. You just can't know which page you want.
+**VO (calm):** Now write pi in binary. Just ones and zeros.
+*[11.001001000011111101... streams. "Hi" in ASCII bits highlights at place 18,025; "Pi" at 45,038.]*
+**VO (tense):** A photograph is eight million bits. You'd have to search to a position that is two and a half million digits long.
+*[Text: "Position: ~2,500,000 digits long" vs "Atoms in the observable universe: ~80 digits".]*
+**VO (deadpan):** And writing down where to look takes as much space as the photo itself.
+⏸ *[3-4 s held visual: an endless library of digit shelves, no catalogue. SFX swell.]*
+**VO (calm):** So yes. Pi almost certainly contains every photo, every song, and the same film with one frame wrong. And your life, with a different ending.
+**VO (awe):** It contains everything. Which means it tells you nothing.
+*[Text: "Since 1995 we can jump to any spot in pi's hex digits without computing the earlier ones (BBP formula)." Caption: "You can open the book anywhere. You just can't know which page you want."]*
 
-## 8. PI ESCAPES THE CIRCLE (9:10-10:10)
+## 8. PI ESCAPES THE CIRCLE (8:45-9:40)
 
-*[A circle with a spinning dot; the dot's height draws a sine wave to the right. 3D orbit like the reference short.]*
+*[A circle with a spinning dot; the dot's height draws a sine wave. 3D orbit like the reference short. Tuning formula: f = 1 / (2 pi sqrt(LC)).]*
 
-**VO (curious):** Pi doesn't stay in circles. Spin a dot around a wheel, and track only its height. You get a wave.
-**VO (neutral):** One full wave is one full lap around a circle. That's two pi.
-**VO (awe):** Radio, Wi-Fi, five G, Bluetooth... every signal is a wave. The circuit that tunes your radio is built from this: one over two pi times the square root of L C. No pi, no radio.
-*[Quick hits, one line each, drawn: the bell curve (a square root of pi hides in it); 1 + 1/4 + 1/9 + ... = pi squared over six (Euler, 1730s).]*
-**VO (excited):** Pi hides in the bell curve of statistics. It hides in a sum of fractions that has nothing to do with circles... one, plus a quarter, plus a ninth, and so on, adds up to pi squared over six.
-**VO (neutral):** It's less a number about circles, and more a number about repeating things... cycles, waves, rotations. The universe loops, and pi counts the loops.
+**VO (curious):** Pi doesn't stay in circles. Spin a dot on a wheel, track its height, and you get a wave.
+**VO (neutral):** One full wave, one full lap. Two pi. That's why radio, Wi-Fi and five G all run on it.
+*[Quick draws: bell curve (a square root of pi hides in it); 1 + 1/4 + 1/9 + ... = pi^2/6 (Euler, 1730s).]*
+**VO (excited):** It hides in the bell curve, and in a sum of fractions that has nothing to do with circles.
+**VO (awe):** Pi counts the loops of the universe.
 
-## 9. WHAT IF PI WERE 3? (10:10-11:10)
+## 9. WHAT IF PI WERE 3? (9:40-10:40)
 
-*[Title: "What if pi were 3?" Awkward Scale signature beat.]*
+*[Title: "What if pi were 3?" Awkward Scale signature beat. Hexagon in a circle: 6 x r = 3 x d.]*
 
-**VO (curious):** Let's push it. What if pi were just... three?
-*[A hexagon inscribed in a circle; its perimeter is exactly 3 diameters.]*
-**VO (neutral):** A hexagon inside a circle has an edge of exactly three diameters. If pi were three, every circle would be a hexagon. Wheels would thump. Planets would have corners.
-**VO (deadpan):** This is not completely hypothetical. In eighteen ninety-seven, the Indiana House of Representatives voted sixty-seven to zero for a bill that would have forced a different value of pi into law.
-**VO (neutral):** The Senate put it off indefinitely, after a professor of mathematics was in the building.
-**VO (awe):** Pi doesn't care what we vote. It was in the circle before the first wheel... and it will be there after the last digit nobody computes.
+**VO (curious):** So what if pi were just three?
+**VO (neutral):** A hexagon inside a circle has an edge of exactly three diameters. Every circle would be a hexagon. Wheels would thump.
+*[Text: "Indiana, 1897: House vote 67-0 on a bill that would have changed pi. The Senate put it off indefinitely."]*
+**VO (deadpan):** In eighteen ninety-seven, Indiana's House voted sixty-seven to zero on a bill to change pi. The Senate dropped it.
+**VO (awe):** Pi doesn't care what we vote. It was in the circle before the first wheel.
 ⏸ *[3 s. One last circle draws itself and the digits stream out of it.]*
 
-## OUTRO (11:10-11:30)
+## OUTRO (10:40-11:00)
 
 *[Kit Outro card. Tagline: "Simulations where reality gets pushed until it gets awkward." UP NEXT: [TBD, owner picks].]*
-
----
-Length check: ~1,650 spoken words, about 11 min. The storyboard target was 8-9 min, so trim parts 3, 6 and 8 if the owner wants it shorter. Open question: owner still to confirm length and music (classical strings vs electronic).
