@@ -2,7 +2,7 @@
 
 This project produces videos for the YouTube channel **Awkward Scale** (@awkwardscale): AI-produced animated "what if" simulations and weird-world infographics.
 
-**Start with [WORKFLOW.md](WORKFLOW.md)** (cost-efficient process: fresh session per video, Sonnet by default, reuse the engine).
+**Start with [WORKFLOW.md](WORKFLOW.md)** (cost-efficient process: fresh session per video, Opus 5.5 by default, reuse the engine).
 
 **Before any work on a video, read these and follow them:**
 1. [CHANNEL_GITA.md](CHANNEL_GITA.md): mission, content lanes, recipes, originality rules, monetization guardrails, quality checklist. **These are binding rules.**
