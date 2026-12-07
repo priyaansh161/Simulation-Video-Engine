@@ -104,7 +104,7 @@ export const Scene: React.FC<{ vt: number; dbg: Act1Props }> = ({ vt, dbg }) => 
       <color attach="background" args={[fogCol]} />
       <fog attach="fog" args={[fogCol, fogNear, fogFar]} />
       {!dbg.noSky && inside < 0.98 && <SkyAndClouds vt={tau} at={eye} />}
-      {!dbg.noFX && <PostFX ao={0} strength={0.32} radius={0.5} threshold={0.88} sanitize />}
+      {!dbg.noFX && <PostFX ao={0} jitter={0} strength={0.32} radius={0.5} threshold={0.88} sanitize />}
       <hemisphereLight args={["#dff1ff", "#b89a74", 1.05]} />
       <ambientLight intensity={0.22} />
       <directionalLight position={sun} intensity={2.3} color="#fff0d2" castShadow

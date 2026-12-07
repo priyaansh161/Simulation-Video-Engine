@@ -202,7 +202,7 @@ export const Act2: React.FC = () => {
         <MachCone origin={[0, 0.9, 0]} dir={[0, 1, 0]} k={boomK} size={1 + (n - 15) * 0.08} />
 
         <Actor poses={poses} position={[0, 0, 0]} rotation={[0, 0.6, 0]} lockHipY={airborne} look="flat" />
-        <PostFX ao={0} strength={0.4 + space * 0.3} threshold={0.85} radius={0.45} />
+        <PostFX ao={0} jitter={0} strength={0.4 + space * 0.3} threshold={0.85} radius={0.45} />
       </ThreeCanvas>
 
       <MetricHud metrics={METRICS} t={t} />

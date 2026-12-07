@@ -50,7 +50,7 @@ const Legend: React.FC = () => {
 };
 
 const SEG = 8 * 30;
-const seg = (world: W, def: SceneDef, legend = false, ao?: number) => <PovScene def={def} world={world} ao={ao} body={false} sound={false} opts={{ looks: LOOKS }} overlay={(_s, t) => <Hud world={world} t={t} legend={legend} />} />;
+const seg = (world: W, def: SceneDef, legend = false, ao?: number, jitter?: number) => <PovScene def={def} world={world} ao={ao} jitter={jitter} body={false} sound={false} opts={{ looks: LOOKS }} overlay={(_s, t) => <Hud world={world} t={t} legend={legend} />} />;
 const DEFS = {
   street: STAND("tour-street", "street", [0.2, 0.45, 0], 0),
   roof: STAND("tour-roof", "roof", [0, 120.45, 8], 0),
@@ -65,4 +65,4 @@ export const PovTour: React.FC = () => (
 );
 export const PovLayout: React.FC = () => seg("street", DEFS.street, true);
 // Same street with ambient occlusion on, for before/after checks of the AO pass (PostFX ao).
-export const PovAO: React.FC<{ ao?: number }> = ({ ao = 0.8 }) => seg("street", DEFS.street, false, ao);
+export const PovAO: React.FC<{ ao?: number; jitter?: number }> = ({ ao = 0.8, jitter }) => seg("street", DEFS.street, false, ao, jitter);

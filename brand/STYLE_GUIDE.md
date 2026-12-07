@@ -25,7 +25,7 @@ Backgrounds are always **gradients** (light top-left → dark bottom-right), nev
 ## Texture and light (what makes 2D feel rich)
 - **Glow:** every energy line, orbit, counter and highlight gets a soft outer glow (blur 6–12 px plus a lighter core).
 - **Bloom:** one or two big, very soft light pools per scene (opacity 0.05–0.2) to give depth.
-- **Grain:** a subtle film-grain overlay on everything (about 6–8% opacity) so it never looks sterile.
+- **Grain:** a subtle film-grain overlay on everything (about 6–8% opacity) so it never looks sterile. Since engine v4.7 it is added once at the end (`scripts/assemble.py --grain 4`), not drawn in every frame.
 - **Depth:** 3–5 parallax layers (far stars/particles → mid shapes → foreground). Far layers are blurrier and bluer.
 - **Rim light:** objects get a thin cyan or pink edge on the side facing the main glow.
 - **Outlines:** illustrated objects get a dark navy outline (`#0B1F45`, 3–4 px), like the hands in the logo. UI and data elements get no outline.

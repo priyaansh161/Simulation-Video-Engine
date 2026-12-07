@@ -157,3 +157,14 @@ Soft dark seams where blocks meet, under roofs/eaves/tree layers and where props
 - **Not with `logarithmicDepthBuffer`** (ep05's huge-scale canvas): AO can't read that depth and is ignored with a console warning.
 - **Debug:** `aoDebug` shows the AO map alone. Before/after comp: `Pov-ao` (`--props='{"ao":0}'` vs `'{"ao":0.8}'`).
 - **Cost:** about +22% render time (90 street frames: 45 s → 55 s).
+
+## Engine v4.7 kit (2026-12-07, ideas from `brand/INSPIRATION_LEMO_OPUSCAR.md`)
+All six are on/available for new videos; published videos 01–05 pin the old look (`<PostFX ao={0} jitter={0}>`, `<Outro grain>`), checked pixel-identical. Showcase + regression comp: `V47-Showcase` (18 s).
+| Part | File | What it does |
+|---|---|---|
+| Block colour variation | `three/Flat.tsx` `FLAT_LOOK`, `withJitter(mat, cell)` | Every `flatMat` surface varies ±5% in lightness per block-sized patch (object space, so moving props keep their pattern). Building walls use `cell` 3.2 (about a floor), houses 1.6. Set per scene: `<PostFX jitter={0.05}>` (default); `0` = off. |
+| Grain at the end | `kit/Background.tsx` `grain`, `scripts/assemble.py --grain N` | In-page SVG grain is now off by default (outro test: 14% faster render, file 3× smaller). Add grain once in the final assembly: `--grain 4` (fixed seed; re-encodes the picture at CRF 18). |
+| Rolling numbers | `kit/Roll.ts` `rolled(text, t, at, dur)`, `rolledAt(text, t, ats)` | Digits scramble, then lock left to right onto the real value. Use `at` = the spoken word (`at(voice, "word", n)`). Only digits change, so monospace widths never jitter. |
+| Scale ribbon | `kit/ScaleRibbon.tsx` `<ScaleRibbon size from min max stops t />`, `sizeLabel(m)` | Log size track with familiar stops (light up when passed), travelled stretch filled, pink marker = current size, readout in km…pm. Default spot: x 50, y 780 (free zone, above the bottom 150 px). |
+| Unit stack | `three/UnitStack.tsx` `<UnitStack shown total cols rows unit />`, `stackHeight()` | One block = one stated unit. Fills a footprint layer by layer, every 10th layer in `markerColor` (the stack is its own ruler); blocks drop in with a small hop as `shown` rises. Instanced, flat look, shadows. Say the rule ("1 block = 50 GW") on screen once. |
+| Ring dive | `kit/RingDive.tsx` `<RingDive p ringIn target r0 label outer inner />` | Continuous scale change, no hard cut: ring draws on the target, outer world zooms in with it, the next level grows inside the ring until it fills the frame. Works with 2D cards or two `ThreeCanvas` scenes; keep both cameras steady during the dive. |

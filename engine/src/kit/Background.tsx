@@ -8,7 +8,10 @@ export const Background: React.FC<{
   hue?: "day" | "night";
   bloomX?: number;
   bloomY?: number;
-}> = ({ drift = 0.25, hue = "day", bloomX = 0.3, bloomY = 0.3 }) => {
+  /** In-page SVG grain. Off by default since engine v4.7: grain is added once at the end by scripts/assemble.py (--grain),
+   *  which is faster and compresses better. Published video 05 pins grain on. */
+  grain?: boolean;
+}> = ({ drift = 0.25, hue = "day", bloomX = 0.3, bloomY = 0.3, grain = false }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const top = hue === "day" ? C.bgLight : C.bgMid;
@@ -49,7 +52,7 @@ export const Background: React.FC<{
           }),
         )}
       </svg>
-      <Grain />
+      {grain && <Grain />}
     </AbsoluteFill>
   );
 };

@@ -3,6 +3,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random } from "remotion";
+import { withJitter } from "./Flat";
 
 const WALLS = ["#d9c7a8", "#c9855f", "#8fb3d1", "#e8e1d4", "#b86b5a", "#9bb8a0", "#e0b36a", "#a8a3b8"];
 const texCache = new Map<string, THREE.CanvasTexture>();
@@ -25,7 +26,7 @@ export const FlatBuilding: React.FC<{ position: [number, number, number]; w?: nu
   const col = WALLS[(wall ?? Math.floor(random(seed + "w") * WALLS.length)) % WALLS.length];
   const mats = useMemo(() => {
     const cols = Math.max(2, Math.round(w / 2.6)), rows = Math.max(2, Math.round(h / 3.2)), colsD = Math.max(2, Math.round(d / 2.6));
-    const side = (c: number) => new THREE.MeshStandardMaterial({ map: facade(c, rows, col, seed + c), roughness: 1, flatShading: true });
+    const side = (c: number) => withJitter(new THREE.MeshStandardMaterial({ map: facade(c, rows, col, seed + c), roughness: 1, flatShading: true }), 3.2);
     const roof = new THREE.MeshStandardMaterial({ color: "#6b7280", roughness: 1 });
     return [side(colsD), side(colsD), roof, roof, side(cols), side(cols)]; // box faces: +x -x +y -y +z -z
   }, [w, d, h, col, seed]);
@@ -42,7 +43,7 @@ export const FlatBuilding: React.FC<{ position: [number, number, number]; w?: nu
 /** Small house: walls with windows + 4-sided pitched roof + door. */
 export const FlatHouse: React.FC<{ position: [number, number, number]; yaw?: number; seed?: string; roof?: string }> = ({ position, yaw = 0, seed = "h", roof }) => {
   const wall = WALLS[Math.floor(random(seed + "hw") * 4)], rc = roof ?? ["#8a3b32", "#4d5b73", "#6b4a35"][Math.floor(random(seed + "hr") * 3)];
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: facade(4, 2, wall, seed), roughness: 1, flatShading: true }), [wall, seed]);
+  const mat = useMemo(() => withJitter(new THREE.MeshStandardMaterial({ map: facade(4, 2, wall, seed), roughness: 1, flatShading: true }), 1.6), [wall, seed]);
   return (
     <group position={position} rotation={[0, yaw, 0]}>
       <mesh position={[0, 2.6, 0]} material={mat} castShadow receiveShadow><boxGeometry args={[9, 5.2, 7]} /></mesh>

@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { PovAO, PovLayout, PovTour } from "./videos/PovTour";
+import { V47Showcase, V47_SHOWCASE_SECONDS } from "./videos/V47Showcase";
 import { PovHit, PovMoon, PovRoof, PovStreet } from "./videos/PovSamples";
 import { ImpactSample } from "./videos/ImpactSample";
 import { EngineDemo, DEMO_DURATION_S } from "./videos/EngineDemo";
@@ -85,6 +86,7 @@ export const Root: React.FC = () => (
     <Composition id="Pov-hit" component={PovHit} durationInFrames={360} fps={FPS} width={1920} height={1080} />
     <Composition id="Pov-tour" component={PovTour} durationInFrames={720} fps={FPS} width={1920} height={1080} />
     <Composition id="Pov-layout" component={PovLayout} durationInFrames={240} fps={FPS} width={1920} height={1080} />
+    <Composition id="V47-Showcase" component={V47Showcase} durationInFrames={V47_SHOWCASE_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="Pov-ao" component={PovAO} durationInFrames={240} fps={FPS} width={1920} height={1080} defaultProps={{ ao: 0.8 }} />
     <Composition id="Pov-roof" component={PovRoof} durationInFrames={240} fps={FPS} width={1920} height={1080} />
     <Composition id="Pov-moon" component={PovMoon} durationInFrames={360} fps={FPS} width={1920} height={1080} />

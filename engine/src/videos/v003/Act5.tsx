@@ -227,7 +227,7 @@ export const V003Act5: React.FC = () => {
               <PovFredRig camPos={cbCamPos} camLook={cbCamLook} pose="checkWatch" t={t} pull={0} />
             </>
           )}
-          <PostFX ao={0} strength={inCallback ? 0.42 : 1.12} />
+          <PostFX ao={0} jitter={0} strength={inCallback ? 0.42 : 1.12} />
         </ThreeCanvas>
       )}
 
@@ -249,7 +249,7 @@ export const V003Act5: React.FC = () => {
       <V003Voice lines={ACT5_SEQ.lines} />
 
       <Sequence from={Math.round(ACT5_SEQ.duration * fps)} durationInFrames={Math.round(OUTRO_SEC * fps)}>
-        <Outro line="Next: What If Gravity Turned Off for 60 Seconds?" />
+        <Outro line="Next: What If Gravity Turned Off for 60 Seconds?" grain />
       </Sequence>
 
       <Audio

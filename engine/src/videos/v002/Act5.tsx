@@ -326,7 +326,7 @@ export const V002Act5: React.FC = () => {
             ) : (
               <PlanetaryFinale t={t} />
             )}
-            <PostFX ao={0} strength={inCallback ? 0.14 : 0.24} threshold={inCallback ? 0.94 : 0.85} radius={0.35} />
+            <PostFX ao={0} jitter={0} strength={inCallback ? 0.14 : 0.24} threshold={inCallback ? 0.94 : 0.85} radius={0.35} />
           </ThreeCanvas>
 
           {dissolveVeil > 0.01 && (
@@ -365,7 +365,7 @@ export const V002Act5: React.FC = () => {
 
       {/* Mandatory Awkward Scale brand Outro (6 s) */}
       <Sequence from={Math.ceil(ACT5_BODY_DUR * fps)} durationInFrames={Math.ceil(OUTRO_SECONDS * fps)}>
-        <Outro />
+        <Outro grain />
       </Sequence>
     </AbsoluteFill>
   );

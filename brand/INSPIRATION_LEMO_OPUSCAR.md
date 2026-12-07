@@ -4,6 +4,9 @@
 
 **How we use it (owner rule):** inspiration only. Every Awkward Scale video is still made in **our** engine. We learn techniques here and rebuild them our way in `engine/src/`. We never render their styles, never copy their demo films, voice tracks or the Clawd mascot, and never publish their STYLE.md text. (License: films we make are ours, commercial included; their docs are CC BY-NC with an extra permission to follow and adapt them for our own films.)
 
+## Built so far (2026-12-07)
+AO (engine v4.6), block colour variation, grain moved to assembly, rolling numbers, scale ribbon, unit stack, ring dive (engine v4.7). Details: `engine/README.md`. Not built yet: time-of-day colour sets, light beams, faceted water, edge tilt-shift, true-size moment, dark HUD plates, read-time / cue / narration checks, −14 LUFS true-peak master.
+
 ## Worth building into our engine
 
 Ranked by how much it would lift our look for the least work.

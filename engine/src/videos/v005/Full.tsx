@@ -69,7 +69,7 @@ const EndCard: React.FC = () => {
   const moon = 120 + 60 * smooth(2.2, 9.5, t);
   return (
     <AbsoluteFill style={{ opacity: op }}>
-      <Background drift={0.1} bloomX={0.5} bloomY={0.4} />
+      <Background drift={0.1} bloomX={0.5} bloomY={0.4} grain />
       <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center" }}>
         <Title at={0.3} size={54}>Simulations where reality gets pushed</Title>
         <Title at={0.7} size={54} color={C.cyanCore}>until it gets awkward.</Title>
@@ -133,7 +133,7 @@ export const V005Full: React.FC = () => {
         </AbsoluteFill>
       )}
       <Sequence from={Math.round(FINAL_END * fps)} durationInFrames={Math.round((CARD_END - FINAL_END) * fps)}><EndCard /></Sequence>
-      <Sequence from={Math.round(CARD_END * fps)} durationInFrames={Math.round(OUTRO_SECONDS * fps)}><Outro line="Up next: what if the Moon came closer every day?" /></Sequence>
+      <Sequence from={Math.round(CARD_END * fps)} durationInFrames={Math.round(OUTRO_SECONDS * fps)}><Outro line="Up next: what if the Moon came closer every day?" grain /></Sequence>
       <AudioTrack start={0} end={FINAL_END} />
       <ExtraAudio />
     </AbsoluteFill>

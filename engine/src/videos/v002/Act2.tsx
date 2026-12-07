@@ -242,7 +242,7 @@ export const V002Act2: React.FC = () => {
         <DestructiblePieces sim={sim} t={simT} />
         <TornadoFX center={cx} coreRadius={rCore} windSpeed={wSpd} height={fH} t={simT} theme="storm" />
         <NearMissLayer events={ACT2_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
-        <PostFX ao={0} strength={0.17} threshold={0.93} radius={0.34} />
+        <PostFX ao={0} jitter={0} strength={0.17} threshold={0.93} radius={0.34} />
       </ThreeCanvas>
 
       <V002Hud

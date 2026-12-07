@@ -281,7 +281,7 @@ export const V004Act5: React.FC = () => {
             />
           )}
 
-          <PostFX ao={0} strength={inVoidFull ? 0.85 : 0.58} />
+          <PostFX ao={0} jitter={0} strength={inVoidFull ? 0.85 : 0.58} />
         </ThreeCanvas>
       )}
 
@@ -290,7 +290,7 @@ export const V004Act5: React.FC = () => {
 
       <V004Audio act={5} duration={ACT5_DURATION} />
       <Sequence from={Math.round(91 * FPS)} durationInFrames={Math.round(5 * FPS)}>
-        <Outro line="Next: What If Gravity Turned Off for 60 Seconds?" />
+        <Outro line="Next: What If Gravity Turned Off for 60 Seconds?" grain />
       </Sequence>
     </AbsoluteFill>
   );

@@ -10,7 +10,7 @@ import { C, FONT } from "../theme";
 
 export const OUTRO_SECONDS = 5;
 
-export const Outro: React.FC<{ line?: string }> = ({ line = "New videos every week" }) => {
+export const Outro: React.FC<{ line?: string; grain?: boolean }> = ({ line = "New videos every week", grain = false }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
@@ -20,7 +20,7 @@ export const Outro: React.FC<{ line?: string }> = ({ line = "New videos every we
   return (
     <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
       <Audio src={staticFile("sfx/outro_sting.mp3")} volume={0.8} />
-      <Background drift={0.15} bloomX={0.5} bloomY={0.45} />
+      <Background drift={0.15} bloomX={0.5} bloomY={0.45} grain={grain} />
       <Orbits cx={width / 2} cy={height * 0.42} r={260 * logoIn} speed={1.4} />
       <Img src={staticFile("brand/logo_circle_transparent_800.png")}
         style={{ position: "absolute", left: width / 2 - 110 * logoIn, top: height * 0.42 - 110 * logoIn, width: 220 * logoIn, height: 220 * logoIn }} />

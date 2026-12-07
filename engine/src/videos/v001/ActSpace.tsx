@@ -262,7 +262,7 @@ const SpaceSlice: React.FC<{ part: ReturnType<typeof slice> }> = ({ part }) => {
             <hemisphereLight args={["#cfe0ff", "#2a2a2a", 0.35]} />
             {sc.items}
             {sc.showRemy && <Actor poses={sc.poses} position={sc.remyPos} rotation={sc.remyRot} lockHipY={sc.lock} look="flat" />}
-            <PostFX ao={0} strength={0.55} threshold={0.82} radius={0.5} />
+            <PostFX ao={0} jitter={0} strength={0.55} threshold={0.82} radius={0.5} />
           </ThreeCanvas>
         </AbsoluteFill>
       )}

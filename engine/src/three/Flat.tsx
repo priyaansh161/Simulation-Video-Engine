@@ -15,10 +15,34 @@ export const PAL = {
   sand: "#d9c29a", glass: "#5ea3d8", concrete: "#b8c0c8", sandstone: "#c0603a", marble: "#e9e1d4", steel: "#7c8ea0",
 } as const;
 
+/** Look switches shared by every flatMat (engine v4.7). `jitter` = how much each block-sized patch of a surface varies in
+ *  lightness (0.05 = +/-5%), so walls, roofs and floors stop looking like one flat repeated colour (idea from
+ *  brand/INSPIRATION_LEMO_OPUSCAR.md). Patches are `cell` units wide in the mesh's OWN (object) space, so moving props keep
+ *  their pattern and every frame is deterministic. Set per scene with <PostFX jitter={..}/>; published videos pin 0. */
+export const FLAT_LOOK = { jitter: { value: 0.05 }, cell: { value: 0.6 } };
+/** Add the block-patch lightness variation to any MeshStandardMaterial. `cell` = patch size in object units
+ *  (default 0.6 for props; ~3 for building walls = about one floor). Off everywhere when FLAT_LOOK.jitter is 0. */
+export const withJitter = <M extends THREE.MeshStandardMaterial>(m: M, cell?: number): M => {
+  const cellU = cell === undefined ? FLAT_LOOK.cell : { value: cell };
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uJitter = FLAT_LOOK.jitter; sh.uniforms.uJitCell = cellU;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObjP;\nvarying vec3 vObjN;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvObjP = position; vObjN = normal;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vObjP;\nvarying vec3 vObjN;\nuniform float uJitter;\nuniform float uJitCell;")
+      .replace("#include <color_fragment>", `#include <color_fragment>
+        if (uJitter > 0.0) {
+          vec3 cellId = floor((vObjP - normalize(vObjN) * 0.002) / uJitCell); // nudge inward so faces on a cell edge don't speckle
+          float h = fract(sin(dot(cellId, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+          diffuseColor.rgb *= 1.0 + uJitter * (h * 2.0 - 1.0);
+        }`);
+  };
+  m.customProgramCacheKey = () => "flat-jitter-v1";
+  return m;
+};
 const matCache = new Map<string, THREE.MeshStandardMaterial>();
 /** The one flat material. Cached per colour so thousands of meshes share it. */
 export const flatMat = (c: string) => {
-  if (!matCache.has(c)) matCache.set(c, new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 1, metalness: 0 }));
+  if (!matCache.has(c)) matCache.set(c, withJitter(new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 1, metalness: 0 })));
   return matCache.get(c)!;
 };
 const glowMat = new THREE.MeshBasicMaterial({ color: "#fff1b8" });
