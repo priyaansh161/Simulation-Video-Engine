@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { evolvePath, getLength, getPointAtLength } from "@remotion/paths";
 import { M, clamp01, easeOut } from "./mathTheme";
+import { SfxAt, useMathSounds } from "./Sound";
 
 const SPARK_EVERY = 0.05; // seconds between spark chances while drawing
 const SPARK_CHANCE = 0.6;
@@ -10,15 +11,17 @@ type Spark = { x: number; y: number; o: number; c: string };
 
 /** A stroke that traces itself between t0 and t1 (seconds). Pen tip + sparse sparks (kept subtle on purpose). */
 export const DrawPath: React.FC<{
-  d: string; t0: number; t1: number; color?: string; width?: number; sparks?: boolean; seed?: string;
-}> = ({ d, t0, t1, color = M.white, width = 9, sparks = true, seed }) => {
+  d: string; t0: number; t1: number; color?: string; width?: number; sparks?: boolean; seed?: string; silent?: boolean;
+}> = ({ d, t0, t1, color = M.white, width = 9, sparks = true, seed, silent }) => {
+  const snd = useMathSounds();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const len = useMemo(() => getLength(d), [d]);
   const p = easeOut((t - t0) / (t1 - t0));
-  if (t < t0) return null;
+  if (t < t0) return silent || !snd.draw ? null : <SfxAt src={snd.draw} t0={t0} dur={(t1 - t0) * 0.85} volume={snd.drawVolume ?? 0.25} loop />;
   const evo = evolvePath(p, d);
+  const sfx = silent ? null : <SfxAt src={snd.draw} t0={t0} dur={(t1 - t0) * 0.85} volume={snd.drawVolume ?? 0.25} loop />;
   const sd = seed ?? `${d.length}-${t0}`;
 
   const sp: Spark[] = [];
@@ -56,6 +59,7 @@ export const DrawPath: React.FC<{
 
   return (
     <g>
+      {sfx}
       <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={evo.strokeDasharray} strokeDashoffset={evo.strokeDashoffset} />
       {sp.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={3.3} fill={s.c} opacity={clamp01(s.o)} />)}
       {tip && (<>
