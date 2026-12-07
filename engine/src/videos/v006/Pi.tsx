@@ -9,12 +9,13 @@ import { P2Why } from "./parts/P2Why";
 import { P3Chase } from "./parts/P3Chase";
 import { P4Exact } from "./parts/P4Exact";
 import { P5Need } from "./parts/P5Need";
+import { P6Digits } from "./parts/P6Digits";
 
 export { VIDEO_SECONDS };
 
 // Video 06: Pi. Abstract math lane (black screen, no Fred). Parts are added act by act after owner approval.
 export const Pi: React.FC = () => {
-  const p0 = partWindow("0"), p1 = partWindow("1"), p2 = partWindow("2"), p3 = partWindow("3"), p4 = partWindow("4"), p5 = partWindow("5");
+  const p0 = partWindow("0"), p1 = partWindow("1"), p2 = partWindow("2"), p3 = partWindow("3"), p4 = partWindow("4"), p5 = partWindow("5"), p6 = partWindow("6");
   return (
     <MathStage sounds={{ draw: staticFile("sfx/v006_pen.mp3"), pop: staticFile("sfx/v006_pop.mp3"), drawVolume: 0.18, popVolume: 0.25 }}>
       <P0Cold end={p0[1]} />
@@ -23,6 +24,7 @@ export const Pi: React.FC = () => {
       <P3Chase start={p3[0]} end={p3[1]} />
       <P4Exact start={p4[0]} end={p4[1]} />
       <P5Need start={p5[0]} end={p5[1]} />
+      <P6Digits start={p6[0]} end={p6[1]} />
       <foreignObject width={0} height={0}>
         <VoiceTrack />
         <MusicBed />
