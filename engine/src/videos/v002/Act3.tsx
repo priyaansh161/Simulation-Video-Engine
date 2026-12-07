@@ -533,7 +533,7 @@ export const V002Act3: React.FC = () => {
 
         {/* POV Near-Miss #4: Twisted steel girder & shattered window sash */}
         <NearMissLayer events={ACT3_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
-        <PostFX strength={0.2} threshold={0.9} radius={0.35} />
+        <PostFX ao={0} strength={0.2} threshold={0.9} radius={0.35} />
       </ThreeCanvas>
 
       <V002Hud

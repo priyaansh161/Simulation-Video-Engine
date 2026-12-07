@@ -227,7 +227,7 @@ export const V003Act5: React.FC = () => {
               <PovFredRig camPos={cbCamPos} camLook={cbCamLook} pose="checkWatch" t={t} pull={0} />
             </>
           )}
-          <PostFX strength={inCallback ? 0.42 : 1.12} />
+          <PostFX ao={0} strength={inCallback ? 0.42 : 1.12} />
         </ThreeCanvas>
       )}
 

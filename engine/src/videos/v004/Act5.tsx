@@ -281,7 +281,7 @@ export const V004Act5: React.FC = () => {
             />
           )}
 
-          <PostFX strength={inVoidFull ? 0.85 : 0.58} />
+          <PostFX ao={0} strength={inVoidFull ? 0.85 : 0.58} />
         </ThreeCanvas>
       )}
 

@@ -326,7 +326,7 @@ export const V002Act5: React.FC = () => {
             ) : (
               <PlanetaryFinale t={t} />
             )}
-            <PostFX strength={inCallback ? 0.14 : 0.24} threshold={inCallback ? 0.94 : 0.85} radius={0.35} />
+            <PostFX ao={0} strength={inCallback ? 0.14 : 0.24} threshold={inCallback ? 0.94 : 0.85} radius={0.35} />
           </ThreeCanvas>
 
           {dissolveVeil > 0.01 && (

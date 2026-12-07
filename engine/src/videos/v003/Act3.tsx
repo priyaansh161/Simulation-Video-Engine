@@ -207,7 +207,7 @@ export const V003Act3: React.FC = () => {
             />
           </>
         )}
-        <PostFX strength={1.08} />
+        <PostFX ao={0} strength={1.08} />
       </ThreeCanvas>
 
       {/* Soft atmospheric cloud-breakout veil (smooth optical handoff, never a harsh cut) */}

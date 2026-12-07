@@ -337,7 +337,7 @@ export const V002Act4: React.FC = () => {
 
         {/* POV Near-Miss #5: Superheated glowing concrete & rebar chunk in black stratosphere */}
         <NearMissLayer events={ACT4_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
-        <PostFX strength={0.24} threshold={0.86} radius={0.38} />
+        <PostFX ao={0} strength={0.24} threshold={0.86} radius={0.38} />
       </ThreeCanvas>
 
       <V002Hud

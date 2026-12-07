@@ -53,7 +53,7 @@ export function povCues(sim: Baked): Cue[] {
 
 export const PovScene: React.FC<{
   def: SceneDef; world?: keyof typeof WORLDS; opts?: PovOpts; body?: boolean; sound?: boolean; bloom?: boolean; ao?: number; children?: (sim: Baked, t: number) => React.ReactNode; overlay?: (sim: Baked, t: number) => React.ReactNode;
-}> = ({ def, world = "street", opts, body = true, sound = true, bloom = true, ao = 0, children, overlay }) => {
+}> = ({ def, world = "street", opts, body = true, sound = true, bloom = true, ao = 0.8, children, overlay }) => {
   const frame = useCurrentFrame(), { fps, width, height } = useVideoConfig(), t = frame / fps;
   const w = WORLDS[world];
   const full = useMemo<SceneDef>(() => ({ ...def, gravity: def.gravity ?? w.gravity, ground: def.ground ?? w.ground }), [def, w]);

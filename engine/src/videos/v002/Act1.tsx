@@ -412,7 +412,7 @@ export const V002Act1: React.FC = () => {
             <NearMissLayer events={ACT1_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
           </>
         )}
-        <PostFX strength={0.16} threshold={0.93} radius={0.32} />
+        <PostFX ao={0} strength={0.16} threshold={0.93} radius={0.32} />
       </ThreeCanvas>
 
       {/* Seamless cloud-pierce transition veil between orbit dive & street descent */}

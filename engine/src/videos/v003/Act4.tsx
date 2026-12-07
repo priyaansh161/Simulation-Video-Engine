@@ -211,7 +211,7 @@ export const V003Act4: React.FC = () => {
         {/* Fred raises BOTH blocky forearms defensively when Near-Miss #5 streaks past! */}
         {buffet > 0.01 && <PovFredRig camPos={camPos} camLook={camLook} pose="brace" t={t} pull={1} />}
         <NearMissLayer events={ACT4_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
-        <PostFX strength={1.12} />
+        <PostFX ao={0} strength={1.12} />
       </ThreeCanvas>
 
       <V003Hud t={t} chapter={stageLabel} snap={snapAct4} lines={ACT4_SEQ.lines} tags={tags} gauge={gauge} />

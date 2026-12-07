@@ -252,7 +252,7 @@ export const V003Act2: React.FC = () => {
         <BlackHoleFX position={bhPos} radius={bhRadius} t={t} tempC={sNow.tempC} diskStrength={1} lensingStrength={0.95} jetStrength={0.55 + t * 0.002} seed="a2bh" />
         <PovFredRig camPos={camPos} camLook={camLook} pose={fredPose} t={t} pull={1} />
         <NearMissLayer events={ACT2_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
-        <PostFX strength={0.95 + heat * 0.35} />
+        <PostFX ao={0} strength={0.95 + heat * 0.35} />
       </ThreeCanvas>
 
       <V003Hud t={t} chapter={stageLabel} snap={snapAct2} lines={ACT2_SEQ.lines} tags={tags} gauge={gauge} />

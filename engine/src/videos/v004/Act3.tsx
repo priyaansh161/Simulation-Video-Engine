@@ -275,7 +275,7 @@ export const V004Act3: React.FC = () => {
           />
         )}
 
-        <PostFX strength={0.62 + kcm * 0.1} />
+        <PostFX ao={0} strength={0.62 + kcm * 0.1} />
       </ThreeCanvas>
 
       <V004Hud snap={hudSnap} opacity={cam.hudOpacity} />

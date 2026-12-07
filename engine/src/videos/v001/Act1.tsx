@@ -203,7 +203,7 @@ export const Act1: React.FC = () => {
         <Actor poses={r.poses} position={r.pos.toArray()} rotation={[0, r.yaw, 0]} lockHipY={r.lock} look="flat" />
         {markerScale > 0.05 && <YouMarker p={r.pos} scale={markerScale} />}
         {JUMPS.filter((jb) => jb.n >= 3).map((jb) => <Impact key={jb.n} origin={PLATFORMS[jb.n].pos} k={t - jb.land} energyJ={landJ(jb.n)} persist={false} life={1.8} />)}
-        <PostFX strength={0.3} threshold={0.92} radius={0.4} />
+        <PostFX ao={0} strength={0.3} threshold={0.92} radius={0.4} />
       </ThreeCanvas>
 
       <MetricHud metrics={METRICS} t={t} />

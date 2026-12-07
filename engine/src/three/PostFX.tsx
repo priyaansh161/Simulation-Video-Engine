@@ -58,9 +58,10 @@ const SanitizeShader = {
       gl_FragColor = clamp(c, vec4(0.0), vec4(16.0)); }`,
 };
 
-// ao: AO strength 0..1 (off by default so finished videos render unchanged; 0.7 is a good start for street scenes).
+// ao: AO strength 0..1. ON by default (0.8, owner 2026-12-07) for every new world video; published videos v001-v005 pin ao={0}
+// so re-renders match what is on YouTube. Pass ao={0} for scenes where it hurts (pure space, glowing-only shots).
 // aoRadius: reach in WORLD units (metres at human scale; scale it with the scene, e.g. 0.6 * S in a shrink world).
-export const PostFX: React.FC<{ strength?: number; radius?: number; threshold?: number; sanitize?: boolean; ao?: number; aoRadius?: number; aoDebug?: boolean }> = ({ strength = 0.7, radius = 0.45, threshold = 0.78, sanitize = false, ao = 0, aoRadius = 0.6, aoDebug = false }) => {
+export const PostFX: React.FC<{ strength?: number; radius?: number; threshold?: number; sanitize?: boolean; ao?: number; aoRadius?: number; aoDebug?: boolean }> = ({ strength = 0.7, radius = 0.45, threshold = 0.78, sanitize = false, ao = 0.8, aoRadius = 0.8, aoDebug = false }) => {
   const { gl, scene, camera, size } = useThree();
   // GTAO rebuilds positions from a standard perspective depth buffer; with logarithmicDepthBuffer (huge-scale scenes like
   // ep05) it reads garbage and just greys the frame, so AO is skipped there.

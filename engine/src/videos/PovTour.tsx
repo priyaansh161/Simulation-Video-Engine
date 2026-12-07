@@ -50,7 +50,7 @@ const Legend: React.FC = () => {
 };
 
 const SEG = 8 * 30;
-const seg = (world: W, def: SceneDef, legend = false, ao = 0) => <PovScene def={def} world={world} ao={ao} body={false} sound={false} opts={{ looks: LOOKS }} overlay={(_s, t) => <Hud world={world} t={t} legend={legend} />} />;
+const seg = (world: W, def: SceneDef, legend = false, ao?: number) => <PovScene def={def} world={world} ao={ao} body={false} sound={false} opts={{ looks: LOOKS }} overlay={(_s, t) => <Hud world={world} t={t} legend={legend} />} />;
 const DEFS = {
   street: STAND("tour-street", "street", [0.2, 0.45, 0], 0),
   roof: STAND("tour-roof", "roof", [0, 120.45, 8], 0),

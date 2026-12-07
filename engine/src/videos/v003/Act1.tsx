@@ -407,7 +407,7 @@ export const V003Act1: React.FC = () => {
             <NearMissLayer events={ACT1_NEAR_MISSES} camPos={camPos} camLook={camLook} t={t} />
           </>
         )}
-        <PostFX strength={inCold ? 1.05 : 0.72 + heat * 0.35} />
+        <PostFX ao={0} strength={inCold ? 1.05 : 0.72 + heat * 0.35} />
       </ThreeCanvas>
 
       {diveFlash > 0.02 && (
