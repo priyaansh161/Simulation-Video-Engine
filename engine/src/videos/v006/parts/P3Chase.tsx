@@ -120,7 +120,7 @@ export const P3Chase: React.FC<{ start: number; end: number }> = ({ start, end }
         <DrawPath d={circlePath(470, 640, 180)} t0={a14 + 0.2} t1={a14 + 1.2} color={M.cyan} width={6} />
         <Squeeze cx={470} cy={640} r={180} steps={steps} />
         <LineSketch data={SKETCH_ARCHIMEDES} x={1500} y={490} height={340} t0={a14} t1={a14 + 2.6} />
-        <Label x={1640} y={838} t0={a14 + 1.0} size={22} anchor="middle" color={M.dim}>Archimedes, as imagined by Domenico Fetti, c. 1620</Label>
+        <Label x={1650} y={872} t0={a14 + 1.0} size={22} anchor="middle" color={M.dim}>Archimedes, as imagined by Domenico Fetti, c. 1620</Label>
         <Tex tex={String.raw`\frac{223}{71} < \pi < \frac{22}{7}`} x={1030} y={600} t0={c("L014", "hide") - 0.3} size={72} anchor="middle" />
         <Label x={1030} y={760} t0={c("L014", "hide") + 0.6} size={32} anchor="middle" color={M.dim}>96 sides: 3.1408 &lt; π &lt; 3.1429</Label>
       </Window>
