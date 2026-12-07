@@ -39,12 +39,14 @@ import { V005Act2, ACT2_DURATION as V005_ACT2_DUR } from "./videos/v005/Act2";
 import { V005Full, FULL_DURATION as V005_FULL_DUR } from "./videos/v005/Full";
 import { MathTestCard, MATH_TEST_SECONDS } from "./videos/v006/MathTestCard";
 import { KitTest, KIT_TEST_SECONDS } from "./videos/v006/KitTest";
+import { Pi, VIDEO_SECONDS as V006_SECONDS } from "./videos/v006/Pi";
 import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="V006-MathTest" component={MathTestCard} durationInFrames={MATH_TEST_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="V006-KitTest" component={KitTest} durationInFrames={KIT_TEST_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
+    <Composition id="V006-Pi" component={Pi} durationInFrames={V006_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="V005-Act1" component={V005Act1} durationInFrames={Math.ceil(V005_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V005-Act2" component={V005Act2} durationInFrames={Math.ceil(V005_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V005-Full" component={V005Full} durationInFrames={Math.ceil(V005_FULL_DUR * FPS)} fps={FPS} width={1920} height={1080} />

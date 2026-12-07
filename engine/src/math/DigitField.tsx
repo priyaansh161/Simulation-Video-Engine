@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { M, MFONT, clamp01 } from "./mathTheme";
 
-export type DigitMark = { pos: number; len: number; color?: string; label?: string; t0: number; t1?: number };
+export type DigitMark = { pos: number; len: number; color?: string; label?: string; below?: boolean; t0: number; t1?: number };
 
 /**
  * A wall of digits read from a precomputed string (pi decimals or binary). Only the visible window is
@@ -41,8 +41,9 @@ export const DigitField: React.FC<{
     const o = clamp01((t - m.t0) / 0.3) * (m.t1 !== undefined ? 1 - clamp01((t - m.t1) / 0.3) : 1);
     const bx = x + c * cw - 4, by = y + (r - frac) * lh - size * 0.92, bw = Math.min(m.len, cols - c) * cw + 8;
     out.push(<rect key={`b${m.pos}`} x={bx} y={by} width={bw} height={size * 1.2} rx={6} fill="none" stroke={m.color ?? M.amber} strokeWidth={3} opacity={o} />);
-    if (m.label) out.push(<rect key={`lb${m.pos}`} x={bx - 8} y={by - 14 - size * 1.1} width={m.label.length * size * 0.62 + 16} height={size * 1.4} fill={M.bg} opacity={o * 0.9} />);
-    if (m.label) out.push(<text key={`l${m.pos}`} x={bx} y={by - 14} fontFamily={MFONT.serif} fontSize={size * 1.1} fill={m.color ?? M.amber} opacity={o}>{m.label}</text>);
+    const ly = m.below ? by + size * 1.2 + size * 1.25 : by - 14;
+    if (m.label) out.push(<rect key={`lb${m.pos}`} x={bx - 8} y={ly - size * 1.1} width={m.label.length * size * 0.62 + 16} height={size * 1.4} fill={M.bg} opacity={o * 0.9} />);
+    if (m.label) out.push(<text key={`l${m.pos}`} x={bx} y={ly} fontFamily={MFONT.serif} fontSize={size * 1.1} fill={m.color ?? M.amber} opacity={o}>{m.label}</text>);
   }
   return <g>{out}</g>;
 };

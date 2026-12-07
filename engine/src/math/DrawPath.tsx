@@ -70,14 +70,14 @@ export const DrawPath: React.FC<{
   );
 };
 
-export const DrawLine: React.FC<{ x1: number; y1: number; x2: number; y2: number; t0: number; t1: number; color?: string; width?: number; sparks?: boolean }> = ({ x1, y1, x2, y2, ...rest }) => (
+export const DrawLine: React.FC<{ x1: number; y1: number; x2: number; y2: number; t0: number; t1: number; color?: string; width?: number; sparks?: boolean; silent?: boolean }> = ({ x1, y1, x2, y2, ...rest }) => (
   <DrawPath d={`M${x1} ${y1} L${x2} ${y2}`} {...rest} />
 );
 
 export const circlePath = (cx: number, cy: number, r: number) =>
   `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
-export const DrawCircle: React.FC<{ cx: number; cy: number; r: number; t0: number; t1: number; color?: string; width?: number; sparks?: boolean }> = ({ cx, cy, r, ...rest }) => (
+export const DrawCircle: React.FC<{ cx: number; cy: number; r: number; t0: number; t1: number; color?: string; width?: number; sparks?: boolean; silent?: boolean }> = ({ cx, cy, r, ...rest }) => (
   <DrawPath d={circlePath(cx, cy, r)} {...rest} />
 );
 
