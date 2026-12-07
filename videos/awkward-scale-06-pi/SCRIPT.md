@@ -10,16 +10,15 @@ Facts: `FACTS.md`, `STORYBOARD.md` table. v2 (580 words) kept as `SCRIPT_v2_ligh
 
 ---
 
-## 0. COLD OPEN (0:00-0:25)
+## 0. COLD OPEN (0:00-0:10)
 
-*[Black. Digits of pi stream faster and faster. HUD: DIGITS SHOWN spinning. Everything stops; one line of digits hangs in the dark.]*
+*[Black. Digits of pi stream faster and faster, then everything stops; one line of digits hangs in the dark. ~10 s total (owner, 2026-12-07: 25 s was too long).]*
 
-**VO (urgent):** These digits never end. They never repeat. And they never fall into a pattern.
-**VO (awe):** Somewhere in there, hidden in the noise, is your phone number. Your birthday. Even a photo of your face.
-⏸ *[2 s. Digits drift, dim.]*
+**VO (urgent):** These digits never end, and never repeat.
+**VO (awe):** Somewhere in there is your phone number. Even a photo of your face.
 **VO (calm):** This is pi.
 
-## 1. WHAT IS PI? (0:25-1:35)
+## 1. WHAT IS PI? (0:10-1:20)
 
 *[Title: "What is pi?" A coin, a roti, the Ashoka Chakra, a stadium. Circle + diameter, the edge unrolls into 3 diameters + a little extra (test card). Rows: 1 cm coin = 3.14 cm, 10 cm bowl = 31.4 cm, 100 m stadium = 314 m. Text: "The circle is the shape. Pi is the number."]*
 
