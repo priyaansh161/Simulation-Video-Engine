@@ -131,3 +131,11 @@ Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 b
 - `src/three/BlockyPerson.tsx`: detailed blocky characters (watch, kada, glasses, dupatta, chappals, face detail).
 - `src/three/PostFX.tsx` `sanitize`: clamps NaN/Inf after the render pass so bloom can't blank the frame at huge world scales.
 - Micro scales: place tiny objects in render space relative to the camera owner (`(q − p)·S` on the CPU), and wrap surrounding fields in a box that travels with him (`videos/v005/Micro.tsx`).
+
+## Math lane boundary (owner rule, 2026-12-07)
+`src/math/` is a separate add-on for black-screen math videos (video 06+). It must never change how the world engine works:
+- `src/math/` imports only `react`, `remotion`, `@remotion/*` and its own files. It never imports from `three/`, `pov/`, `kit/`, `worlds/`, `destructible/`, `physics/`.
+- World-engine code never imports from `src/math/`.
+- The only shared file is `Root.tsx` (one import + one `<Composition>` per math video).
+- Before adding any new npm package for the math lane, run `npm run typecheck` and render one still of an existing world video (e.g. `V005-Full`) to prove nothing broke.
+- Safe restore point for the world engine before the math lane: git tag `engine-v4.5-world-only`.
