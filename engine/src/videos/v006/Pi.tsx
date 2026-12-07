@@ -5,16 +5,20 @@ import { partWindow, VIDEO_SECONDS } from "./timeline";
 import { MusicBed, VoiceTrack } from "./common";
 import { P0Cold } from "./parts/P0Cold";
 import { P1What } from "./parts/P1What";
+import { P2Why } from "./parts/P2Why";
+import { P3Chase } from "./parts/P3Chase";
 
 export { VIDEO_SECONDS };
 
 // Video 06: Pi. Abstract math lane (black screen, no Fred). Parts are added act by act after owner approval.
 export const Pi: React.FC = () => {
-  const p0 = partWindow("0"), p1 = partWindow("1");
+  const p0 = partWindow("0"), p1 = partWindow("1"), p2 = partWindow("2"), p3 = partWindow("3");
   return (
     <MathStage sounds={{ draw: staticFile("sfx/v006_pen.mp3"), pop: staticFile("sfx/v006_pop.mp3"), drawVolume: 0.18, popVolume: 0.25 }}>
       <P0Cold end={p0[1]} />
       <P1What start={p1[0]} end={p1[1]} />
+      <P2Why start={p2[0]} end={p2[1]} />
+      <P3Chase start={p3[0]} end={p3[1]} />
       <foreignObject width={0} height={0}>
         <VoiceTrack />
         <MusicBed />
