@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import {
-  MathStage, MathCamera, MorphPath, DrawCircle, Dot, Label, Title, DigitField, M, circlePath, polygonPath,
+  MathStage, MathCamera, Tex, MorphPath, DrawCircle, Dot, Label, Title, DigitField, M, circlePath, polygonPath,
   regularPolygon, path3d, helix, project, makeVoiceTimeline, VoiceLine,
 } from "../../math";
 import voice from "./data/voice.json";
@@ -33,6 +33,9 @@ export const KitTest: React.FC = () => {
       </MathCamera>
       <DigitField digits={PI_DIGITS} first={(tt) => 1 + Math.min(700, tt * 60)} cols={30} rows={7} x={1000} y={720} size={24}
         marks={[{ pos: 762, len: 6, color: M.amber, label: "999999 at 762", t0: 9 + nines }]} />
+      <Tex tex={String.raw`\frac{223}{71} < \pi < \frac{22}{7}`} x={1350} y={180} t0={10} size={64} anchor="middle" color={M.amber} />
+      <Tex tex={String.raw`1+\frac{1}{4}+\frac{1}{9}+\cdots=\frac{\pi^2}{6}`} x={1350} y={330} t0={11} size={60} anchor="middle" />
+      <Tex tex={String.raw`f=\frac{1}{2\pi\sqrt{LC}}`} x={1350} y={470} t0={12.5} size={64} anchor="middle" color={M.cyan} />
       <Label x={1000} y={980 - 60} t0={0} size={28} color={M.dim}>{`cue L027 "nines" = ${nines.toFixed(2)} s into the line`}</Label>
     </MathStage>
   );

@@ -11,3 +11,4 @@ export * from "./Morph";
 export * from "./project3d";
 export * from "./DigitField";
 export * from "./Sound";
+export * from "./Tex";

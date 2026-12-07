@@ -139,3 +139,10 @@ Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 b
 - The only shared file is `Root.tsx` (one import + one `<Composition>` per math video).
 - Before adding any new npm package for the math lane, run `npm run typecheck` and render one still of an existing world video (e.g. `V005-Full`) to prove nothing broke.
 - Safe restore point for the world engine before the math lane: git tag `engine-v4.5-world-only`.
+
+### Math kit parts (v006, 2026-12-07)
+- `voice.ts`: `makeVoiceTimeline(voiceJson, {gap, sectionGap, pauses})` → `at(id)`, `end(id)`, `cue("L027","nines")`. Data: `python scripts/math_data.py v006` (re-run after any narration change).
+- `MathCamera` (eased pan/zoom keys), `MorphPath` + `samplePath/morphPath/regularPolygon`, `project/path3d/helix` (pseudo-3D in SVG), `DigitField` (scrolling digit wall with boxed marks).
+- `Tex`: MathJax (`mathjax-full` 3.2.2, approved by the owner) TeX → glyph paths that write themselves. Use `String.raw\`\frac{1}{2}\`` (a plain "\f" is a form feed).
+- Sounds: `<MathStage sounds={{draw, pop}}>`; every `DrawPath`/`Tex` loops `draw` while writing, every `Dot` plays `pop`. Pass `silent` to opt out.
+- Test comp: `V006-KitTest`.
