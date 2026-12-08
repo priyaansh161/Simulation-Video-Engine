@@ -1,0 +1,345 @@
+[
+ {
+  "id": "L001",
+  "text": "Three seconds left. Fifty-five meters above Mumbai... an eleven-ton bus is floating beside your head.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "urgent",
+  "duration": 6.97
+ },
+ {
+  "id": "L002",
+  "text": "Out at sea, a cargo ship hangs above a shattered ocean. Above the clouds, an airliner climbs straight toward space.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "tense",
+  "duration": 8.45
+ },
+ {
+  "id": "L003",
+  "text": "Two... one... and gravity slams back on.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "urgent",
+  "duration": 3.4
+ },
+ {
+  "id": "L004",
+  "text": "Let's rewind sixty seconds... back to a sunny afternoon.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "calm",
+  "duration": 4.24
+ },
+ {
+  "id": "L005",
+  "text": "This is Fred, standing by a Mumbai chai stall, bouncing a cricket ball with hot cutting chai in his other hand. Everything feels solid because Earth pulls down at nine point eight one meters per second squared.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "curious",
+  "duration": 14.03
+ },
+ {
+  "id": "L006",
+  "text": "One honest rule before we flip the switch. Earth's core sits under three hundred and sixty gigapascals of pressure. If internal gravity vanished too, the ground would explode upward into our feet before we ever floated.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "neutral",
+  "duration": 13.93
+ },
+ {
+  "id": "L007",
+  "text": "So we lock Earth's solid interior together... and turn off gravity for everything on the surface, in the oceans, and in the sky. For sixty seconds.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "curious",
+  "duration": 10.47
+ },
+ {
+  "id": "L008",
+  "text": "Zero.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "tense",
+  "duration": 0.6
+ },
+ {
+  "id": "L009",
+  "text": "Slowing down to quarter speed... Fred bounces the ball, and it never curves back. It just climbs straight past his eyes.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "awe",
+  "duration": 8.83
+ },
+ {
+  "id": "L010",
+  "text": "Look at his glass. Without weight, surface tension wins. The golden chai pulls free, pinches into wobbling spheres, and hovers right in front of his face. One gentle poke... and it splits into orbiting droplets.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "curious",
+  "duration": 15.38
+ },
+ {
+  "id": "L011",
+  "text": "Back to real time. Two seconds in, Fred's sneakers quietly leave the pavement.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "excited",
+  "duration": 5.5
+ },
+ {
+  "id": "L012",
+  "text": "People often claim Earth's spin instantly hurls you sideways at sixteen hundred kilometers an hour. It doesn't. You and the road are already moving east together.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "neutral",
+  "duration": 9.71
+ },
+ {
+  "id": "L013",
+  "text": "Instead, you travel in a straight line while the curved planet drops gently away beneath your boots. In Mumbai, that lift starts tiny... just point zero three meters per second squared. Enough to drift upward past shop signs, parked autorickshaws, and plastic stools.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "curious",
+  "duration": 17.93
+ },
+ {
+  "id": "L014",
+  "text": "Notice what stays put. Bolted streetlamps, rooted trees, and concrete buildings stay anchored. Only unanchored things lift... including the air.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "calm",
+  "duration": 11.27
+ },
+ {
+  "id": "L015",
+  "text": "At sea level, ten tons of air press on every square meter, held down only by gravity. The instant gravity stops, the atmosphere expands upward into space.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "tense",
+  "duration": 11.54
+ },
+ {
+  "id": "L016",
+  "text": "Five seconds in, pressure drops from one hundred and one kilopascals to eighty-three... like teleporting sixteen hundred meters up a mountain. Ears pop, and expanding air cools so fast that Mumbai's humid street flashes into mist.",
+  "section": "1 Hook and First 8 Seconds (Mumbai Street)",
+  "mood": "urgent",
+  "duration": 14.99
+ },
+ {
+  "id": "L017",
+  "text": "Gravity fails everywhere at once. Switch to Ruby... eight seconds in, beside a forty-five meter waterfall in the Western Ghats rainforest.",
+  "section": "2 Water Loses Its Leash (Western Ghats and Arabian Sea)",
+  "mood": "curious",
+  "duration": 10.08
+ },
+ {
+  "id": "L018",
+  "text": "Normally, this river drops down the cliff in three seconds. Without gravity bending it downward, water rolls off the lip at four and a half meters per second... and shoots straight out horizontally across the jungle canopy.",
+  "section": "2 Water Loses Its Leash (Western Ghats and Arabian Sea)",
+  "mood": "awe",
+  "duration": 14.94
+ },
+ {
+  "id": "L019",
+  "text": "Already thirty-six meters out and growing, the falling sheet pinches into hundreds of shimmering blue globes gliding past Ruby's hand... while the misty plunge pool slowly lifts off the rocks below.",
+  "section": "2 Water Loses Its Leash (Western Ghats and Arabian Sea)",
+  "mood": "curious",
+  "duration": 13.0
+ },
+ {
+  "id": "L020",
+  "text": "Fourteen seconds in. Switch to the Arabian Sea, where Prince grips the steel rail of a hundred-thousand-ton container ship.",
+  "section": "2 Water Loses Its Leash (Western Ghats and Arabian Sea)",
+  "mood": "tense",
+  "duration": 8.55
+ },
+ {
+  "id": "L021",
+  "text": "Ships don't just float up gently like balloons. Real water is slightly compressible. Beneath this hull, nearly three kilometers of seawater were squeezed under two hundred and seventy-five atmospheres... like a giant coiled spring.",
+  "section": "2 Water Loses Its Leash (Western Ghats and Arabian Sea)",
+  "mood": "excited",
+  "duration": 15.09
+ },
+ {
+  "id": "L022",
+  "text": "The instant gravity vanished, the entire ocean rebounded upward \u2014 seventeen meters in under two seconds here, and thirty-one meters in the deep open ocean \u2014 launching water and hull skyward at thirty-three to forty-five kilometers an hour!",
+  "section": "2 Water Loses Its Leash (Western Ghats and Arabian Sea)",
+  "mood": "urgent",
+  "duration": 14.08
+ },
+ {
+  "id": "L023",
+  "text": "Fourteen seconds later, buoyancy is gone. Towering walls of detached ocean hang beneath the bow, and stacked containers slip free, drifting silently past Prince's eyes.",
+  "section": "2 Water Loses Its Leash (Western Ghats and Arabian Sea)",
+  "mood": "awe",
+  "duration": 13.09
+ },
+ {
+  "id": "L024",
+  "text": "Twenty-two seconds in. Ten point seven kilometers up, Maya sits in window seat fourteen-A aboard Flight A-S four-oh-nine.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "tense",
+  "duration": 9.48
+ },
+ {
+  "id": "L025",
+  "text": "Her cup and headphones float off the tray table. Outside the oval window, aerodynamics turns violent.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "curious",
+  "duration": 7.12
+ },
+ {
+  "id": "L026",
+  "text": "At nine hundred kilometers an hour, these wings generate one full g of upward lift just to balance weight. Remove gravity, and nothing fights that lift.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "urgent",
+  "duration": 9.71
+ },
+ {
+  "id": "L027",
+  "text": "Worse, the decompression wave from the ground travels at the speed of sound \u2014 taking thirty-one seconds to climb up here. Until it arrives, the entire sky around this plane accelerates straight upward... peaking at seven hundred and sixty kilometers an hour!",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "urgent",
+  "duration": 15.75
+ },
+ {
+  "id": "L028",
+  "text": "The wings flex up. The nose pitches into a fierce climb, clouds plunging away below as the sky darkens to purple.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "tense",
+  "duration": 8.48
+ },
+ {
+  "id": "L029",
+  "text": "Then, at second thirty-one, the thinning wave hits. Air density collapses. Both engines starve and flame out... leaving Maya gliding silently at the edge of the stratosphere.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "sad",
+  "duration": 14.56
+ },
+ {
+  "id": "L030",
+  "text": "Thirty-two seconds in, down on the Thar Desert highway, Kabir hovers fourteen meters above the asphalt.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "calm",
+  "duration": 7.49
+ },
+ {
+  "id": "L031",
+  "text": "Kicked-up sand hangs in golden curtains. Pickup trucks, sandstone boulders, and a floating sphere of water from the wooden tower drift lazily past the mesas.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "curious",
+  "duration": 11.09
+ },
+ {
+  "id": "L032",
+  "text": "At thirty-four seconds, sea-level pressure crosses thirty-three point seven kilopascals... matching the summit of Mount Everest, right on a flat desert road.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "tense",
+  "duration": 11.02
+ },
+ {
+  "id": "L033",
+  "text": "Dry expanding air plunges past minus forty degrees Celsius. A scorching afternoon has turned into a freezing, breathless twilight.",
+  "section": "3 The Sky Breaks (Flight AS-409 and Thar Desert)",
+  "mood": "awe",
+  "duration": 10.29
+ },
+ {
+  "id": "L034",
+  "text": "Forty seconds in. Back over Mumbai, Fred drifts past rooftop water tanks, hovering red buses, and the stacked glass terraces of Antilia... climbing smoothly from twenty-four meters toward fifty-five.",
+  "section": "4 The Thinning Planet (Mumbai Landmarks to Orbit)",
+  "mood": "calm",
+  "duration": 14.73
+ },
+ {
+  "id": "L035",
+  "text": "Pulling out past the Gateway of India, the Taj Mahal Palace, and the sweeping cables of the Bandra-Worli Sea Link... you can watch an entire planet losing its sky.",
+  "section": "4 The Thinning Planet (Mumbai Landmarks to Orbit)",
+  "mood": "awe",
+  "duration": 12.1
+ },
+ {
+  "id": "L036",
+  "text": "By second fifty-five, sea-level pressure nears nineteen kilopascals... thinner than the air outside a cruising airliner.",
+  "section": "4 The Thinning Planet (Mumbai Landmarks to Orbit)",
+  "mood": "calm",
+  "duration": 8.7
+ },
+ {
+  "id": "L037",
+  "text": "What about Earth's orbit? At thirty kilometers per second around the Sun, one minute of straight-line travel carries Earth one thousand, seven hundred and eighty-seven kilometers along its tangent... drifting barely ten point seven meters outward. The Moon drifts under five meters. Space barely notices.",
+  "section": "4 The Thinning Planet (Mumbai Landmarks to Orbit)",
+  "mood": "curious",
+  "duration": 21.12
+ },
+ {
+  "id": "L038",
+  "text": "And remember our rule about Earth's locked core. Without it, three hundred and sixty gigapascals of trapped pressure would fracture the crust in fifteen seconds... blowing the ground outward by seventeen kilometers before the minute ends.",
+  "section": "4 The Thinning Planet (Mumbai Landmarks to Orbit)",
+  "mood": "tense",
+  "duration": 15.15
+ },
+ {
+  "id": "L039",
+  "text": "Back over Mumbai. Fifty-six seconds. Fred hovers fifty-five meters up in freezing indigo air... surrounded by buses, autorickshaws, and frozen beads of chai, with Antilia towering quietly in the mist.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "urgent",
+  "duration": 15.33
+ },
+ {
+  "id": "L040",
+  "text": "Fifty-eight... fifty-nine... sixty.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "urgent",
+  "duration": 3.16
+ },
+ {
+  "id": "L041",
+  "text": "Gravity snaps back to nine point eight one!",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "excited",
+  "duration": 2.7
+ },
+ {
+  "id": "L042",
+  "text": "Everything that rose for a full minute drops together. Three point three seconds of freefall... slamming back onto the avenue at one hundred and eighteen kilometers an hour!",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "urgent",
+  "duration": 9.83
+ },
+ {
+  "id": "L043",
+  "text": "Across the planet, the bill comes due all at once.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "tense",
+  "duration": 3.59
+ },
+ {
+  "id": "L044",
+  "text": "In the Western Ghats, two hundred and seventy meters of suspended river crash back into the canyon in a roaring wall of white foam.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "excited",
+  "duration": 8.11
+ },
+ {
+  "id": "L045",
+  "text": "On the Arabian Sea, our hundred-thousand-ton cargo ship drops two hundred and fifty meters in seven seconds... slamming the collapsing ocean at two hundred and fifty-two kilometers an hour. Fifty-eight tons of T-N-T in pure splash energy!",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "urgent",
+  "duration": 15.28
+ },
+ {
+  "id": "L046",
+  "text": "Across the Thar highway, trucks, boulders, and sand thunder down... followed by the expanded atmosphere crashing back in a howling compression shockwave.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "tense",
+  "duration": 11.35
+ },
+ {
+  "id": "L047",
+  "text": "Sixty seconds without gravity didn't throw Earth into deep space... it just lifted everything we rely on into the sky, and dropped it all at once.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "calm",
+  "duration": 10.76
+ },
+ {
+  "id": "L048",
+  "text": "Back on sunny Mumbai street, at nine point eight one... Fred catches his cricket ball, takes a quiet sip of cutting chai, and decides gravity is doing just fine.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "calm",
+  "duration": 12.02
+ },
+ {
+  "id": "L049",
+  "text": "Awkward Scale. Simulations where reality gets pushed... until it gets awkward.",
+  "section": "5 Second 60 Gravity Returns (Global Snap-Back and Callback)",
+  "mood": "deadpan",
+  "duration": 5.59
+ }
+]

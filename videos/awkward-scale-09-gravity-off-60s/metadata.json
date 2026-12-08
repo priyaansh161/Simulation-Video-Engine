@@ -1,0 +1,21 @@
+{
+  "title": "What If Gravity Turned Off for 60 Seconds? (0g to 9.81 m/s²)",
+  "description": "Simulations where reality gets pushed until it gets awkward.\n\nWhat if gravity switched off across the entire Earth for exactly sixty seconds — and then slammed back on? Follow five named protagonists in one continuous zero-cut world on a single sixty-second clock, with GTA V-style sky-swoop camera switches soaring straight across India: Fred beside a Mumbai cutting-chai stall with Antilia on the skyline, Ruby beside a forty-five meter Western Ghats waterfall shooting straight out horizontally, Prince on an Arabian Sea container ship launched skyward by a hydraulically rebounding ocean, Maya aboard Flight AS-409 climbing into the purple stratosphere until its jet engines flame out, and Kabir on a freezing Thar Desert highway crossing Mount Everest air pressure — plus an unbroken orbital pull-out past the Gateway of India, Taj Mahal Palace, and Bandra-Worli Sea Link before Second 60 drops everything at once.\n\nHonest simulation rule: Earth's solid interior stays locked intact (so its 360 GPa core does not immediately blast the ground upward into our feet), while surface, ocean, and atmospheric gravity switch to 0.00 m/s² for 60.0 seconds. Anchored structures stay put; unanchored objects, oceans, and the atmosphere lift cleanly under real physics. Impact metrics track public infrastructure only.\n\nCHAPTERS\n0:00 Second 57: Cold Open\n0:24 Mumbai Street (Fred): Chai, Cricket Ball and the 360 GPa Rule\n1:04 Second Zero (Slow Motion): Surface Tension Chai Spheres\n1:33 Sneakers Lift Off, Anchored Lamps Hold, Dew-Point Mist\n2:47 Western Ghats Rainforest (Ruby): The Horizontal Waterfall\n3:29 Arabian Sea (Prince): Compressed Ocean Rebounds Under a Cargo Ship\n4:27 Flight AS-409 (Maya, 10.7 km): Unopposed Lift and Engine Flameout\n5:36 Thar Desert Highway (Kabir): Mount Everest Pressure and Freezing Sand\n6:20 Mumbai Landmarks to Orbit: Antilia, Gateway, Taj and Sea Link\n7:02 Earth's Orbit and the Locked 360 GPa Core\n7:39 Orbital Dive and Second 60: Gravity Snaps Back to 9.81 m/s²\n8:21 Global Snap-Back: Waterfall, 58-Ton-TNT Ship Splash, Desert\n9:14 Back on Sunny Mumbai Street\n\nPHYSICS AND FORMULAS\nCentrifugal radial lift: a_r = omega^2 * R * cos^2(lat), h(t) = 0.5 * a_r * t^2 (Mumbai 19.08 deg N: a_r = 0.0303 m/s², h(60 s) = 54.5 m; Equator: 61.0 m). Atmospheric expansion computed with a 1D compressible Euler (Rusanov finite-volume) solver over an 80 km isothermal column (H = 8,434 m, gamma = 1.4): sea-level pressure drops 101.3 to 83.4 kPa at 5 s, crosses Mount Everest summit pressure (33.7 kPa) at 34.1 s, and reaches 18.9 kPa (14,154 m equiv.) at 60 s; rarefaction reaches 10.7 km cruise altitude at 31.4 s after upward air velocity peaks at 761 km/h. Seawater elastic decompression (K = 2.2 GPa, rho = 1,025 kg/m³): Arabian Sea (2,734 m) rebounds 17.1 m in 1.87 s at 33 km/h; global mean ocean (3,700 m) rebounds 31.3 m in 2.53 s at 45 km/h. Earth orbital tangent: 29.78 km/s * 60 s = 1,787 km (10.7 m outward drift); Moon radial drift under 5 m. Snap-back impacts: 11-ton BEST bus from 55 m falls 3.35 s, hits at 118 km/h (5.9 MJ); 100,000-ton container ship from 250 m falls 7.14 s, hits at 252 km/h (245 GJ, approx. 58.6 tons TNT).\n\nSOURCES\nPREM Earth interior pressure ~360 GPa at inner core (Dziewonski and Anderson, 1981) · U.S. Standard Atmosphere 1976 (NOAA / NASA) · Seawater bulk modulus and Arabian Sea bathymetry (NOAA / GEBCO) · Earth and Moon orbital elements (NASA Planetary Fact Sheets) · Official Indian map boundaries (Natural Earth / Survey of India).\n\nHOW THIS WAS MADE\nAwkward Scale is an AI-produced channel. Research, physics modeling, script, voiceover (Brandon via ElevenLabs Creator), custom SFX, procedural flat low-poly 3D animation (Three.js, Remotion), music, and editing were created with AI tools under human creative direction.\n",
+  "tags": [
+    "what if",
+    "what if gravity turned off for 60 seconds",
+    "what if gravity stopped",
+    "zero gravity earth",
+    "gravity turned off",
+    "physics simulation",
+    "3d simulation",
+    "mumbai",
+    "antilia",
+    "airliner zero gravity",
+    "ocean zero gravity",
+    "science simulation",
+    "awkward scale"
+  ],
+  "categoryId": "28",
+  "containsSyntheticMedia": true
+}

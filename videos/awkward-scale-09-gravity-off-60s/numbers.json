@@ -1,0 +1,764 @@
+{
+  "episode": "awkward-scale-09-gravity-off-60s",
+  "premise": "Earth's solid interior stays locked; surface, ocean, and atmospheric gravity switch to 0.00 m/s^2 for exactly 60.0 seconds, then snap back to 9.81 m/s^2.",
+  "locations": {
+    "equator": {
+      "name": "Equator",
+      "lat_deg": 0.0,
+      "v_tan_ms": 464.58,
+      "v_tan_kmh": 1672.5,
+      "a_radial_ms2": 0.03388,
+      "a_equatorward_ms2": 0.0,
+      "h_5s_m": 0.423,
+      "h_10s_m": 1.69,
+      "h_20s_m": 6.78,
+      "h_30s_m": 15.24,
+      "h_45s_m": 34.3,
+      "h_60s_m": 60.98,
+      "v_up_60s_ms": 2.03,
+      "d_tangent_60s_km": 27.87
+    },
+    "mumbai": {
+      "name": "Mumbai",
+      "lat_deg": 19.08,
+      "v_tan_ms": 439.06,
+      "v_tan_kmh": 1580.6,
+      "a_radial_ms2": 0.03026,
+      "a_equatorward_ms2": 0.01047,
+      "h_5s_m": 0.378,
+      "h_10s_m": 1.51,
+      "h_20s_m": 6.05,
+      "h_30s_m": 13.62,
+      "h_45s_m": 30.64,
+      "h_60s_m": 54.46,
+      "v_up_60s_ms": 1.82,
+      "d_tangent_60s_km": 26.34
+    },
+    "western_ghats": {
+      "name": "Western Ghats Rainforest",
+      "lat_deg": 14.5,
+      "v_tan_ms": 449.78,
+      "v_tan_kmh": 1619.2,
+      "a_radial_ms2": 0.03175,
+      "a_equatorward_ms2": 0.00821,
+      "h_5s_m": 0.397,
+      "h_10s_m": 1.59,
+      "h_20s_m": 6.35,
+      "h_30s_m": 14.29,
+      "h_45s_m": 32.15,
+      "h_60s_m": 57.16,
+      "v_up_60s_ms": 1.91,
+      "d_tangent_60s_km": 26.99
+    },
+    "arabian_sea": {
+      "name": "Arabian Sea",
+      "lat_deg": 15.2,
+      "v_tan_ms": 448.33,
+      "v_tan_kmh": 1614.0,
+      "a_radial_ms2": 0.03155,
+      "a_equatorward_ms2": 0.00857,
+      "h_5s_m": 0.394,
+      "h_10s_m": 1.58,
+      "h_20s_m": 6.31,
+      "h_30s_m": 14.2,
+      "h_45s_m": 31.94,
+      "h_60s_m": 56.79,
+      "v_up_60s_ms": 1.89,
+      "d_tangent_60s_km": 26.9
+    },
+    "thar_desert": {
+      "name": "Thar Desert (Jaisalmer)",
+      "lat_deg": 26.9,
+      "v_tan_ms": 414.31,
+      "v_tan_kmh": 1491.5,
+      "a_radial_ms2": 0.02694,
+      "a_equatorward_ms2": 0.01367,
+      "h_5s_m": 0.337,
+      "h_10s_m": 1.35,
+      "h_20s_m": 5.39,
+      "h_30s_m": 12.12,
+      "h_45s_m": 27.28,
+      "h_60s_m": 48.5,
+      "v_up_60s_ms": 1.62,
+      "d_tangent_60s_km": 24.86
+    }
+  },
+  "atmosphere": {
+    "scale_height_m": 8434.7,
+    "sound_speed_ms": 340.3,
+    "rarefaction_to_cruise_s": 31.4,
+    "mumbai_condensation_fog_s": 2.38,
+    "mumbai_freezing_s": 10.38,
+    "everest_summit_pressure_s": 34.12,
+    "timeline": [
+      {
+        "t_s": 0,
+        "sea_level": {
+          "p_kpa": 101.3,
+          "p_pct": 100.0,
+          "rho_pct": 99.4,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 0.0,
+          "v_up_kmh": 0.0,
+          "eq_alt_m": 0.0
+        },
+        "sky_1km": {
+          "p_kpa": 89.5,
+          "p_pct": 88.3,
+          "rho_pct": 88.3,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 0.0,
+          "v_up_kmh": 0.0,
+          "eq_alt_m": 1050.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 28.3,
+          "p_pct": 28.0,
+          "rho_pct": 28.0,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 0.0,
+          "v_up_kmh": 0.0,
+          "eq_alt_m": 10750.0
+        }
+      },
+      {
+        "t_s": 1,
+        "sea_level": {
+          "p_kpa": 97.5,
+          "p_pct": 96.3,
+          "rho_pct": 96.4,
+          "t_isa_c": 12.9,
+          "t_mumbai_dry_c": 25.8,
+          "v_up_ms": 3.1,
+          "v_up_kmh": 11.3,
+          "eq_alt_m": 322.0
+        },
+        "sky_1km": {
+          "p_kpa": 89.5,
+          "p_pct": 88.4,
+          "rho_pct": 88.4,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 9.8,
+          "v_up_kmh": 35.3,
+          "eq_alt_m": 1044.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 28.3,
+          "p_pct": 28.0,
+          "rho_pct": 28.0,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 9.8,
+          "v_up_kmh": 35.3,
+          "eq_alt_m": 10744.0
+        }
+      },
+      {
+        "t_s": 2,
+        "sea_level": {
+          "p_kpa": 93.5,
+          "p_pct": 92.3,
+          "rho_pct": 93.4,
+          "t_isa_c": 10.0,
+          "t_mumbai_dry_c": 22.8,
+          "v_up_ms": 2.9,
+          "v_up_kmh": 10.3,
+          "eq_alt_m": 676.0
+        },
+        "sky_1km": {
+          "p_kpa": 89.7,
+          "p_pct": 88.5,
+          "rho_pct": 88.5,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 27.9,
+          "v_up_ms": 19.5,
+          "v_up_kmh": 70.3,
+          "eq_alt_m": 1031.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 28.4,
+          "p_pct": 28.0,
+          "rho_pct": 28.0,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 19.6,
+          "v_up_kmh": 70.6,
+          "eq_alt_m": 10728.0
+        }
+      },
+      {
+        "t_s": 3,
+        "sea_level": {
+          "p_kpa": 90.0,
+          "p_pct": 88.8,
+          "rho_pct": 90.7,
+          "t_isa_c": 7.3,
+          "t_mumbai_dry_c": 20.0,
+          "v_up_ms": 2.7,
+          "v_up_kmh": 9.9,
+          "eq_alt_m": 1001.0
+        },
+        "sky_1km": {
+          "p_kpa": 88.9,
+          "p_pct": 87.7,
+          "rho_pct": 88.0,
+          "t_isa_c": 14.0,
+          "t_mumbai_dry_c": 27.0,
+          "v_up_ms": 26.6,
+          "v_up_kmh": 95.6,
+          "eq_alt_m": 1102.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 28.5,
+          "p_pct": 28.1,
+          "rho_pct": 28.1,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 29.4,
+          "v_up_kmh": 105.9,
+          "eq_alt_m": 10702.0
+        }
+      },
+      {
+        "t_s": 5,
+        "sea_level": {
+          "p_kpa": 83.4,
+          "p_pct": 82.3,
+          "rho_pct": 85.7,
+          "t_isa_c": 1.9,
+          "t_mumbai_dry_c": 14.3,
+          "v_up_ms": 2.7,
+          "v_up_kmh": 9.7,
+          "eq_alt_m": 1643.0
+        },
+        "sky_1km": {
+          "p_kpa": 83.2,
+          "p_pct": 82.1,
+          "rho_pct": 84.1,
+          "t_isa_c": 8.2,
+          "t_mumbai_dry_c": 20.9,
+          "v_up_ms": 28.1,
+          "v_up_kmh": 101.2,
+          "eq_alt_m": 1662.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 28.8,
+          "p_pct": 28.4,
+          "rho_pct": 28.4,
+          "t_isa_c": 15.0,
+          "t_mumbai_dry_c": 28.0,
+          "v_up_ms": 49.0,
+          "v_up_kmh": 176.4,
+          "eq_alt_m": 10621.0
+        }
+      },
+      {
+        "t_s": 8,
+        "sea_level": {
+          "p_kpa": 74.7,
+          "p_pct": 73.7,
+          "rho_pct": 79.0,
+          "t_isa_c": -6.0,
+          "t_mumbai_dry_c": 6.0,
+          "v_up_ms": 2.6,
+          "v_up_kmh": 9.3,
+          "eq_alt_m": 2574.0
+        },
+        "sky_1km": {
+          "p_kpa": 74.5,
+          "p_pct": 73.5,
+          "rho_pct": 77.9,
+          "t_isa_c": -1.0,
+          "t_mumbai_dry_c": 11.2,
+          "v_up_ms": 26.9,
+          "v_up_kmh": 97.0,
+          "eq_alt_m": 2593.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 29.4,
+          "p_pct": 29.1,
+          "rho_pct": 29.1,
+          "t_isa_c": 14.9,
+          "t_mumbai_dry_c": 27.9,
+          "v_up_ms": 78.4,
+          "v_up_kmh": 282.2,
+          "eq_alt_m": 10425.0
+        }
+      },
+      {
+        "t_s": 10,
+        "sea_level": {
+          "p_kpa": 69.6,
+          "p_pct": 68.6,
+          "rho_pct": 75.0,
+          "t_isa_c": -11.1,
+          "t_mumbai_dry_c": 0.8,
+          "v_up_ms": 2.5,
+          "v_up_kmh": 9.0,
+          "eq_alt_m": 3173.0
+        },
+        "sky_1km": {
+          "p_kpa": 69.4,
+          "p_pct": 68.5,
+          "rho_pct": 74.1,
+          "t_isa_c": -6.8,
+          "t_mumbai_dry_c": 5.3,
+          "v_up_ms": 26.2,
+          "v_up_kmh": 94.3,
+          "eq_alt_m": 3191.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 30.1,
+          "p_pct": 29.7,
+          "rho_pct": 29.7,
+          "t_isa_c": 14.9,
+          "t_mumbai_dry_c": 27.9,
+          "v_up_ms": 98.0,
+          "v_up_kmh": 352.7,
+          "eq_alt_m": 10246.0
+        }
+      },
+      {
+        "t_s": 15,
+        "sea_level": {
+          "p_kpa": 58.7,
+          "p_pct": 58.0,
+          "rho_pct": 66.3,
+          "t_isa_c": -22.8,
+          "t_mumbai_dry_c": -11.5,
+          "v_up_ms": 2.3,
+          "v_up_kmh": 8.4,
+          "eq_alt_m": 4600.0
+        },
+        "sky_1km": {
+          "p_kpa": 58.6,
+          "p_pct": 57.8,
+          "rho_pct": 65.8,
+          "t_isa_c": -19.7,
+          "t_mumbai_dry_c": -8.3,
+          "v_up_ms": 24.5,
+          "v_up_kmh": 88.2,
+          "eq_alt_m": 4618.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 32.4,
+          "p_pct": 31.9,
+          "rho_pct": 32.0,
+          "t_isa_c": 14.9,
+          "t_mumbai_dry_c": 27.9,
+          "v_up_ms": 146.9,
+          "v_up_kmh": 528.9,
+          "eq_alt_m": 9625.0
+        }
+      },
+      {
+        "t_s": 20,
+        "sea_level": {
+          "p_kpa": 50.1,
+          "p_pct": 49.5,
+          "rho_pct": 59.1,
+          "t_isa_c": -33.5,
+          "t_mumbai_dry_c": -22.7,
+          "v_up_ms": 2.2,
+          "v_up_kmh": 7.9,
+          "eq_alt_m": 5935.0
+        },
+        "sky_1km": {
+          "p_kpa": 50.0,
+          "p_pct": 49.4,
+          "rho_pct": 58.8,
+          "t_isa_c": -31.2,
+          "t_mumbai_dry_c": -20.2,
+          "v_up_ms": 22.9,
+          "v_up_kmh": 82.5,
+          "eq_alt_m": 5953.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 35.9,
+          "p_pct": 35.4,
+          "rho_pct": 35.4,
+          "t_isa_c": 14.8,
+          "t_mumbai_dry_c": 27.8,
+          "v_up_ms": 195.8,
+          "v_up_kmh": 704.8,
+          "eq_alt_m": 8758.0
+        }
+      },
+      {
+        "t_s": 25,
+        "sea_level": {
+          "p_kpa": 43.2,
+          "p_pct": 42.7,
+          "rho_pct": 53.1,
+          "t_isa_c": -43.2,
+          "t_mumbai_dry_c": -32.8,
+          "v_up_ms": 2.1,
+          "v_up_kmh": 7.4,
+          "eq_alt_m": 7186.0
+        },
+        "sky_1km": {
+          "p_kpa": 43.1,
+          "p_pct": 42.6,
+          "rho_pct": 52.9,
+          "t_isa_c": -41.3,
+          "t_mumbai_dry_c": -30.9,
+          "v_up_ms": 21.5,
+          "v_up_kmh": 77.5,
+          "eq_alt_m": 7204.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 37.5,
+          "p_pct": 37.0,
+          "rho_pct": 37.9,
+          "t_isa_c": 8.2,
+          "t_mumbai_dry_c": 20.9,
+          "v_up_ms": 224.0,
+          "v_up_kmh": 806.3,
+          "eq_alt_m": 8385.0
+        }
+      },
+      {
+        "t_s": 30,
+        "sea_level": {
+          "p_kpa": 37.6,
+          "p_pct": 37.1,
+          "rho_pct": 48.1,
+          "t_isa_c": -51.9,
+          "t_mumbai_dry_c": -41.9,
+          "v_up_ms": 1.9,
+          "v_up_kmh": 7.0,
+          "eq_alt_m": 8360.0
+        },
+        "sky_1km": {
+          "p_kpa": 37.5,
+          "p_pct": 37.0,
+          "rho_pct": 47.9,
+          "t_isa_c": -50.5,
+          "t_mumbai_dry_c": -40.4,
+          "v_up_ms": 20.2,
+          "v_up_kmh": 72.8,
+          "eq_alt_m": 8380.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 33.4,
+          "p_pct": 32.9,
+          "rho_pct": 36.0,
+          "t_isa_c": -9.5,
+          "t_mumbai_dry_c": 2.4,
+          "v_up_ms": 211.4,
+          "v_up_kmh": 761.0,
+          "eq_alt_m": 9368.0
+        }
+      },
+      {
+        "t_s": 35,
+        "sea_level": {
+          "p_kpa": 33.0,
+          "p_pct": 32.6,
+          "rho_pct": 43.7,
+          "t_isa_c": -59.9,
+          "t_mumbai_dry_c": -50.3,
+          "v_up_ms": 1.8,
+          "v_up_kmh": 6.6,
+          "eq_alt_m": 9466.0
+        },
+        "sky_1km": {
+          "p_kpa": 32.9,
+          "p_pct": 32.5,
+          "rho_pct": 43.6,
+          "t_isa_c": -58.7,
+          "t_mumbai_dry_c": -49.0,
+          "v_up_ms": 19.1,
+          "v_up_kmh": 68.6,
+          "eq_alt_m": 9486.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 29.7,
+          "p_pct": 29.3,
+          "rho_pct": 33.9,
+          "t_isa_c": -24.6,
+          "t_mumbai_dry_c": -13.4,
+          "v_up_ms": 198.5,
+          "v_up_kmh": 714.7,
+          "eq_alt_m": 10361.0
+        }
+      },
+      {
+        "t_s": 40,
+        "sea_level": {
+          "p_kpa": 29.1,
+          "p_pct": 28.8,
+          "rho_pct": 40.0,
+          "t_isa_c": -67.2,
+          "t_mumbai_dry_c": -57.9,
+          "v_up_ms": 1.7,
+          "v_up_kmh": 6.2,
+          "eq_alt_m": 10509.0
+        },
+        "sky_1km": {
+          "p_kpa": 29.1,
+          "p_pct": 28.7,
+          "rho_pct": 40.0,
+          "t_isa_c": -66.2,
+          "t_mumbai_dry_c": -56.8,
+          "v_up_ms": 18.0,
+          "v_up_kmh": 64.8,
+          "eq_alt_m": 10529.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 26.5,
+          "p_pct": 26.2,
+          "rho_pct": 32.0,
+          "t_isa_c": -37.4,
+          "t_mumbai_dry_c": -26.8,
+          "v_up_ms": 186.9,
+          "v_up_kmh": 672.9,
+          "eq_alt_m": 11307.0
+        }
+      },
+      {
+        "t_s": 45,
+        "sea_level": {
+          "p_kpa": 25.9,
+          "p_pct": 25.6,
+          "rho_pct": 36.8,
+          "t_isa_c": -73.8,
+          "t_mumbai_dry_c": -64.8,
+          "v_up_ms": 1.6,
+          "v_up_kmh": 5.9,
+          "eq_alt_m": 11494.0
+        },
+        "sky_1km": {
+          "p_kpa": 25.9,
+          "p_pct": 25.5,
+          "rho_pct": 36.8,
+          "t_isa_c": -73.0,
+          "t_mumbai_dry_c": -64.0,
+          "v_up_ms": 17.0,
+          "v_up_kmh": 61.3,
+          "eq_alt_m": 11515.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 23.8,
+          "p_pct": 23.5,
+          "rho_pct": 30.1,
+          "t_isa_c": -48.4,
+          "t_mumbai_dry_c": -38.2,
+          "v_up_ms": 176.5,
+          "v_up_kmh": 635.2,
+          "eq_alt_m": 12209.0
+        }
+      },
+      {
+        "t_s": 50,
+        "sea_level": {
+          "p_kpa": 23.2,
+          "p_pct": 22.9,
+          "rho_pct": 34.0,
+          "t_isa_c": -79.9,
+          "t_mumbai_dry_c": -71.2,
+          "v_up_ms": 1.5,
+          "v_up_kmh": 5.6,
+          "eq_alt_m": 12427.0
+        },
+        "sky_1km": {
+          "p_kpa": 23.2,
+          "p_pct": 22.9,
+          "rho_pct": 34.0,
+          "t_isa_c": -79.2,
+          "t_mumbai_dry_c": -70.5,
+          "v_up_ms": 16.1,
+          "v_up_kmh": 58.1,
+          "eq_alt_m": 12449.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 21.5,
+          "p_pct": 21.2,
+          "rho_pct": 28.4,
+          "t_isa_c": -58.0,
+          "t_mumbai_dry_c": -48.3,
+          "v_up_ms": 167.0,
+          "v_up_kmh": 601.1,
+          "eq_alt_m": 13070.0
+        }
+      },
+      {
+        "t_s": 55,
+        "sea_level": {
+          "p_kpa": 20.9,
+          "p_pct": 20.6,
+          "rho_pct": 31.5,
+          "t_isa_c": -85.6,
+          "t_mumbai_dry_c": -77.1,
+          "v_up_ms": 1.5,
+          "v_up_kmh": 5.3,
+          "eq_alt_m": 13312.0
+        },
+        "sky_1km": {
+          "p_kpa": 20.9,
+          "p_pct": 20.6,
+          "rho_pct": 31.5,
+          "t_isa_c": -85.0,
+          "t_mumbai_dry_c": -76.5,
+          "v_up_ms": 15.3,
+          "v_up_kmh": 55.2,
+          "eq_alt_m": 13334.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 19.5,
+          "p_pct": 19.3,
+          "rho_pct": 26.9,
+          "t_isa_c": -66.4,
+          "t_mumbai_dry_c": -57.1,
+          "v_up_ms": 158.3,
+          "v_up_kmh": 570.0,
+          "eq_alt_m": 13892.0
+        }
+      },
+      {
+        "t_s": 60,
+        "sea_level": {
+          "p_kpa": 18.9,
+          "p_pct": 18.7,
+          "rho_pct": 29.3,
+          "t_isa_c": -90.8,
+          "t_mumbai_dry_c": -82.6,
+          "v_up_ms": 1.4,
+          "v_up_kmh": 5.0,
+          "eq_alt_m": 14154.0
+        },
+        "sky_1km": {
+          "p_kpa": 18.9,
+          "p_pct": 18.6,
+          "rho_pct": 29.3,
+          "t_isa_c": -90.2,
+          "t_mumbai_dry_c": -82.0,
+          "v_up_ms": 14.6,
+          "v_up_kmh": 52.5,
+          "eq_alt_m": 14176.0
+        },
+        "cruise_10700m": {
+          "p_kpa": 17.8,
+          "p_pct": 17.5,
+          "rho_pct": 25.4,
+          "t_isa_c": -74.0,
+          "t_mumbai_dry_c": -65.0,
+          "v_up_ms": 150.4,
+          "v_up_kmh": 541.6,
+          "eq_alt_m": 14678.0
+        }
+      }
+    ]
+  },
+  "ocean": {
+    "sound_speed_water_ms": 1465.0,
+    "global_mean_ocean": {
+      "depth_m": 3700.0,
+      "bottom_pressure_mpa": 37.2,
+      "bottom_pressure_atm": 367.0,
+      "elastic_rebound_m": 31.3,
+      "wave_time_s": 2.53,
+      "launch_speed_ms": 12.4,
+      "launch_speed_kmh": 44.6,
+      "h_30s_ballistic_m": 372.0,
+      "h_60s_ballistic_m": 743.0
+    },
+    "arabian_sea": {
+      "depth_m": 2734.0,
+      "bottom_pressure_mpa": 27.5,
+      "bottom_pressure_atm": 271.0,
+      "elastic_rebound_m": 17.1,
+      "wave_time_s": 1.87,
+      "launch_speed_ms": 9.2,
+      "launch_speed_kmh": 32.9,
+      "h_30s_ballistic_m": 275.0,
+      "h_60s_ballistic_m": 549.0
+    }
+  },
+  "airliner": {
+    "cruise_alt_m": 10700.0,
+    "cruise_alt_ft": 35100,
+    "cruise_speed_kmh": 900,
+    "initial_unbalanced_lift_g": 1.0,
+    "initial_upward_accel_ms2": 9.81,
+    "updraft_angle_shift_5s_deg": 11.1,
+    "climb_20s_at_1g_m": 1961.0
+  },
+  "waterfall": {
+    "cliff_height_m": 45.0,
+    "lip_speed_ms": 4.5,
+    "normal_fall_time_s": 3.03,
+    "normal_impact_speed_ms": 30.0,
+    "normal_impact_speed_kmh": 108.2,
+    "zero_g_horizontal_reach_10s_m": 45.0,
+    "zero_g_horizontal_reach_60s_m": 270.0
+  },
+  "orbital_and_core": {
+    "earth_orbit_speed_kms": 29.78,
+    "earth_tangent_60s_km": 1786.8,
+    "earth_radial_drift_60s_m": 10.67,
+    "moon_orbit_speed_kms": 1.022,
+    "moon_tangent_60s_km": 61.3,
+    "moon_radial_drift_60s_m": 4.89,
+    "core_pressure_gpa": 360.0,
+    "core_pressure_atm_millions": 3.55,
+    "unlocked_crust_fracture_s": 14.7,
+    "unlocked_radial_expansion_60s_km": 17.7
+  },
+  "snapback": {
+    "mumbai_fred_centrifugal": {
+      "name": "Fred (Mumbai, pure centrifugal)",
+      "height_m": 54.5,
+      "mass_kg": 75.0,
+      "fall_time_s": 3.33,
+      "impact_speed_ms": 32.7,
+      "impact_speed_kmh": 117.7,
+      "impact_energy_mj": 0.04,
+      "tnt_tons": 0.0
+    },
+    "mumbai_autorickshaw": {
+      "name": "Autorickshaw (55 m)",
+      "height_m": 55.0,
+      "mass_kg": 360.0,
+      "fall_time_s": 3.35,
+      "impact_speed_ms": 32.8,
+      "impact_speed_kmh": 118.2,
+      "impact_energy_mj": 0.194,
+      "tnt_tons": 0.0
+    },
+    "mumbai_best_bus": {
+      "name": "Mumbai BEST Bus (55 m)",
+      "height_m": 55.0,
+      "mass_kg": 11000.0,
+      "fall_time_s": 3.35,
+      "impact_speed_ms": 32.8,
+      "impact_speed_kmh": 118.2,
+      "impact_energy_mj": 5.933,
+      "tnt_tons": 0.0
+    },
+    "desert_pickup": {
+      "name": "Desert Pickup (49 m)",
+      "height_m": 48.5,
+      "mass_kg": 2200.0,
+      "fall_time_s": 3.15,
+      "impact_speed_ms": 30.8,
+      "impact_speed_kmh": 111.0,
+      "impact_energy_mj": 1.046,
+      "tnt_tons": 0.0
+    },
+    "container_ship_250m": {
+      "name": "Container Ship (250 m drop)",
+      "height_m": 250.0,
+      "mass_kg": 100000000.0,
+      "fall_time_s": 7.14,
+      "impact_speed_ms": 70.0,
+      "impact_speed_kmh": 252.1,
+      "impact_energy_mj": 245166.25,
+      "tnt_tons": 58.6
+    }
+  }
+}
