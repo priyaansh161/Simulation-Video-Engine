@@ -1,0 +1,23 @@
+{
+  "title": "What If a Coin-Sized Black Hole Appeared on Your Street? (1 Coin to the Solar System)",
+  "description": "Simulations where reality gets pushed until it gets awkward.\n\nWhat if a tiny black hole appeared inside Fred's garage lab on an ordinary sunny Indian street — and never stopped growing? Seen from Fred's invincible first-person POV, every order of magnitude unlocks a real relativistic physics threshold: why a 5-gram coin black hole would evaporate in 10^-23 seconds with the energy of 7 Hiroshima bombs, the exact 10^14 kg crossover where mass absorption beats Hawking radiation, garage containment collapse, autorickshaws and buses orbiting an Indian city avenue, a 10,407 C Shakura-Sunyaev plasma furnace, tectonic bedrock fissures, one continuous street-to-planet pull-out devouring downtown, farms, the Western Ghats rainforest, desert, and the entire Earth globe, Earth crossing its 16,700 km Roche limit, a 22 mm Indian 1-rupee coin event horizon packing 1.24 Earth masses, shredding the Moon, siphoning the Sun, and finally swallowing the entire Solar System out to 60 AU.\n\nTwo rules: you are riding along from Fred's invincible first-person POV, and every single number obeys real general relativity, Hawking thermodynamics, and orbital mechanics. Damage counters track public property and built infrastructure only.\n\nCHAPTERS\n0:00 Cold Open: A Coin-Sized Black Hole Devouring Earth\n0:30 Inside Fred's Garage Lab: Startup & Containment Failure\n0:54 1 Trillion kg: Hawking Radiation vs. Gravity\n2:09 Absorption Crossover & Garage Containment Collapse\n2:34 Autorickshaws & Sedans Pulled Into Molten Ring\n2:56 Downtown Thermal Furnace (4,304 C to 27,585 C)\n4:06 Tsar Bomba Energy & Mount Everest Mass (15 nm)\n4:48 Street-to-Planet Pull-Out: City Sprawl Swallowed\n5:10 Farms, Rainforest & Western Ghats Consumed\n5:29 Oceans Boil & Borders Fade to Land and Water\n5:53 Kármán Line: 1 Moon Mass Over India\n6:32 Earth Core Collapse & 16,700 km Roche Limit\n6:54 The 22 mm Indian 1-Rupee Coin Horizon (1.24 Earths)\n7:21 1 Jupiter Mass: The Moon Shredded Into a Ring\n7:40 Siphoning the Sun (5.91 km Horizon)\n8:13 Wider Than the Sun & Swallowing the Solar System (60 AU)\n8:41 Back Inside Fred's Sunny Garage Lab\n\nPHYSICS & FORMULAS\nSchwarzschild event horizon diameter: d_s = 4GM / c^2 (G = 6.6743e-11 m^3 kg^-1 s^-2, c = 2.99792458e8 m/s). Hawking temperature: T_H = hbar * c^3 / (8 * pi * G * M * k_B), luminosity P_H = hbar * c^6 / (15360 * pi * G^2 * M^2), and evaporation time t_evap = 5120 * pi * G^2 * M^3 / (hbar * c^4). Relativistic cross-section capture rate vs. Hawking mass loss yields a rock-absorption crossover near 1.03e14 kg (air crossover ~7.07e14 kg). Fluid Roche tidal disruption limit: d_Roche = 2.44 * R_primary * (rho_primary / rho_secondary)^(1/3) (~16,701 km for Earth around a 1.24 M_earth singularity). Gravitational disruption energy is converted to Gutenberg-Richter earthquake magnitude equivalent via log10(E) = 4.8 + 1.5 * M. Accretion disk temperatures follow Shakura-Sunyaev radiative heating scaling.\n\nSOURCES\nSchwarzschild metric, Hawking radiation & black hole thermodynamics (Hawking 1974/1975; Misner, Thorne & Wheeler, Gravitation) · Shakura-Sunyaev accretion disk model (1973) · Earth mass 5.9722e24 kg, Moon mass 7.342e22 kg, Jupiter mass 1.898e27 kg, Solar mass 1.9885e30 kg, Sun diameter 1.3927M km, 1 AU = 149.6M km, Kuiper Belt ~30-50 AU (NASA Planetary Fact Sheets) · Sagittarius A* ~4.3 million solar masses (Event Horizon Telescope Collaboration) · Indian 1-rupee coin diameter 21.93-22.0 mm (Reserve Bank of India) · Gutenberg-Richter seismic relation & 1960 Chile M 9.5 (USGS) · Global built infrastructure ~$110T (World Bank / McKinsey Global Institute). Map boundaries use official Survey of India / India-compliant Natural Earth boundaries.\n\nHOW THIS WAS MADE\nAwkward Scale is an AI-produced channel. Research, script, voiceover & SFX (ElevenLabs Creator), procedural flat low-poly 3D physics animation (Three.js, GLSL shaders, Remotion), and editing were created with AI tools under human creative direction.\n",
+  "tags": [
+    "what if",
+    "what if a coin sized black hole appeared on your street",
+    "coin sized black hole",
+    "black hole simulation",
+    "black hole on earth",
+    "hawking radiation",
+    "schwarzschild radius",
+    "roche limit",
+    "event horizon",
+    "physics simulation",
+    "3d simulation",
+    "black hole vs earth",
+    "black hole vs solar system",
+    "science",
+    "awkward scale"
+  ],
+  "categoryId": "28",
+  "containsSyntheticMedia": true
+}
