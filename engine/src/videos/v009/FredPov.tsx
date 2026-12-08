@@ -97,8 +97,10 @@ export const InteractivePovFred: React.FC<{
 
   if (pose === "none") return null;
 
-  const bob = Math.sin(t * 2.2) * 0.012;
-  const shake = Math.sin(t * 38) * 0.011 * Math.min(1, tremor);
+  // Calm, steady, weighty breathing sway — ZERO high-frequency hand jitter!
+  const bob = Math.sin(t * 1.15) * 0.0045;
+  const shake = 0;
+  void tremor;
   const watchCol = watchHot ? "#ff5a6e" : "#7fe9ff";
 
   // Cricket ball trajectory (normal bounce vs climbing smoothly away into zero-g!)
@@ -109,10 +111,18 @@ export const InteractivePovFred: React.FC<{
       ? [0.24 - Math.min(0.18, zeroGAge * 0.06), -0.18 + ballZeroGY, -0.78 - Math.min(0.45, zeroGAge * 0.14)]
       : [0.28, -0.26 + ballNormalY, -0.72];
 
-  // Cutting chai fill drains smoothly as liquid floats out into FloatingChaiCluster
-  const chaiFill = zeroGAge < 0 ? 0.78 : Math.max(0.05, 0.78 - zeroGAge * 0.42);
-  // Finger poke extension curve (reaches toward floating hero chai sphere at [-0.14, -0.02, -0.76])
-  const pokeReach = pokeAge >= -0.9 && pokeAge < 2.2 ? Math.max(0, Math.sin(Math.min(1, (pokeAge + 0.9) / 1.2) * Math.PI * 0.5)) : 0;
+  // Cutting chai fill drains smoothly as liquid floats DIRECTLY out of the glass rim into FloatingChaiCluster!
+  const chaiFill = zeroGAge < 0 ? 0.78 : Math.max(0.06, 0.78 - zeroGAge * 0.42);
+  // Compute EXACT camera-space coordinates of the chai glass rim so liquid emerges from INSIDE the cup (zero offset!)
+  const leftHandPos: V3 = [-0.22, -0.24 + bob, -0.62];
+  const leftHandRot: V3 = [zeroGAge >= 0 ? -0.06 : -0.02, 0.30, zeroGAge >= 0 ? -0.10 : -0.04];
+  const leftHandScale = 0.78;
+  const localRim = new THREE.Vector3(0.04, 0.115, -0.28).multiplyScalar(leftHandScale);
+  localRim.applyEuler(new THREE.Euler(leftHandRot[0], leftHandRot[1], leftHandRot[2], "XYZ"));
+  const glassRimPos: V3 = [leftHandPos[0] + localRim.x, leftHandPos[1] + localRim.y, leftHandPos[2] + localRim.z];
+
+  // Finger poke extension curve reaching straight to the floating hero chai sphere emerging above glassRimPos!
+  const pokeReach = pokeAge >= -0.9 && pokeAge < 2.2 ? Math.max(0, Math.sin(Math.min(1, (pokeAge + 0.9) / 1.15) * Math.PI * 0.5)) : 0;
 
   return (
     <group position={mat.pos} rotation={mat.rot} scale={scale}>
@@ -164,9 +174,9 @@ export const InteractivePovFred: React.FC<{
         <>
           {/* Left arm holding hot Mumbai cutting-chai glass prominently in lower-left foreground */}
           <group
-            position={[-0.26 + shake, -0.26 + bob, -0.64]}
-            rotation={[zeroGAge >= 0 ? -0.10 : -0.02, 0.36, zeroGAge >= 0 ? -0.18 : -0.06]}
-            scale={0.78}
+            position={leftHandPos}
+            rotation={leftHandRot}
+            scale={leftHandScale}
           >
             <mesh position={[0, -0.02, 0.34]} material={flatMat(sSleeve)}>
               <boxGeometry args={[0.16, 0.16, 0.38]} />
@@ -186,7 +196,7 @@ export const InteractivePovFred: React.FC<{
               <boxGeometry args={[0.14, 0.13, 0.14]} />
             </mesh>
             {/* Fluted Mumbai Cutting Chai Glass gripped in left hand */}
-            <group position={[0.04, 0.06, -0.28]} rotation={[0.12, 0, zeroGAge >= 0 ? -0.28 : 0.06]}>
+            <group position={[0.04, 0.06, -0.28]} rotation={[0.06, 0, zeroGAge >= 0 ? -0.14 : 0.04]}>
               <mesh material={glassMat}>
                 <cylinderGeometry args={[0.046, 0.036, 0.115, 8]} />
               </mesh>
@@ -209,15 +219,15 @@ export const InteractivePovFred: React.FC<{
             </group>
           </group>
 
-          {/* True zero-g floating chai spheres pulling out of the glass rim right into center-frame & splitting on poke! */}
+          {/* True zero-g cutting chai emerging DIRECTLY out of the glass rim (`glassRimPos`) & pinching into wobbling spheres! */}
           {zeroGAge >= 0 && (
-            <FloatingChaiCluster origin={[-0.14, -0.11, -0.80]} age={zeroGAge} pokeAge={pokeAge} scale={1.32} />
+            <FloatingChaiCluster origin={glassRimPos} age={zeroGAge} pokeAge={pokeAge} scale={1.12} />
           )}
 
           {/* Right arm: either bouncing/releasing cricket ball OR reaching forward to poke the floating chai sphere! */}
           {pose === "chaiAndBall" ? (
             <group
-              position={[0.31 + shake, -0.34 + bob + (zeroGAge < 0 ? Math.sin(ballBouncePhase * Math.PI * 2) * 0.04 : 0.08), -0.66]}
+              position={[0.31, -0.34 + bob + (zeroGAge < 0 ? Math.sin(ballBouncePhase * Math.PI * 2) * 0.04 : 0.08), -0.66]}
               rotation={[-0.08 + (zeroGAge >= 0 ? 0.22 : 0), -0.32, 0.1]}
               scale={0.78}
             >
@@ -233,8 +243,8 @@ export const InteractivePovFred: React.FC<{
             </group>
           ) : (
             <group
-              position={[0.26 - pokeReach * 0.22, -0.28 + pokeReach * 0.20 + bob, -0.68 - pokeReach * 0.12]}
-              rotation={[0.08 + pokeReach * 0.16, -0.24 - pokeReach * 0.42, 0.08]}
+              position={[0.24 - pokeReach * 0.28, -0.26 + pokeReach * 0.24 + bob, -0.64 - pokeReach * 0.12]}
+              rotation={[0.08 + pokeReach * 0.14, -0.20 - pokeReach * 0.45, 0.08]}
               scale={0.76}
             >
               <mesh position={[0, -0.02, 0.34]} material={flatMat(sSleeve)}>
@@ -345,26 +355,26 @@ export const InteractivePovFred: React.FC<{
         </>
       )}
 
-      {/* ==================== 5. CABIN SEAT 14A (Flight AS-409 — Maya's emerald sweater & mustard scarf!) ==================== */}
+      {/* ==================== 5. CABIN SEAT 14A (Maya — cleanly INSIDE cabin, ZERO window wall clipping!) ==================== */}
       {pose === "cabinSeat" && (
         <>
-          <group position={[-0.28 + shake, -0.26 + bob, -0.52]} rotation={[-0.12, 0.34, -0.10]} scale={0.76}>
-            <mesh position={[0, -0.02, 0.30]} material={flatMat(sSleeve)}><boxGeometry args={[0.16, 0.16, 0.42]} /></mesh>
-            <mesh position={[0, -0.01, 0.08]} material={flatMat(sCollar)}><boxGeometry args={[0.17, 0.17, 0.06]} /></mesh>
-            <mesh position={[0, 0, -0.06]} material={flatMat(sSkin)}><boxGeometry args={[0.14, 0.14, 0.28]} /></mesh>
-            <mesh position={[0, 0, -0.10]} material={flatMat(WATCH_BAND)}><boxGeometry args={[0.16, 0.16, 0.085]} /></mesh>
-            <mesh position={[0, 0.084, -0.10]}><boxGeometry args={[0.085, 0.016, 0.068]} /><meshBasicMaterial color={watchCol} toneMapped={false} /></mesh>
-            <mesh position={[0, 0, -0.24]} material={flatMat(sSkin)}><boxGeometry args={[0.14, 0.13, 0.14]} /></mesh>
+          <group position={[-0.21, -0.28 + bob, -0.36]} rotation={[-0.24, 0.28, -0.10]} scale={0.62}>
+            <mesh position={[0, -0.02, 0.26]} material={flatMat(sSleeve)}><boxGeometry args={[0.15, 0.15, 0.36]} /></mesh>
+            <mesh position={[0, -0.01, 0.06]} material={flatMat(sCollar)}><boxGeometry args={[0.16, 0.16, 0.055]} /></mesh>
+            <mesh position={[0, 0, -0.05]} material={flatMat(sSkin)}><boxGeometry args={[0.13, 0.13, 0.22]} /></mesh>
+            <mesh position={[0, 0, -0.08]} material={flatMat(WATCH_BAND)}><boxGeometry args={[0.145, 0.145, 0.075]} /></mesh>
+            <mesh position={[0, 0.076, -0.08]}><boxGeometry args={[0.075, 0.014, 0.06]} /><meshBasicMaterial color={watchCol} toneMapped={false} /></mesh>
+            <mesh position={[0, 0, -0.18]} material={flatMat(sSkin)}><boxGeometry args={[0.13, 0.12, 0.12]} /></mesh>
           </group>
           <group
-            position={[0.25 + shake, -0.20 + Math.sin(t * 2.1) * 0.035, -0.56]}
-            rotation={[0.14 + Math.sin(t * 1.8) * 0.08, -0.32, 0.12]}
-            scale={0.76}
+            position={[0.22, -0.25 + Math.sin(t * 1.3) * 0.012, -0.38]}
+            rotation={[-0.08 + Math.sin(t * 1.1) * 0.03, -0.28, 0.10]}
+            scale={0.62}
           >
-            <mesh position={[0, -0.02, 0.30]} material={flatMat(sSleeve)}><boxGeometry args={[0.16, 0.16, 0.42]} /></mesh>
-            <mesh position={[0, -0.01, 0.08]} material={flatMat(sCollar)}><boxGeometry args={[0.17, 0.17, 0.06]} /></mesh>
-            <mesh position={[0, 0, -0.06]} material={flatMat(sSkin)}><boxGeometry args={[0.14, 0.14, 0.28]} /></mesh>
-            <mesh position={[0, 0, -0.24]} material={flatMat(sSkin)}><boxGeometry args={[0.14, 0.12, 0.14]} /></mesh>
+            <mesh position={[0, -0.02, 0.26]} material={flatMat(sSleeve)}><boxGeometry args={[0.15, 0.15, 0.36]} /></mesh>
+            <mesh position={[0, -0.01, 0.06]} material={flatMat(sCollar)}><boxGeometry args={[0.16, 0.16, 0.055]} /></mesh>
+            <mesh position={[0, 0, -0.05]} material={flatMat(sSkin)}><boxGeometry args={[0.13, 0.13, 0.22]} /></mesh>
+            <mesh position={[0, 0, -0.18]} material={flatMat(sSkin)}><boxGeometry args={[0.13, 0.115, 0.12]} /></mesh>
           </group>
         </>
       )}

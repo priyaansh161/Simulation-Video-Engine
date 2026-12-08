@@ -168,7 +168,14 @@ function zoneColor(z: Zone, east: number, north: number, h: number): [number, nu
     case "sea": { const d = clamp01(fbm(east / 30000, north / 30000, 42, 3)); return c(mixHex("#2b7fc4", "#16528e", d), 0.08); }
     case "beach": return c("#e2cf9a", 0.1);
     case "river": return c("#3f8fc4", 0.06);
-    case "city": { const cell = random(`cb${Math.floor(east / 220)},${Math.floor(north / 220)}`); return c(cell > 0.9 ? "#6aa84f" : ["#b9b2a4", "#a8a196", "#c7bfb0", "#9d978d"][Math.floor(cell * 4)], 0.06); }
+    case "city": {
+      const gx = ((Math.floor(east) % 240) + 240) % 240;
+      const gz = ((Math.floor(north) % 240) + 240) % 240;
+      // Crisp dark asphalt street grid painted directly on the urban floor (zero blank tan slab!)
+      if (gx < 26 || gz < 26) return c("#4b5059", 0.05);
+      const cell = random(`cb${Math.floor(east / 240)},${Math.floor(north / 240)}`);
+      return c(cell > 0.84 ? "#4c8f43" : ["#7c8087", "#87847d", "#747982", "#8e8980"][Math.floor(cell * 4)], 0.06);
+    }
     case "farm": return c(FARM[Math.floor(random(`fm${Math.floor(east / 1400)},${Math.floor(north / 1000)}`) * FARM.length)], 0.1);
     case "forest": return c(n > 0.55 ? "#3f8a35" : "#357a2f", 0.22);
     case "ridge": return c(h > 1150 ? "#8a8a7a" : h > 900 ? "#4f6a3a" : "#2f5a2a", 0.2);
@@ -370,24 +377,120 @@ const Globe: React.FC<{ g: Geo; clouds: number; atmo: number }> = ({ g, clouds, 
 };
 
 const BUILD_PAL = ["#d9c7a8", "#c9855f", "#8fb3d1", "#e8e1d4", "#b86b5a", "#9bb8a0", "#e0b36a", "#a8a3b8", "#cfd6dd", "#f2efe6"];
-/** City sprawl: one instanced box per 150 m cell inside the city zone, tall in the core. */
+
+/** Procedural crisp multi-storey window facade texture for PlanetPullOut city sprawl (eliminates blank untextured cubes!). */
+let sprawlWinTex: THREE.CanvasTexture | null = null;
+function getSprawlWinTex(): THREE.CanvasTexture {
+  if (sprawlWinTex) return sprawlWinTex;
+  const W = 256, H = 512;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#e6e2da";
+  ctx.fillRect(0, 0, W, H);
+  // Subtle concrete floor spandrel lines + dense crisp blue-charcoal windows
+  const cols = 8, rows = 18;
+  const cw = W / cols, rh = H / rows;
+  for (let r = 0; r < rows; r++) {
+    ctx.fillStyle = "rgba(0,0,0,0.10)";
+    ctx.fillRect(0, r * rh, W, 3);
+    for (let col = 0; col < cols; col++) {
+      const lit = ((r * 7 + col * 13) % 11) === 0;
+      ctx.fillStyle = lit ? "#ffe8a8" : ((r + col) % 3 === 0 ? "#28435c" : "#1d3145");
+      ctx.fillRect(col * cw + 5, r * rh + 6, cw - 10, rh - 10);
+      // Thin upper sky reflection glint on window pane
+      ctx.fillStyle = "rgba(180,225,255,0.22)";
+      ctx.fillRect(col * cw + 6, r * rh + 7, cw - 12, 3);
+    }
+  }
+  sprawlWinTex = new THREE.CanvasTexture(c);
+  sprawlWinTex.colorSpace = THREE.SRGBColorSpace;
+  sprawlWinTex.anisotropy = 8;
+  return sprawlWinTex;
+}
+
+/** Procedural detailed concrete rooftop texture (parapet border + elevator core + water tank silhouettes). */
+let sprawlRoofTex: THREE.CanvasTexture | null = null;
+function getSprawlRoofTex(): THREE.CanvasTexture {
+  if (sprawlRoofTex) return sprawlRoofTex;
+  const N = 128;
+  const c = document.createElement("canvas"); c.width = N; c.height = N;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#c8c5be";
+  ctx.fillRect(0, 0, N, N);
+  ctx.fillStyle = "#7a7f87";
+  ctx.fillRect(8, 8, N - 16, N - 16);
+  // Rooftop mechanical room & black Sintex water tanks
+  ctx.fillStyle = "#545963";
+  ctx.fillRect(24, 24, 34, 28);
+  ctx.fillStyle = "#1d2229";
+  ctx.fillRect(78, 30, 14, 14);
+  ctx.fillRect(78, 50, 14, 14);
+  ctx.fillStyle = "#9aa0a8";
+  ctx.fillRect(28, 76, 42, 18);
+  sprawlRoofTex = new THREE.CanvasTexture(c);
+  sprawlRoofTex.colorSpace = THREE.SRGBColorSpace;
+  return sprawlRoofTex;
+}
+
+/** Windowed City Sprawl: dense instanced windowed towers & apartments across the entire Mumbai city zone! */
 const Sprawl: React.FC<{ g: Geo; inner: number }> = ({ g, inner }) => {
   const im = useMemo(() => {
-    const m = landMask(g, REGION_E * 1.1, 2048), P = 150, out: THREE.Matrix4[] = [], cols: string[] = [];
-    for (let i = -80; i <= 80; i++) for (let j = -80; j <= 80; j++) {
-      const e = i * P + (random(`sx${i},${j}`) - 0.5) * 30, n = j * P + (random(`sz${i},${j}`) - 0.5) * 30, r = Math.hypot(e, n);
-      if (r < inner || Math.abs(i) % 7 === 0 || Math.abs(j) % 7 === 0) continue;
-      if (zoneAt(m, e, n).z !== "city" || random(`se${i},${j}`) > 0.86) continue;
-      const core = Math.max(0, 1 - r / 7000), h = 10 + random(`sh${i},${j}`) ** 2.2 * (40 + core * 170) + core * 25;
-      const w = 50 + random(`sw${i},${j}`) * 70, d = 50 + random(`sd${i},${j}`) * 70;
+    const m = landMask(g, REGION_E * 1.1, 2048), P = 96, out: THREE.Matrix4[] = [], cols: string[] = [];
+    for (let i = -105; i <= 105; i++) for (let j = -105; j <= 105; j++) {
+      const e = i * P + (random(`sx${i},${j}`) - 0.5) * 16, n = j * P + (random(`sz${i},${j}`) - 0.5) * 16, r = Math.hypot(e, n);
+      // Offset arterial avenues off center (i=0) so foreground below camera stays rich and dense!
+      if (r < inner || (Math.abs(i) + 3) % 7 === 0 || (Math.abs(j) + 3) % 7 === 0) continue;
+      if (zoneAt(m, e, n).z !== "city" || random(`se${i},${j}`) > 0.92) continue;
+      const core = Math.max(0, 1 - r / 6500), h = 14 + random(`sh${i},${j}`) ** 2.0 * (45 + core * 165) + core * 28;
+      const w = 44 + random(`sw${i},${j}`) * 38, d = 44 + random(`sd${i},${j}`) * 38;
       out.push(new THREE.Matrix4().compose(new THREE.Vector3(e, surfY(e, n) + h / 2 - 0.5, -n), new THREE.Quaternion(), new THREE.Vector3(w, h, d)));
       cols.push(BUILD_PAL[Math.floor(random(`sc${i},${j}`) * BUILD_PAL.length)]);
     }
-    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), withConsume(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), "sprawl"), out.length);
+    const sideMat = withConsume(new THREE.MeshStandardMaterial({ map: getSprawlWinTex(), roughness: 0.78, flatShading: true }), "sprawlWinSide");
+    const topMat = withConsume(new THREE.MeshStandardMaterial({ map: getSprawlRoofTex(), roughness: 0.92, flatShading: true }), "sprawlWinTop");
+    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), [sideMat, sideMat, topMat, topMat, sideMat, sideMat], out.length);
     const c = new THREE.Color(); out.forEach((x, k) => { mesh.setMatrixAt(k, x); mesh.setColorAt(k, c.set(cols[k]).offsetHSL(0, 0, (random(`sl${k}`) - 0.5) * 0.08)); });
     mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = true; return mesh;
   }, [g, inner]);
   return <primitive object={im} />;
+};
+
+/** Coastal Ships, Ferries & Fishing Boats dotting the Arabian Sea off the Mumbai coastline during PlanetPullOut! */
+const HarborBoats: React.FC<{ g: Geo }> = ({ g }) => {
+  const { hulls, wakes } = useMemo(() => {
+    const m = landMask(g, REGION_E * 1.1, 2048);
+    const hullMats: THREE.Matrix4[] = [], wakeMats: THREE.Matrix4[] = [], cols: string[] = [];
+    const boatCols = ["#d6453a", "#eef4f8", "#2878b5", "#e69f28", "#2d8a56", "#1e2a38"];
+    for (let i = 0; i < 600 && hullMats.length < 52; i++) {
+      const a = random(`hba${i}`) * Math.PI * 2;
+      const d = 1200 + random(`hbd${i}`) * 15000;
+      const e = Math.cos(a) * d, n = Math.sin(a) * d;
+      if (zoneAt(m, e, n).z !== "sea") continue;
+      const big = i % 3 === 0;
+      const len = big ? 130 + random(`hbl${i}`) * 110 : 42 + random(`hbl${i}`) * 48;
+      const beam = big ? 26 + random(`hbw${i}`) * 14 : 14 + random(`hbw${i}`) * 10;
+      const yaw = random(`hby${i}`) * Math.PI * 2;
+      const y = surfY(e, n) + 4;
+      hullMats.push(new THREE.Matrix4().compose(new THREE.Vector3(e, y, -n), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), new THREE.Vector3(beam, big ? 16 : 9, len)));
+      // Subtle white foaming wake trailing behind each vessel!
+      const wx = e - Math.sin(yaw) * (len * 0.85), wz = -n - Math.cos(yaw) * (len * 0.85);
+      wakeMats.push(new THREE.Matrix4().compose(new THREE.Vector3(wx, y - 3.2, wz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), new THREE.Vector3(beam * 0.9, 1.2, len * 1.2)));
+      cols.push(boatCols[hullMats.length % boatCols.length]);
+    }
+    const imH = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.7, flatShading: true }), hullMats.length);
+    const imW = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: "#d9f3ff", transparent: true, opacity: 0.65 }), wakeMats.length);
+    const c = new THREE.Color();
+    hullMats.forEach((M, k) => { imH.setMatrixAt(k, M); imH.setColorAt(k, c.set(cols[k])); });
+    wakeMats.forEach((M, k) => { imW.setMatrixAt(k, M); });
+    imH.frustumCulled = false; imW.frustumCulled = false;
+    return { hulls: imH, wakes: imW };
+  }, [g]);
+  return (
+    <>
+      <primitive object={hulls} />
+      <primitive object={wakes} />
+    </>
+  );
 };
 /** Rainforest canopy clumps on the western slopes and the ridge. */
 const Canopy: React.FC<{ g: Geo }> = ({ g }) => {
@@ -549,6 +652,7 @@ export const PlanetPullOut: React.FC<PullOutProps> = ({ alt, cam, far, vt, lat =
       </>}
       {showRegion && <Region g={g} inner={inner} sink={sink} opacity={1 - smooth((alt - 220000) / 380000)} />}
       {showRegion && sprawl && <Sprawl g={g} inner={inner} />}
+      {showRegion && sprawl && alt < 40000 && <HarborBoats g={g} />}
       {showRegion && alt < 200000 && <Canopy g={g} />}
       {showCountry && <Country g={g} opacity={1 - smooth((alt - 1800000) / 3500000)} />}
       <Globe g={g} clouds={smooth((alt - 150000) / 600000)} atmo={smooth((alt - 80000) / 400000)} />

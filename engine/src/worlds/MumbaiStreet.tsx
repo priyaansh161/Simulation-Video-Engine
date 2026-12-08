@@ -106,7 +106,7 @@ const T = (x: number, y: number, z: number, sx = 1, sy = 1, sz = 1, ry = 0) =>
   new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(sx, sy, sz));
 const UNIT = new THREE.BoxGeometry(1, 1, 1);
 
-export const Ground: React.FC = memo(() => {
+export const Ground: React.FC<{ outerDisc?: boolean }> = memo(({ outerDisc = true }) => {
   const dashes = useMemo(() => Array.from({ length: 200 }, (_, i) => T(-300 + i * 3, -0.134, 6.6, 1.4, 0.01, 0.12)), []);
   const kerbA = useMemo(() => Array.from({ length: 600 }, (_, i) => T(-300 + i + 0.5, -0.07, 2.15, 0.98, 0.17, 0.3)), []);
   const zebra = useMemo(() => Array.from({ length: 9 }, (_, i) => T(-14, -0.133, 2.9 + i * 0.9, 3.2, 0.01, 0.45)), []);
@@ -114,7 +114,9 @@ export const Ground: React.FC = memo(() => {
   const posts = useMemo(() => Array.from({ length: 240 }, (_, i) => T(-120 + i, 1.25, 11.45, 0.05, 0.9, 0.05)), []);
   return (
     <group>
-      <mesh position={[0, -0.2, 0]} material={groundMat} receiveShadow><cylinderGeometry args={[6000, 6000, 0.05, 48]} /></mesh>
+      {outerDisc && (
+        <mesh position={[0, -0.2, 0]} material={groundMat} receiveShadow><cylinderGeometry args={[6000, 6000, 0.05, 48]} /></mesh>
+      )}
       {/* footpath, both sides of the instanced near tiles, and the far footpath */}
       {/* sits BELOW the near tiles' grout base (-0.015): its huge, heavily repeated triangles turn to noise at mm scale */}
       <mesh position={[0, -0.045, -0.45]} material={pathMat} receiveShadow><boxGeometry args={[600, 0.05, 5.4]} /></mesh>

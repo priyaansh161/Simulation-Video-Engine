@@ -20,7 +20,7 @@ import { at } from "../../lib/voice";
 import { C, FONT, glow } from "../../theme";
 import { RainforestBackdrop } from "../../worlds/RainforestWorld";
 import { DesertBackdrop } from "../../worlds/DesertWorld";
-import { OceanShipWorld } from "../../worlds/OceanShipWorld";
+import { ArabianSeaBoats, OceanShipWorld } from "../../worlds/OceanShipWorld";
 import { ReboundingOceanFX, ZeroGWaterfall } from "../../three/ZeroGFluidFX";
 import { MinecraftImpactBurst } from "../../three/MinecraftImpactFX";
 import { altAt, PlanetPullOut, pullOutCam } from "../../worlds/PlanetPullOut";
@@ -40,6 +40,7 @@ import {
 } from "./data";
 import { ACT4_DURATION, ACT4_END_HEADING, ACT4_LOOK, EscapingAtmosphereHalo } from "./Act4";
 import { MumbaiZeroGWorld, DynamicSkyDome } from "./MumbaiZeroGWorld";
+import { RainforestOverlookProps } from "./Act2";
 import { DesertZeroGProps } from "./Act3";
 import { InteractivePovFred, type V009FredPose } from "./FredPov";
 import { BlockyCharacter3D, type CastKey } from "./Characters";
@@ -350,7 +351,7 @@ export const V009Act5: React.FC = () => {
           <>
             <AimedCamera makeDefault position={orbCam.pos} look={orbCam.look} fov={orbCam.fov} near={orbCam.near} far={orbCam.far} />
             <FrameKick />
-            <PlanetPullOut alt={orbAlt} cam={orbCam.pos} far={orbCam.far} vt={ACT4_DURATION + t} sky={atmosphereSkyAt(56)} lights inner={240} sprawl />
+            <PlanetPullOut alt={orbAlt} cam={orbCam.pos} far={orbCam.far} vt={ACT4_DURATION + t} sky={atmosphereSkyAt(56)} lights inner={310} sink={320} sprawl />
             {orbAlt < 4_500 && (
               <MumbaiZeroGWorld t={t} camPos={orbCam.pos} sky={atmosphereSkyAt(56)} zeroGLift={54.5} showSkyDome={false} showTrain={false} />
             )}
@@ -394,13 +395,15 @@ export const V009Act5: React.FC = () => {
         ) : inGhats ? (
           <>
             <AimedCamera makeDefault position={rubyCam.pos} look={rubyCam.look} fov={rubyCam.fov} near={0.1} far={2400} />
-            <RainforestBackdrop focus={[0, 10, -16]} storm={0.28} detail />
+            <RainforestBackdrop focus={[0, 10, -16]} storm={0.12} detail={false} />
+            <DynamicSkyDome sky={atmosphereSkyAt(62)} at={rubyCam.pos} />
+            <RainforestOverlookProps t={t} liftM={Math.max(0, 10 - 0.5 * 9.81 * ghatsSnapAge * ghatsSnapAge)} />
             <ZeroGWaterfall position={[0, 0, -28]} t={t} zeroGAge={60} snapAge={ghatsSnapAge} />
             {rubyCam.showBody3D && (
               <BlockyCharacter3D character="ruby" position={rubyFeet} yaw={-2.25} t={t} bracing />
             )}
             {rubyCam.showPovHands && (
-              <InteractivePovFred character="ruby" camPos={rubyCam.pos} camLook={rubyCam.look} pose="brace" t={t} watchHot tremor={0.5} />
+              <InteractivePovFred character="ruby" camPos={rubyCam.pos} camLook={rubyCam.look} pose="brace" t={t} watchHot />
             )}
             <PostFX ao={0.8} aoRadius={0.8} strength={0.25} jitter={0.05} />
           </>
@@ -408,22 +411,21 @@ export const V009Act5: React.FC = () => {
           <>
             <AimedCamera makeDefault position={shipCam.pos} look={shipCam.look} fov={shipCam.fov} near={0.2} far={4500} />
             <DynamicSkyDome sky={atmosphereSkyAt(62)} at={shipCam.pos} />
-            <fog attach="fog" args={[atmosphereSkyAt(62).fog, 180, 2600]} />
+            <fog attach="fog" args={[atmosphereSkyAt(62).fog, 260, 2800]} />
             <hemisphereLight args={["#b0d6f2", "#1a4d6e", 1.15]} />
             <SunRig target={[0, 15, -30]} intensity={2.1} color="#fff4dc" />
-            <ReboundingOceanFX t={t} reboundProgress={shipSplashAge >= 0 ? 0.1 : 0.65} shipY={shipY} splashAge={shipSplashAge} />
+            <ReboundingOceanFX t={t} reboundProgress={shipSplashAge >= 0 ? 0.1 : 0.72} shipY={shipY} splashAge={shipSplashAge} />
+            <ArabianSeaBoats t={t} baseY={110} zeroGAge={60} snapAge={Math.max(0, t - (SW_SHIP + 0.25))} />
             <OceanShipWorld position={[0, shipY, 0]} rotation={[0.06, 0, -0.04]} zeroGAge={60} snapAge={Math.max(0, t - (SW_SHIP + 0.25))} />
             {/* Visible 3D Prince in gold-navy marine jacket gripping bridge wing as ship slams down! */}
             <BlockyCharacter3D character="prince" position={princeFeet} yaw={Math.PI} t={t} bracing scale={1.8} />
-            {shipSplashAge >= 0 && (
-              <MinecraftImpactBurst spec={{ id: "shipSplashBurst", at: 0, pos: [0, 1, -35], scale: 5.2, palette: "water" }} t={shipSplashAge} floorY={0.5} />
-            )}
             <PostFX ao={0.6} aoRadius={1.4} strength={0.3} />
           </>
         ) : (
           <>
             <AimedCamera makeDefault position={kabirCam.pos} look={kabirCam.look} fov={kabirCam.fov} near={0.1} far={2800} />
-            <DesertBackdrop focus={[0, 8, -26]} storm={0.55} detail />
+            <DesertBackdrop focus={[0, 8, -26]} storm={0.26} detail={false} />
+            <DynamicSkyDome sky={atmosphereSkyAt(62)} at={kabirCam.pos} />
             <DesertZeroGProps t={t} liftM={34} snapAge={desSnapAge} />
             {[
               { id: "desImp1", at: 2.1, pos: [-3.5, 0.2, -12] as V3, scale: 2.2 },
@@ -437,7 +439,7 @@ export const V009Act5: React.FC = () => {
               <BlockyCharacter3D character="kabir" position={kabirFeet} yaw={Math.PI} t={t} bracing />
             )}
             {kabirCam.showPovHands && (
-              <InteractivePovFred character="kabir" camPos={kabirCam.pos} camLook={kabirCam.look} pose="brace" t={t} watchHot tremor={0.6} />
+              <InteractivePovFred character="kabir" camPos={kabirCam.pos} camLook={kabirCam.look} pose="brace" t={t} watchHot />
             )}
             <PostFX ao={0.8} aoRadius={0.9} strength={0.25} jitter={0.05} />
           </>

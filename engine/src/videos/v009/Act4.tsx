@@ -241,7 +241,7 @@ export const V009Act4: React.FC = () => {
           <>
             <AimedCamera makeDefault position={camPos} look={camLook} fov={camFov} near={camNear} far={camFar} />
             <FrameKick />
-            <PlanetPullOut alt={Math.max(alt, camPos[1])} cam={camPos} far={camFar} vt={t} sky={sky} lights inner={240} sprawl />
+            <PlanetPullOut alt={Math.max(alt, camPos[1])} cam={camPos} far={camFar} vt={t} sky={sky} lights inner={310} sink={320} sprawl />
             {alt < 4_500 && (
               <MumbaiZeroGWorld
                 t={t}

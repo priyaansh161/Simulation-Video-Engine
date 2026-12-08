@@ -15,7 +15,7 @@ import { AimedCamera } from "../../three/AimedCamera";
 import { PostFX } from "../../three/PostFX";
 import { at } from "../../lib/voice";
 import type { V3 } from "../../physics/sim";
-import { ContainerShip } from "../../worlds/OceanShipWorld";
+import { ArabianSeaBoats, ContainerShip } from "../../worlds/OceanShipWorld";
 import { ReboundingOceanFX } from "../../three/ZeroGFluidFX";
 import { AirlinerCabinAndWing, StratosphereSkyAndClouds } from "../../worlds/AirlinerWorld";
 import {
@@ -335,23 +335,24 @@ export const V009Act1: React.FC = () => {
             <hemisphereLight args={["#9fc8e8", "#1a4c6e", 1.1]} />
             <directionalLight position={[120, 180, 90]} intensity={2.0} color="#fff2d6" castShadow />
             <ReboundingOceanFX t={t} reboundProgress={0.85} shipY={96} />
+            <ArabianSeaBoats t={t} baseY={52} zeroGAge={16 + (t - S_HOOK_GLOBAL.start)} />
             <ContainerShip position={[0, 96, 0]} rotation={[0.04, 0, -0.05]} zeroGAge={16 + (t - S_HOOK_GLOBAL.start)} />
             {hookShipArr.showBody3D && (
               <BlockyCharacter3D character="prince" position={[-14.8, 120.78, 13.0]} yaw={Math.PI} t={t} floating />
             )}
             {hookShipArr.showPovHands && (
-              <InteractivePovFred character="prince" camPos={hookShipArr.pos} camLook={hookShipArr.look} pose="gripRail" t={t} tremor={0.6} />
+              <InteractivePovFred character="prince" camPos={hookShipArr.pos} camLook={hookShipArr.look} pose="gripRail" t={t} />
             )}
             <PostFX ao={0} strength={0.28} />
           </>
         ) : isHookJet ? (
           <>
-            <AimedCamera makeDefault position={[-0.08, 1.24, -0.02]} look={[-6.0, 1.0, -2.0]} fov={60} near={0.05} far={2400} />
+            <AimedCamera makeDefault position={[0.16, 1.24, 0.04]} look={[-6.0, 1.04, -2.0]} fov={56} near={0.05} far={2400} />
             <StratosphereSkyAndClouds t={t} climbProgress={0.78} cloudDropM={220 + (t - HOOK_JET_AT) * 45} />
             <ambientLight intensity={0.75} color="#dcebff" />
             <directionalLight position={[-12, 16, -6]} intensity={2.1} color="#fff6e0" />
             <AirlinerCabinAndWing t={t} zeroGFloat={0.88} wingFlex={0.92} pitchRad={0.32} flameoutAge={-1} />
-            <InteractivePovFred character="maya" camPos={[-0.08, 1.24, -0.02]} camLook={[-6.0, 1.0, -2.0]} pose="cabinSeat" t={t} tremor={0.65} />
+            <InteractivePovFred character="maya" camPos={[0.16, 1.24, 0.04]} camLook={[-6.0, 1.04, -2.0]} pose="cabinSeat" t={t} />
             <PostFX ao={0} strength={0.3} />
           </>
         ) : (

@@ -37,6 +37,7 @@ import {
   type GravityHudSnapshot,
 } from "./data";
 import { InteractivePovFred } from "./FredPov";
+import { DynamicSkyDome } from "./MumbaiZeroGWorld";
 import { BlockyCharacter3D } from "./Characters";
 import {
   ExteriorAirliner,
@@ -140,22 +141,23 @@ export const DesertZeroGProps: React.FC<{
   liftM: number;
   snapAge?: number;
 }> = ({ t, liftM, snapAge = -1 }) => {
-  const SAND_N = 320;
+  // 420 fine golden sand grains & subtle rising dust wisps concentrated low over dunes/highway (NO weird floating white discs!)
+  const SAND_N = 420;
   const sandRef = useRef<THREE.InstancedMesh>(null!);
   const sandSeeds = useMemo(
     () =>
       Array.from({ length: SAND_N }, (_, i) => ({
-        x: (random(`sdx${i}`) - 0.5) * 90,
-        z: 10 - random(`sdz${i}`) * 110,
-        yFrac: random(`sdy${i}`),
-        s: 0.16 + random(`sds${i}`) * 0.42,
+        x: (random(`sdx${i}`) - 0.5) * 68,
+        z: 4 - random(`sdz${i}`) * 84,
+        yFrac: random(`sdy${i}`) ** 1.45,
+        s: 0.045 + random(`sds${i}`) * 0.11,
         ph: random(`sdp${i}`) * Math.PI * 2,
       })),
     []
   );
   const sandGeo = useMemo(() => new THREE.IcosahedronGeometry(1, 0), []);
   const sandMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: "#e8c484", transparent: true, opacity: 0.55, depthWrite: false }),
+    () => new THREE.MeshBasicMaterial({ color: "#d9a966", transparent: true, opacity: 0.58, depthWrite: false }),
     []
   );
 
@@ -168,10 +170,11 @@ export const DesertZeroGProps: React.FC<{
     const scl = new THREE.Vector3();
     for (let i = 0; i < SAND_N; i++) {
       const s = sandSeeds[i];
-      let y = 0.5 + s.yFrac * (liftM * 1.45 + 6) + Math.sin(t * 1.2 + s.ph) * 0.6;
-      if (snapAge >= 0) y = Math.max(0.15, y - 0.5 * 9.81 * snapAge * snapAge);
-      pos.set(s.x + Math.sin(t * 0.4 + s.ph) * 1.4, y, s.z);
-      scl.set(s.s * 1.4, s.s * 0.55, s.s);
+      // Stay cleanly in the low desert sand-curtain layer (0.2..11 m) — never floating white specks in dark sky!
+      let y = 0.25 + s.yFrac * Math.min(11.5, liftM * 0.52 + 3.2) + Math.sin(t * 1.1 + s.ph) * 0.25;
+      if (snapAge >= 0) y = Math.max(0.12, y - 0.5 * 9.81 * snapAge * snapAge);
+      pos.set(s.x + Math.sin(t * 0.4 + s.ph) * 0.9, y, s.z);
+      scl.set(s.s, s.s, s.s);
       m.compose(pos, quat, scl);
       im.setMatrixAt(i, m);
     }
@@ -244,6 +247,21 @@ export const DesertZeroGProps: React.FC<{
           <icosahedronGeometry args={[br, 0]} />
         </mesh>
       ))}
+      {/* Highway roadside wooden telegraph poles, guardrails, fuel pumps & Rajasthan dhaba details! */}
+      {[-4, -22, -40, -58, -76].map((pz, pi) => (
+        <group key={`dp${pi}`} position={[-8.8, 0, pz]}>
+          <Cyl p={[0, 4.2, 0]} r={0.14} r2={0.11} h={8.4} c="#6b4a2f" seg={6} />
+          <Box p={[0, 7.6, 0]} s={[2.1, 0.14, 0.14]} c="#5c3e26" />
+          {pi < 4 && (
+            <>
+              <Box p={[-0.75, 7.2, -9]} s={[0.04, 0.04, 18]} c="#22262e" shadow={false} />
+              <Box p={[0.75, 7.2, -9]} s={[0.04, 0.04, 18]} c="#22262e" shadow={false} />
+            </>
+          )}
+        </group>
+      ))}
+      <Box p={[11.5, 1.0, -14.5]} s={[0.9, 2.0, 0.7]} c="#e0483f" />
+      <Box p={[11.5, 1.0, -17.5]} s={[0.9, 2.0, 0.7]} c="#e0483f" />
       <instancedMesh ref={sandRef} args={[sandGeo, sandMat, SAND_N]} frustumCulled={false} />
     </group>
   );
@@ -275,13 +293,13 @@ export const V009Act3: React.FC = () => {
   ];
   const extCamLook: V3 = [0, 0.55, -0.3];
 
-  // Interior Seat 14A POV (Maya!)
+  // Interior Seat 14A POV (Maya — seated cleanly 0.80 m clear of port cabin wall, ZERO arm clipping!)
   const jetU = Math.min(1, Math.max(0, (t - ARR_MAYA_EXT_END) / Math.max(0.1, SW_JET_EXT_START - ARR_MAYA_EXT_END)));
-  const jetCamPos: V3 = [-0.04, 1.28 + Math.sin(t * 2.4) * 0.015, 0.02];
+  const jetCamPos: V3 = [0.18, 1.26 + Math.sin(t * 1.1) * 0.008, 0.06];
   const jetCamLook: V3 = [
-    sampleKeys([[ARR_MAYA_EXT_END, -1.35], [S_JET_INTRO.start + 7.0, -1.6], [S_JET_LIFT.start + 1.5, -5.6], [SW_JET_EXT_START, -6.2]], t),
-    sampleKeys([[ARR_MAYA_EXT_END, 1.12], [S_JET_LIFT.start + 1.5, 1.02], [S_JET_CLIMB.start + 3.0, 1.25], [FLAMEOUT_AT, 0.92], [SW_JET_EXT_START, 1.08]], t),
-    sampleKeys([[ARR_MAYA_EXT_END, -1.05], [S_JET_LIFT.start + 1.5, -1.85], [FLAMEOUT_AT, -2.0], [SW_JET_EXT_START, -1.85]], t),
+    sampleKeys([[ARR_MAYA_EXT_END, -1.6], [S_JET_INTRO.start + 7.0, -2.2], [S_JET_LIFT.start + 1.5, -5.6], [SW_JET_EXT_START, -6.2]], t),
+    sampleKeys([[ARR_MAYA_EXT_END, 1.14], [S_JET_LIFT.start + 1.5, 1.04], [S_JET_CLIMB.start + 3.0, 1.22], [FLAMEOUT_AT, 0.96], [SW_JET_EXT_START, 1.08]], t),
+    sampleKeys([[ARR_MAYA_EXT_END, -1.05], [S_JET_LIFT.start + 1.5, -1.75], [FLAMEOUT_AT, -1.90], [SW_JET_EXT_START, -1.75]], t),
   ];
   const zeroGFloat = Math.min(1, 0.35 + jetU * 0.65);
   const wingFlex = t >= FLAMEOUT_AT ? Math.max(0.18, 0.95 - (t - FLAMEOUT_AT) * 0.16) : Math.min(0.95, 0.35 + jetU * 0.65);
@@ -375,21 +393,23 @@ export const V009Act3: React.FC = () => {
           <GtaSatelliteGlide from="kabir" to="fred" u={0} t={ACT3_START + t} sky={atmosphereSkyAt(40.0)} altOverride={GTA_SAT_ALT} />
         ) : !inDesert ? (
           <>
-            <AimedCamera makeDefault position={jetCamPos} look={jetCamLook} fov={60} near={0.04} far={2400} />
+            <AimedCamera makeDefault position={jetCamPos} look={jetCamLook} fov={56} near={0.04} far={2400} />
             <StratosphereSkyAndClouds t={t} climbProgress={climbProgress} cloudDropM={cloudDropM} />
             <ambientLight intensity={0.78} color="#dcebff" />
             <directionalLight position={[-14, 18, -6]} intensity={2.1} color="#fff6e0" castShadow />
             <AirlinerCabinAndWing t={t} zeroGFloat={zeroGFloat} wingFlex={wingFlex} pitchRad={0.18 + jetU * 0.22} flameoutAge={flameoutAge} />
-            <InteractivePovFred character="maya" camPos={jetCamPos} camLook={jetCamLook} pose="cabinSeat" t={t} watchHot={t >= FLAMEOUT_AT} tremor={t >= FLAMEOUT_AT ? 0.15 : 0.55} />
+            <InteractivePovFred character="maya" camPos={jetCamPos} camLook={jetCamLook} pose="cabinSeat" t={t} watchHot={t >= FLAMEOUT_AT} />
             <PostFX ao={0.65} aoRadius={0.45} strength={0.28} />
           </>
         ) : (
           <>
             <AimedCamera makeDefault position={kabirCam.pos} look={kabirCam.look} fov={kabirCam.fov} near={0.1} far={2800} />
-            <DesertBackdrop focus={[0, 12, -26]} storm={0.42 + desU * 0.38} detail />
-            <directionalLight position={[40, 60, 20]} intensity={0.65} color="#a8d8ff" />
+            {/* detail={false} removes ugly low flat white cloud bars; tone-mapped DynamicSkyDome renders authentic icy desert sky! */}
+            <DesertBackdrop focus={[0, 12, -26]} storm={0.16 + desU * 0.24} detail={false} />
+            <DynamicSkyDome sky={sky} at={kabirCam.pos} starOpacity={desU * 0.25} />
+            <directionalLight position={[40, 60, 20]} intensity={0.75} color="#cde6ff" />
             <DesertZeroGProps t={t} liftM={liftM} />
-            <CondensationMistFX center={kabirCam.pos} t={t} strength={0.45 + desU * 0.3} frost radius={34} />
+            <CondensationMistFX center={kabirCam.pos} t={t} strength={0.24 + desU * 0.22} frost radius={34} />
             {/* Full 3D Kabir in terracotta desert kurta, sand trousers & aviator sunglasses revealed during GTA V arrive & depart! */}
             {kabirCam.showBody3D && (
               <BlockyCharacter3D character="kabir" position={kabirFeet} yaw={Math.PI} t={t} floating />

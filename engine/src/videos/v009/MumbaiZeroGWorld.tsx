@@ -21,14 +21,15 @@ import {
   Ground,
   CityRows,
   LocalTrain,
+  SKINS,
   StreetFurniture,
-  Walkers,
   signTex,
   boardTex,
   texMat,
   tiled,
   faced,
 } from "../../worlds/MumbaiStreet";
+import { BlockyPerson, type PersonLook } from "../../three/BlockyPerson";
 import { SouthMumbaiSkyline } from "../../worlds/MumbaiLandmarks";
 import { CondensationMistFX } from "../../three/ZeroGFluidFX";
 import { MinecraftImpactBurst, type ImpactBurstSpec } from "../../three/MinecraftImpactFX";
@@ -176,6 +177,206 @@ const SintexTank: React.FC = memo(() => (
   </group>
 ));
 
+// ---- COLLISION-SAFE MUMBAI STREET WALKERS (NEVER walk through Fred at x=-4.8, z=0.85 or through each other!) ----
+const SAFE_WALKERS: { look: PersonLook; z: number; dir: 1 | -1; speed: number; xMin: number; xMax: number; ph: number }[] = [
+  // Near footpath EAST of Fred & Raju Chai (strictly x = +3.5 .. +48!)
+  { look: { skin: SKINS[0], top: "#f4efe6", bottom: "#2b4570", collar: "#f4efe6", buttons: true, watch: "#2b2f36", shoe: "#3d2a1a" }, z: 0.75, dir: 1, speed: 1.25, xMin: 4.0, xMax: 46, ph: 0.1 },
+  { look: { skin: SKINS[2], top: "#e78fb3", bottom: "#e78fb3", saree: "#8e6cc9", bindi: true, longHair: true, bangles: "#e0483f", chappal: true }, z: 1.48, dir: -1, speed: 1.05, xMin: 5.0, xMax: 48, ph: 0.55 },
+  // Near footpath WEST of Fred (strictly x = -48 .. -11.5!)
+  { look: { skin: SKINS[3], top: "#58b04a", bottom: "#3d4756", bag: "#2b4570", specs: true, watch: "#c9a44a" }, z: 1.15, dir: -1, speed: 1.35, xMin: -46, xMax: -12.0, ph: 0.25 },
+  // Far footpath across the avenue (z = 11.15, well clear of Fred!)
+  { look: { skin: SKINS[4], top: "#f2992e", bottom: "#f4efe6", dupatta: "#e0483f", longHair: true, bindi: true, chappal: true }, z: 11.05, dir: 1, speed: 1.15, xMin: -42, xMax: 42, ph: 0.35 },
+  { look: { skin: SKINS[5], top: "#3d4756", bottom: "#c9a46a", cap: "#f4efe6", beard: true, chappal: true }, z: 11.35, dir: -1, speed: 1.2, xMin: -44, xMax: 44, ph: 0.78 },
+];
+
+const MumbaiSafeWalkers: React.FC<{ vt: number }> = ({ vt }) => (
+  <group>
+    {SAFE_WALKERS.map((w, i) => {
+      const span = w.xMax - w.xMin;
+      // Smooth ping-pong walk strictly inside [xMin, xMax] so walkers NEVER cross into Fred's footprint!
+      const raw = ((vt * w.speed + w.ph * span * 2) % (span * 2));
+      const fwd = raw < span;
+      const x = fwd ? w.xMin + raw : w.xMax - (raw - span);
+      const yaw = fwd ? Math.PI / 2 : -Math.PI / 2;
+      const sw = Math.sin(vt * w.speed * 4.2 + i) * 0.42;
+      return (
+        <BlockyPerson
+          key={i}
+          position={[x, Math.abs(Math.cos(vt * w.speed * 4.2 + i)) * 0.02, w.z]}
+          yaw={yaw}
+          look={w.look}
+          pose={{ step: sw, lArm: { pitch: sw * 0.6 }, rArm: { pitch: -sw * 0.6 }, headYaw: 0.2 * Math.sin(vt * 0.4 + i) }}
+        />
+      );
+    })}
+  </group>
+);
+
+// ---- DENSE GRIDDED MUMBAI CITY SURROUNDS (-310 m .. +310 m) — ZERO BLANK GREY SLABS ANYWHERE! ----
+let cityGridTexCache: THREE.CanvasTexture | null = null;
+function cityRoadGridTex(): THREE.CanvasTexture {
+  if (cityGridTexCache) return cityGridTexCache;
+  const N = 1024;
+  const c = document.createElement("canvas"); c.width = c.height = N;
+  const ctx = c.getContext("2d")!;
+  // Concrete urban block base
+  ctx.fillStyle = "#8a857a";
+  ctx.fillRect(0, 0, N, N);
+  // Crisp dark charcoal asphalt cross-streets & avenues every 128 px (~40 m real blocks!)
+  for (let i = 0; i < N; i += 128) {
+    ctx.fillStyle = "#3c424c";
+    ctx.fillRect(i, 0, 26, N);
+    ctx.fillRect(0, i, N, 26);
+    // Light sidewalk curb trims
+    ctx.fillStyle = "#b5afa2";
+    ctx.fillRect(i + 26, 0, 5, N);
+    ctx.fillRect(i - 5, 0, 5, N);
+    ctx.fillRect(0, i + 26, N, 5);
+    ctx.fillRect(0, i - 5, N, 5);
+    // Crisp white lane dashes
+    ctx.fillStyle = "#e6ebf0";
+    for (let d = 6; d < N; d += 24) {
+      ctx.fillRect(i + 12, d, 2, 11);
+      ctx.fillRect(d, i + 12, 11, 2);
+    }
+  }
+  cityGridTexCache = new THREE.CanvasTexture(c);
+  cityGridTexCache.colorSpace = THREE.SRGBColorSpace;
+  cityGridTexCache.wrapS = cityGridTexCache.wrapT = THREE.RepeatWrapping;
+  cityGridTexCache.repeat.set(2, 2);
+  cityGridTexCache.anisotropy = 8;
+  return cityGridTexCache;
+}
+
+let cityWinTexCache: THREE.CanvasTexture | null = null;
+function cityBlockWinTex(): THREE.CanvasTexture {
+  if (cityWinTexCache) return cityWinTexCache;
+  const W = 256, H = 512;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#ece6dc";
+  ctx.fillRect(0, 0, W, H);
+  const cols = 6, rows = 14, cw = W / cols, rh = H / rows;
+  for (let r = 0; r < rows; r++) {
+    ctx.fillStyle = "rgba(0,0,0,0.12)";
+    ctx.fillRect(0, r * rh, W, 3);
+    for (let col = 0; col < cols; col++) {
+      const lit = ((r * 5 + col * 11) % 9) === 0;
+      ctx.fillStyle = lit ? "#ffe6a6" : ((r + col) % 2 === 0 ? "#243f57" : "#1c3042");
+      ctx.fillRect(col * cw + 6, r * rh + 7, cw - 12, rh - 12);
+      ctx.fillStyle = "rgba(185,228,255,0.22)";
+      ctx.fillRect(col * cw + 7, r * rh + 8, cw - 14, 3);
+    }
+  }
+  cityWinTexCache = new THREE.CanvasTexture(c);
+  cityWinTexCache.colorSpace = THREE.SRGBColorSpace;
+  cityWinTexCache.anisotropy = 8;
+  return cityWinTexCache;
+}
+
+const MumbaiCitySurrounds: React.FC<{ extendHorizon: boolean }> = memo(({ extendHorizon }) => {
+  const { bldMesh, tankMesh, treeTrunks, treeCrowns } = useMemo(() => {
+    const pal = ["#dfd4c0", "#cf8c66", "#8cb2cf", "#ebe5da", "#bd7260", "#9db89e", "#e0b872", "#b3aec2", "#cdd6de"];
+    const bMats: THREE.Matrix4[] = [], bCols: string[] = [];
+    const tMats: THREE.Matrix4[] = [];
+    const trMats: THREE.Matrix4[] = [], crMats: THREE.Matrix4[] = [], crCols: string[] = [];
+
+    // Fill a dense gridded neighborhood from -295..+295 m in X & Z (keeping hero street z in [-16..+33] & landmarks clear!)
+    const STEP = 26;
+    for (let gx = -11; gx <= 11; gx++) {
+      for (let gz = -11; gz <= 11; gz++) {
+        const cx = gx * STEP + (random(`mcx${gx}_${gz}`) - 0.5) * 4;
+        const cz = gz * STEP + (random(`mcz${gx}_${gz}`) - 0.5) * 4;
+        if (Math.hypot(cx, cz) > 305) continue;
+        // Leave crisp arterial avenues every 3 blocks & hero MumbaiStreet corridor (z in [-17..+34]) clear!
+        if (cz > -17 && cz < 35) continue;
+        if (Math.abs(gx) % 4 === 0 && Math.abs(gz) > 1) continue;
+        // Exclude SouthMumbaiSkyline rotated 180 deg landmarks:
+        // Antilia at [24, 82], Twin Imperial at [112..152, 148], Gateway+Taj at [-66, 104], Sea Link at [115, 195]!
+        if (Math.hypot(cx - 24, cz - 82) < 34) continue;
+        if (Math.hypot(cx - 132, cz - 148) < 42) continue;
+        if (Math.hypot(cx + 66, cz - 104) < 56) continue;
+        if (cz > 168 && Math.abs(cx - 115) < 160) continue;
+
+        // Occasional lush green city park/maidan plot with clusters of trees!
+        if (random(`mpk${gx}_${gz}`) > 0.88) {
+          for (let ti = 0; ti < 4; ti++) {
+            const tx = cx + (random(`mtx${gx}_${gz}_${ti}`) - 0.5) * 16;
+            const tz = cz + (random(`mtz${gx}_${gz}_${ti}`) - 0.5) * 16;
+            const th = 4.5 + random(`mth${gx}_${gz}_${ti}`) * 3.5;
+            const tr = 2.4 + random(`mtr${gx}_${gz}_${ti}`) * 1.6;
+            trMats.push(new THREE.Matrix4().compose(new THREE.Vector3(tx, th / 2, tz), new THREE.Quaternion(), new THREE.Vector3(0.55, th, 0.55)));
+            crMats.push(new THREE.Matrix4().compose(new THREE.Vector3(tx, th + tr * 0.4, tz), new THREE.Quaternion(), new THREE.Vector3(tr, tr * 0.85, tr)));
+            crCols.push(ti % 2 === 0 ? "#2e7d34" : "#3f9442");
+          }
+          continue;
+        }
+
+        const w = 13 + random(`mcw${gx}_${gz}`) * 9;
+        const d = 13 + random(`mcd${gx}_${gz}`) * 9;
+        const dist = Math.hypot(cx, cz);
+        const h = 14 + random(`mch${gx}_${gz}`) ** 1.35 * (dist < 140 ? 34 : 58);
+        bMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx, h / 2 - 0.15, cz), new THREE.Quaternion(), new THREE.Vector3(w, h, d)));
+        bCols.push(pal[Math.floor(random(`mcc${gx}_${gz}`) * pal.length)]);
+        // Black rooftop Sintex water tank on top of every apartment block!
+        tMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx + w * 0.2, h + 0.7, cz - d * 0.18), new THREE.Quaternion(), new THREE.Vector3(1.6, 1.5, 1.6)));
+        // Street tree beside block corner
+        if ((gx + gz) % 2 === 0) {
+          const tx = cx - w * 0.62, tz = cz + d * 0.55;
+          trMats.push(new THREE.Matrix4().compose(new THREE.Vector3(tx, 2.5, tz), new THREE.Quaternion(), new THREE.Vector3(0.45, 5, 0.45)));
+          crMats.push(new THREE.Matrix4().compose(new THREE.Vector3(tx, 6.2, tz), new THREE.Quaternion(), new THREE.Vector3(2.3, 2.0, 2.3)));
+          crCols.push("#348238");
+        }
+      }
+    }
+
+    const sideMat = new THREE.MeshStandardMaterial({ map: cityBlockWinTex(), roughness: 0.78, flatShading: true });
+    const roofMat = new THREE.MeshStandardMaterial({ color: "#8c929c", roughness: 0.92, flatShading: true });
+    const imB = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), [sideMat, sideMat, roofMat, roofMat, sideMat, sideMat], bMats.length);
+    const col = new THREE.Color();
+    bMats.forEach((M, i) => { imB.setMatrixAt(i, M); imB.setColorAt(i, col.set(bCols[i])); });
+    imB.castShadow = false; imB.receiveShadow = true; imB.frustumCulled = false;
+
+    const imT = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.5, 1, 8), flatMat("#1d232b"), tMats.length);
+    tMats.forEach((M, i) => imT.setMatrixAt(i, M));
+    imT.frustumCulled = false;
+
+    const imTr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.5, 1, 6), flatMat("#5e3f28"), trMats.length);
+    trMats.forEach((M, i) => imTr.setMatrixAt(i, M));
+    imTr.frustumCulled = false;
+
+    const imCr = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), flatMat("#ffffff"), crMats.length);
+    crMats.forEach((M, i) => { imCr.setMatrixAt(i, M); imCr.setColorAt(i, col.set(crCols[i])); });
+    imCr.frustumCulled = false;
+
+    return { bldMesh: imB, tankMesh: imT, treeTrunks: imTr, treeCrowns: imCr };
+  }, []);
+
+  const roadBaseMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ map: cityRoadGridTex(), roughness: 0.95, flatShading: true }),
+    []
+  );
+
+  return (
+    <group>
+      {/* Gridded Mumbai Asphalt Streets & Sidewalk Base covering -310..+310 m (ZERO blank grey patches!) */}
+      <mesh position={[0, -0.22, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={roadBaseMat}>
+        <circleGeometry args={[318, 48]} />
+      </mesh>
+      {/* When not inside PlanetPullOut (Act 1 / Act 5 street & 54.5 m), add rich distant coastal sea & skyline floor! */}
+      {extendHorizon && (
+        <mesh position={[0, -0.35, 0]} rotation={[-Math.PI / 2, 0, 0]} material={flatMat("#22689c")}>
+          <ringGeometry args={[316, 2600, 48]} />
+        </mesh>
+      )}
+      <primitive object={bldMesh} />
+      <primitive object={tankMesh} />
+      <primitive object={treeTrunks} />
+      <primitive object={treeCrowns} />
+    </group>
+  );
+});
+
 /** Dynamic Camera-Centered Mumbai Sky Dome driven by our continuous SkyPreset (noon -> misty -> indigo). */
 export const DynamicSkyDome: React.FC<{ sky: SkyPreset; at: V3; starOpacity?: number }> = ({ sky, at, starOpacity = 0 }) => {
   const uniforms = useMemo(
@@ -310,8 +511,9 @@ export const MumbaiZeroGWorld: React.FC<{
         </>
       )}
 
-      {/* ---- 1. ANCHORED MUMBAI STREET, SHOPS, BOLTED LAMPS & TREES (NEVER FLOAT!) ---- */}
-      <Ground />
+      {/* ---- 1. ANCHORED MUMBAI STREET, DENSE CITY GRID SURROUNDS, SHOPS, BOLTED LAMPS & TREES ---- */}
+      <Ground outerDisc={false} />
+      <MumbaiCitySurrounds extendHorizon={showSkyDome} />
       <CityRows />
       <StreetFurniture />
       <HeroChaiTapri zeroGLift={zeroGLift} snapAge={snapAge} t={t} />
@@ -322,7 +524,7 @@ export const MumbaiZeroGWorld: React.FC<{
           <LocalTrain x={(((t * 14) % 520) + 520) % 520 - 260} z={13} dir={1} />
         </group>
       )}
-      {zeroGLift < 0.05 && <Walkers vt={t} />}
+      {zeroGLift < 0.05 && <MumbaiSafeWalkers vt={t} />}
       <Crows vt={t} />
 
       {/* ---- 2. ICONIC SOUTH MUMBAI LANDMARKS IN DIRECT FORWARD SIGHTLINE (+Z)! ---- */}

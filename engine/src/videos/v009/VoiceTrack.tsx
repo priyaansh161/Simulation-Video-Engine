@@ -26,7 +26,10 @@ export const V009Voice: React.FC<{ lines: LinePlacement[] }> = ({ lines }) => {
   );
 };
 
-/** Crisp SFX cues cleanly ducked beneath Brandon's voice, blooming to full richness during 3.5-4.5 s silent pauses! */
+/** Master SFX attenuation (-38% per owner review so SFX stay punchy without overpowering Brandon!). */
+const SFX_MASTER_GAIN = 0.62;
+
+/** Crisp SFX cues cleanly ducked beneath Brandon's voice, blooming to balanced richness during 3.5-4.5 s silent pauses! */
 export const V009Sfx: React.FC<{ cues: V009Cue[]; lines: LinePlacement[] }> = ({ cues, lines }) => {
   const { fps } = useVideoConfig();
   return (
@@ -43,8 +46,8 @@ export const V009Sfx: React.FC<{ cues: V009Cue[]; lines: LinePlacement[] }> = ({
                 const absS = c.at + localS;
                 const envIn = Math.min(1, localS / 0.12);
                 const envOut = Math.min(1, Math.max(0, (c.duration - localS) / 0.35));
-                const duck = isSpeaking(lines)(absS) ? 0.42 : 1.0;
-                return c.volume * envIn * envOut * duck;
+                const duck = isSpeaking(lines)(absS) ? 0.38 : 1.0;
+                return c.volume * SFX_MASTER_GAIN * envIn * envOut * duck;
               }}
             />
           </Sequence>
