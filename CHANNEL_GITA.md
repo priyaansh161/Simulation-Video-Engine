@@ -131,7 +131,7 @@ The owner works with two AI agents on this channel: **Claude Code** (folder `One
 | 5 | FLu7uJk6Tv4 | Gojo vs Minato | `videos/awkward-scale-04-gojo-vs-minato` | Antigravity |
 | 6 | 18RWqjPdCtI | Shrank by Half | `videos/awkward-scale-05-shrink-by-half` | Claude |
 | 7 (Private) | 4eyIuiAFwvQ | Phone Number Inside Pi | `videos/awkward-scale-06-pi` | Claude |
-| 8 (Ready) | (pending upload) | Black Hole Remake (v5.0) | `videos/awkward-scale-07-black-hole` | Antigravity |
+| 8 (Private) | 2pJ8MAZDw-8 | Black Hole Remake (v5.0) | `videos/awkward-scale-07-black-hole` | Antigravity |
 | – | (unpublished) | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
 
 Folder numbers 02–04 clash with channel order (both agents started numbering at 02). **Next free folder number: 08.** Add a row here every time a video is published.
