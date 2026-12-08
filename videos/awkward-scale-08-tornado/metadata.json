@@ -1,0 +1,22 @@
+{
+  "title": "What If a Tornado Never Stopped Growing? (EF0 to EF10)",
+  "description": "Simulations where reality gets pushed until it gets awkward.\n\nWhat if a tornado started on an ordinary sunny city street at EF 0.0 and never stopped climbing? Every single decimal point on the Enhanced Fujita scale unlocks a new physical threshold — from swirling dust, street signs, peeled roof panels, sheared steel lampposts, and orbiting cars, to hollow downtown towers collapsing wall-by-wall, an NRC-spec nuclear containment dome holding past EF5, breaking Mach 1.0, and one unbroken street-to-planet pull-out through Venus-hot supersonic plasma all the way to Earth's escape velocity.\n\nTwo rules: you are anchored to an invincible first-person POV camera, and everything around you obeys real atmospheric physics and structural engineering limits. Damage counters track public property and infrastructure only.\n\nCHAPTERS\n0:00 Cold Open: EF 9.8 From Orbit\n0:24 Street Level: EF 0.0 to EF 2.0\n1:01 EF 0.8: Flying Stop Sign Near-Miss\n1:39 EF 1.6: Sheared Steel Lamppost Near-Miss\n1:58 EF 2.0: Parked Cars Enter Orbit\n2:19 Downtown Hollowed: EF 2.5 to EF 5.0\n3:00 EF 3.6: High-Rises Peel Top-Down\n3:41 EF 5.0: Bridge Creek-Moore and Joplin Records\n4:15 Off the Chart: EF 5.5 El Reno Multi-Vortex\n4:41 EF 6.0: Explosive Vacuum Window Blowout\n5:07 EF 6.5: Nuclear Power Plant vs. Mega-Tornado\n5:43 EF 7.0: Mach 1.0 Sound Barrier Broken\n6:16 Supersonic Hyper-Vortex: Past Neptune Winds\n6:40 EF 8.0: 464 C Venus-Hot Friction Furnace\n7:21 EF 8.6: Continental Pull-Out\n7:43 EF 9.2: Karman Line and Whole-Planet Storm\n8:13 EF 9.6: Wider Than Jupiter's Great Red Spot\n8:35 EF 10.0: Earth Escape Velocity (11.2 km/s)\n9:03 Back on Main Avenue\n\nPHYSICS & FORMULAS\nAerodynamic dynamic wind pressure: q = 0.5 * rho * v^2 (rho = 1.225 kg/m^3 at sea level). Cyclostrophic core pressure drop follows a Rankine vortex profile clamped to vacuum at hypersonic speeds. Vortex kinetic energy is converted to Gutenberg-Richter earthquake magnitude equivalent via log10(E) = 4.8 + 1.5 * M. Supersonic friction heating uses diatomic ideal-air stagnation temperature T_stag = T_0 * (1 + 0.2 * Mach^2).\n\nSOURCES\nEnhanced Fujita (EF) Scale thresholds (NOAA / National Weather Service) · Bridge Creek-Moore 1999 peak wind ~486 km/h (Doppler on Wheels / NWS) · El Reno 2013 record width 4.2 km (NWS) · Joplin 2011 ~$2.8B & Hurricane Katrina ~$125B property damage (NOAA NCEI) · Typhoon Tip 1979 record 870 hPa (WMO) · Nuclear containment dome EF5 tornado design basis ~1.2 m reinforced concrete (U.S. NRC Regulatory Guide 1.76) · Gutenberg-Richter seismic relation, 2011 Tohoku M 9.0 & 1960 Chile M 9.5 (USGS) · Earth diameter 12,742 km, escape velocity 11.186 km/s, Venus 465 C, Neptune winds ~2,100 km/h, Jupiter Great Red Spot ~16,350 km, Sun photosphere ~5,500 C (NASA Fact Sheets) · Global built infrastructure ~$110T (World Bank / McKinsey Global Institute). Map boundaries use official Natural Earth and Survey of India data.\n\nHOW THIS WAS MADE\nAwkward Scale is an AI-produced channel. Research, script, voiceover & SFX (ElevenLabs Creator), procedural flat low-poly 3D physics animation (Three.js, Rapier, Remotion), music, and editing were created with AI tools under human creative direction.\n\n#whatif #tornado #physics #simulation #science #awkwardscale\n",
+  "tags": [
+    "what if",
+    "what if a tornado never stopped growing",
+    "ef5 tornado",
+    "ef6 tornado",
+    "ef10 tornado",
+    "tornado simulation",
+    "tornado vs nuclear power plant",
+    "enhanced fujita scale",
+    "physics simulation",
+    "3d simulation",
+    "speed of sound",
+    "escape velocity",
+    "science",
+    "awkward scale"
+  ],
+  "categoryId": "28",
+  "containsSyntheticMedia": true
+}

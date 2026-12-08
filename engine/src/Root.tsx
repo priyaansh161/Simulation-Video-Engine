@@ -43,6 +43,11 @@ import { V005Full, FULL_DURATION as V005_FULL_DUR } from "./videos/v005/Full";
 import { MathTestCard, MATH_TEST_SECONDS } from "./videos/v006/MathTestCard";
 import { KitTest, KIT_TEST_SECONDS } from "./videos/v006/KitTest";
 import { Pi, VIDEO_SECONDS as V006_SECONDS } from "./videos/v006/Pi";
+import { V008Act1, ACT1_DURATION as V008_ACT1_DUR } from "./videos/v008/Act1";
+import { V008Act2, ACT2_DURATION as V008_ACT2_DUR } from "./videos/v008/Act2";
+import { V008Act3, ACT3_DURATION as V008_ACT3_DUR } from "./videos/v008/Act3";
+import { V008Act4, ACT4_DURATION as V008_ACT4_DUR } from "./videos/v008/Act4";
+import { V008Act5, ACT5_DURATION as V008_ACT5_DUR } from "./videos/v008/Act5";
 import { V007Act1, ACT1_DURATION as V007_ACT1_DUR } from "./videos/v007/Act1";
 import { V007Act2, ACT2_DURATION as V007_ACT2_DUR } from "./videos/v007/Act2";
 import { V007Act3, ACT3_DURATION as V007_ACT3_DUR } from "./videos/v007/Act3";
@@ -52,6 +57,11 @@ import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="V008-Act1" component={V008Act1} durationInFrames={Math.ceil(V008_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V008-Act2" component={V008Act2} durationInFrames={Math.ceil(V008_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V008-Act3" component={V008Act3} durationInFrames={Math.ceil(V008_ACT3_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V008-Act4" component={V008Act4} durationInFrames={Math.ceil(V008_ACT4_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V008-Act5" component={V008Act5} durationInFrames={Math.ceil(V008_ACT5_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V007-Act1" component={V007Act1} durationInFrames={Math.ceil(V007_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V007-Act2" component={V007Act2} durationInFrames={Math.ceil(V007_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V007-Act3" component={V007Act3} durationInFrames={Math.ceil(V007_ACT3_DUR * FPS)} fps={FPS} width={1920} height={1080} />
