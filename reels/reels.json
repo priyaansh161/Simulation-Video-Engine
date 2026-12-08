@@ -208,6 +208,104 @@
     "were just 3?"
    ],
    "captions": "srt:videos/awkward-scale-06-pi/final/awkward-scale-06.en.srt"
+  },
+  {
+   "id": "reel-07a-coin-black-hole-street",
+   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "cuts": [
+    [
+     0.0,
+     11.75
+    ],
+    [
+     153.7,
+     176.0
+    ]
+   ],
+   "title": [
+    "A coin-sized black hole",
+    "is eating Earth"
+   ],
+   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "fixes": {
+    "K�rm�n": "Kármán"
+   }
+  },
+  {
+   "id": "reel-07b-city-torn-apart",
+   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "cuts": [
+    [
+     176.2,
+     214.9
+    ]
+   ],
+   "title": [
+    "Gravity doesn't crush a city.",
+    "It stretches it."
+   ],
+   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "fixes": {
+    "K�rm�n": "Kármán"
+   }
+  },
+  {
+   "id": "reel-07c-oceans-boil",
+   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "cuts": [
+    [
+     329.4,
+     349.2
+    ],
+    [
+     353.2,
+     375.9
+    ]
+   ],
+   "title": [
+    "The Arabian Sea",
+    "boils into the sky"
+   ],
+   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "fixes": {
+    "K�rm�n": "Kármán"
+   }
+  },
+  {
+   "id": "reel-07d-earth-in-a-coin",
+   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "cuts": [
+    [
+     406.2,
+     441.5
+    ]
+   ],
+   "title": [
+    "All of Earth,",
+    "squeezed into a coin"
+   ],
+   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "fixes": {
+    "K�rm�n": "Kármán"
+   }
+  },
+  {
+   "id": "reel-07e-solar-system-gone",
+   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "cuts": [
+    [
+     493.5,
+     531.9
+    ]
+   ],
+   "title": [
+    "A black hole bigger",
+    "than our Solar System"
+   ],
+   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "fixes": {
+    "K�rm�n": "Kármán"
+   }
   }
  ]
 }
