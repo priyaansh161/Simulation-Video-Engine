@@ -45,6 +45,38 @@ export const flatMat = (c: string) => {
   if (!matCache.has(c)) matCache.set(c, withJitter(new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 1, metalness: 0 })));
   return matCache.get(c)!;
 };
+
+/**
+ * Engine v5.4 Surface Material Tiers: keeps 100% pure flat-shaded blocky DNA & vibrant poppy colours,
+ * while giving vehicles, glass, asphalt, metal and foliage realistic light catchlights instead of uniform chalk.
+ */
+export type SurfaceKind = "matte" | "asphalt" | "paint" | "glass" | "metal" | "foliage" | "litWindow";
+const SURFACE_SPEC: Record<SurfaceKind, { roughness: number; metalness: number; cell?: number; emissiveBoost?: number }> = {
+  matte:     { roughness: 0.88, metalness: 0.0,  cell: 0.8 },
+  asphalt:   { roughness: 0.62, metalness: 0.04, cell: 1.6 },
+  paint:     { roughness: 0.34, metalness: 0.14, cell: 0.6 },
+  glass:     { roughness: 0.14, metalness: 0.25, cell: 1.2 },
+  metal:     { roughness: 0.30, metalness: 0.62, cell: 0.5 },
+  foliage:   { roughness: 0.76, metalness: 0.0,  cell: 0.5 },
+  litWindow: { roughness: 0.22, metalness: 0.08, emissiveBoost: 0.24 },
+};
+const surfCache = new Map<string, THREE.MeshStandardMaterial>();
+export const surfaceMat = (c: string, kind: SurfaceKind = "matte", emissiveIntensity?: number): THREE.MeshStandardMaterial => {
+  const ei = emissiveIntensity ?? SURFACE_SPEC[kind].emissiveBoost ?? 0;
+  const key = `${kind}|${c}|${ei.toFixed(2)}`;
+  if (!surfCache.has(key)) {
+    const sp = SURFACE_SPEC[kind];
+    const m = new THREE.MeshStandardMaterial({
+      color: c,
+      flatShading: true,
+      roughness: sp.roughness,
+      metalness: sp.metalness,
+      ...(ei > 0 ? { emissive: new THREE.Color(c), emissiveIntensity: ei } : {}),
+    });
+    surfCache.set(key, sp.cell ? withJitter(m, sp.cell) : m);
+  }
+  return surfCache.get(key)!;
+};
 const glowMat = new THREE.MeshBasicMaterial({ color: "#fff1b8" });
 const NO_SHADOW = new Set<THREE.Material>();
 

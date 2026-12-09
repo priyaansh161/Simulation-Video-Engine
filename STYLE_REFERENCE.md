@@ -67,6 +67,19 @@ Reference: 10:48 long, **535k views in 11 days**, about **28 times** that channe
 | Views | 109k | 1.69M | 535k in 11 days |
 | Tools | Remotion 2D + ElevenLabs | Three.js inside Remotion + Sketchfab | Three.js inside Remotion + Mixamo/Sketchfab + ElevenLabs |
 
-## Awkward Scale's own direction (draft, to be finalized with the logo)
-- The brand idea is **scale pushed until it breaks**: rulers, measuring ticks, gauges that overflow, counters that run out of digits, objects that crack the frame.
-- The "what if" simulations need bolder, more playful motion than the reference. The geopolitics and map videos can borrow its calm, documentary tone.
+## Awkward Scale's own direction (Engine v5.4 — see DIRECTION_GITA.md)
+- **Vibrant sunlit cinematic low-poly:** keep Awkward Scale's bright poppy sunlit colors, azure blue skies, and bold reds/blues/greens — paired with warm-key/cool-shadow contrast, close sunlit exponential haze, glossy/glass/metallic material tiers, local dynamic lights, and smooth volumetric natural VFX.
+- **Filmmaking over dashboard simulation:** continuous progression (zero abrupt world pops), intentional multi-angle cuts, reactive NPCs & civic escalation, clean 1–2 line HUD + diegetic in-world screens, understated 2nd-person narration, dynamic music, and rotated hook archetypes.
+
+---
+
+# Reference 4: "What If You Became 1% More Radioactive Every Second?" (Δ Delta)
+
+Reference: 11:23 long, **1.02M views**, 11 chapters, published Nov 2026 (`l10gi_U-6rQ`). Inspiration only — never copy their muted twilight palette or video; adapt the filmmaking craft into Awkward Scale's own vibrant sunlit style (`DIRECTION_GITA.md`).
+
+## What makes it work
+- **Simpler geometry, richer lighting & atmosphere:** plain faceless blocky humans and simple box cars/buildings look cinematic because of directional sunlight, close atmospheric haze, local dynamic lights (flashing police strobes, glowing subject casting shadows outward), specular road/glass sheen, auto-exposure sky dimming, and smooth volumetric fire/smoke/blast shaders over blocky architecture.
+- **~70 deliberate cinematic cuts over one continuous progression:** mixes POV, tight prop close-ups (waist pager, analog `mR/hr` needle dial, officer's phone camera filling with gamma specks, people walking down basement stairs), 3rd-person reverse shots (behind dying drone, past abandoned flashing cop cars), top-down perimeter diagrams, and atomic cutaways.
+- **NPCs tell the first 4.5 minutes:** beat cop's pager → cruiser + sergeant with bigger meter → crowd pushed back → rush-hour avenue closed → hazmat team backing away → live helicopter feed on plaza billboards → cop radioed back leaving you alone → shelter-in-place alert + crowd sprinting inside + metal shutters slamming → bomb-squad robot frying → police drone wobbling and crashing.
+- **Minimal 2-line HUD + diegetic telemetry:** plain white `TIME PASSED` + `RADIATION` top-left (no boxes/cards); all rich data lives inside the 3D scene on pagers, meters, phones, and billboards.
+- **Understated writing (~63 wpm), silence & mid-video twist:** short eerie 2nd-person observations (*"The plaza is empty now, and the walk signal still changes"*), 8–14 s diegetic SFX stretches, and a brilliant mid-video physics false-ending (you run out of atoms at ~91 min → *"But that only happened because you ran out. Imagine you never run out"*) that resets retention for the cosmic act.

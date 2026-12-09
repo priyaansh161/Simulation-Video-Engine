@@ -11,7 +11,7 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 **Rendering itself costs nothing** (it's the laptop's CPU). Waiting on a background render costs nothing either.
 
 ## Rules
-- **One fresh session per video.** Everything needed is in files: CHANNEL_GITA.md, brand/STYLE_GUIDE.md, engine/README.md, this file, and `videos/001-twice-as-high/` as the worked example. Don't continue old sessions.
+- **One fresh session per video.** Everything needed is in files: DIRECTION_GITA.md, CHANNEL_GITA.md, brand/STYLE_GUIDE.md, engine/README.md, this file, and `videos/001-twice-as-high/` as the worked example. Don't continue old sessions.
 - **Default model: Opus 5.5** (`claude-opus-5-5`) for Awkward Scale work (owner decision 2026-12-07): sessions here are mostly engine changes or video creation, which need the best model. Sonnet is optional for small routine chores only. The other cost rules below still apply.
 - **Reuse the engine.** Copy and adapt an existing act (`engine/src/videos/v001/*.tsx`) rather than writing new systems. New reusable parts go in `engine/src/kit/` or `engine/src/three/`.
 - **Check visuals sparingly:** one contact sheet per act at 0.4 scale (`remotion still --scale=0.4`, stitched with PIL), and only for new kinds of shots. No full-size frame reads unless something's broken.
@@ -32,7 +32,7 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 ## Engine v2 checklist (use on every video)
 - Platforms Remy lands on: use `<Model>` + `topOf()`; never guess a roof height.
 - Always wrap a composition in `<SoundBed>` with music for its full length; run `assemble.py` (it fails on silence > 1 s below -45 dB).
-- HUD: use `MetricHud` (`kit/Metrics.tsx`): list every metric relevant to the simulation with time windows; at least 3-4 visible at every moment (the engine backfills and warns). Never a HUD that only shows the jump number.
+- HUD (Engine v5.4 / DIRECTION_GITA §4): 3–4+ dashboard cards are **NOT mandatory**. Default to clean 1–2 line `MinimalHud` (`kit/MinimalHud.tsx`) + diegetic in-world screens (`three/DiegeticScreen.tsx`: pagers, analog gauges, phones, live plaza billboards). Use multi-card `MetricHud` only when multi-metric telemetry genuinely helps viewer engagement.
 - Look: flat low-poly (`look="flat"`, `FlatBuilding`, `Tufts`, shadows on, low sun, sky + haze).
 - Planets/Moon/Mars: real textures + `Terrain`; add `<FrameKick/>` in the canvas. Put planet and model credits in the video description.
 - New models: `python scripts/sketchfab.py search "..."`, `get <uid> <name>`, then `pack_glb.py`; add to `models.ts`.
@@ -41,7 +41,7 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 - India maps: official boundaries only (`engine/src/data/world_ind.json`).
 - Final audio must use the Creator workspace (`--final`); the free key is for tests only.
 - Every video ends with `engine/src/kit/Outro.tsx`.
-- Pacing: give beats room; no dead silences over ~3 s (compress with a labelled fast-forward).
+- Pacing (DIRECTION_GITA §6): never allow a dead/idle screen where nothing moves; 6–12 s narration-free stretches ARE great when active visuals, camera motion, NPCs, and rich diegetic SFX hold attention. Dynamic music builds/drops are allowed.
 
 ## Cheap contact sheet (proven on the 001 re-cut)
 `npx remotion render src/index.ts <Comp> out/t.mp4 --scale=0.3 --every-nth-frame=60`, then `ffmpeg -i out/t.mp4 -vf "select='not(mod(n\,6))',scale=480:-1,tile=4x3" -frames:v 1 sheet.png`.

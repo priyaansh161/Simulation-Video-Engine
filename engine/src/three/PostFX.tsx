@@ -59,10 +59,117 @@ const SanitizeShader = {
       gl_FragColor = clamp(c, vec4(0.0), vec4(16.0)); }`,
 };
 
+// Engine v5.4 Cinematic Sunlit Grading Pass: keeps poppy vibrant sunlit colors rich and punchy
+// (vibrance, crisp S-curve contrast, warm highlight roll-off, dynamic exposure for blinding events, subtle edge vignette).
+// Opt-in via `grade` prop so published videos v001-v009 stay 100% pixel-identical!
+const CinematicGradeShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uExposure: { value: 1.06 },
+    uVibrance: { value: 0.18 },
+    uContrast: { value: 1.06 },
+    uWarmth: { value: 0.03 },
+    uVignette: { value: 0.16 },
+    uFocusBlur: { value: 0.0 },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform float uExposure;
+    uniform float uVibrance;
+    uniform float uContrast;
+    uniform float uWarmth;
+    uniform float uVignette;
+    uniform float uFocusBlur;
+    varying vec2 vUv;
+
+    vec3 acesFilm(vec3 x) {
+      return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+    }
+
+    void main() {
+      vec2 d = vUv - 0.5;
+      float r2 = dot(d, d);
+      vec4 base = texture2D(tDiffuse, vUv);
+      vec3 c = base.rgb;
+
+      // Optional subtle peripheral softness for tight macro/insert close-up shots (keeps center tack-sharp!)
+      if (uFocusBlur > 0.001) {
+        float bAmt = smoothstep(0.06, 0.42, r2) * uFocusBlur * 0.0045;
+        if (bAmt > 0.0001) {
+          vec3 acc = c * 0.36;
+          acc += texture2D(tDiffuse, vUv + vec2( bAmt,  0.0)).rgb * 0.16;
+          acc += texture2D(tDiffuse, vUv + vec2(-bAmt,  0.0)).rgb * 0.16;
+          acc += texture2D(tDiffuse, vUv + vec2( 0.0,  bAmt * 1.77)).rgb * 0.16;
+          acc += texture2D(tDiffuse, vUv + vec2( 0.0, -bAmt * 1.77)).rgb * 0.16;
+          c = acc;
+        }
+      }
+
+      // Exposure & smooth ACES highlight roll-off (preserves bright skies without clipping pastel detail)
+      c *= uExposure;
+      c = mix(c, acesFilm(c * 1.12), 0.42);
+
+      // Gentle sunlit warmth bias on highlights, cool clean shadows
+      float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      c.r *= 1.0 + uWarmth * smoothstep(0.35, 0.95, luma);
+      c.b *= 1.0 + uWarmth * 0.55 * (1.0 - smoothstep(0.05, 0.55, luma));
+
+      // Smart vibrance (boosts mid-saturated colors like red buses, blue skies & green leaves without blowing out skin)
+      float mx = max(c.r, max(c.g, c.b));
+      float mn = min(c.r, min(c.g, c.b));
+      float sat = mx - mn;
+      c = mix(vec3(luma), c, 1.0 + uVibrance * (1.0 - sat));
+
+      // Crisp subtle contrast around midtone
+      c = clamp((c - 0.5) * uContrast + 0.5, 0.0, 1.0);
+
+      // Clean feathered cinema vignette (very light so daylight stays bright & airy)
+      float vig = 1.0 - smoothstep(0.22, 0.82, r2) * uVignette;
+      c *= vig;
+
+      gl_FragColor = vec4(c, base.a);
+    }
+  `,
+};
+
 // ao: AO strength 0..1. ON by default (0.8, owner 2026-12-07) for every new world video; published videos v001-v005 pin ao={0}
 // so re-renders match what is on YouTube. Pass ao={0} for scenes where it hurts (pure space, glowing-only shots).
 // aoRadius: reach in WORLD units (metres at human scale; scale it with the scene, e.g. 0.6 * S in a shrink world).
-export const PostFX: React.FC<{ strength?: number; radius?: number; threshold?: number; sanitize?: boolean; ao?: number; aoRadius?: number; aoDebug?: boolean; jitter?: number }> = ({ strength = 0.7, radius = 0.45, threshold = 0.78, sanitize = false, ao = 0.8, aoRadius = 0.8, aoDebug = false, jitter = 0.05 }) => {
+// grade (engine v5.4): enables crisp vibrant sunlit filmic grading + dynamic exposure + optional macro edge softness.
+export const PostFX: React.FC<{
+  strength?: number;
+  radius?: number;
+  threshold?: number;
+  sanitize?: boolean;
+  ao?: number;
+  aoRadius?: number;
+  aoDebug?: boolean;
+  jitter?: number;
+  grade?: boolean;
+  exposure?: number;
+  vibrance?: number;
+  contrast?: number;
+  warmth?: number;
+  vignette?: number;
+  focusBlur?: number;
+}> = ({
+  strength = 0.7,
+  radius = 0.45,
+  threshold = 0.78,
+  sanitize = false,
+  ao = 0.8,
+  aoRadius = 0.8,
+  aoDebug = false,
+  jitter = 0.05,
+  grade = false,
+  exposure = 1.06,
+  vibrance = 0.18,
+  contrast = 1.06,
+  warmth = 0.03,
+  vignette = 0.14,
+  focusBlur = 0,
+}) => {
   FLAT_LOOK.jitter.value = jitter; // per-block colour variation on every flatMat (see Flat.tsx); published videos pin 0
   const { gl, scene, camera, size } = useThree();
   // GTAO rebuilds positions from a standard perspective depth buffer; with logarithmicDepthBuffer (huge-scale scenes like
@@ -70,7 +177,7 @@ export const PostFX: React.FC<{ strength?: number; radius?: number; threshold?: 
   const logDepth = (gl.capabilities as any).logarithmicDepthBuffer === true;
   if (ao > 0 && logDepth) console.warn("PostFX: ao ignored, the canvas uses logarithmicDepthBuffer");
   const useAO = ao > 0 && !logDepth;
-  const { composer, bloom, pass, aoPass } = useMemo(() => {
+  const { composer, bloom, pass, aoPass, gradePass } = useMemo(() => {
     const composer = new EffectComposer(gl);
     const pass = new RenderPass(scene, camera);
     composer.addPass(pass);
@@ -87,9 +194,14 @@ export const PostFX: React.FC<{ strength?: number; radius?: number; threshold?: 
     const bloom = new UnrealBloomPass(new THREE.Vector2(size.width, size.height), strength, radius, threshold);
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
-    return { composer, bloom, pass, aoPass };
+    let gradePass: ShaderPass | null = null;
+    if (grade) {
+      gradePass = new ShaderPass(CinematicGradeShader);
+      composer.addPass(gradePass);
+    }
+    return { composer, bloom, pass, aoPass, gradePass };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gl, scene, camera, useAO, aoDebug]);
+  }, [gl, scene, camera, useAO, aoDebug, grade]);
   useEffect(() => composer.setSize(size.width, size.height), [composer, size]);
   bloom.strength = strength;
   bloom.radius = radius;
@@ -97,6 +209,14 @@ export const PostFX: React.FC<{ strength?: number; radius?: number; threshold?: 
   if (aoPass) {
     aoPass.blendIntensity = Math.min(1, ao);
     aoPass.updateGtaoMaterial({ radius: aoRadius, distanceExponent: 1, thickness: aoRadius, scale: 1 }); // uniforms only, safe every frame
+  }
+  if (gradePass) {
+    gradePass.uniforms.uExposure.value = exposure;
+    gradePass.uniforms.uVibrance.value = vibrance;
+    gradePass.uniforms.uContrast.value = contrast;
+    gradePass.uniforms.uWarmth.value = warmth;
+    gradePass.uniforms.uVignette.value = vignette;
+    gradePass.uniforms.uFocusBlur.value = focusBlur;
   }
   useFrame((state) => {
     pass.camera = state.camera; // follow the active (makeDefault) camera

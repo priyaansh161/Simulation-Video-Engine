@@ -1,7 +1,7 @@
 # Awkward Scale: Channel Gita
 
-The foundation for every video. Read this before researching, scripting, animating or uploading anything.
-Supporting files: [STYLE_REFERENCE.md](STYLE_REFERENCE.md) (studies of the reference videos) and [SETUP.md](SETUP.md) (APIs).
+The foundation for every video. Read this AND [DIRECTION_GITA.md](DIRECTION_GITA.md) before researching, scripting, animating or uploading anything.
+Supporting files: [DIRECTION_GITA.md](DIRECTION_GITA.md) (binding filmmaking, world look, camera cuts, NPCs, HUD & pacing), [STYLE_REFERENCE.md](STYLE_REFERENCE.md) (studies of the reference videos) and [SETUP.md](SETUP.md) (APIs).
 
 ---
 
@@ -24,13 +24,13 @@ Supporting files: [STYLE_REFERENCE.md](STYLE_REFERENCE.md) (studies of the refer
 ## 3. Lane A recipe (learned from refs 2 and 3 + owner direction)
 1. A **simple, relatable starting action** (walking, punching, dropping a ball, a mild EF0 gust on a city street).
 2. **One escalation rule** (keeps getting faster, doubles every time, climbs steadily up a scale). Everything else is real physics.
-3. **Continuous, seamless stage-by-stage progression (no abrupt world cuts):** For 8–9 minute episodes, never just "make the thing bigger" in a loop. Every decimal/step on the scale must unlock a distinct physical phase, visual transformation, and real-world threshold, flowing seamlessly through one continuous POV world without jarring cuts.
-4. **POV near-miss interactions (attention anchors):** Periodically send flying debris or props (e.g., a lamppost, road sign, car hood, facade panel, or girder) whipping dangerously close across the POV lens and vanishing away — especially during camera pull-backs or phase shifts — to snap viewer attention back into the frame.
-5. **A live stats panel** whose units step up as it escalates (km/h → Mach → km/s; J → tons of TNT → megatons; EF scale + Richter energy equivalent; `$` public property damage). **Damage metrics strictly track public property & infrastructure only — never lives lost or human casualties.**
+3. **Continuous progression + intentional cinematic angle cuts (DIRECTION_GITA §2):** For 8–10 minute episodes, never hard-cut to the *same* scene with an unexplained world, lighting, or damage jump — progression must flow continuously on one shared timeline. **Deliberate cuts between different camera angles or locations ARE encouraged** (POV → tight prop insert → 3rd-person reverse → lateral dolly → top-down diagram → cutaway) using `kit/Director.tsx`. Reserve unbroken zero-cut moves for scale pull-outs (`PlanetPullOut`).
+4. **Reactive NPCs & grounded street escalation (DIRECTION_GITA §3):** Never clear pedestrians out when an anomaly starts; tell the opening 3–4 minutes through ordinary people, traffic, responders, phones, and billboards reacting (`three/NpcDirector.tsx`) before going global/cosmic. Pair with periodic POV near-misses where they fit naturally.
+5. **Clean minimal HUD + diegetic in-world telemetry (DIRECTION_GITA §4):** Multi-card dashboards (`MetricHud`) are **optional, not mandatory**. Default to clean 1–2 line `MinimalHud` (`kit/MinimalHud.tsx`) and put rich live numbers inside the 3D world (`three/DiegeticScreen.tsx`: pagers, needle meters, phones, plaza billboards). **Damage metrics strictly track public property & infrastructure only — never lives lost or human casualties.**
 6. **Comparison tags** against famous benchmarks ("> TSAR BOMBA", "> EL RENO 2013", "> SPEED OF SOUND").
 7. **Chapters named after milestones**, which double as the YouTube chapters.
 8. **Staged Act-by-Act production:** Break every full episode into **4–5 modular Acts** (approved storyboard + script first, then build, preview, and render Act by Act so fixes never force re-rendering the entire 8.5-minute video).
-9. **Hook:** open on the climax or a montage of it (first 10–25 s), then smoothly pull/cut back to zero.
+9. **Multiple Hook Archetypes (DIRECTION_GITA §5):** Rotate between 6 s eerie cold open, in-media-res micro-detail, climax flash-forward + rewind, and 3-step visual rule demo — don't repeat the same 20 s montage every video. Include a genuine mid-video physics complication/twist around minute 5–7.
 10. **A cosmic finale, then a quiet callback** to the opening scene.
 11. Humor from absurd contrast: an ordinary street, catastrophic consequences.
 
@@ -60,7 +60,7 @@ The ElevenLabs voice sounded "AI": every pause was the same length, every line h
 - **This is NOT a return to empty gaps.** The owner asked for the 2026-12-01 squash because long empty stretches in the narration were boring, and that goal stands: the caps still cut every pause longer than 0.6 s (0.9 s for a deliberate `...`). The fix only stops commas and full stops sounding identical. **Attention rule:** at every moment either the narration or something happening on screen must be holding the viewer. Never both idle.
 - **Test before you narrate everything:** generate 2–3 lines with `--only`, listen, adjust wording/moods, then run the rest. Optional experiment: `--model eleven_v3` with audio tags (`[whispers]`, `[excited]`) on one line, if the voice supports it.
 - Big visual beats still get their 3–5 s of silence (section 7). Pauses inside a sentence are breathing; pauses on a set piece are spectacle.
-- **Continuous quiet music bed (owner, 2026-12-03, ep05 samples):** the bare voice felt boring; a music bed under the whole video fixed it. Keep it so quiet people hardly notice it (music ~-35 to -37 LUFS vs voice -15 LUFS) at ONE steady level: an even track (soft piano/pads/strings, gentle movement, no build-ups, drops, solos or accent hits) flattened with `dynaudnorm` + compressor, and **no sidechain ducking** (it made the music pump up to narration level). Let the owner hear a sample with the bed before the full narration run.
+- **Dynamic music & active visual breathing room (owner update 2026-12-09 / DIRECTION_GITA §6):** Superseded the old "one flat unchanging music level" rule — dynamic music (creeping drones, swells, quiet drops before impacts) IS encouraged. Longer **6–12 s narration-free stretches** are encouraged whenever active camera motion, NPCs, visual transformation, and rich diegetic SFX hold attention (the rule is strictly **zero dead/idle screens** where nothing moves). Target crisp ~70–90 wpm narration, using Fred as the human vessel (POV or 3rd-person, not a cartoon mascot).
 
 ## 4. Lane B recipe (learned from ref 1)
 1. **Cold open on one concrete moment** (a person, a place, a time), then **one shocking number** shown visually (a gauge, a counter).
@@ -95,9 +95,9 @@ YouTube demonetizes content that is "mass-produced, generic, repetitive". So:
 - [ ] Every number is verified, with its source in the description
 - [ ] Every spoken number, visual milestone, and HUD counter is re-audited and strictly in sync AFTER any animation timing changes
 - [ ] **NO burned-in subtitles** in the rendered MP4 (viewers must be able to toggle captions ON/OFF; export `.srt` from `.words.json` for YouTube CC instead)
-- [ ] **Balanced pacing with intentional visual breathing room:** keep the viewer occupied via narration OR visual/audio spectacle — trim unintentional dead air between normal sentences (`scripts/tighten_voice.py`), **but intentionally leave 3–5 s narration pauses on major visual set pieces** (carried by rich SFX & animation) to prevent information fatigue
-- [ ] **Rich, punchy SFX ducked cleanly under narration:** include vivid sound effects for every near-miss, impact, machine cue, and blast — never strip SFX out; duck them cleanly under voice so narration stays crystal-clear
-- [ ] Continuous stage-by-stage progression (no abrupt cuts, zero `"Act N"` labels on screen) with full-body blocky POV (connected chest/torso + arms + legs/boots, natural vertical-forearm defensive guard) and choreographed near-miss interactions
+- [ ] **Active visual pacing (zero dead screens) + dynamic soundscape:** Never hold a static/idle frame with no motion; allow natural **6–12 s narration-free visual+SFX stretches** when camera, NPCs, and diegetic sound carry the story (`python scripts/check_direction.py <SCRIPT.md> <final.mp4>`)
+- [ ] **Rich, punchy diegetic SFX ducked cleanly under narration:** include vivid sound effects for every cue (pagers, sirens, shutters, footsteps, near-misses, impacts, blasts) — ducked cleanly under voice and shining during visual stretches
+- [ ] **Continuous progression + intentional angle cuts (DIRECTION_GITA §2):** Zero unexplained environment/lighting pops on the same scene; crisp cinematic cuts between POV, inserts, reverse angles, dollies, and top-down diagrams; reactive NPCs stay in the scene; zero `"Act N"` labels on screen
 - [ ] Mandatory **"Up Next" teaser** on the Outro card (`Next: What If ...?`) to drive binge-watching
 - [ ] Damage metrics strictly public property / infrastructure only (zero lives lost / casualty counters)
 - [ ] Pronunciation checked (names, places)
