@@ -4,6 +4,22 @@ Binding filmmaking, world-staging, camera, NPC, HUD, and pacing direction for **
 
 ---
 
+## 0. Prime Directive: Keep the Viewer Engaged for the Full 8–9 Minutes (owner, 2026-12-09)
+**Every rule below is a tool for one goal: the viewer is still watching at minute 9.** None of the numbers in this Gita is a hard law; each is a default that exists because it usually keeps people watching. When a default and engagement disagree for a specific beat, pick engagement and note why in the storyboard. Test every beat with one question: **"What is holding the viewer's attention right now: the voice, the picture, or the sound?"** At least one must be, at all times.
+
+**Balanced defaults (start here, bend them when the beat needs it):**
+| Topic | Default | Bend it when |
+|---|---|---|
+| Music | A quiet, even music bed under narration (no pumping, no loud swells over speech). | A beat has no narration: let the music swell, drone or drop to near-silence. Dynamic is fine when it holds attention better than the steady bed; never let it fight the voice. |
+| Narration gaps | 3–5 s pause on a big visual beat. | Up to 6–12 s when camera motion, NPC action, a transformation and rich SFX clearly carry the screen. Never a gap where nothing moves. |
+| Fred | Whichever view serves the beat: 1st-person POV for immersion, 3rd-person for body action (punches, fights, reactions). Fred is a decent rig now; use it. | Characters always show a full connected blocky body. |
+| HUD | 1–2 line `MinimalHud` plus in-world `DiegeticScreen` props. | If the simulation has several numbers worth watching (every-punch-bigger, scale ladders, damage and energy), run a 3–4 metric `MetricHud`. It is welcome, just not mandatory. |
+| Hooks | Rotate the four archetypes (§5). | Pick the one that fits the concept; never reuse one formula by habit. |
+| Cuts | Continuous progression, angle/location cuts encouraged (§2). | A world-state jump is only OK if the story explains it. |
+| Narration density | About 70–90 wpm. | A genuinely dense beat may run higher briefly if the visuals are simple. |
+
+---
+
 ## 1. World Look: Vibrant Sunlit Cinematic Low-Poly (NEVER Dim or Muddy!)
 - **Keep poppy, bright, sunlit colors:** Rich azure blue skies, crisp warm sunlight, bold reds, blues, greens, and yellows on buses, taxis, autos, signs, awnings, clothes, and trees. **Never** tone down or gray out overall daylight brightness.
 - **Make low-poly look rich with light & materials, not extra polygons:**
@@ -46,8 +62,8 @@ Binding filmmaking, world-staging, camera, NPC, HUD, and pacing direction for **
 ---
 
 ## 4. HUD & Diegetic Information (`kit/MinimalHud.tsx` + `three/DiegeticScreen.tsx`)
-- **3–4+ dashboard cards are NOT mandatory.** Keep viewers visually engaged with clear information *without* cluttering 25% of the screen.
-- **Default HUD (`MinimalHud`):** Clean 1–2 line plain-text corner readout (`TIME PASSED` + primary escalation metric, crisp drop-shadow, no heavy bordered boxes or floating tag clutter). Only reach for multi-card `MetricHud` when a pure telemetry concept genuinely demands side-by-side multi-variable readouts.
+- **Right-size the HUD to the simulation.** 3–4 metric cards are *allowed and often good* (they give the eye something to track); they are just not mandatory. Don't clutter 25% of the screen when one number tells the story, and don't strip numbers out of a simulation that lives on them.
+- **Default HUD (`MinimalHud`):** Clean 1–2 line plain-text corner readout (`TIME PASSED` + primary escalation metric, crisp drop-shadow, no heavy bordered boxes or floating tag clutter). Use multi-card `MetricHud` (3–4 metrics, time-windowed) when the concept has several variables that climb together, e.g. an every-punch-gets-bigger video (fist speed, energy, blast radius, damage).
 - **Put rich live info INSIDE the 3D world:** Belt pagers, sweeping analog needles, smartphones, live news/aerial plaza billboards, shop boards, and traffic signals tell the science story far more cinematically than floating UI boxes. Use the built-in **Downtown Times Square Plaza** (`worlds/TimesSquarePlaza.tsx`, mounted seamlessly at `z = -84` inside `CinematicCity` or standalone) whenever an episode involves live broadcasts, breaking news, crowds, countdowns, or city-wide emergency alerts (`liveMode="normal" | "breaking" | "aerial" | "alert" | "nosignal"`).
 
 ---
@@ -62,11 +78,11 @@ Choose the hook that best fits the episode's concept (do **not** default to the 
 ---
 
 ## 6. Narration, Fred, Pacing & Dynamic Music
-- **Fred is the human vessel (POV or 3rd-person), not a cartoon mascot.** Experience the simulation through Fred's body/eyes while letting narration speak naturally in immersive 2nd-person (**"you"**) or grounded observational voice — avoid breaking tension with jokey mascot commentary.
+- **Fred is the human vessel (POV or 3rd-person, chosen per beat), not a cartoon mascot.** Experience the simulation through Fred's body/eyes while letting narration speak naturally in immersive 2nd-person (**"you"**) or grounded observational voice — avoid breaking tension with jokey mascot commentary.
 - **Show, don't lecture (~70–90 words/min target):** Prefer crisp, concrete, visual 1-sentence observations over dense textbook paragraphs. Keep every number real and calculated in `numbers.py`, but only speak the numbers that land emotionally or visually.
 - **Include a genuine mid-video twist or physics complication (around minute 5–7):** E.g., real physics hits a surprising limit, an unexpected secondary effect takes over, or one rule changes — resetting viewer curiosity right where retention normally dips.
 - **Active Visual Pacing (Zero Dead Screens!):**
   - **NEVER** hold a static/idle screen where nothing moves and nobody talks.
-  - **DO** allow **6–12 second narration-free visual stretches** whenever active camera motion, NPC choreography, visual transformation, and rich diegetic SFX (crosswalk chimes, rising Geiger clicks, sirens, echoing PA announcements, shutter slams, sizzling, wind, shattering glass) actively hold attention.
-- **Dynamic Music Allowed:** Music should serve the story — subtle curious pulse at setup, creeping low drones as tension rises, swelling orchestral/synth momentum during city-wide/cosmic scale, and sudden drops to near-silence right before a major impact or eerie isolation beat.
+  - **DO** use **3–5 s narration pauses** on ordinary big beats, and stretch to **6–12 s** when active camera motion, NPC choreography, visual transformation, and rich diegetic SFX (crosswalk chimes, rising Geiger clicks, sirens, echoing PA announcements, shutter slams, sizzling, wind, shattering glass) clearly hold attention on their own. If the screen isn't earning the longer gap, shorten it.
+- **Music = a steady bed + dynamic moments:** Keep a quiet, even bed under narration so the video never feels empty. In narration-free stretches, music may become dynamic: subtle curious pulse at setup, creeping low drones as tension rises, swelling momentum at city-wide/cosmic scale, and sudden drops to near-silence right before a major impact or eerie isolation beat. Sound effects stay punchy and are ducked under the voice. Choose whichever keeps the viewer more engaged for that beat.
 - **Pre-Render Direction Check:** Run `python scripts/check_direction.py <SCRIPT.md> [final.mp4]` alongside `check_motion.py` and `check_audio.py` to catch textbook word-density (>105 wpm) or 15 s+ frozen/static camera stretches before full render.

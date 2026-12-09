@@ -66,7 +66,7 @@ Proof composition: `src/videos/V2Proof.tsx` (city jumps -> Moon -> planet lineup
 |---|---|---|
 | Art style | `src/kit/Style.ts`, `Tufts.tsx` | `look="flat"` on `<Model>` / `<Actor>` (faceless mannequin). Samples: `Style-flat`, `Style-clay`, `Style-blueprint`. Chosen look: flat low-poly (see `brand/STYLE_GUIDE.md`). |
 | Flat buildings | `src/three/FlatBuildings.tsx` | `FlatBuilding` (window grid, roof slab, antenna; roof top = y + h + 0.5), `FlatHouse`, `FlatSkyline`. Use these instead of photo-textured library buildings. |
-| Metric HUD | `src/kit/Metrics.tsx` | Declare per-simulation `Metric[]` with time windows; `MetricHud` shows all active ones and pulls `filler` metrics so there are never fewer than 3; `coverageGaps()` warns at frame 0. No upper limit. |
+| Metric HUD | `src/kit/Metrics.tsx` | Declare per-simulation `Metric[]` with time windows; `MetricHud` shows all active ones and pulls `filler` metrics so there are never fewer than 3; `coverageGaps()` warns at frame 0. No upper limit. Use it when the simulation has 3–4+ climbing numbers; otherwise `MinimalHud` (owner: either is fine, pick what engages). |
 
 ### Re-cut kit additions (video 001 v2)
 `kit/SunRig.tsx` (shadow sun that follows a target), `kit/FlatCity.tsx` (instanced flat city for high views), `Terrain` kinds `europa` / `titan`, landmark models `qutub` / `eiffel` / `burj` in `models.ts`, `speaking()` in `v001/seq.ts` for music ducking. Final parts render to `out/v2_*.mp4`; join with `scripts/assemble.py` (no `--music`, music is in the compositions).

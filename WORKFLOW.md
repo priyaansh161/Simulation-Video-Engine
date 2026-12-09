@@ -32,7 +32,7 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 ## Engine v2 checklist (use on every video)
 - Platforms Remy lands on: use `<Model>` + `topOf()`; never guess a roof height.
 - Always wrap a composition in `<SoundBed>` with music for its full length; run `assemble.py` (it fails on silence > 1 s below -45 dB).
-- HUD (Engine v5.4 / DIRECTION_GITA §4): 3–4+ dashboard cards are **NOT mandatory**. Default to clean 1–2 line `MinimalHud` (`kit/MinimalHud.tsx`) + diegetic in-world screens (`three/DiegeticScreen.tsx`: pagers, analog gauges, phones, live plaza billboards). Use multi-card `MetricHud` only when multi-metric telemetry genuinely helps viewer engagement.
+- HUD (Engine v5.4 / DIRECTION_GITA §4): size it to the simulation. Default to clean 1–2 line `MinimalHud` (`kit/MinimalHud.tsx`) + diegetic in-world screens (`three/DiegeticScreen.tsx`: pagers, analog gauges, phones, live plaza billboards). Use a 3–4 metric `MetricHud` whenever the simulation has several climbing numbers; it helps engagement and is welcome, just not mandatory.
 - Look: flat low-poly (`look="flat"`, `FlatBuilding`, `Tufts`, shadows on, low sun, sky + haze).
 - Planets/Moon/Mars: real textures + `Terrain`; add `<FrameKick/>` in the canvas. Put planet and model credits in the video description.
 - New models: `python scripts/sketchfab.py search "..."`, `get <uid> <name>`, then `pack_glb.py`; add to `models.ts`.
@@ -41,7 +41,7 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 - India maps: official boundaries only (`engine/src/data/world_ind.json`).
 - Final audio must use the Creator workspace (`--final`); the free key is for tests only.
 - Every video ends with `engine/src/kit/Outro.tsx`.
-- Pacing (DIRECTION_GITA §6): never allow a dead/idle screen where nothing moves; 6–12 s narration-free stretches ARE great when active visuals, camera motion, NPCs, and rich diegetic SFX hold attention. Dynamic music builds/drops are allowed.
+- Pacing (DIRECTION_GITA §0, §6): the goal is engagement for the whole 8–9 min. Never allow a dead/idle screen where nothing moves; default big-beat pause is 3–5 s, and 6–12 s narration-free stretches are fine when active visuals, camera motion, NPCs, and rich diegetic SFX hold attention. Quiet steady music bed under narration; dynamic builds/drops in narration-free stretches.
 
 ## Cheap contact sheet (proven on the 001 re-cut)
 `npx remotion render src/index.ts <Comp> out/t.mp4 --scale=0.3 --every-nth-frame=60`, then `ffmpeg -i out/t.mp4 -vf "select='not(mod(n\,6))',scale=480:-1,tile=4x3" -frames:v 1 sheet.png`.
