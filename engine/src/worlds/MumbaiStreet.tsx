@@ -289,7 +289,7 @@ const FacadeLife: React.FC<{ b: Bld; shopFloor: boolean }> = ({ b, shopFloor }) 
       <Cyl p={[b.w * 0.25, b.h + 1.3, -b.d * 0.2]} r={0.75} h={1.5} c="#1f2630" />
       <Cyl p={[b.w * 0.25, b.h + 2.1, -b.d * 0.2]} r={0.3} h={0.15} c="#1f2630" />
       {random(b.seed + "dish") > 0.5 && <Cyl p={[-b.w * 0.3, b.h + 1.0, 0]} r={0.4} r2={0.05} h={0.2} c="#e9eef2" rot={[0.9, 0, 0]} />}
-      <Box p={[0, b.h + 0.9, b.d / 2 - 0.1]} s={[b.w, 0.4, 0.1]} c={shade("#e9eef2", 0.95)} />
+      <Box p={[0, b.h + 0.9, -0.08]} s={[b.w, 0.4, 0.12]} c={shade("#e9eef2", 0.95)} />
     </group>
   );
 };

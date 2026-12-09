@@ -6,7 +6,7 @@
 // Facing: +Z forward, +Y up, -X = Fred's RIGHT side, +X = Fred's LEFT side. Feet at y = 0, height ~1.78 m.
 import React from "react";
 import * as THREE from "three";
-import { flatMat, PAL } from "./Flat";
+import { flatMat, PAL, surfaceMat } from "./Flat";
 import type { V3 } from "../physics/sim";
 
 export type FredExpression = "calm" | "focused" | "surprised" | "panicked" | "grimace";
@@ -533,18 +533,18 @@ const ArticulatedLeg: React.FC<{ side: "right" | "left"; rig: LegRig }> = ({ sid
         {/* ANKLE + SNEAKER */}
         <group position={[0, -0.35, 0]} rotation={[rig.anklePitch ?? 0, 0, 0]}>
           {/* Sneaker upper */}
-          <mesh position={[0, -0.025, 0.035]} castShadow receiveShadow material={flatMat(BOOT)}>
+          <mesh position={[0, -0.025, 0.035]} castShadow receiveShadow material={surfaceMat(BOOT, "paint")}>
             <boxGeometry args={[0.20, 0.11, 0.285]} />
           </mesh>
           {/* Crisp cyan side stripe + white toe cap & laces */}
-          <mesh position={[s * 0.102, -0.025, 0.035]} material={flatMat(SHIRT)}>
+          <mesh position={[s * 0.102, -0.025, 0.035]} material={surfaceMat(SHIRT, "paint")}>
             <boxGeometry args={[0.01, 0.036, 0.16]} />
           </mesh>
-          <mesh position={[0, 0.032, 0.075]} material={flatMat(SOLE)}>
+          <mesh position={[0, 0.032, 0.075]} material={surfaceMat(SOLE, "matte")}>
             <boxGeometry args={[0.12, 0.018, 0.10]} />
           </mesh>
           {/* White rubber sole */}
-          <mesh position={[0, -0.088, 0.035]} castShadow receiveShadow material={flatMat(SOLE)}>
+          <mesh position={[0, -0.088, 0.035]} castShadow receiveShadow material={surfaceMat(SOLE, "paint")}>
             <boxGeometry args={[0.21, 0.036, 0.295]} />
           </mesh>
         </group>
@@ -588,10 +588,10 @@ export const ArticulatedFred: React.FC<ArticulatedFredProps> = ({
         {/* WAIST / TORSO TWIST PIVOT */}
         <group position={[0, 0.04, 0]} rotation={[pose.torsoPitch, pose.torsoYaw, 0]}>
           {/* Belt + silver buckle */}
-          <mesh position={[0, 0.015, 0]} castShadow material={flatMat(BELT)}>
+          <mesh position={[0, 0.015, 0]} castShadow material={surfaceMat(BELT, "matte")}>
             <boxGeometry args={[0.47, 0.055, 0.258]} />
           </mesh>
-          <mesh position={[0, 0.015, 0.132]} material={flatMat("#cbd5e1")}>
+          <mesh position={[0, 0.015, 0.132]} material={surfaceMat("#cbd5e1", "metal")}>
             <boxGeometry args={[0.075, 0.045, 0.016]} />
           </mesh>
 
@@ -664,10 +664,10 @@ export const ArticulatedFred: React.FC<ArticulatedFredProps> = ({
               ))}
 
               {/* Signature Awkward Scale baseball cap (visor facing +Z!) */}
-              <mesh position={[0, 0.145, -0.005]} castShadow material={flatMat(CAP_MAIN)}>
+              <mesh position={[0, 0.145, -0.005]} castShadow material={surfaceMat(CAP_MAIN, "paint")}>
                 <boxGeometry args={[0.375, 0.125, 0.375]} />
               </mesh>
-              <mesh position={[0, 0.095, 0.23]} castShadow material={flatMat(CAP_BRIM)}>
+              <mesh position={[0, 0.095, 0.23]} castShadow material={surfaceMat(CAP_BRIM, "paint")}>
                 <boxGeometry args={[0.355, 0.038, 0.20]} />
               </mesh>
               <mesh position={[0, 0.215, 0]} material={flatMat(CAP_BRIM)}>

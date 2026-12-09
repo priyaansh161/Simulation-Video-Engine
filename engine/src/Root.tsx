@@ -49,6 +49,11 @@ import { V009Act3, ACT3_DURATION as V009_ACT3_DUR } from "./videos/v009/Act3";
 import { V009Act4, ACT4_DURATION as V009_ACT4_DUR } from "./videos/v009/Act4";
 import { V009Act5, ACT5_DURATION as V009_ACT5_DUR } from "./videos/v009/Act5";
 import { FredTest, FRED_TEST_SECONDS } from "./videos/v010/FredTest";
+import { V010Act1, ACT1_DURATION as V010_ACT1_DUR } from "./videos/v010/Act1";
+import { V010Act2, ACT2_DURATION as V010_ACT2_DUR } from "./videos/v010/Act2";
+import { V010Act3, ACT3_DURATION as V010_ACT3_DUR } from "./videos/v010/Act3";
+import { V010Act4, ACT4_DURATION as V010_ACT4_DUR } from "./videos/v010/Act4";
+import { V010Act5, ACT5_DURATION as V010_ACT5_DUR } from "./videos/v010/Act5";
 import { V54WorldShowcase, V54_SHOWCASE_SECONDS } from "./videos/V54WorldShowcase";
 import { V54TimesSquareShowcase, V54_TS_SECONDS } from "./videos/V54TimesSquareShowcase";
 import { V008Act1, ACT1_DURATION as V008_ACT1_DUR } from "./videos/v008/Act1";
@@ -68,6 +73,11 @@ export const Root: React.FC = () => (
     <Composition id="V54-WorldShowcase" component={V54WorldShowcase} durationInFrames={Math.ceil(V54_SHOWCASE_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V54-TimesSquare" component={V54TimesSquareShowcase} durationInFrames={Math.ceil(V54_TS_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V010-FredTest" component={FredTest} durationInFrames={Math.ceil(FRED_TEST_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V010-Act1" component={V010Act1} durationInFrames={Math.ceil(V010_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V010-Act2" component={V010Act2} durationInFrames={Math.ceil(V010_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V010-Act3" component={V010Act3} durationInFrames={Math.ceil(V010_ACT3_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V010-Act4" component={V010Act4} durationInFrames={Math.ceil(V010_ACT4_DUR * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="V010-Act5" component={V010Act5} durationInFrames={Math.ceil(V010_ACT5_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V009-Act1" component={V009Act1} durationInFrames={Math.ceil(V009_ACT1_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V009-Act2" component={V009Act2} durationInFrames={Math.ceil(V009_ACT2_DUR * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V009-Act3" component={V009Act3} durationInFrames={Math.ceil(V009_ACT3_DUR * FPS)} fps={FPS} width={1920} height={1080} />

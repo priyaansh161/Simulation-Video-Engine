@@ -1,14 +1,28 @@
-// EPISODE 10 PROTOTYPE SHOWCASE (V010-FredTest · 6.0 s = 180 frames @ 30 fps):
-// Visual approval test for Engine v5.3 upgrades:
-//   1. Articulated "Minecraft+" Fred (14 joints: elbows, knees, waist twist, expressive blocky face, cyan watch, red wraps)
-//   2. Tier 1 subtle Impact Frame (f=32, BEST Bus) + Mach Vapor Cone + translucent Fresnel ShockwaveDome + shredding wraps
-//   3. Comedy `poseFightArm` + high-knee `posePanicSprint` down sunlit MumbaiStreet
-//   4. Tier 4 extreme 3-frame Sakuga Impact sequence (f=112..114) + Newton's 3rd Law `poseRecoilFlight` backward launch!
+// EPISODE 10 ENGINE v5.4 DIRECTED PROTOTYPE (V010-FredTest · 8.0 s = 240 frames @ 30 fps):
+// Full DIRECTION_GITA.md + Engine v5.4 upgrade incorporating owner feedback:
+//   - Vibrant sunlit CinematicCity (flavor="mumbai") + integrated Downtown Times Square Plaza (ZERO floating slabs!)
+//   - WorldMood.sunlitPop + WorldLightingRig (fogExp2 aerial haze) + PostFX filmic sunlit grade
+//   - Cone-free smooth volumetric PunchShockwave (glassy Fresnel shell + FBM VolumetricDustRing + glow sparks + pointLight)
+//   - Engine v5.4 RadiantBlastDome + VolumetricSmokeColumn + EmberSwarm on high-energy hits
+//   - Reactive NPCs (commuters turning heads + filming on SmartphoneScreen, PoliceCruiser strobes, SurveillanceDrone)
+//   - Multi-angle Director cuts (3rd-person reverse -> macro insert -> lateral sprint dolly -> low sakuga hero -> aerial recoil)
+//   - Borderless MinimalHud telemetry (Punch #, Joules, TNT, Speed, Blast Radius, Public Damage)
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { AimedCamera } from "../../three/AimedCamera";
 import { PostFX } from "../../three/PostFX";
+import { WORLD_MOODS, WorldLightingRig, applyAutoExposure, lerpWorldMood } from "../../three/WorldMood";
+import { CinematicCity, GlossyCityBus } from "../../worlds/CinematicCity";
+import {
+  CROWD_LOOKS,
+  NpcActor,
+  PoliceCruiser,
+  RESPONDER_LOOKS,
+  SurveillanceDrone,
+  moveBetween,
+} from "../../three/NpcDirector";
+import { PlazaBillboard, SmartphoneScreen, TrafficSignalPost } from "../../three/DiegeticScreen";
 import {
   ArticulatedFred,
   blendPose,
@@ -20,17 +34,19 @@ import {
   type ArticulatedPose,
 } from "../../three/ArticulatedFred";
 import { PunchShockwave } from "../../three/ShockwaveFX";
+import { EmberSwarm, RadiantBlastDome, VolumetricSmokeColumn } from "../../three/CinematicVFX";
 import { ImpactFrameWrapper, type ImpactFrameSpec } from "../../kit/ImpactFrame";
-import { CityBus, Crows, FOG, MumbaiStreetStatic, SkyAndClouds } from "../../worlds/MumbaiStreet";
+import { MinimalHud } from "../../kit/MinimalHud";
+import { PerimeterRing } from "../../kit/Director";
 import type { V3 } from "../../physics/sim";
 
-export const FRED_TEST_SECONDS = 6.0;
+export const FRED_TEST_SECONDS = 8.0;
 
 const IMPACTS: ImpactFrameSpec[] = [
-  // Tier 1 (low intensity, 1 frame) on BEST Bus impact
-  { atFrame: 32, intensity: 0.38, durationFrames: 1, cx: 0.56, cy: 0.50, seed: "t1bus" },
-  // Tier 4 (extreme sakuga, 3 frames) on Mega Recoil Strike
-  { atFrame: 112, intensity: 0.90, durationFrames: 3, cx: 0.52, cy: 0.48, seed: "t4mega" },
+  // Tier 1 (low intensity, 1 frame) on BEST Bus impact (f=36 -> t=1.20 s)
+  { atFrame: 36, intensity: 0.38, durationFrames: 1, cx: 0.54, cy: 0.50, seed: "v54bus" },
+  // Tier 4 (extreme sakuga, 3 frames) on Mega Building/Plaza Strike (f=150..152 -> t=5.00 s)
+  { atFrame: 150, intensity: 0.90, durationFrames: 3, cx: 0.50, cy: 0.48, seed: "v54mega" },
 ];
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
@@ -40,106 +56,132 @@ export const FredTest: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  // Timeline:
-  //   0.00..0.45s: boxing guard facing BEST bus (+X along Mumbai road)
-  //   0.45..1.75s: heavy right haymaker (contact at t = 32/30 = 1.067 s -> phase 0.44!)
-  //   1.75..2.50s: poseFightArm (trying to hold back mutinous right arm)
-  //   2.50..3.45s: posePanicSprint running along +X down the sunlit Mumbai street
-  //   3.45..3.95s: involuntary mega haymaker (contact at f = 112 -> t = 3.733 s!)
-  //   3.95..6.00s: Newton's 3rd law recoil launch hurtling BACKWARD (-X) & UP into the sky!
-  const tHit1 = 32 / 30;  // 1.067 s
-  const tHit2 = 112 / 30; // 3.733 s
+  // Timeline (8.0 s = 240 frames):
+  //   0.00..2.20s: Shot 1 — Sunlit intersection, Fred faces glossy red BEST bus (hit at t=1.20s, f=36: Tier 1 impact + cone-free shockwave + bus flips!)
+  //   2.20..3.45s: Shot 2 — Tight macro insert (focusBlur) on Fred fighting his mutinous right wrist while bystander films & cruiser strobes flash
+  //   3.45..4.60s: Shot 3 — Lateral dolly tracking Fred's high-knee panic sprint down the sunlit avenue (-Z) past shocked crowd & hovering drone
+  //   4.60..5.90s: Shot 4 — Dramatic hero strike (hit at t=5.00s, f=150..152: Tier 4 sakuga + RadiantBlastDome + VolumetricSmokeColumn + Times Square ALERT!)
+  //   5.90..8.00s: Shot 5 — Newton's 3rd law recoil launch sailing smoothly backward (+Z, high down sunlit skyscraper canyon — ZERO floating slabs!)
+  const tHit1 = 36 / 30;  // 1.20 s
+  const tHit2 = 150 / 30; // 5.00 s
 
-  let fredPos: V3 = [0, -0.12, 6.4];
-  let fredYaw = Math.PI / 2; // facing +X down center lane of Mumbai road (clear of sidewalk trees & autos!)
+  let fredPos: V3 = [0, 0, 0.35];
+  const fredYaw = Math.PI; // facing -Z straight toward the BEST bus & Downtown Times Square Plaza!
   let pose: ArticulatedPose = poseBoxingGuard(t, "focused");
   let fistGlow = 0;
   let fistColor = "#7fe9ff";
-  const wrapsOn = frame < 32; // red wraps shred off on Punch #1 (Mach shockwave!)
+  const wrapsOn = frame < 36; // red wraps shred off on Punch #1!
 
-  if (t < 0.45) {
+  if (t < 0.55) {
     pose = poseBoxingGuard(t, "focused");
-  } else if (t < 1.75) {
-    // Punch #1 phase calibrated so phase = 0.44 lands right on f=32 (t=1.067s)
-    const p1 = clamp((t - 0.45) / 1.40, 0, 1);
+  } else if (t < 2.20) {
+    // Phase calibrated so contact (0.44) lands cleanly on f=36 (t=1.20s)
+    const p1 = clamp((t - 0.55) / 1.48, 0, 1);
     pose = posePunch(p1, "haymaker", t < tHit1 ? "focused" : "surprised");
-    fistGlow = p1 > 0.25 && p1 < 0.60 ? Math.sin(clamp((p1 - 0.25) / 0.35, 0, 1) * Math.PI) * 0.75 : 0;
-    const skid = t > tHit1 ? Math.min(1, (t - tHit1) * 2.2) : 0;
-    fredPos = [-skid * 1.1, -0.12, 6.4];
-  } else if (t < 2.50) {
-    const u = clamp((t - 1.75) / 0.22, 0, 1);
+    fistGlow = p1 > 0.28 && p1 < 0.58 ? Math.sin(clamp((p1 - 0.28) / 0.30, 0, 1) * Math.PI) * 0.65 : 0;
+    const skid = t > tHit1 ? Math.min(1, (t - tHit1) * 1.9) : 0;
+    fredPos = [0, 0, 0.35 + skid * 1.8];
+  } else if (t < 3.45) {
+    const u = clamp((t - 2.20) / 0.20, 0, 1);
     pose = blendPose(poseBoxingGuard(t, "surprised"), poseFightArm(t, 1), u);
-    fredPos = [-1.1, -0.12, 6.4];
-    fistGlow = 0.45 + Math.sin(t * 24) * 0.15;
+    fredPos = [0, 0, 2.15];
+    fistGlow = 0.45 + Math.sin(t * 24) * 0.14;
     fistColor = "#ff5a6e";
-  } else if (t < 3.40) {
-    const dt = t - 2.50;
+  } else if (t < 4.55) {
+    const dt = t - 3.45;
     const u = clamp(dt / 0.18, 0, 1);
-    const runPose = posePanicSprint(dt * 14.5, {
-      glanceBack: dt > 0.35 && dt < 0.72 ? Math.sin(((dt - 0.35) / 0.37) * Math.PI) : 0,
-      armTwitch: dt > 0.65 ? (dt - 0.65) * 2.4 : 0,
+    const runPose = posePanicSprint(dt * 14.2, {
+      glanceBack: dt > 0.35 && dt < 0.78 ? Math.sin(((dt - 0.35) / 0.43) * Math.PI) : 0,
+      armTwitch: dt > 0.72 ? (dt - 0.72) * 2.5 : 0,
     });
     pose = blendPose(poseFightArm(t, 1), runPose, u);
-    fredPos = [-1.1 + dt * 7.8, -0.12, 6.4];
-    fistGlow = dt > 0.6 ? 0.55 : 0.22;
+    fredPos = [0, 0, 2.15 - dt * 8.2]; // sprinting straight down -Z toward downtown!
+    fistGlow = dt > 0.65 ? 0.55 : 0.22;
     fistColor = "#ff5a6e";
-  } else if (t < 3.92) {
-    const p2 = clamp((t - 3.30) / 0.98, 0, 1);
+  } else if (t < 5.30) {
+    // Mega Punch #2: contact at t = 5.00 s (f=150)
+    const p2 = clamp((t - 4.55) / 1.02, 0, 1);
     pose = posePunch(p2, "haymaker", "grimace");
-    fredPos = [5.92, -0.12, 6.4];
-    fistGlow = 0.95;
+    fredPos = [0, 0, -6.87];
+    fistGlow = 0.92;
     fistColor = "#7fe9ff";
   } else {
-    // Newton's Third Law Recoil Launch backward (-X) and cleanly HIGH (+Y) down the open avenue!
-    const dt = t - 3.92;
-    const u = clamp(dt / 0.14, 0, 1);
-    pose = blendPose(posePunch(0.65, "haymaker", "panicked"), poseRecoilFlight(t), u);
-    const rx = 5.92 - dt * 15.5;
-    const ry = -0.12 + dt * 10.2 - 1.4 * dt * dt;
-    fredPos = [rx, Math.max(-0.12, ry), 6.4];
+    // Newton's Third Law Recoil Launch backward (+Z) and cleanly HIGH (+Y) down the open sunlit boulevard!
+    const dt = t - 5.30;
+    const u = clamp(dt / 0.15, 0, 1);
+    pose = blendPose(posePunch(0.68, "haymaker", "panicked"), poseRecoilFlight(t), u);
+    const rz = -6.87 + dt * 13.5;
+    const ry = 0.1 + dt * 6.8 - 0.55 * dt * dt;
+    fredPos = [0, Math.max(0.1, ry), rz];
   }
 
-  // BEST Red Bus launched forward & tumbling after f=32!
+  // Glossy Red Mumbai BEST Bus launched flying down -Z toward Times Square Plaza!
   const kBus = t - tHit1;
   const busPos: V3 =
     kBus <= 0
-      ? [6.5, -0.12, 6.4]
-      : [6.5 + kBus * 19.5, -0.12 + Math.max(0, 7.2 * kBus - 4.9 * kBus * kBus), 6.4 - kBus * 1.8];
-  const busRot: V3 = kBus <= 0 ? [0, 0, 0] : [kBus * 1.4, -kBus * 1.1, -kBus * 1.9];
+      ? [0.2, 0, -2.0]
+      : [0.2 + kBus * 2.2, Math.max(0, 7.8 * kBus - 4.6 * kBus * kBus), -2.0 - kBus * 21.0];
+  const busRot: V3 = kBus <= 0 ? [0, 0.08, 0] : [kBus * 1.7, 0.08 - kBus * 1.1, kBus * 1.35];
 
-  // Dynamic 3rd-person action camera tracking Fred smoothly (clean outside shockwave dome!)
+  // Multi-angle Director camera cuts across ONE continuous sunlit world timeline (DIRECTION_GITA §2)!
   let camPos: V3;
   let camLook: V3;
-  if (t < 1.75) {
-    const pull = t > tHit1 ? clamp((t - tHit1) * 2.2, 0, 1) : 0;
-    camPos = [-2.5 - pull * 2.4, 1.7 + pull * 1.1, 10.6 + pull * 3.8];
-    camLook = [2.4 + pull * 1.8, 1.2 + pull * 0.4, 6.3];
-  } else if (t < 2.50) {
-    camPos = [0.75, 1.50, 8.95];
-    camLook = [-1.05, 1.22, 6.4];
-  } else if (t < 3.40) {
-    camPos = [fredPos[0] + 2.8, 1.42, 10.1];
-    camLook = [fredPos[0] + 0.4, 1.05, 6.4];
-  } else if (t < 3.92) {
-    camPos = [fredPos[0] + 2.6, 1.30, 9.8];
-    camLook = [fredPos[0] + 0.9, 1.15, 6.4];
+  let fov = 48;
+  let focusBlur = 0;
+
+  if (t < 2.20) {
+    // Shot 1: Vibrant 3rd-person action angle framing Fred, glossy BEST bus, crowd, PoliceCruiser & Times Square towers behind!
+    const pull = t > tHit1 ? clamp((t - tHit1) * 1.6, 0, 1) : 0;
+    camPos = [4.6 + pull * 3.8, 1.9 + pull * 1.4, 5.4 + pull * 4.2];
+    camLook = [-0.4, 1.45 + pull * 0.5, -2.4 - pull * 4.0];
+    fov = 48 + pull * 4;
+  } else if (t < 3.45) {
+    // Shot 2: Tight cinematic macro insert on Fred fighting his mutinous right arm (auto focusBlur!)
+    const u = (t - 2.20) / 1.25;
+    camPos = [2.35 - u * 0.35, 1.48, 0.05 + u * 0.35];
+    camLook = [0.0, 1.25, 2.15];
+    fov = 38;
+    focusBlur = 0.55;
+  } else if (t < 4.55) {
+    // Shot 3: Low lateral tracking dolly beside Fred's high-knee panic sprint past bystanders & neon plaza!
+    camPos = [5.2, 1.45, fredPos[2] - 2.4];
+    camLook = [0.0, 1.15, fredPos[2] - 0.6];
+    fov = 48;
+  } else if (t < 5.95) {
+    // Shot 4: Low hero angle -> pulls smoothly wide as RadiantBlastDome & VolumetricSmokeColumn erupt under ALERT billboards!
+    const pull = t > tHit2 ? clamp((t - tHit2) * 1.5, 0, 1) : 0;
+    camPos = [-5.4 - pull * 6.5, 1.6 + pull * 4.5, -1.8 + pull * 9.5];
+    camLook = [0.0, 1.8 + pull * 2.5, -11.5 - pull * 5.0];
+    fov = 50 + pull * 6;
   } else {
-    camPos = [fredPos[0] + 5.8, fredPos[1] + 2.0, 12.8];
-    camLook = [fredPos[0] - 0.8, fredPos[1] + 0.8, 6.4];
+    // Shot 5: Sweeping sunlit skyscraper-canyon aerial follow tracking Fred's recoil flight backward!
+    camPos = [7.6, fredPos[1] + 2.8, fredPos[2] + 9.2];
+    camLook = [0.0, fredPos[1] + 0.6, fredPos[2] - 6.0];
+    fov = 52;
   }
 
-  // Sample HUD preview values synced to the prototype timeline
-  const stage2 = frame >= 112;
-  const stage1 = frame >= 32;
-  const punchNum = stage2 ? 16 : stage1 ? 7 : 6;
-  const energyLabel = stage2 ? "100 PJ" : stage1 ? "100 MJ" : "10 MJ";
-  const tntLabel = stage2 ? "23.9 MEGATONS TNT" : stage1 ? "23.9 KG TNT" : "2.4 KG TNT";
-  const speedLabel = stage2 ? "69.1% c" : stage1 ? "Mach 24.2" : "Mach 7.7";
-  const radiusLabel = stage2 ? "13.3 km" : stage1 ? "13 m" : "6.2 m";
-  const dmgLabel = stage2 ? "$1.8T" : stage1 ? "$480,000" : "$95,000";
+  // Sunlit WorldMood + smooth auto-exposure response when the mega blast ignites!
+  const kBlast2 = t - tHit2;
+  const flashGlow = kBlast2 > 0 && kBlast2 < 1.6 ? Math.sin(clamp(kBlast2 / 1.6, 0, 1) * Math.PI) * 0.42 : 0;
+  const baseMood =
+    t > tHit2
+      ? lerpWorldMood(WORLD_MOODS.sunlitPop, WORLD_MOODS.goldenPop, clamp((t - tHit2) * 0.8, 0, 0.55))
+      : WORLD_MOODS.sunlitPop;
+  const mood = applyAutoExposure(baseMood, flashGlow);
+
+  // Reactive bystander running away after Punch #1
+  const runner = moveBetween([9.8, 0.13, 3.2], [11.5, 0.13, 18.5], t, tHit1 + 0.25, 4.5);
+
+  // Live clean MinimalHud values (top-left = Punch # & Joules, top-right = Speed/Blast/Public Damage)
+  const stage2 = frame >= 150;
+  const stage1 = frame >= 36;
+  const punchTitle = stage2 ? "PUNCH #16 · 100 PJ" : stage1 ? "PUNCH #7 · 100 MJ" : "PUNCH #6 · 10 MJ";
+  const punchSub = stage2 ? "10¹⁷ JOULES · 23.9 MEGATONS TNT" : stage1 ? "10⁸ JOULES · 23.9 KG TNT" : "10⁷ JOULES · 2.4 KG TNT";
+  const rightTop = stage2 ? "69.1% c · 13.3 KM BLAST" : stage1 ? "MACH 24.2 · 13 M BLAST" : "MACH 7.7 · 6.2 M BLAST";
+  const rightSub = stage2 ? "PUBLIC DAMAGE $1.8T" : stage1 ? "PUBLIC DAMAGE $480K" : "PUBLIC DAMAGE $95K";
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#071a3a" }}>
+    <AbsoluteFill style={{ backgroundColor: mood.fog }}>
       <ImpactFrameWrapper frame={frame} impacts={IMPACTS}>
         <ThreeCanvas
           width={1920}
@@ -148,27 +190,83 @@ export const FredTest: React.FC = () => {
           dpr={1}
           gl={{ antialias: true, powerPreference: "high-performance" }}
         >
-          <color attach="background" args={[FOG]} />
-          <fog attach="fog" args={[FOG, 32, 260]} />
-          <AimedCamera makeDefault position={camPos} look={camLook} fov={46} near={0.15} far={900} />
-          <ambientLight intensity={0.48} color="#dff0ff" />
-          <hemisphereLight args={["#9bd3ff", "#7a6955", 0.52]} />
-          <directionalLight
-            position={[-26, 48, 32]}
-            intensity={1.55}
-            color="#fff2d6"
-            castShadow
-            shadow-mapSize={[2048, 2048]}
-            shadow-camera-left={-35}
-            shadow-camera-right={35}
-            shadow-camera-top={35}
-            shadow-camera-bottom={-35}
-            shadow-bias={-0.0005}
+          <AimedCamera makeDefault position={camPos} look={camLook} fov={fov} near={0.15} far={1800} />
+
+          <WorldLightingRig
+            mood={mood}
+            target={[0, 1, fredPos[2]]}
+            camPos={camPos}
+            t={t}
+            shadowExtent={72}
           />
 
-          <SkyAndClouds vt={t} at={camPos} />
-          <MumbaiStreetStatic />
-          <Crows vt={t} />
+          {/* ENGINE v5.4 SUNLIT CINEMATIC CITY + INTEGRATED DOWNTOWN TIMES SQUARE PLAZA (ZERO FLOATING SLABS!) */}
+          <CinematicCity
+            flavor="mumbai"
+            t={t}
+            traffic={false}
+            downtownPlaza
+            plazaLiveMode={stage2 ? "alert" : stage1 ? "aerial" : "normal"}
+            plazaHeadline={stage2 ? "EMERGENCY ALERT" : "SHOCKWAVE IN DOWNTOWN MUMBAI"}
+            plazaSubline={stage2 ? "EVACUATE AVENUE IMMEDIATELY" : "LIVE SKYCAM · UNEXPLAINED BLAST"}
+            plazaSpecks={stage2 ? 0.35 : 0}
+          />
+
+          {/* Working 3D Traffic Signals & Live Flush Avenue Billboards */}
+          <TrafficSignalPost position={[8.6, 0.13, 8.6]} yaw={Math.PI} state={stage1 ? "red" : "green"} walk={!stage1} />
+          <TrafficSignalPost position={[-8.6, 0.13, -8.6]} yaw={0} state="red" walk={false} />
+          <PlazaBillboard
+            position={[-15.65, 11.8, -24.0]}
+            rotation={[0, Math.PI * 0.5, 0]}
+            width={12.0}
+            height={6.2}
+            mode={stage2 ? "alert" : stage1 ? "aerial" : "news"}
+            headline={stage2 ? "EMERGENCY ALERT" : "SHOCKWAVE AT INTERSECTION"}
+            subline={stage2 ? "TAKE SHELTER NOW" : "LIVE AERIAL FEED"}
+            t={t}
+          />
+
+          {/* Reactive NPCs & Civic Machinery (DIRECTION_GITA §3 — never empty the street!) */}
+          <PoliceCruiser position={[-5.4, 0, 11.2]} yaw={0.35} t={t} strobes doorOpen={0.75} phase={0.1} />
+          <NpcActor
+            position={[-3.2, 0, 10.6]}
+            yaw={2.85}
+            look={RESPONDER_LOOKS.sergeant}
+            behavior={stage1 ? "point" : "cordon"}
+            lookAt={fredPos}
+            t={t}
+          />
+          {/* Bystander filming Fred on live SmartphoneScreen */}
+          <NpcActor
+            position={[9.6, 0.13, 1.6]}
+            yaw={-1.45}
+            look={CROWD_LOOKS[0]}
+            behavior="raiseDevice"
+            lookAt={fredPos}
+            t={t}
+            holdR={<SmartphoneScreen position={[0, -0.05, 0.12]} rotation={[1.4, 0, 0]} mode={stage1 ? "alert" : "camera"} t={t} />}
+          />
+          <NpcActor
+            position={[10.2, 0.13, -4.5]}
+            yaw={-1.9}
+            look={CROWD_LOOKS[3]}
+            behavior={stage1 ? "backAway" : "idle"}
+            lookAt={fredPos}
+            t={t}
+          />
+          <NpcActor
+            position={runner.pos}
+            yaw={runner.yaw}
+            look={CROWD_LOOKS[1]}
+            behavior={runner.moving ? "sprint" : "idle"}
+            lookAt={runner.moving ? undefined : fredPos}
+            t={t}
+          />
+          <SurveillanceDrone
+            position={[-4.5, 4.6, fredPos[2] - 4.0]}
+            t={t}
+            failAge={t - tHit2}
+          />
 
           {/* ARTICULATED MINECRAFT+ FRED */}
           <ArticulatedFred
@@ -181,115 +279,91 @@ export const FredTest: React.FC = () => {
             fistGlowColor={fistColor}
           />
 
-          {/* Parked -> Launched Mumbai BEST Red Bus */}
+          {/* Glossy Red Mumbai BEST Bus launched down -Z! */}
           <group position={busPos} rotation={busRot}>
-            <CityBus route="83  COLABA" />
+            <GlossyCityBus position={[0, 0, 0]} color="#e0352b" stripe="#fff3d6" />
           </group>
 
-          {/* Shockwave #1 (BEST Bus Mach 24 + shredding wraps!) */}
+          {/* CONE-FREE ENGINE v5.4 VOLUMETRIC SHOCKWAVE #1 (BEST Bus Punch #7!) */}
           <PunchShockwave
-            origin={[1.15, 1.05, 6.4]}
-            dir={[1, 0, 0]}
+            origin={[0, 1.05, -0.75]}
+            dir={[0, 0, -1]}
             k={t - tHit1}
-            radius={9.5}
-            life={1.5}
-            machCone
+            radius={11.5}
+            life={1.65}
             shredWraps
-            seed="ft1"
+            dustCount={36}
+            seed="v54p1"
           />
 
-          {/* Shockwave #2 (Tier 4 Relativistic Fusion Mega Punch!) */}
+          {/* CONE-FREE ENGINE v5.4 VOLUMETRIC SHOCKWAVE #2 + RADIANT BLAST DOME + VOLUMETRIC SMOKE COLUMN! */}
           <PunchShockwave
-            origin={[7.2, 1.1, 6.4]}
-            dir={[1, 0, 0]}
-            k={t - tHit2}
-            radius={18}
-            life={1.8}
-            machCone
+            origin={[0, 1.1, -9.2]}
+            dir={[0, 0, -1]}
+            k={kBlast2}
+            radius={22}
+            life={2.0}
             fusion
-            seed="ft2"
+            dustCount={42}
+            seed="v54p2"
           />
+          {kBlast2 > 0 && kBlast2 < 2.6 && (
+            <>
+              <RadiantBlastDome
+                position={[0, 0.2, -13.5]}
+                radius={Math.min(5.2, 0.8 + kBlast2 * 5.8)}
+                domeRadius={Math.min(18.5, 1.8 + Math.pow(kBlast2, 0.5) * 14.5)}
+                t={t}
+                intensity={Math.max(0, 1 - kBlast2 / 2.6)}
+              />
+              <VolumetricSmokeColumn
+                position={[0, 0.2, -13.5]}
+                radius={4.5}
+                height={24}
+                count={42}
+                t={kBlast2 * 2.4}
+                fireGlow={Math.max(0.15, 0.85 - kBlast2 * 0.35)}
+                opacity={Math.min(0.88, kBlast2 * 2.2)}
+                seed="v54smk"
+              />
+              <EmberSwarm position={[0, 0.5, -13.5]} radius={12} height={18} count={110} t={t} seed="v54emb" />
+              <PerimeterRing
+                center={[0, 0.05, -13.5]}
+                radius={13.0}
+                progress={clamp(kBlast2 * 2.2, 0, 1)}
+                color="#7fe9ff"
+              />
+            </>
+          )}
 
-          <PostFX ao={0.8} aoRadius={0.8} strength={0.28} />
+          {/* Engine v5.4 Filmic Sunlit Grading + AO + Bloom + Macro Focus Blur */}
+          <PostFX
+            ao={0.8}
+            aoRadius={0.85}
+            strength={0.30}
+            radius={0.38}
+            threshold={0.88}
+            grade
+            exposure={mood.exposure}
+            vibrance={mood.vibrance}
+            contrast={1.06}
+            warmth={0.03}
+            vignette={0.10}
+            focusBlur={focusBlur}
+          />
         </ThreeCanvas>
       </ImpactFrameWrapper>
 
-      {/* EPISODE 10 HUD PREVIEW (Top-Left & Top-Right only; bottom 150 px strictly empty!) */}
-      <div
-        style={{
-          position: "absolute",
-          top: 34,
-          left: 44,
-          display: "flex",
-          flexDirection: "column",
-          gap: 12,
-          fontFamily: "'Cascadia Mono', Consolas, monospace",
-          color: "#f4fbff",
-          pointerEvents: "none",
-        }}
-      >
-        <div
-          style={{
-            background: "rgba(7, 26, 58, 0.78)",
-            border: "2px solid rgba(127, 233, 255, 0.55)",
-            borderRadius: 14,
-            padding: "12px 20px",
-            minWidth: 270,
-            boxShadow: "0 0 24px rgba(127, 233, 255, 0.18)",
-          }}
-        >
-          <div style={{ fontSize: 15, letterSpacing: 2, color: "#7fe9ff", fontWeight: 700 }}>PUNCH #</div>
-          <div style={{ fontSize: 48, fontWeight: 900, lineHeight: 1.05 }}>#{punchNum}</div>
-        </div>
-        <div
-          style={{
-            background: "rgba(7, 26, 58, 0.78)",
-            border: "2px solid rgba(127, 233, 255, 0.55)",
-            borderRadius: 14,
-            padding: "12px 20px",
-            minWidth: 270,
-          }}
-        >
-          <div style={{ fontSize: 15, letterSpacing: 2, color: "#7fe9ff", fontWeight: 700 }}>PUNCH ENERGY</div>
-          <div style={{ fontSize: 42, fontWeight: 900, lineHeight: 1.1 }}>{energyLabel}</div>
-          <div style={{ fontSize: 15, color: "#f3a4d8", fontWeight: 700, marginTop: 2 }}>{tntLabel}</div>
-        </div>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          top: 34,
-          right: 44,
-          display: "flex",
-          flexDirection: "column",
-          gap: 10,
-          fontFamily: "'Cascadia Mono', Consolas, monospace",
-          color: "#f4fbff",
-          textAlign: "right",
-          pointerEvents: "none",
-        }}
-      >
-        {[
-          { label: "FIST SPEED", val: speedLabel, col: "#7fe9ff" },
-          { label: "SHOCKWAVE RADIUS", val: radiusLabel, col: "#f4fbff" },
-          { label: "PUBLIC DAMAGE", val: dmgLabel, col: "#ffd9b0" },
-        ].map((m) => (
-          <div
-            key={m.label}
-            style={{
-              background: "rgba(7, 26, 58, 0.78)",
-              border: "2px solid rgba(127, 233, 255, 0.45)",
-              borderRadius: 12,
-              padding: "9px 18px",
-              minWidth: 255,
-            }}
-          >
-            <div style={{ fontSize: 13, letterSpacing: 1.8, color: "#a8d8f0", fontWeight: 700 }}>{m.label}</div>
-            <div style={{ fontSize: 30, fontWeight: 900, color: m.col, lineHeight: 1.12 }}>{m.val}</div>
-          </div>
-        ))}
-      </div>
+      {/* ENGINE v5.4 CLEAN BORDERLESS MINIMAL HUD (96% pure cinema + all requested Joules/Punch/Damage telemetry!) */}
+      <MinimalHud primary={punchTitle} secondary={punchSub} corner="top-left" scrim />
+      <MinimalHud
+        primary={rightTop}
+        secondary={rightSub}
+        accent={stage2 ? "NEWTON'S 3RD LAW RECOIL LAUNCH" : stage1 ? "SONIC SHOCKWAVE · NO CONE" : "LIVE PHYSICS"}
+        accentColor={stage2 ? "#ff7a90" : "#7fe9ff"}
+        corner="top-right"
+        scrim
+      />
     </AbsoluteFill>
   );
 };
