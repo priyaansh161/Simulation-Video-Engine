@@ -211,6 +211,7 @@ function worldAt(st: number) {
     c1, c2,
     k1: st - GYM_HIT1, k2: st - GYM_HIT2, k3,
     hudPunch: st >= GYM_HIT3 ? 3 : st >= GYM_HIT2 ? 2 : st >= GYM_HIT1 ? 1 : 0,
+    hudSince: st >= GYM_HIT3 ? st - GYM_HIT3 : st >= GYM_HIT2 ? st - GYM_HIT2 : st - GYM_HIT1,
   };
 }
 
@@ -448,7 +449,7 @@ export const V010Act1: React.FC = () => {
         to={titleTo}
       />
 
-      <V010Hud punchNum={w.hudPunch} opacity={inTitle ? 0 : 1} />
+      <V010Hud punchNum={w.hudPunch} sinceHit={rewinding ? 99 : w.hudSince} opacity={inTitle ? 0 : 1} />
     </AbsoluteFill>
   );
 };
