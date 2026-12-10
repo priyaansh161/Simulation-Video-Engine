@@ -167,8 +167,8 @@ export const ACT5_SEQ = sequencePaced(
     { key: "p31_split",   lines: ["L045"], lead: 0.20, tail: 1.20 },
     // Punch #32 Planet Killer (1,000 QJ) -> 7.6 s silent cosmic shatter spectacle!
     { key: "p32_earth",   lines: ["L046"], lead: 0.25, tail: 7.60 },
-    { key: "recap",       lines: ["L047"], lead: 0.25, tail: 0.45 },
-    { key: "rewind_line", lines: ["L048"], lead: 0.20, tail: 1.40 },
+    { key: "recap",       lines: ["L047"], lead: 0.25, tail: 3.20 }, // tail = slot for NEW-2 ("Thirty-two punches...")
+    { key: "rewind_line", lines: ["L048"], lead: 0.20, tail: 2.60 },
     // Quiet sunlit gym callback: intact bag, friend waves goodbye calmly, Fred unwraps hands & leaves!
     { key: "callback",    lines: ["L049"], lead: 0.40, tail: 1.60 },
     { key: "tagline",     lines: ["L050"], lead: 0.25, tail: 0.55 },

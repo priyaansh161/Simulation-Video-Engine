@@ -72,7 +72,7 @@ const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 const smooth = (u: number) => { const c = clamp(u, 0, 1); return c * c * (3 - 2 * c); };
 
 /** One limb segment (box) from a to b in camera space. */
-const Seg: React.FC<{ a: V3; b: V3; w: number; color: string }> = ({ a, b, w, color }) => {
+export const Seg: React.FC<{ a: V3; b: V3; w: number; color: string }> = ({ a, b, w, color }) => {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
   const d = B.clone().sub(A);
   const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.clone().normalize());
@@ -86,8 +86,8 @@ const Seg: React.FC<{ a: V3; b: V3; w: number; color: string }> = ({ a, b, w, co
 
 /** v2 POV in space: Fred's own arms enter from the bottom of frame (sleeves from the shoulders), right fist punches
  *  down at the planet, left wrist carries the watch. Built in camera space, scaled to the near plane. */
-const PovSpaceArms: React.FC<{ camPos: V3; camLook: V3; near: number; fist: V3; glow: number; glowColor: string; watch: number }> = ({
-  camPos, camLook, near, fist, glow, glowColor, watch,
+export const PovSpaceArms: React.FC<{ camPos: V3; camLook: V3; near: number; fist: V3; glow: number; glowColor: string; watch: number; lFist?: V3 }> = ({
+  camPos, camLook, near, fist, glow, glowColor, watch, lFist = [-0.3, -0.4, -0.58],
 }) => {
   const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...camPos), new THREE.Vector3(...camLook), new THREE.Vector3(0, 1, 0));
   const q = new THREE.Quaternion().setFromRotationMatrix(m);
@@ -96,8 +96,7 @@ const PovSpaceArms: React.FC<{ camPos: V3; camLook: V3; near: number; fist: V3; 
   const rSh: V3 = [0.46, -0.66, 0.08];
   const rEl: V3 = [lerp(rSh[0], fist[0], 0.55) + 0.04, lerp(rSh[1], fist[1], 0.55) - 0.03, lerp(rSh[2], fist[2], 0.55)];
   const lSh: V3 = [-0.46, -0.66, 0.08];
-  const lFist: V3 = [-0.3, -0.4, -0.58];
-  const lEl: V3 = [-0.42, -0.55, -0.25];
+  const lEl: V3 = [lerp(lSh[0], lFist[0], 0.5) - 0.06, lerp(lSh[1], lFist[1], 0.5) - 0.04, lerp(lSh[2], lFist[2], 0.5)];
   return (
     <group position={camPos} quaternion={q} scale={s}>
       <Seg a={rSh} b={rEl} w={0.13} color={SLEEVE} />

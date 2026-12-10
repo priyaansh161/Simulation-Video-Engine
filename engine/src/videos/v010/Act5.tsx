@@ -19,7 +19,7 @@ import { procEarthTexture } from "../../three/planetTextures";
 import { WORLD_MOODS, WorldLightingRig } from "../../three/WorldMood";
 import { CinematicCity } from "../../worlds/CinematicCity";
 import { NpcActor, moveBetween } from "../../three/NpcDirector";
-import { ArticulatedFred, blendPose, poseBoxingGuard, posePunch, poseSpaceBrace } from "../../three/ArticulatedFred";
+import { ArticulatedFred, blendPose, poseBoxingGuard } from "../../three/ArticulatedFred";
 import { ImpactFrameWrapper, type ImpactFrameSpec } from "../../kit/ImpactFrame";
 import { Outro, OUTRO_SECONDS } from "../../kit/Outro";
 import { at } from "../../lib/voice";
@@ -27,7 +27,8 @@ import type { V3 } from "../../physics/sim";
 import { ACT5_SEQ, VO_TRACKS, linePlacement, shotOf } from "./data";
 import { GYM_ORIGIN } from "./Act1";
 import { GymV010 } from "./GymV010";
-import { V010Hud } from "./Hud";
+import { V010Hud, getPunch } from "./Hud";
+import { PovSpaceArms } from "./Act4";
 import { V010MusicBed, V010Sfx, V010Voice, type V010Cue } from "./VoiceTrack";
 
 const ACT5_BODY_DUR = ACT5_SEQ.duration;
@@ -38,8 +39,6 @@ const S_P26  = shotOf(ACT5_SEQ.shots, "p26_27_boil");
 const S_P28  = shotOf(ACT5_SEQ.shots, "p28_30_mag");
 const S_P31  = shotOf(ACT5_SEQ.shots, "p31_split");
 const S_P32  = shotOf(ACT5_SEQ.shots, "p32_earth");
-const S_RECAP = shotOf(ACT5_SEQ.shots, "recap");
-const S_REW  = shotOf(ACT5_SEQ.shots, "rewind_line");
 const S_CB   = shotOf(ACT5_SEQ.shots, "callback");
 
 const L41 = linePlacement(ACT5_SEQ.lines, "L041");
@@ -47,6 +46,7 @@ const L42 = linePlacement(ACT5_SEQ.lines, "L042");
 const L44 = linePlacement(ACT5_SEQ.lines, "L044");
 const L45 = linePlacement(ACT5_SEQ.lines, "L045");
 const L46 = linePlacement(ACT5_SEQ.lines, "L046");
+const L47 = linePlacement(ACT5_SEQ.lines, "L047");
 const L48 = linePlacement(ACT5_SEQ.lines, "L048");
 const L49 = linePlacement(ACT5_SEQ.lines, "L049");
 
@@ -59,7 +59,17 @@ const HIT29 = L44.start + at(VO_TRACKS.L044, "Twenty-nine");
 const HIT30 = L44.start + at(VO_TRACKS.L044, "Thirty");
 const HIT31 = L45.start + at(VO_TRACKS.L045, "thirty-one");
 const HIT32 = L46.end + 0.35; // Fires cleanly right after Brandon finishes "Four times the energy holding Earth together."!
-const CB_AT = L48.end + 0.75; // Soft bright flash transitions straight back into sunlit intact gym!
+const CB_AT = L48.end + 2.0; // v2: rewind (debris reassembles) then a soft flash into the sunlit gym
+const REW_A = L48.start - 0.1;
+const COCK = L45.start + at(VO_TRACKS.L045, "cocks");
+const L43END = linePlacement(ACT5_SEQ.lines, "L043").end;
+const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+const smooth = (u: number) => { const c = Math.max(0, Math.min(1, u)); return c * c * (3 - 2 * c); };
+const fmtGamma = (g: number) => {
+  const units: [number, string][] = [[1e15, "quadrillion"], [1e12, "trillion"], [1e9, "billion"], [1e6, "million"]];
+  for (const [v, n] of units) if (g >= v) return `${(g / v).toFixed(1)} ${n}`;
+  return g.toFixed(0);
+};
 
 const GYM_FRIEND_LOOK = {
   skin: "#d69c72",
@@ -78,7 +88,7 @@ const ACT5_SFX: V010Cue[] = [
   { at: HIT27 - 0.08, file: "sfx/v003_plasma_furnace.mp3", volume: 0.78, duration: 4.5 },
   { at: HIT31 - 0.08, file: "sfx/v003_structural_groan.mp3", volume: 0.85, duration: 4.0 },
   { at: HIT32 - 0.06, file: "sfx/v010_planet_shatter.mp3", volume: 1.0, duration: 6.0 },
-  { at: L48.end + 0.1, file: "sfx/v005_rewind.mp3", volume: 0.58, duration: 1.4 },
+  { at: REW_A, file: "sfx/v005_rewind.mp3", volume: 0.58, duration: 2.6 },
   { at: CB_AT, file: "sfx/v005_mumbai_street.mp3", volume: 0.24, duration: Math.max(2, ACT5_BODY_DUR - CB_AT) },
 ];
 
@@ -243,58 +253,76 @@ export const V010Act5: React.FC = () => {
   }
 
   // ==================== PHASE A: ORBITAL PLANET KILLER (Punches #24 -> #32!) ====================
-  // Earth centered at [0, 0, 0] with radius R = 10 units; camera pulls smoothly from z = 34 -> 52!
-  const k32 = t - HIT32;
-  const pull = clamp(t / Math.max(1, HIT32), 0, 1);
+  // v2 rewind: during "Let's put the planet back together" the world clock runs backward (debris reassembles).
+  const rewU = t >= REW_A ? smooth((t - REW_A) / Math.max(0.5, CB_AT - 0.45 - REW_A)) : 0;
+  const tw = t >= REW_A ? lerp(REW_A, HIT24 - 1.5, rewU) : t;
+  const rewinding = t >= REW_A;
+
+  // Earth (R = 10) far away: in POV it's a whole globe a bit smaller than your fist.
+  const k32 = tw - HIT32;
+  const pull = clamp(tw / Math.max(1, HIT32), 0, 1);
   const postPull = k32 > 0 ? clamp(k32 / 7.5, 0, 1) : 0;
-  const camPos: V3 = [
-    Math.sin(t * 0.06) * 4.5,
-    4.2 + pull * 3.5 + postPull * 5.0,
-    31.0 + pull * 9.5 + postPull * 18.0,
-  ];
+  const camPos: V3 = [Math.sin(tw * 0.05) * 4.0, 5.0 + pull * 2.0 + postPull * 6.0, 62.0 + pull * 6.0 + postPull * 22.0];
   const camLook: V3 = [0, 0, 0];
 
-  // Earth physical state progression (#24..#32):
-  const steamShell = t >= HIT26 && t < HIT27 + 2.2 ? Math.sin(clamp((t - HIT26) / (HIT27 + 2.2 - HIT26), 0, 1) * Math.PI) : 0;
-  const magmaGlow = clamp((t - HIT27) / Math.max(0.5, HIT31 - HIT27), 0, 1);
-  // EarthRocheBreakup progress: 0 intact -> 0.18 at #30 -> 0.36 at #31 -> 1.0 FULL PLANET SHATTER on #32!
+  // Gradual planet change (one continuous state, no jumps): firestorm glow -> steam veil -> steam blows off -> bare brown -> magma.
+  const fire = smooth((tw - HIT24) / Math.max(0.5, HIT26 - HIT24));
+  const steam = smooth((tw - HIT26) / 2.5);
+  const steamOff = smooth((tw - (HIT27 + 0.5)) / Math.max(1, L43END - HIT27 - 0.5));
+  const bare = steamOff;
+  const magmaGlow = clamp((tw - HIT28) / Math.max(0.5, HIT31 - HIT28), 0, 1);
+  const steamShell = steam * (1 - steamOff);
   const breakup =
     k32 >= 0
       ? Math.min(1, 0.36 + Math.pow(clamp(k32 / 5.5, 0, 1), 0.72) * 0.64)
-      : t >= HIT31
-        ? 0.22 + clamp((t - HIT31) / Math.max(0.5, HIT32 - HIT31), 0, 1) * 0.14
-        : t >= HIT30
-          ? clamp((t - HIT30) / Math.max(0.5, HIT31 - HIT30), 0, 1) * 0.22
+      : tw >= HIT31
+        ? 0.22 + clamp((tw - HIT31) / Math.max(0.5, HIT32 - HIT31), 0, 1) * 0.14
+        : tw >= HIT30
+          ? clamp((tw - HIT30) / Math.max(0.5, HIT31 - HIT30), 0, 1) * 0.22
           : 0;
+  const hexLerp = (a: string, b: string, u: number) => {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const ch = (sh: number) => Math.round(lerp((pa >> sh) & 255, (pb >> sh) & 255, u));
+    return `#${((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, "0")}`;
+  };
+  const earthColor = hexLerp("#ffffff", "#c08a66", bare);
+  const earthEmissive = magmaGlow > 0.02 ? "#ff4e14" : "#ff7a2a";
+  const earthEmissiveI = magmaGlow > 0.02 ? magmaGlow * 0.58 : fire * 0.22 * (1 - steam);
 
-  // Dramatic foreground articulated Fred floating in space facing Earth!
-  const fredOrbitPos: V3 = [camPos[0] - 3.6, camPos[1] - 1.35, camPos[2] - 8.2];
-  const isFinalSwing = t >= HIT32 - 0.85 && t < HIT32 + 1.8;
-  const fredPose = isFinalSwing
-    ? posePunch(clamp((t - (HIT32 - 0.85)) / 1.9, 0, 1), "haymaker", "grimace")
-    : poseSpaceBrace(t, t >= HIT31 ? 0.92 : 0.35);
+  // POV arms: right fist drives at each hit; on "cocks back" it leaves the frame and the shot holds; then punch 32.
+  const hits = [HIT24, HIT25, HIT26, HIT27, HIT28, HIT29, HIT30, HIT31, HIT32];
+  const REST: V3 = [0.24, -0.25, -0.64];
+  const OUT: V3 = [0.08, -0.1, -0.95];
+  const COCKED: V3 = [0.62, -0.95, 0.15];
+  let fist: V3 = [REST[0], REST[1] + Math.sin(t * 1.2) * 0.01, REST[2]];
+  const cockU = smooth((t - COCK) / 0.6) * (1 - smooth((t - (HIT32 - 0.35)) / 0.3));
+  fist = [lerp(fist[0], COCKED[0], cockU), lerp(fist[1], COCKED[1], cockU), lerp(fist[2], COCKED[2], cockU)];
+  for (const h of hits) {
+    const d = t - h;
+    if (d > -0.35 && d < (h === HIT32 ? 1.6 : 0.6)) {
+      const u = d < 0 ? (h === HIT32 ? 1 : smooth((d + 0.35) / 0.35)) : 1 - smooth(d / (h === HIT32 ? 1.6 : 0.6));
+      fist = [lerp(fist[0], OUT[0], u), lerp(fist[1], OUT[1], u), lerp(fist[2], OUT[2], u)];
+    }
+  }
+  if (rewinding) fist = REST;
+  // Left wrist raised so the watch is readable: the only big number is the Lorentz factor.
+  const L_FIST: V3 = [-0.2, -0.1, -0.56];
+  const hudPunchW = tw >= HIT32 ? 32 : tw >= HIT31 ? 31 : tw >= HIT30 ? 30 : tw >= HIT29 ? 29 : tw >= HIT28 ? 28 : tw >= HIT27 ? 27 : tw >= HIT26 ? 26 : tw >= HIT25 ? 25 : tw >= HIT24 ? 24 : 23;
+  const gamma = getPunch(hudPunchW).speed.gamma as number;
+  const FOV = 46;
+  const tanH = Math.tan((FOV * Math.PI) / 360);
+  const L_EL: V3 = [lerp(-0.46, L_FIST[0], 0.5) - 0.06, lerp(-0.66, L_FIST[1], 0.5) - 0.04, lerp(0.08, L_FIST[2], 0.5)];
+  const W: V3 = [lerp(L_EL[0], L_FIST[0], 0.72), lerp(L_EL[1], L_FIST[1], 0.72) + 0.05, lerp(L_EL[2], L_FIST[2], 0.72)];
+  const watchX = 0.5 + (W[0] / -W[2]) / (tanH * (16 / 9)) * 0.5;
+  const watchY = 0.5 - (W[1] / -W[2]) / tanH * 0.5;
+  const sinceHit = t - (hits.filter((h) => h <= t).pop() ?? -99);
 
-  const hudPunch =
-    t >= HIT32 ? 32 :
-    t >= HIT31 ? 31 :
-    t >= HIT30 ? 30 :
-    t >= HIT29 ? 29 :
-    t >= HIT28 ? 28 :
-    t >= HIT27 ? 27 :
-    t >= HIT26 ? 26 :
-    t >= HIT25 ? 25 :
-    t >= HIT24 ? 24 : 23;
+  // 32-dot recap (whole journey in ~3 s) after L047, ending on the gym bag.
+  const recapT = t - (L47.start + 0.6);
+  const recapA = recapT > -0.3 && t < REW_A ? clamp((recapT + 0.3) / 0.3, 0, 1) * (1 - clamp((t - (REW_A - 0.5)) / 0.5, 0, 1)) : 0;
+  const lit = Math.floor(clamp(recapT / 3.0, 0, 1) * 32);
 
-  const accentText =
-    t >= HIT32 ? "4.0× EARTH BINDING ENERGY · SHATTERED" :
-    t >= HIT31 ? "40% EARTH BINDING ENERGY" :
-    t >= HIT28 ? "GLOBAL MAGMA OCEAN · MANTLE SPLIT" :
-    t >= HIT27 ? "2.7× OCEAN BOIL ENERGY · DRY SPHERE" :
-    t >= HIT26 ? "1 RONNAJOULE · STEAM VEIL" : "RELATIVISTIC LORENTZ ESCALATION";
-
-  const rewindFlash = t > L48.end ? clamp((t - L48.end) / Math.max(0.1, CB_AT - L48.end), 0, 1) : 0;
-
-  const oceansBoiled = t >= HIT27 + 0.6;
+  const rewindFlash = t > CB_AT - 0.45 ? clamp((t - (CB_AT - 0.45)) / 0.45, 0, 1) : 0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#040812" }}>
@@ -323,32 +351,32 @@ export const V010Act5: React.FC = () => {
 
           {/* PLANET EARTH (official world_ind.json India facing camera!) -> SCORCHED -> MAGMA SPLIT -> 360° RADIAL SHATTER! */}
           {k32 < 0.12 && (
-            <group rotation={[0, -0.52 + t * 0.015, 0]}>
+            <group rotation={[0, -0.52 + tw * 0.015, 0]}>
               <group quaternion={earthQuat}>
                 <mesh>
                   <sphereGeometry args={[10, 48, 36]} />
                   <meshStandardMaterial
                     map={earthTex}
-                    color={oceansBoiled ? "#8a5a44" : "#ffffff"}
-                    emissive={magmaGlow > 0.05 ? "#ff4e14" : "#000000"}
-                    emissiveIntensity={magmaGlow * 0.58}
-                    roughness={oceansBoiled ? 0.92 : 0.68}
+                    color={earthColor}
+                    emissive={earthEmissive}
+                    emissiveIntensity={earthEmissiveI}
+                    roughness={lerp(0.68, 0.92, bare)}
                   />
                 </mesh>
               </group>
               {/* Atmospheric blue limb halo (strips away cleanly on Punch #27!) */}
-              {!oceansBoiled && (
-                <mesh scale={1.032} userData={{ noAO: true }}>
+              {bare < 0.98 && (
+                <mesh scale={1.032 + bare * 0.06} userData={{ noAO: true }}>
                   <sphereGeometry args={[10, 32, 24]} />
-                  <meshBasicMaterial color="#66c8ff" transparent opacity={0.22} side={THREE.BackSide} depthWrite={false} />
+                  <meshBasicMaterial color="#66c8ff" transparent opacity={0.22 * (1 - bare)} side={THREE.BackSide} depthWrite={false} />
                 </mesh>
               )}
               {/* Glowing equatorial & crustal magma cracks (#29-#31) */}
-              {t >= HIT29 && (
+              {tw >= HIT29 && (
                 <group>
-                  {[0, 0.7, 1.4, 2.2, 2.9].map((ry, i) => (
-                    <mesh key={i} rotation={[0.3 * i - 0.5, ry, 0.2 * i]} scale={10.08} userData={{ noAO: true }}>
-                      <torusGeometry args={[1, 0.018 + breakup * 0.045, 6, 48]} />
+                  {Array.from({ length: 11 }, (_, i) => [random(`ckA${i}`) * 6.28, random(`ckB${i}`) * 6.28, random(`ckC${i}`) * 6.28, 0.5 + random(`ckL${i}`) * 1.1] as const).map(([rx, ry, rz, arc], i) => (
+                    <mesh key={i} rotation={[rx, ry, rz]} scale={10.08} userData={{ noAO: true }}>
+                      <torusGeometry args={[1, 0.012 + breakup * 0.03, 5, 24, arc * clamp((tw - HIT29) / 3 + 0.3, 0.3, 1)]} />
                       <meshBasicMaterial color={i % 2 === 0 ? "#ff7a22" : "#ffe082"} toneMapped={false} />
                     </mesh>
                   ))}
@@ -427,12 +455,12 @@ export const V010Act5: React.FC = () => {
 
           {/* Punch #26-#27 Global Ocean Steam Veil expanding off Earth */}
           {steamShell > 0.02 && (
-            <mesh scale={10.55 + steamShell * 0.9} userData={{ noAO: true }}>
+            <mesh scale={10.4 + steam * 0.5 + steamOff * 7.5} userData={{ noAO: true }}>
               <sphereGeometry args={[1, 32, 24]} />
               <meshBasicMaterial
                 color="#eef8ff"
                 transparent
-                opacity={steamShell * 0.58}
+                opacity={steamShell * 0.7}
                 depthWrite={false}
                 toneMapped={false}
               />
@@ -509,33 +537,52 @@ export const V010Act5: React.FC = () => {
             </group>
           )}
 
-          {/* Hero Articulated Fred floating in deep space facing Earth! */}
-          <ArticulatedFred
-            position={fredOrbitPos}
-            rotation={[0.08, Math.PI + 0.35, 0]}
-            scale={1.15}
-            pose={fredPose}
-            t={t}
-            wraps={false}
-            fistGlow={t >= HIT31 - 1 ? 1.0 : 0.65}
-            fistGlowColor="#7fe9ff"
+          {/* The Moon, beyond the debris */}
+          <mesh position={[-62, 16, -150]}>
+            <sphereGeometry args={[2.7, 32, 24]} />
+            <meshStandardMaterial color="#bdb8b0" roughness={0.95} />
+          </mesh>
+
+          <PovSpaceArms
+            camPos={camPos}
+            camLook={camLook}
+            near={0.2}
+            fist={fist}
+            lFist={L_FIST}
+            glow={tw >= HIT31 - 1 && !rewinding ? 1.0 : 0.5}
+            glowColor="#7fe9ff"
+            watch={1}
           />
 
           <PostFX ao={0} strength={0.48} radius={0.52} threshold={0.80} sanitize />
         </ThreeCanvas>
       </ImpactFrameWrapper>
 
+      {/* Watch face: the Lorentz factor (diegetic, on Fred's wrist) */}
+      {!rewinding && t < L47.start && (
+        <div style={{ position: "absolute", left: `${watchX * 100}%`, top: `${watchY * 100}%`, transform: "translate(-50%, -150%)", fontFamily: "JetBrains Mono, Consolas, monospace", fontSize: 30, color: "#bff6ff", background: "rgba(6,18,30,0.82)", padding: "6px 14px", borderRadius: 8, border: "2px solid #3fb8d8", whiteSpace: "nowrap" }}>
+          γ = {fmtGamma(gamma)}
+        </div>
+      )}
+      {/* 32-dot recap */}
+      {recapA > 0.01 && (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 230, display: "flex", justifyContent: "center", alignItems: "center", gap: 10, opacity: recapA }}>
+          {Array.from({ length: 32 }, (_, i) => (
+            <div key={i} style={{ width: 18, height: 18, borderRadius: 9, background: i < lit ? (i < 16 ? "#7fe9ff" : "#ffb36b") : "rgba(255,255,255,0.18)", boxShadow: i < lit ? "0 0 12px rgba(127,233,255,0.8)" : "none" }} />
+          ))}
+          <div style={{ width: 30, height: 52, borderRadius: 10, marginLeft: 16, background: lit >= 32 ? "#d8382f" : "rgba(216,56,47,0.25)", border: "3px solid #2a1a14" }} />
+        </div>
+      )}
+      {/* Rewind cue (echoes the hook's rewind) */}
+      {rewinding && rewU < 0.99 && (
+        <div style={{ position: "absolute", right: 60, top: 44, fontFamily: "JetBrains Mono, Consolas, monospace", fontSize: 44, color: "#ffffff", opacity: 0.55 + 0.45 * Math.sin(t * 10) }}>◀◀</div>
+      )}
       {/* Soft bright rewind flash leading cleanly into sunlit gym callback */}
       {rewindFlash > 0.01 && (
         <AbsoluteFill style={{ backgroundColor: `rgba(235, 250, 255, ${rewindFlash.toFixed(2)})`, pointerEvents: "none" }} />
       )}
 
-      <V010Hud
-        punchNum={hudPunch}
-        accent={accentText}
-        accentColor={t >= HIT32 ? "#7fe9ff" : "#ff7a90"}
-        opacity={t > S_RECAP.start + 4 ? Math.max(0, 1 - (t - (S_RECAP.start + 4)) / 1.5) : 1}
-      />
+      <V010Hud punchNum={hudPunchW} sinceHit={sinceHit} opacity={t > L47.start ? Math.max(0, 1 - (t - L47.start) / 0.8) : 1} />
     </AbsoluteFill>
   );
 };
