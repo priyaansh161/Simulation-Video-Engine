@@ -13,3 +13,4 @@ export * from "./DigitField";
 export * from "./Sound";
 export * from "./Tex";
 export * from "./Sketch";
+export * from "./Flat";

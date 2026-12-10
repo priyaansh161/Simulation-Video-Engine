@@ -1,6 +1,6 @@
 # Awkward Scale: Explainer Engine
 
-Remotion project for the **explainer lane**: black-screen, Pi-style videos (handwritten equations, shapes that morph, digit walls, maps, timelines). Same channel (@awkwardscale), different video style.
+Remotion project for the **explainer lane**: black-screen Pi-style videos and colourful flat-2D explainers (video 11) (handwritten equations, shapes that morph, digit walls, maps, timelines). Same channel (@awkwardscale), different video style.
 
 The 3D "what if" world engine lives in `../engine/`. The two projects are fully separate: separate `package.json`, `node_modules`, `public/` and `Root.tsx`. Neither imports from the other.
 
@@ -37,7 +37,8 @@ npm run typecheck
 - `MathStage`: black stage + sound context. `<MathStage sounds={{draw, pop}}>`: every `DrawPath`/`Tex` loops `draw` while writing, every `Dot` plays `pop`. Pass `silent` to opt out.
 - `MathCamera` (eased pan/zoom keys), `MorphPath` + `samplePath/morphPath/regularPolygon`, `project/path3d/helix` (pseudo-3D in SVG), `DigitField`/`DigitStream` (scrolling digit walls with boxed marks), `Counter`, `Dot`, `DrawLine`/`DrawCircle`/`DrawPath`, `LineSketch`, `Title`/`SubHeadings`/`Label`/`KeyPoint`.
 - `Tex`: MathJax (`mathjax-full` 3.2.2, owner-approved) TeX → glyph paths that write themselves. Use ``String.raw`\frac{1}{2}` `` (a plain `"\f"` is a form feed).
-- Test comps: `V006-KitTest`, `V006-MathTest`. Worked example: `V006-Pi` (published Pi video).
+- `Flat` (colourful flat-2D layer, from video 11, 2026-12-10): `Scene` (one era/colour layer: circle-wipe in, optional CSS grade like `sepia(1)`), `Svg`, `Defs id` (paper-cut drop shadow `sh-<id>` + glow), `Grain`, `Pop` (bounce-in), `Txt`, `Draw` (self-drawing stroke, optional dashed), `Chapter` (question pill, top-left), `CaseCard` (case file + `stamp="TRUE"|"MYTH"`), `Door` (swings shut with dust + shake), `Bar`, `Sfx` (place at top level so it always schedules), `useT`, `backOut`, `fade`, `lerp`, fonts `FLAT_TITLE/BODY/SERIF/TYPE`. Use it when an explainer needs colour instead of the black stage.
+- Test comps: `V006-KitTest`, `V006-MathTest`, `V011-StyleTest` (flat-2D look test, approved). Worked example: `V006-Pi` (published Pi video).
 
 ## Rules
 
