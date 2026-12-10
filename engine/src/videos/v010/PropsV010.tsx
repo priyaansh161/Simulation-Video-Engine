@@ -17,6 +17,47 @@ import type { V3 } from "../../physics/sim";
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 
+/**
+ * v2: one physical model for every thrown object (owner: "no inconsistencies in how things work").
+ * Ballistic flight -> bounces (restitution e, keeping `keepH` of horizontal speed per bounce) ->
+ * slides under friction to a full stop. `spin` tumbles in the air, then settles to the nearest
+ * resting angle (multiple of `restStep`, offset by `restOffset`). Pure function of k, so it rewinds.
+ */
+export function thrown(
+  k: number,
+  o: { vh: number; vup: number; y0: number; yRest: number; g?: number; e?: number; bounces?: number; keepH?: number; decel: number; spinRate: number; restStep: number; restOffset?: number },
+): { d: number; y: number; spin: number } {
+  const g = o.g ?? 9.81;
+  const e = o.e ?? 0.3;
+  const keepH = o.keepH ?? 0.7;
+  let t = Math.max(0, k);
+  let d = 0, vh = o.vh, vup = o.vup, y0 = o.y0, spinAcc = 0, spinRate = o.spinRate;
+  for (let b = 0; b <= (o.bounces ?? 1); b++) {
+    const tl = (vup + Math.sqrt(vup * vup + 2 * g * Math.max(0, y0 - o.yRest))) / g;
+    if (t <= tl) {
+      return { d: d + vh * t, y: y0 + vup * t - 0.5 * g * t * t, spin: spinAcc + spinRate * t };
+    }
+    t -= tl;
+    d += vh * tl;
+    spinAcc += spinRate * tl;
+    const vLand = g * tl - vup;
+    vup = vLand * e;
+    vh *= keepH;
+    spinRate *= 0.5;
+    y0 = o.yRest;
+  }
+  // slide to rest
+  const ts = vh / o.decel;
+  const s = Math.min(t, ts);
+  const dSlide = vh * s - 0.5 * o.decel * s * s;
+  const spinEnd = spinAcc + spinRate * ts * 0.5;
+  const off = o.restOffset ?? 0;
+  const rest = off + Math.round((spinEnd - off) / o.restStep) * o.restStep;
+  const u = s / Math.max(1e-6, ts);
+  const spinNow = spinAcc + spinRate * (s - 0.5 * s * s / Math.max(1e-6, ts));
+  return { d: d + dSlide, y: o.yRest, spin: spinNow + (rest - spinEnd) * u * u };
+}
+
 /** PUNCH #4 TARGET (100 kJ): Thick boulevard hardwood tree beside the chai kiosk — shears clean in half! */
 export const DestructibleTree: React.FC<{ position: V3; hitK: number; dir?: V3 }> = ({
   position,
@@ -60,17 +101,13 @@ export const DestructibleTree: React.FC<{ position: V3; hitK: number; dir?: V3 }
       )}
 
       {/* Upper trunk + lush multi-crown foliage (intact until hitK >= 0, then shears & rockets forward!) */}
+      {(() => {
+        const tr = thrown(k, { vh: 7.5, vup: 2.6, y0: 1.54, yRest: 0.55, e: 0.18, bounces: 1, decel: 7, spinRate: 3.2, restStep: Math.PI, restOffset: Math.PI / 2 });
+        const tilt = hit ? Math.min(tr.spin, Math.PI / 2 + 0.0) : 0;
+        return (
       <group
-        position={
-          !hit
-            ? [0, 1.54, 0]
-            : [
-                dir[0] * k * 14.5,
-                Math.max(0.65, 1.54 + 4.8 * k - 4.9 * k * k),
-                dir[2] * k * 14.5,
-              ]
-        }
-        rotation={!hit ? [0, 0, 0] : [dir[2] * Math.min(k * 4.4, 2.3), k * 1.4, -dir[0] * Math.min(k * 4.4, 2.3)]}
+        position={!hit ? [0, 1.54, 0] : [dir[0] * tr.d, tr.y, dir[2] * tr.d]}
+        rotation={!hit ? [0, 0, 0] : [dir[2] * -tilt, k > 0 ? Math.min(k, 1.2) * 0.4 : 0, dir[0] * tilt]}
       >
         <mesh position={[0, 1.05, 0]} castShadow material={surfaceMat("#6e4628", "matte")}>
           <cylinderGeometry args={[0.14, 0.20, 2.1, 8]} />
@@ -85,6 +122,8 @@ export const DestructibleTree: React.FC<{ position: V3; hitK: number; dir?: V3 }
           <icosahedronGeometry args={[1.0, 0]} />
         </mesh>
       </group>
+        );
+      })()}
 
       {/* Flying wood splinters & fluttering green leaf shower */}
       {hit &&
@@ -126,13 +165,19 @@ export const DestructibleLamppost: React.FC<{ position: V3; hitK: number; dir?: 
         position={
           !hit
             ? [0, 0.28, 0]
-            : [
-                dir[0] * k * 24.0,
-                Math.max(0.25, 0.28 + 6.8 * k - 4.9 * k * k),
-                dir[2] * k * 24.0,
-              ]
+            : (() => {
+                const tr = thrown(k, { vh: 26, vup: 5.5, y0: 0.28, yRest: 0.12, e: 0.25, bounces: 2, decel: 9, spinRate: 7.2, restStep: Math.PI, restOffset: Math.PI / 2 });
+                return [dir[0] * tr.d, tr.y, dir[2] * tr.d] as V3;
+              })()
         }
-        rotation={!hit ? [0, 0, 0] : [dir[2] * k * 7.2, k * 2.1, -dir[0] * k * 7.2]}
+        rotation={
+          !hit
+            ? [0, 0, 0]
+            : (() => {
+                const sp = thrown(k, { vh: 26, vup: 5.5, y0: 0.28, yRest: 0.12, e: 0.25, bounces: 2, decel: 9, spinRate: 7.2, restStep: Math.PI, restOffset: Math.PI / 2 }).spin;
+                return [dir[2] * -sp, Math.min(k, 1.5) * 1.4, dir[0] * sp] as V3;
+              })()
+        }
       >
         <mesh position={[0, 3.3, 0]} castShadow material={surfaceMat("#4a5869", "metal")}>
           <cylinderGeometry args={[0.08, 0.12, 6.6, 8]} />
@@ -157,14 +202,10 @@ export const DestructibleSedan: React.FC<{ position: V3; hitK: number; color?: s
 }) => {
   const hit = hitK >= 0;
   const k = Math.max(0, hitK);
-  const pos: V3 = !hit
-    ? position
-    : [
-        position[0] - k * 1.4,
-        Math.max(0.0, position[1] + 9.2 * k - 4.9 * k * k),
-        position[2] - k * 24.5,
-      ];
-  const rot: V3 = !hit ? [0, Math.PI * 0.5, 0] : [k * 4.2, Math.PI * 0.5 + k * 2.4, k * 3.1];
+  const tr = thrown(k, { vh: 17, vup: 6.5, y0: position[1], yRest: position[1], e: 0.35, bounces: 2, keepH: 0.62, decel: 7.5, spinRate: 4.6, restStep: 2 * Math.PI, restOffset: Math.PI });
+  const pos: V3 = !hit ? position : [position[0] - tr.d * 0.05, tr.y + (Math.abs(Math.sin(tr.spin)) * 0.75), position[2] - tr.d];
+  // end-over-end about world X (travel is -Z); rests upside down ("flips the car")
+  const rot: V3 = !hit ? [0, Math.PI * 0.5, 0] : [-tr.spin, Math.PI * 0.5 + Math.min(k, 1.2) * 0.35, 0];
   return (
     <group position={pos} rotation={rot}>
       <GlossyCar position={[0, 0, 0]} yaw={0} color={color} />
@@ -173,6 +214,9 @@ export const DestructibleSedan: React.FC<{ position: V3; hitK: number; color?: s
 };
 
 /** PUNCH #7 TARGET (100 MJ, Mach 24.2): 11-ton red Mumbai BEST Bus aligned cleanly in its road lane & launching airborne! */
+const busThrow = (k: number) =>
+  thrown(k, { vh: 21, vup: 10, y0: 0, yRest: 0, e: 0.22, bounces: 1, keepH: 0.6, decel: 8, spinRate: 1.1, restStep: Math.PI, restOffset: Math.PI / 2 });
+
 export const DestructibleBestBus: React.FC<{
   position: V3;
   yaw?: number;
@@ -184,11 +228,11 @@ export const DestructibleBestBus: React.FC<{
   const pos: V3 = !hit
     ? position
     : [
-        position[0] + pushDir[0] * k * 24.0 + k * 0.8,
-        Math.max(0.0, position[1] + 10.5 * k - 4.7 * k * k),
-        position[2] + pushDir[2] * k * 24.0,
+        position[0] + pushDir[0] * busThrow(k).d + Math.min(k, 2) * 0.8,
+        busThrow(k).y + Math.abs(Math.sin(busThrow(k).spin)) * 0.9,
+        position[2] + pushDir[2] * busThrow(k).d,
       ];
-  const rot: V3 = !hit ? [0, yaw, 0] : [pushDir[2] * k * 1.4, yaw - k * 0.9, k * 1.2];
+  const rot: V3 = !hit ? [0, yaw, 0] : [0, yaw - Math.min(k, 2.5) * 0.35, busThrow(k).spin];
   return (
     <group position={pos} rotation={rot}>
       <GlossyCityBus position={[0, 0, 0]} color="#e0352b" stripe="#fff3d6" />

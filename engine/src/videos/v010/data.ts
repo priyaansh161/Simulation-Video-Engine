@@ -96,7 +96,7 @@ export const ACT1_SEQ = sequencePaced(
     { key: "gym_p1",      lines: ["L006"], lead: 0.20, tail: 0.45 },
     { key: "gym_p2",      lines: ["L007"], lead: 0.20, tail: 0.35 },
     { key: "gym_test",    lines: ["L008"], lead: 0.20, tail: 0.25 },
-    { key: "gym_p3",      lines: ["L009"], lead: 0.20, tail: 3.40 },
+    { key: "gym_p3",      lines: ["L009"], lead: 0.20, tail: 0.50 },
     // Active NPC & involuntary arm beat: friend drops duffle, Fred fights his arm & sprints out onto Mumbai avenue!
     { key: "gym_escape",  lines: ["L010"], lead: 0.20, tail: 2.80 },
   ],

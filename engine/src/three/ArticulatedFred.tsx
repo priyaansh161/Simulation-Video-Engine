@@ -54,7 +54,25 @@ export type ArticulatedFredProps = {
   fistGlow?: number;
   /** Optional glow color for right fist aura (default cyan #7fe9ff; coral #ff5a6e on involuntary spasm). */
   fistGlowColor?: string;
+  /** v010 v2 POV: hide the head so a camera can sit at Fred's eyes (body, arms, legs stay rendered). */
+  hideHead?: boolean;
 };
+
+/**
+ * v010 v2 POV: world-space eye position and look direction for a pose (same joint chain as the
+ * component: root -> pelvis 0.82+hipY -> torso +0.04 -> neck +0.64 -> eyes +0.24 up, +0.12 forward).
+ */
+export function fredEye(position: V3, rotation: V3, pose: ArticulatedPose): { pos: V3; forward: V3 } {
+  const m = new THREE.Matrix4().compose(new THREE.Vector3(...position), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rotation)), new THREE.Vector3(1, 1, 1));
+  const step = (x: number, y: number, z: number, rx: number, ry: number, rz: number) =>
+    m.multiply(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1)));
+  step(0, 0.82 + pose.hipY, 0, pose.hipPitch, 0, pose.hipRoll ?? 0);
+  step(0, 0.04, 0, pose.torsoPitch, pose.torsoYaw, 0);
+  step(0, 0.64, 0, pose.headPitch, pose.headYaw, 0);
+  const eye = new THREE.Vector3(0, 0.24, 0.12).applyMatrix4(m);
+  const fwd = new THREE.Vector3(0, 0, 1).transformDirection(m);
+  return { pos: [eye.x, eye.y, eye.z], forward: [fwd.x, fwd.y, fwd.z] };
+}
 
 // Signature Awkward Scale Fred palette (consistent with BlockyFred & v009 CAST.fred)
 const SKIN = "#f2c29b";
@@ -562,6 +580,7 @@ export const ArticulatedFred: React.FC<ArticulatedFredProps> = ({
   wraps = true,
   fistGlow = 0,
   fistGlowColor = "#7fe9ff",
+  hideHead = false,
 }) => {
   const exp = pose.expression;
   const sweat = pose.sweat ?? 0;
@@ -632,7 +651,7 @@ export const ArticulatedFred: React.FC<ArticulatedFredProps> = ({
           />
 
           {/* NECK + EXPRESSIVE BLOCKY HEAD + CAP */}
-          <group position={[0, 0.64, 0]} rotation={[pose.headPitch, pose.headYaw, 0]}>
+          <group position={[0, 0.64, 0]} rotation={[pose.headPitch, pose.headYaw, 0]} visible={!hideHead}>
             {/* Neck */}
             <mesh position={[0, 0.03, 0]} castShadow material={flatMat(SKIN_SHADE)}>
               <boxGeometry args={[0.14, 0.09, 0.14]} />
