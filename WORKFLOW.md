@@ -13,6 +13,7 @@ Goal: publish many videos without burning the weekly Claude quota. The owner ask
 ## Rules
 - **One fresh session per video.** Everything needed is in files: DIRECTION_GITA.md, CHANNEL_GITA.md, brand/STYLE_GUIDE.md, engine/README.md, this file, and `videos/001-twice-as-high/` as the worked example. Don't continue old sessions.
 - **Default model: Opus 5.5** (`claude-opus-5-5`) for Awkward Scale work (owner decision 2026-12-07): sessions here are mostly engine changes or video creation, which need the best model. Sonnet is optional for small routine chores only. The other cost rules below still apply.
+- **Explainer videos** (Pi style) are built in `explainer-engine/`, not `engine/`. See `explainer-engine/README.md`.
 - **Reuse the engine.** Copy and adapt an existing act (`engine/src/videos/v001/*.tsx`) rather than writing new systems. New reusable parts go in `engine/src/kit/` or `engine/src/three/`.
 - **Check visuals sparingly:** one contact sheet per act at 0.4 scale (`remotion still --scale=0.4`, stitched with PIL), and only for new kinds of shots. No full-size frame reads unless something's broken.
 - **Keep command output short:** `--log=error`, `| tail -3`, grep only what's needed.

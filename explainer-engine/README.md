@@ -1,0 +1,49 @@
+# Awkward Scale: Explainer Engine
+
+Remotion project for the **explainer lane**: black-screen, Pi-style videos (handwritten equations, shapes that morph, digit walls, maps, timelines). Same channel (@awkwardscale), different video style.
+
+The 3D "what if" world engine lives in `../engine/`. The two projects are fully separate: separate `package.json`, `node_modules`, `public/` and `Root.tsx`. Neither imports from the other.
+
+Split out from `engine/src/math/` on 2026-12-10 (owner request). The copy that is still inside `engine/src/math/` is **frozen**: all new explainer work and kit upgrades go here.
+
+## Run it
+
+```powershell
+cd explainer-engine
+npm install
+npm run studio
+npx remotion still src/index.ts V006-Pi out/test.jpg --frame=3000
+npm run typecheck
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/math/` | The reusable explainer kit (see parts below). Put new reusable pieces here. |
+| `src/brand/` | Channel outro card (`Outro.tsx`) and what it needs (`Background`, `Motifs`, `Text`). Same look as the world engine's outro. |
+| `src/theme.ts` | Channel colours, fonts, `FPS` (30). |
+| `src/data/world_ind.json` | Official India boundary. Use it for any India map (never a disputed cut). |
+| `src/videos/vNNN/` | One folder per video: its parts, timeline, props and `data/`. Video-only code stays here. |
+| `src/Root.tsx` | One import + one `<Composition>` per video. |
+| `public/voice/vNNN/` | Narration lines (`L001.mp3` + `L001.words.json` + `manifest.json`). |
+| `public/sfx/`, `public/music/`, `public/brand/` | Sounds, music beds, logo. Prefix video-specific files with `vNNN_`. |
+| `scripts/math_data.py` | `python explainer-engine/scripts/math_data.py v006` → writes `src/videos/<vid>/data/voice.json` (line lengths + word timings). Re-run after any narration change. |
+| `scripts/math_srt.py` | `python explainer-engine/scripts/math_srt.py v006 out.srt` → YouTube captions, timed from the same clock as the video. |
+
+## Kit parts (`src/math/`)
+
+- `voice.ts`: `makeVoiceTimeline(voiceJson, {gap, sectionGap, pauses})` → `at(id)`, `end(id)`, `cue("L027","nines")`.
+- `MathStage`: black stage + sound context. `<MathStage sounds={{draw, pop}}>`: every `DrawPath`/`Tex` loops `draw` while writing, every `Dot` plays `pop`. Pass `silent` to opt out.
+- `MathCamera` (eased pan/zoom keys), `MorphPath` + `samplePath/morphPath/regularPolygon`, `project/path3d/helix` (pseudo-3D in SVG), `DigitField`/`DigitStream` (scrolling digit walls with boxed marks), `Counter`, `Dot`, `DrawLine`/`DrawCircle`/`DrawPath`, `LineSketch`, `Title`/`SubHeadings`/`Label`/`KeyPoint`.
+- `Tex`: MathJax (`mathjax-full` 3.2.2, owner-approved) TeX → glyph paths that write themselves. Use ``String.raw`\frac{1}{2}` `` (a plain `"\f"` is a form feed).
+- Test comps: `V006-KitTest`, `V006-MathTest`. Worked example: `V006-Pi` (published Pi video).
+
+## Rules
+
+- All channel rules still apply: `../CLAUDE.md`, `../CHANNEL_GITA.md`, `../DIRECTION_GITA.md` (where it fits a black-screen video), `../brand/STYLE_GUIDE.md`. Prime directive: hold the viewer for the full video.
+- Every video ends with `src/brand/Outro.tsx` plus an "Up next" line.
+- No burned-in subtitles: export `.srt` with `scripts/math_srt.py`.
+- Use `random()` from Remotion, never `Math.random` (frames flicker between render tabs).
+- **Moving enhancements here:** when a video session improves the kit, move the reusable part into `src/math/` (or `src/brand/`), keep video-only code in `src/videos/vNNN/`, run `npm run typecheck`, render one still of `V006-Pi` to prove old videos still render, and note the new part in the kit list above.
+- New npm packages: keep them light (no three.js here). Note each one in this README.
