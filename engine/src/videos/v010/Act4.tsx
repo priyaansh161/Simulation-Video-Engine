@@ -235,6 +235,10 @@ export const V010Act4: React.FC = () => {
   let fist: V3 = [REST[0], REST[1] + Math.sin(t * 1.3) * 0.01, REST[2]];
   const coverU = smooth((t - (L30.end + 0.05)) / 0.8) * (1 - smooth((t - (L31.start - 0.5)) / 0.6));
   fist = [lerp(fist[0], COVER[0], coverU), lerp(fist[1], COVER[1], coverU), lerp(fist[2], COVER[2], coverU)];
+  // During L034 the fist rises into view and the air around the knuckles starts to glow (fusion builds).
+  const fusionU = smooth((t - L34.start) / Math.max(1, HIT16 - L34.start)) * (1 - smooth((t - HIT16 - 0.2) / 0.8));
+  const RAISE: V3 = [0.06, -0.16, -0.72];
+  fist = [lerp(fist[0], RAISE[0], fusionU), lerp(fist[1], RAISE[1], fusionU), lerp(fist[2], RAISE[2], fusionU)];
   for (const h of hits) {
     const d = t - h;
     if (d > -0.35 && d < 0.6) {
@@ -244,7 +248,7 @@ export const V010Act4: React.FC = () => {
   }
   // Punch 17 anime beat: knuckles glow blue, then white, in slow build; star flash whites out the frame.
   const build17 = smooth((t - (HIT17 - 1.8)) / 1.8);
-  const glow = t < HIT16 - 1.2 ? 0.35 : t < HIT17 + 0.2 ? 0.55 + 0.45 * build17 : 0.5;
+  const glow = t < HIT16 ? 0.35 + 0.65 * fusionU : t < HIT17 + 0.2 ? 0.55 + 0.45 * build17 : 0.5;
   const glowColor = build17 > 0.6 ? "#ffffff" : "#7fe9ff";
   const starFlash = t >= HIT17 ? clamp(1 - (t - HIT17 - 0.25) / 1.8, 0, 1) : 0;
   const quiet = t >= L33.end && t < L34.start; // two seconds of near silence: watch glows
