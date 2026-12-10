@@ -137,7 +137,7 @@ The owner works with two AI agents on this channel: **Claude Code** (folder `One
 | 11 (Private) | CQgOVX_fjr8 | Every Punch 10× Stronger | `videos/awkward-scale-10-ten-x-punch` | Antigravity |
 | – | (unpublished) | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
 
-Folder numbers 02–04 clash with channel order (both agents started numbering at 02). **Next free folder number: 11.** Add a row here every time a video is published.
+Folder numbers 02–04 clash with channel order (both agents started numbering at 02). **Next free folder number: 12.** (11 reserved by Claude for `videos/awkward-scale-11-ai-timeline`, in progress.) Add a row here every time a video is published.
 
 ### 8b. The 30-video audience review (owner plan, 2026-12-03)
 Right now (6 videos in the first 6 days, 28 Nov to 3 Dec 2026) views are too few to learn from, so we don't redesign the format from one video's numbers. **Once the channel reaches 25–30 published videos**, whichever agent publishes the 30th video flags it to the owner, and we run a full funnel analysis across all of them:
