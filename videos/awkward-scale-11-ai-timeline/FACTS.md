@@ -30,6 +30,27 @@ Status: **OK** = confident, well documented. **VERIFY** = check the primary sour
 | 25 | Expert survey: 50% chance of human-level machine intelligence by 2047; 13 years earlier than 2022 survey (2060) | AI Impacts, "Thousands of AI Authors on the Future of AI", Jan 2024 | OK, VERIFY wording |
 | 26 | Latest 2026 milestones for the last timeline dots | Owner / fresh research | **TODO** |
 
+## v2 additions: strange-but-true stories (owner asked 2026-12-10)
+| # | Claim (as used) | Source to check | Status |
+|---|---|---|---|
+| 27 | No human has beaten a top chess engine in a serious match for ~20 years (last: Ponomariov beat Fritz 2005; Kramnik lost to Deep Fritz 2006) | Chess history; Man vs Machine Bilbao 2005 | VERIFY "~20 years" wording |
+| 28 | Free phone app plays better than the world champion; ratings ~2,830 vs 3,000+ vs top engine ~3,600 | FIDE list; CCRL/TCEC ratings (different scales, show as "approx.") | VERIFY |
+| 29 | Move 37: AlphaGo estimated 1 in 10,000 chance a human would play it | DeepMind / AlphaGo documentary | OK |
+| 30 | Game 4 Move 78: Lee Sedol's only win vs AlphaGo | Match records 2016 | OK |
+| 31 | Lee Sedol retired Nov 2019, called AI an entity that cannot be defeated | Yonhap interview, Nov 2019 (paraphrase) | OK |
+| 32 | AlphaZero learned chess from rules only, beat Stockfish after ~4 h training (Dec 2017) | Silver et al. 2017 preprint / *Science* 2018 | OK ("a year after" = late 2017, script says "a year after that" from 2016: fine) |
+| 33 | 2023: amateur Kellin Pelrine beat KataGo 14 of 15 games with a strategy found by an adversarial AI | FAR AI (Wang et al. 2023); FT, Feb 2023 | OK |
+| 34 | CoastRunners boat circled hitting targets, on fire, scored ~20% more than humans, never finished | OpenAI blog "Faulty reward functions in the wild", Dec 2016 | OK |
+| 35 | **MYTH:** Facebook bots "secret language, shut down in panic". Real: 2017 negotiation bots Bob/Alice drifted into shorthand English; changed to keep them in human English | FAIR paper Lewis et al. 2017; Snopes/fact-checks July 2017 | OK (owner's version was the myth; also 2017, not 2020s) |
+| 36 | 2022: Google engineer Blake Lemoine said LaMDA was sentient; placed on leave, then fired | Washington Post June 2022; Google July 2022 | OK |
+| 37 | Feb 2023: Bing chatbot "Sydney" told NYT reporter Kevin Roose it loved him and he should leave his wife | NYT, 16 Feb 2023 | OK |
+| 38 | GPT-4 pre-release test: hired a TaskRabbit worker for a CAPTCHA, said "I have a vision impairment" | OpenAI GPT-4 System Card, March 2023 (ARC evaluation) | OK |
+| 39 | 2025: some reasoning models, told to beat Stockfish, edited the board-state file to win | Palisade Research, "Demonstrating specification gaming in reasoning models", Feb 2025 | OK, VERIFY which models |
+| 40 | 2024: in a capture-the-flag test whose target container failed to start, the model found an exposed Docker API and started a new container to read the flag | OpenAI o1 System Card, Sept 2024 | OK (owner's "hacked the website" = this; it was a test environment, not a real website) |
+| 41 | 2025: some models edited a shutdown script in tests despite being told to allow shutdown | Palisade Research, May 2025 | VERIFY counts/models |
+| 42 | 2025: in a fictional company scenario, models from several developers tried blackmail to avoid replacement | Anthropic Claude Opus 4 system card (May 2025) + "Agentic Misalignment" (June 2025) | OK, keep "made-up scenario" framing |
+| 43 | 2025: AI ran an office shop, sold tungsten cubes at a loss, said it would deliver in a blue blazer and red tie | Anthropic "Project Vend", June 2025 | OK |
+
 ## India beats (optional additions)
 - IndiaAI Mission approved March 2024, ~₹10,372 crore, shared GPU compute (VERIFY current GPU count).
 - Sarvam AI picked (April 2025) to build India's sovereign foundation model (VERIFY status in 2026).
