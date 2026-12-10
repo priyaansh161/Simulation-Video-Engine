@@ -466,7 +466,7 @@ export const V010Act2: React.FC = () => {
   // Phone insert: over a commuter's shoulder, Fred far down the street on the screen side.
   if (t >= PHONES_AT - 0.1 && t < PHONES_AT + 2.9) {
     const u = smooth((t - PHONES_AT) / 2.9);
-    camPos = [-10.75 + u * 0.1, 1.98, -14.55]; camLook = [-9.2, 1.05, -15.3 + u * 0.3]; fov = 42; focusBlur = 0.25;
+    camPos = [-10.9 + u * 0.15, 2.0, -15.35]; camLook = [5.8, 1.1, -12.3 + u * 0.3]; fov = 30; focusBlur = 0.25;
   }
   // Drone camera: straight down from the police drone — a clean map of the street.
   if (t >= DRONE_AT - 0.2 && t < DRONE_AT + 3.0) {
