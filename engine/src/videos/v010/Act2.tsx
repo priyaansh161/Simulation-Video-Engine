@@ -1,21 +1,20 @@
-// AWKWARD SCALE 10 · ACT 2 (Engine v5.4 — Active NPCs, Friends, Police Cruiser, Collateral Destruction & First Recoil Launch!):
-//   - Punch #4 (100 kJ — Boulevard Tree): Friend by the chai kiosk smiles & waves hello -> tree snaps clean in half right next
-//     to him -> friend freezes mid-wave & sprints behind the awning while commuters pull out smartphones filming!
-//   - Punch #5 (1 MJ, Mach 2.4 — Steel Lamppost): Glossy PoliceCruiser screeches in with red/blue strobes; Sergeant steps out
-//     raising a hand to stop Fred -> Fred waves him back too late -> lamppost snaps like a javelin, red wraps shred into embers,
-//     storefront glass bursts, surrounding traffic signal whips & flickers, Sergeant staggers back, Fred skids 2 m!
-//   - Punch #6 (10 MJ, Mach 7.7 — Parked Sedan): Police Drone drops overhead -> sedan cartwheels 40 m down the avenue while
-//     bystanders dive for cover and recoil slides Fred 8 m backward!
-//   - Punch #7 (100 MJ, Mach 24.2 — 11-Ton BEST Red Bus): VERY FIRST IMPACT FRAME (Tier 1 Low 0.38!) -> bus heaves airborne,
-//     corner traffic signal & nearby streetlamp SNAP & TOPPLE onto the asphalt, AND Newton's 3rd Law recoil launches Fred
-//     backward over the sunlit rooftops while the Sergeant & whole street stare straight up at the sky!
-import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+// AWKWARD SCALE 10 · ACT 2 (Engine v5.4 — Foot-Locked Sprints, Real Waving/Flinching NPCs, Road-Aligned BEST Bus & Fast Recoil Launch!):
+//   - Zero treadmill foot-sliding: every sprint/walk uses exact distance-locked stridePhase (`dist * 2.24`) at real ~5.4 m/s speed;
+//     when Fred stops to fight his arm, his feet plant firmly on the asphalt!
+//   - Expressive animated NPCs: chai-stall friend WAVES BIG overhead -> flinches & sprints behind awning on #4;
+//     Police Cruiser blocks southbound asphalt lane with flashing strobes; Sergeant steps out gesturing animated HALT -> flinches & staggers on #5;
+//     commuters turn, film on glowing smartphones, flinch, and sprint clear!
+//   - Road-aligned 11-ton BEST Bus: visibly DRIVES north up the proper northbound asphalt lane (`x = +2.8`, zero sidewalk overlap!)
+//     and brakes in front of Fred -> Punch #7 (Tier 1 Impact Frame) heaves bus airborne & launches Fred FAST (`28 m/s`) straight down
+//     the wide-open skyscraper canyon centerline (`x = 0`, 16 m clear of every building -> ZERO clipping!) with aerodynamic speed streaks!
+import React, { useMemo } from "react";
+import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { AimedCamera } from "../../three/AimedCamera";
 import { PostFX } from "../../three/PostFX";
 import { WORLD_MOODS, WorldLightingRig, lerpWorldMood } from "../../three/WorldMood";
-import { CinematicCity } from "../../worlds/CinematicCity";
+import { surfaceMat } from "../../three/Flat";
+import { ArchitecturalTower, CinematicCity } from "../../worlds/CinematicCity";
 import {
   CROWD_LOOKS,
   NpcActor,
@@ -23,6 +22,7 @@ import {
   RESPONDER_LOOKS,
   SurveillanceDrone,
   moveBetween,
+  npcFace,
 } from "../../three/NpcDirector";
 import { PlazaBillboard, SmartphoneScreen } from "../../three/DiegeticScreen";
 import {
@@ -72,16 +72,19 @@ const L20 = linePlacement(ACT2_SEQ.lines, "L020");
 const L21 = linePlacement(ACT2_SEQ.lines, "L021");
 
 // Exact word-synced punch contact timestamps!
-const HIT4 = L12.start + at(VO_TRACKS.L012, "four");
-const HIT5 = L15.start + at(VO_TRACKS.L015, "five");
-const HIT6 = L18.start + at(VO_TRACKS.L018, "six");
-const HIT7 = L20.start + at(VO_TRACKS.L020, "seven");
-const LAUNCH7 = L21.start + at(VO_TRACKS.L021, "launches");
+const HIT4    = L12.start + at(VO_TRACKS.L012, "four");      // ~11.54 s
+const HIT5    = L15.start + at(VO_TRACKS.L015, "five");      // ~46.80 s
+const HIT6    = L18.start + at(VO_TRACKS.L018, "six");       // ~76.71 s
+const HIT7    = L20.start + at(VO_TRACKS.L020, "seven");     // ~96.86 s
+const LAUNCH7 = L21.start + at(VO_TRACKS.L021, "launches");  // ~107.41 s
 
-const TREE_POS: V3 = [7.6, 0.13, 8.2];
-const LAMP_POS: V3 = [6.8, 0.13, 2.2];
-const SEDAN_POS: V3 = [2.2, 0.0, -3.5];
-const BUS_POS: V3   = [0.4, 0.0, -10.2];
+// Properly spaced, curb/lane-accurate street targets along the 16.2 m-wide sunlit Mumbai avenue (-Z):
+//   Road asphalt: x = -8.1 .. +8.1  |  Sidewalks: |x| = 8.1 .. 16.0  |  Building facades: |x| >= 16.0
+const TREE_POS: V3  = [8.3, 0.13, -13.2];   // East sidewalk planter beside Raju Chai stall
+const LAMP_POS: V3  = [8.2, 0.13, -34.4];   // East curb steel streetlamp opposite Police Cruiser roadblock
+const SEDAN_POS: V3 = [2.4, 0.0,  -49.2];   // Northbound road lane parked blue sedan (aligned along -Z!)
+const BUS_LANE_X    = 2.8;                  // Clean center of northbound asphalt lane (spans x = 1.56..4.04 -> ZERO sidewalk overlap!)
+const BUS_STOP_Z    = -31.8;                // Front bumper stops cleanly at z = -37.0 right in front of Fred!
 
 const FRIEND_STREET_LOOK = {
   skin: "#c88f68",
@@ -94,17 +97,40 @@ const FRIEND_STREET_LOOK = {
 };
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+const smooth = (u: number) => {
+  const c = clamp(u, 0, 1);
+  return c * c * (3 - 2 * c);
+};
+const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+
+// Deep multi-row flanking skyscraper canyon from z = -196 to -448 on BOTH sides of the open avenue (|x| >= 24.5 -> ZERO buildings on road, ZERO empty grey horizon!)
+const FAR_CANYON_TOWERS = [-196, -224, -252, -280, -308, -336, -364, -392, -420, -448].flatMap((z, zi) =>
+  [-1, 1].flatMap((side) =>
+    [24.5, 48.0, 74.0].map((distX, ri) => ({
+      x: side * distX,
+      z: z + (ri === 1 ? -10 : ri === 2 ? 8 : 0),
+      w: 16 + ri * 2,
+      d: 18 + ri * 2,
+      h: 32 + ((zi * 17 + ri * 13 + (side > 0 ? 7 : 0)) % 42),
+      wall: ["#f0e4ce", "#e8b07d", "#8cc2eb", "#f4efe4", "#e38c76", "#a2d4b0"][(zi + ri + (side > 0 ? 1 : 0)) % 6],
+      glass: (zi + ri + side) % 2 === 0,
+      seed: `fc${zi}_${side}_${ri}`,
+    })),
+  ),
+);
 
 const ACT2_SFX: V010Cue[] = [
   { at: 0, file: "sfx/v005_mumbai_street.mp3", volume: 0.25, duration: ACT2_DURATION },
-  { at: 0, file: "sfx/footsteps_run.mp3", volume: 0.50, duration: HIT4 - 0.3 },
-  { at: HIT4 - 0.06, file: "sfx/v002_wood_rip.mp3", volume: 0.92, duration: 2.8 },
-  { at: S_POLICE.start + 0.4, file: "sfx/v010_police_siren_pass.mp3", volume: 0.72, duration: 4.0 },
-  { at: HIT5 - 0.06, file: "sfx/sonic_boom.mp3", volume: 0.88, duration: 3.0 },
-  { at: HIT5 + 0.05, file: "sfx/v002_near_miss_metal.mp3", volume: 0.82, duration: 2.6 },
-  { at: HIT6 - 0.06, file: "sfx/v004_red_blast.mp3", volume: 0.86, duration: 3.2 },
-  { at: HIT7 - 0.06, file: "sfx/v009_gravity_snap_impact.mp3", volume: 0.98, duration: 4.2 },
-  { at: LAUNCH7, file: "sfx/wind_rush.mp3", volume: 0.62, duration: Math.max(2, ACT2_DURATION - LAUNCH7) },
+  { at: 0, file: "sfx/footsteps_run.mp3", volume: 0.48, duration: 3.4 },
+  { at: 24.8, file: "sfx/footsteps_run.mp3", volume: 0.48, duration: 4.1 },
+  { at: 64.5, file: "sfx/footsteps_run.mp3", volume: 0.48, duration: 3.3 },
+  { at: HIT4 - 0.04, file: "sfx/v002_wood_rip.mp3", volume: 1.15, duration: 2.8, punch: true },
+  { at: S_POLICE.start - 0.5, file: "sfx/v010_police_siren_pass.mp3", volume: 0.72, duration: 4.2 },
+  { at: HIT5 - 0.04, file: "sfx/sonic_boom.mp3", volume: 1.10, duration: 3.0, punch: true },
+  { at: HIT5 + 0.04, file: "sfx/v002_near_miss_metal.mp3", volume: 1.00, duration: 2.6, punch: true },
+  { at: HIT6 - 0.04, file: "sfx/v004_red_blast.mp3", volume: 1.05, duration: 3.2, punch: true },
+  { at: HIT7 - 0.04, file: "sfx/v009_gravity_snap_impact.mp3", volume: 1.20, duration: 4.2, punch: true },
+  { at: LAUNCH7 - 0.4, file: "sfx/wind_rush.mp3", volume: 0.65, duration: Math.max(2, ACT2_DURATION - LAUNCH7 + 0.4) },
 ];
 
 export const V010Act2: React.FC = () => {
@@ -117,173 +143,292 @@ export const V010Act2: React.FC = () => {
     { atFrame: Math.round(HIT7 * fps), intensity: 0.38, durationFrames: 1, cx: 0.52, cy: 0.50, seed: "act2p7" },
   ];
 
+  // Aerodynamic speed-streak lines rushing past Fred during his fast 28 m/s recoil flight!
+  const speedLines = useMemo(
+    () =>
+      Array.from({ length: 28 }, (_, i) => ({
+        ox: (random(`slx${i}`) - 0.5) * 14,
+        oy: (random(`sly${i}`) - 0.5) * 9,
+        oz: random(`slz${i}`) * 40,
+        len: 3.2 + random(`sll${i}`) * 4.5,
+      })),
+    [],
+  );
+
   const k4 = t - HIT4;
   const k5 = t - HIT5;
   const k6 = t - HIT6;
   const k7 = t - HIT7;
 
-  // ---- FRED MOTION & ARTICULATED POSE ALONG MUMBAI AVENUE (-Z) ----
-  let fredPos: V3 = [5.2, 0, 13.6];
-  let fredYaw = Math.PI; // facing -Z down the sunlit avenue!
-  let pose: ArticulatedPose = posePanicSprint(t * 14, { clutchArm: true });
-  let fistGlow = 0.25;
+  // ---- BUS DRIVES VISIBLY UP THE NORTHBOUND ROAD LANE (`x = +2.8`, `yaw = Math.PI/2` facing -Z!) ----
+  const busDriveU = smooth((t - 82.0) / 9.2); // arrives visibly between 82.0 s -> 91.2 s and brakes hard!
+  const busZ = lerp(14.0, BUS_STOP_Z, busDriveU);
+  const busPos: V3 = [BUS_LANE_X, 0.0, busZ];
+
+  // ---- FRED FOOT-LOCKED MOTION, RECOIL & ARTICULATED POSE ALONG MUMBAI AVENUE (-Z) ----
+  // Every running segment ties `stridePhase = distTraveled * 2.24` at genuine ~5.4 m/s speed -> ZERO treadmill foot-sliding!
+  let fredPos: V3 = [5.8, 0, 4.95];
+  let fredYaw = Math.PI; // facing -Z north down the sunlit avenue
+  let pose: ArticulatedPose = poseBoxingGuard(t, "panicked");
+  let fistGlow = 0.22;
   let fistColor = "#ff5a6e";
   const wrapsOn = t < HIT5; // Red hand-wraps shred into embers on Punch #5 Mach 2.4!
 
-  if (t < HIT4 - 0.65) {
-    // Sprinting from Act 1 seam [5.2, 13.6] toward roadside tree [6.8, 9.6]
-    const u = clamp(t / Math.max(0.1, HIT4 - 0.65), 0, 1);
-    fredPos = [5.2 + u * 1.6, 0, 13.6 - u * 4.0];
-    pose = posePanicSprint(t * 14.2, { clutchArm: true, armTwitch: u > 0.7 ? (u - 0.7) * 2.5 : 0 });
-  } else if (t < HIT4 + 1.4) {
-    // Punch #4 on roadside tree!
+  if (t < 3.4) {
+    // Foot-locked sprint from Act 1 seam [5.8, 4.95] -> [6.2, -11.9] (16.85 m in 3.4 s = crisp 5.0 m/s decelerating smoothly!)
+    const u = smooth(t / 3.4);
+    const fx = lerp(5.8, 6.2, u);
+    const fz = lerp(4.95, -11.9, u);
+    const dist = Math.hypot(fx - 5.8, fz - 4.95);
+    fredPos = [fx, 0, fz];
+    const stopBlend = clamp((t - 2.95) / 0.45, 0, 1);
+    pose = blendPose(posePanicSprint(dist * 2.24 + 58.3, { clutchArm: true }), poseSkidLand(0.7), stopBlend);
+  } else if (t < HIT4 - 0.65) {
+    // STOPPED beside chai stall & tree: waving friend back & wrestling glowing right arm (ZERO foot sliding!)
+    fredPos = [6.2, 0, -11.9];
+    fredYaw = Math.PI - 0.18;
+    pose = blendPose(poseSkidLand(0.65), poseFightArm(t, 1), clamp((t - 3.4) / 0.45, 0, 1));
+    fistGlow = 0.48 + Math.sin(t * 24) * 0.14;
+  } else if (t < HIT4 + 1.45) {
+    // PUNCH #4 (100 kJ Tree Snap) + 0.9 m body recoil jolt backward!
     const p = clamp((t - (HIT4 - 0.65)) / 1.45, 0, 1);
-    fredPos = [6.8, 0, 9.6];
-    fredYaw = Math.PI - 0.28;
-    pose = posePunch(p, "haymaker", t < HIT4 ? "panicked" : "surprised");
-    fistGlow = 0.62;
-  } else if (t < S_POLICE.start + 1.8) {
-    // Sprinting past stunned commuters toward intersection & flashing police cruiser
-    const u = clamp((t - (HIT4 + 1.4)) / Math.max(0.1, S_POLICE.start + 1.8 - (HIT4 + 1.4)), 0, 1);
-    fredPos = [6.8 - u * 1.1, 0, 9.6 - u * 6.0];
-    pose = posePanicSprint(t * 14.5, { glanceBack: u < 0.4 ? 0.7 : 0, clutchArm: true });
-  } else if (t < HIT5 - 0.62) {
-    // Fighting own arm & frantically waving Sergeant back!
-    fredPos = [5.7, 0, 3.6];
-    pose = poseFightArm(t, 1);
-    fistGlow = 0.55 + Math.sin(t * 28) * 0.15;
-  } else if (t < HIT5 + 2.2) {
-    // Punch #5 (Mach 2.4 Lamppost) + 2 m sneaker skid back!
-    const p = clamp((t - (HIT5 - 0.62)) / 1.38, 0, 1);
-    const skid = k5 > 0 ? clamp(k5 * 1.8, 0, 1) * 2.1 : 0;
-    fredPos = [5.7, 0, 3.6 + skid];
+    const rec = k4 > 0 ? smooth(k4 / 0.35) * 0.9 : 0;
+    fredPos = [6.2 - rec * 0.25, 0, -11.9 + rec];
     fredYaw = Math.PI - 0.35;
-    pose = k5 > 0.65 ? poseSkidLand(clamp(1.2 - k5 * 0.4, 0.2, 1)) : posePunch(p, "haymaker", "grimace");
-    fistGlow = k5 < 0.45 ? 0.85 : 0.2;
+    pose = k4 > 0.65 ? poseBoxingGuard(t, "surprised") : posePunch(p, "haymaker", t < HIT4 ? "panicked" : "surprised");
+    fistGlow = k4 < 0.4 ? 0.68 : 0.22;
+  } else if (t < 24.8) {
+    // Stunned pause watching friend bolt & commuters film -> arm begins twitching again before sprint!
+    const stepBackU = smooth((t - 15.0) / 1.1);
+    const zPos = lerp(-11.0, -10.1, stepBackU);
+    fredPos = [5.95, 0, zPos];
+    fredYaw = Math.PI - 0.12;
+    const isStepping = t > 15.0 && t < 16.1;
+    pose = t > 21.8
+      ? poseFightArm(t, 0.95)
+      : isStepping
+        ? blendPose(poseBoxingGuard(t, "panicked"), posePanicSprint(stepBackU * 2.2, { clutchArm: true }), 0.45)
+        : poseBoxingGuard(t, "panicked");
+    fistGlow = t > 21.8 ? 0.45 + Math.sin(t * 26) * 0.14 : 0.18;
+  } else if (t < 28.9) {
+    // Foot-locked sprint north toward the police roadblock: [5.95, -10.1] -> [5.6, -33.1] (23.0 m in 4.1 s = true 5.6 m/s!)
+    const u = smooth((t - 24.8) / 4.1);
+    const fx = lerp(5.95, 5.6, u);
+    const fz = lerp(-10.1, -33.1, u);
+    const dist = Math.hypot(fx - 5.95, fz - (-10.1));
+    fredPos = [fx, 0, fz];
+    fredYaw = Math.PI;
+    const brakeU = clamp((t - 28.45) / 0.45, 0, 1);
+    pose = blendPose(posePanicSprint(dist * 2.24, { clutchArm: true, glanceBack: u < 0.25 ? 0.6 : 0 }), poseSkidLand(0.8), brakeU);
+  } else if (t < HIT5 - 0.62) {
+    // STOPPED facing Police Sergeant & Cruiser roadblock: frantically fighting mutinous right arm!
+    fredPos = [5.6, 0, -33.1];
+    fredYaw = Math.PI + 0.22;
+    pose = blendPose(poseSkidLand(0.75), poseFightArm(t, 1), clamp((t - 28.9) / 0.45, 0, 1));
+    fistGlow = 0.56 + Math.sin(t * 28) * 0.16;
+  } else if (t < HIT5 + 2.4) {
+    // PUNCH #5 (1 MJ, Mach 2.4 Lamppost) + sharp 3.0 m smoking-sneaker recoil skid backward!
+    const p = clamp((t - (HIT5 - 0.62)) / 1.38, 0, 1);
+    const skid = k5 > 0 ? smooth(k5 / 0.65) * 3.0 : 0;
+    fredPos = [5.6, 0, -33.1 + skid];
+    fredYaw = Math.PI - 0.38;
+    pose = k5 > 0.52 ? poseSkidLand(clamp(1.25 - k5 * 0.35, 0.2, 1)) : posePunch(p, "haymaker", "grimace");
+    fistGlow = k5 < 0.45 ? 0.88 : 0.2;
+    fistColor = "#7fe9ff";
+  } else if (t < 64.5) {
+    // Stunned pause checking shredded bare knuckles as Police Drone descends overhead (ZERO foot sliding!)
+    fredPos = [5.6, 0, -30.1];
+    fredYaw = Math.PI + 0.15;
+    pose = t > 61.5 ? poseFightArm(t, 0.9) : poseBoxingGuard(t, "panicked");
+    fistGlow = t > 61.5 ? 0.52 + Math.sin(t * 26) * 0.15 : 0.20;
+    fistColor = "#7fe9ff";
+  } else if (t < 67.8) {
+    // Foot-locked sprint dodging wide into the open road lane: [5.6, -30.1] -> [2.4, -46.1] (cleanly 0.95 m BEHIND sedan rear bumper at -47.05!)
+    const u = smooth((t - 64.5) / 3.3);
+    const fx = lerp(5.6, 2.4, u);
+    const fz = lerp(-30.1, -46.1, u);
+    const dist = Math.hypot(fx - 5.6, fz - (-30.1));
+    fredPos = [fx, 0, fz];
+    fredYaw = Math.PI + 0.18 * (1 - u);
+    const brakeU = clamp((t - 67.35) / 0.45, 0, 1);
+    pose = blendPose(posePanicSprint(dist * 2.24, { clutchArm: true }), poseSkidLand(0.8), brakeU);
     fistColor = "#7fe9ff";
   } else if (t < HIT6 - 0.62) {
-    // Dodges wide into the open road lane toward the parked blue sedan!
-    const u = clamp((t - (HIT5 + 2.2)) / Math.max(0.1, HIT6 - 0.62 - (HIT5 + 2.2)), 0, 1);
-    fredPos = [5.7 - u * 3.5, 0, 5.7 - u * 7.8];
-    fredYaw = Math.PI + 0.18 * (1 - u);
-    pose = posePanicSprint(t * 14.8, { clutchArm: true, armTwitch: u > 0.75 ? (u - 0.75) * 3 : 0 });
-  } else if (t < HIT6 + 2.5) {
-    // Punch #6 (10 MJ Sedan) + 8 m smoking-sneaker skid backward!
+    // STOPPED cleanly behind the parked blue sedan's rear bumper (z = -46.1 vs bumper at -47.05 -> ZERO clipping!)
+    fredPos = [2.4, 0, -46.1];
+    fredYaw = Math.PI;
+    pose = blendPose(poseSkidLand(0.75), poseFightArm(t, 1), clamp((t - 67.8) / 0.45, 0, 1));
+    fistGlow = 0.62 + Math.sin(t * 30) * 0.16;
+    fistColor = "#7fe9ff";
+  } else if (t < HIT6 + 2.6) {
+    // PUNCH #6 (10 MJ Sedan) + hard 6.7 m smoking-sneaker recoil skid backward to z = -39.4!
     const p = clamp((t - (HIT6 - 0.62)) / 1.38, 0, 1);
-    const skid = k6 > 0 ? clamp(k6 * 1.15, 0, 1) * 6.5 : 0;
-    fredPos = [2.2, 0, -2.1 + skid];
-    pose = k6 > 0.55 ? poseSkidLand(clamp(1.3 - k6 * 0.35, 0.2, 1)) : posePunch(p, "haymaker", "grimace");
-    fistGlow = k6 < 0.5 ? 0.92 : 0.25;
+    const skid = k6 > 0 ? smooth(k6 / 0.85) * 6.7 : 0;
+    fredPos = [2.4, 0, -46.1 + skid];
+    fredYaw = Math.PI;
+    pose = k6 > 0.48 ? poseSkidLand(clamp(1.3 - k6 * 0.35, 0.25, 1)) : posePunch(p, "haymaker", "grimace");
+    fistGlow = k6 < 0.5 ? 0.94 : 0.26;
+    fistColor = "#7fe9ff";
+  } else if (t < 89.2) {
+    // Recovers from skid -> hears red BEST Bus driving up northbound lane behind him & pivots smoothly to face +Z!
+    const turnU = smooth((t - 84.5) / 1.4);
+    fredPos = [2.4, 0, -39.4];
+    fredYaw = lerp(Math.PI, 0, turnU); // smoothly turns 180 deg to face the approaching red BEST bus (+Z)!
+    pose = poseBoxingGuard(t, "panicked");
+    fistGlow = 0.32;
     fistColor = "#7fe9ff";
   } else if (t < HIT7 - 0.65) {
-    // Scrambling forward trying to steer around -> arm locks right in front of the 11-ton BEST Red Bus!
-    const u = clamp((t - (HIT6 + 2.5)) / Math.max(0.1, HIT7 - 0.65 - (HIT6 + 2.5)), 0, 1);
-    fredPos = [2.2 - u * 1.8, 0, 4.4 - u * 12.8];
-    pose = u < 0.72 ? posePanicSprint(t * 14.5, { clutchArm: true }) : blendPose(posePanicSprint(t * 14.5), poseFightArm(t, 1), (u - 0.72) / 0.28);
-  } else if (t < HIT7 + 0.55) {
-    // PUNCH #7 (100 MJ BEST RED BUS — TIER 1 IMPACT FRAME!)
-    const p = clamp((t - (HIT7 - 0.65)) / 1.45, 0, 1);
-    fredPos = [0.4, 0, -8.4];
+    // Takes 2 quick foot-locked steps toward the braking bus headlights [2.4, -39.4] -> [2.75, -38.1], then fights glowing arm!
+    const stepU = smooth((t - 89.2) / 0.9);
+    const fx = lerp(2.4, 2.75, stepU);
+    const fz = lerp(-39.4, -38.1, stepU);
+    fredPos = [fx, 0, fz];
+    fredYaw = 0; // facing +Z directly at the braking red BEST Bus front grille!
+    pose = t < 90.1
+      ? blendPose(poseBoxingGuard(t, "panicked"), posePanicSprint(stepU * 3.1, { clutchArm: true }), 0.55)
+      : poseFightArm(t, 1);
+    fistGlow = 0.72 + Math.sin(t * 32) * 0.18;
+    fistColor = "#7fe9ff";
+  } else if (t < HIT7 + 0.42) {
+    // PUNCH #7 (100 MJ BEST RED BUS — TIER 1 IMPACT FRAME!) facing +Z straight into the bus grille!
+    const p = clamp((t - (HIT7 - 0.65)) / 1.35, 0, 1);
+    fredPos = [2.75, 0, -38.1];
+    fredYaw = 0;
     pose = posePunch(p, "haymaker", "grimace");
-    fistGlow = 0.98;
+    fistGlow = 1.0;
     fistColor = "#7fe9ff";
   } else {
-    // NEWTON'S THIRD LAW RECOIL LAUNCH! Rips Fred off the asphalt & sends him hurtling backward (+Z & +Y) over the rooftops!
-    const dt = t - (HIT7 + 0.55);
-    const u = clamp(dt / 0.22, 0, 1);
-    pose = blendPose(posePunch(0.75, "haymaker", "panicked"), poseRecoilFlight(t), u);
-    const rx = 0.4 + Math.sin(dt * 0.6) * 0.8;
-    const ry = 0.2 + dt * 6.5 - 0.22 * dt * dt;
-    const rz = -8.4 + dt * 11.8;
-    fredPos = [rx, Math.max(0.2, Math.min(28, ry)), rz];
-    fistGlow = 0.35;
+    // FAST, EXPLOSIVE NEWTON'S THIRD LAW RECOIL LAUNCH!
+    // Punch pushed the bus toward +Z -> equal-and-opposite recoil ROCKETS Fred straight backward down -Z
+    // dead-center down the open 16 m street canyon (`x = 0.0`, ZERO building clipping!) at ~28 m/s!
+    const dt = t - (HIT7 + 0.42);
+    fredYaw = 0; // still facing back toward the shattered bus while hurtling backward down -Z!
+    pose = blendPose(posePunch(0.75, "haymaker", "panicked"), poseRecoilFlight(t), clamp(dt / 0.20, 0, 1));
+    // First 6.5 s (bullet-time shockwave liftoff while bus lifts airborne): ramps cleanly out of slow-mo,
+    // then snaps to full blistering 28 m/s high-altitude canyon flight through Times Square & flanking towers!
+    const fastT = Math.max(0, t - (LAUNCH7 - 1.2));
+    const liftT = Math.min(dt, LAUNCH7 - 1.2 - (HIT7 + 0.42));
+    const rx = lerp(2.75, 0.0, smooth(dt / 1.8)); // centers dead in the open avenue (16 m clear of ALL buildings!)
+    const rz = -38.1 - liftT * 3.6 - fastT * 21.0; // flies fast z=-38 -> z=-330 with 150+ m of road & flanking city still ahead!
+    const arcU = clamp(fastT / Math.max(1, ACT2_DURATION - (LAUNCH7 - 1.2)), 0, 1);
+    const ry = 0.3 + Math.min(10.5, liftT * 1.45) + Math.sin(arcU * Math.PI * 0.78) * 16.5;
+    fredPos = [rx, Math.max(0.3, ry), rz];
+    fistGlow = 0.42;
     fistColor = "#7fe9ff";
   }
 
-  // ---- ACTIVE NPC CHOREOGRAPHY (Owner feedback: friends, sergeant, commuters ACTING & IMPACTED!) ----
-  // 1. Waving Street Friend by Chai Stall [10.4, 0.13, 9.0]: waves hello -> freezes & sprints behind awning when tree snaps!
-  const friendFlee = moveBetween([10.4, 0.13, 9.0], [14.8, 0.13, 12.6], t, HIT4 + 0.28, HIT4 + 2.8);
-  const friendPos: V3 = k4 >= 0.28 ? friendFlee.pos : [10.4, 0.13, 9.0];
-  const friendBeh = k4 >= 0.28 ? (friendFlee.moving ? "sprint" : "backAway") : "point"; // waving hello!
+  // ---- ACTIVE NPC CHOREOGRAPHY (Animated Waves, Halt Gestures, Flinches & Foot-Locked Sprints!) ----
+  // 1. Waving Street Friend by Chai Stall [9.8, 0.13, -13.8]: WAVES BIG OVERHEAD -> FLINCHES -> SPRINTS behind awning!
+  const friendStart: V3 = [9.8, 0.13, -13.8];
+  const friendFlee = moveBetween(friendStart, [15.0, 0.13, -17.2], t, HIT4 + 0.55, HIT4 + 1.9);
+  const friendPos: V3 = k4 >= 0.55 ? friendFlee.pos : friendStart;
+  const friendYaw = k4 >= 0.55 && friendFlee.moving ? friendFlee.yaw : npcFace(friendPos, fredPos);
+  const friendBeh =
+    k4 >= 0 && k4 < 0.55
+      ? "flinch"
+      : friendFlee.moving
+        ? "sprint"
+        : k4 >= 0.55
+          ? "backAway"
+          : "wave"; // REAL animated overhead wave hello!
 
-  // 2. Police Cruiser pulling across lane [1.5, 0, -0.8] -> rocks visibly on suspension from Punches #5/#6/#7!
-  const cruiserDrive = moveBetween([-14.0, 0, 0.6], [-2.8, 0, 0.6], t, S_POLICE.start - 0.6, S_POLICE.start + 2.2);
+  // 2. Police Cruiser driving cleanly along southbound asphalt lane (-2.0, z=-64 -> -36.8, angled roadblock, ZERO sidewalk clipping!)
+  const cruiserDrive = moveBetween([-2.6, 0, -64.0], [-1.8, 0, -36.8], t, S_POLICE.start - 1.2, S_POLICE.start + 2.0);
+  const cruiserYaw = lerp(-Math.PI / 2, -Math.PI * 0.28, smooth((t - (S_POLICE.start + 0.8)) / 1.4));
   const cruiserRock =
     (k5 >= 0 && k5 < 1.2 ? Math.sin(k5 * 22) * Math.exp(-k5 * 3.5) * 0.14 : 0) +
     (k6 >= 0 && k6 < 1.4 ? Math.sin(k6 * 20) * Math.exp(-k6 * 3.0) * 0.18 : 0) +
     (k7 >= 0 && k7 < 1.8 ? Math.sin(k7 * 18) * Math.exp(-k7 * 2.4) * 0.24 : 0);
 
-  // 3. Police Sergeant steps out raising hand to stop Fred -> staggers backward on Punch #5 -> looks straight up at sky on Punch #7!
-  const sgtStep = moveBetween([-1.8, 0, 1.8], [1.6, 0, 2.0], t, S_POLICE.start + 2.2, S_POLICE.start + 4.4);
-  const sgtStagger = moveBetween([1.6, 0, 2.0], [-2.2, 0, 2.8], t, HIT5 + 0.08, HIT5 + 1.8);
-  const sgtPos: V3 = t < S_POLICE.start + 2.2 ? [-1.8, 0, 1.8] : k5 >= 0.08 ? sgtStagger.pos : sgtStep.pos;
+  // 3. Police Sergeant steps out facing Fred with animated HALT gesture -> FLINCHES & staggers back on #5 -> points straight UP on #7!
+  const sgtStep = moveBetween([-0.8, 0, -35.6], [2.0, 0, -34.8], t, S_POLICE.start + 2.2, S_POLICE.start + 4.1);
+  const sgtStagger = moveBetween([2.0, 0, -34.8], [-1.6, 0, -33.6], t, HIT5 + 0.52, HIT5 + 2.0);
+  const sgtPos: V3 = t < S_POLICE.start + 2.2 ? [-0.8, 0, -35.6] : k5 >= 0.52 ? sgtStagger.pos : sgtStep.pos;
+  const sgtYaw = sgtStep.moving ? sgtStep.yaw : npcFace(sgtPos, fredPos);
   const sgtBeh =
     t < S_POLICE.start + 2.2
       ? "idle"
-      : k5 < 0.08
+      : k5 < 0
         ? sgtStep.moving
           ? "walk"
-          : "cordon"
-        : k5 < 2.2
-          ? "backAway"
-          : k7 >= 0.5
-            ? "point" // pointing straight up at airborne Fred!
-            : "cordon";
+          : "halt" // REAL animated urgent STOP gesture!
+        : k5 < 0.52
+          ? "flinch"
+          : k5 < 2.4
+            ? "backAway"
+            : k7 >= 0.4
+              ? "point" // pointing straight up at airborne Fred!
+              : "halt";
 
-  // 4. Commuter filming on live SmartphoneScreen + bystanders diving back on Punch #6!
-  const diveCrowd = moveBetween([9.8, 0.13, -3.2], [13.8, 0.13, -1.8], t, HIT6 + 0.1, HIT6 + 2.0);
+  // 4. Sidewalk bystanders flinching & sprinting away on Punch #6!
+  const diveCrowd1 = moveBetween([10.2, 0.13, -47.8], [15.0, 0.13, -43.5], t, HIT6 + 0.45, HIT6 + 1.8);
+  const diveCrowd2 = moveBetween([-10.0, 0.13, -44.2], [-14.8, 0.13, -40.5], t, HIT6 + 0.40, HIT6 + 1.8);
+  const inFastFlight = t >= LAUNCH7 - 1.2;
 
-  // ---- MULTI-ANGLE DIRECTOR CAMERA (rotates shots every 5-11 s, continuous sunlit world!) ----
+  // ---- MULTI-ANGLE DIRECTOR CAMERA (tracks every gesture, arrival, impact & explosive canyon flight!) ----
   let camPos: V3;
   let camLook: V3;
   let fov = 48;
   let focusBlur = 0;
 
-  if (t < S_P4.start + 1.2) {
-    // Shot 1: Framing Fred sprinting + waving street friend by chai stall & thick boulevard tree!
-    camPos = [1.8, 1.65, 13.8];
-    camLook = [8.2, 1.4, 8.6];
+  if (t < S_P4.start + 1.0) {
+    // Shot 1: Sweeping street angle framing Fred sprinting up + Friend WAVING BIG by chai stall & roadside tree!
+    const u = smooth(t / Math.max(0.5, S_P4.start + 1.0));
+    camPos = [1.2 + u * 0.8, 1.7, lerp(9.5, -5.8, u)];
+    camLook = [lerp(6.4, 8.2, u), 1.45, lerp(-4.0, -13.2, u)];
     fov = 48;
-  } else if (t < S_POLICE.start) {
-    // Shot 2: Dynamic side-reverse watching Punch #4 snap the tree + waving friend bolting for cover!
-    const pull = clamp(k4 / 2.2, 0, 1);
-    camPos = [2.2 - pull * 1.4, 1.7 + pull * 0.6, 12.6 + pull * 1.2];
-    camLook = [7.8, 1.6, 8.2 - pull * 2.5];
+  } else if (t < S_POLICE.start - 4.4) {
+    // Shot 2: Hero 3/4 framing Punch #4 snapping the tree + waving friend flinching & bolting behind awning!
+    const pull = smooth(k4 / 2.6);
+    camPos = [1.8 - pull * 1.4, 1.75 + pull * 0.5, -7.2 + pull * 1.8];
+    camLook = [8.0, 1.55, -13.2 - pull * 2.2];
     fov = 50;
-  } else if (t < HIT5 - 1.4) {
-    // Shot 3: Low cruiser-angle showing PoliceCruiser strobes + Sergeant stepping out raising hand to stop Fred!
-    const u = clamp((t - S_POLICE.start) / Math.max(0.1, HIT5 - 1.4 - S_POLICE.start), 0, 1);
-    camPos = [-4.6 + u * 1.8, 1.55, 6.8 - u * 1.2];
-    camLook = [3.2, 1.35, 2.4];
+  } else if (t < S_POLICE.start + 1.6) {
+    // Shot 2b: Dynamic tracking dolly running alongside Fred as he sprints north toward the flashing police cruiser!
+    camPos = [fredPos[0] - 5.2, 1.8, fredPos[2] + 5.2];
+    camLook = [fredPos[0] - 1.2, 1.35, fredPos[2] - 8.0];
+    fov = 50;
+  } else if (t < HIT5 - 1.6) {
+    // Shot 3: Low cruiser-angle showing flashing PoliceCruiser roadblock + Sergeant stepping out gesturing HALT!
+    const u = smooth((t - (S_POLICE.start + 1.6)) / Math.max(0.5, HIT5 - 1.6 - (S_POLICE.start + 1.6)));
+    camPos = [-4.4 + u * 1.6, 1.6, -28.8 - u * 1.2];
+    camLook = [3.6, 1.4, -34.0];
     fov = 46;
-  } else if (t < S_P6.start) {
-    // Shot 4: Hero impact angle on Punch #5 (Mach 2.4 lamppost, wraps shredding, shop glass bursting, Sergeant staggering!)
-    const pull = clamp(k5 / 2.6, 0, 1);
-    camPos = [0.2 - pull * 2.2, 1.65 + pull * 1.1, 7.6 + pull * 2.4];
-    camLook = [4.6, 1.55, 2.2 - pull * 3.5];
+  } else if (t < S_P6.start - 1.6) {
+    // Shot 4: Hero impact angle on Punch #5 (Mach 2.4 lamppost javelin, wraps shredding, shop glass bursting, Sergeant staggering!)
+    const pull = smooth(k5 / 2.6);
+    camPos = [0.2 - pull * 2.4, 1.7 + pull * 1.0, -28.0 + pull * 2.8];
+    camLook = [4.8, 1.55, -34.2 - pull * 3.5];
     fov = 50;
-  } else if (t < S_P7_PRE.start) {
-    // Shot 5: Wide dolly tracking Police Drone + Punch #6 flipping blue sedan 40 m down the sunlit canyon!
-    const pull = clamp(k6 / 2.6, 0, 1);
-    camPos = [-4.2 - pull * 2.6, 2.1 + pull * 1.6, 3.8 + pull * 4.5];
-    camLook = [1.6, 1.5, -4.2 - pull * 7.0];
+  } else if (t < 68.4) {
+    // Shot 4b: Dynamic sprint chase following Fred dodging into the open lane toward the blue sedan!
+    camPos = [fredPos[0] - 5.0, 1.9, fredPos[2] + 5.8];
+    camLook = [fredPos[0], 1.3, fredPos[2] - 7.5];
+    fov = 50;
+  } else if (t < 82.0) {
+    // Shot 5: Wide dolly tracking Police Drone + Punch #6 cartwheeling blue sedan 45 m down the avenue + Fred's 8 m skid!
+    const pull = smooth(k6 / 2.6);
+    camPos = [-4.4 - pull * 2.2, 2.1 + pull * 1.5, -42.0 + pull * 5.2];
+    camLook = [2.0, 1.5, -48.5 - pull * 8.0];
     fov = 52;
-  } else if (t < HIT7 + 1.8) {
-    // Shot 6: Hero 3/4 action angle for Punch #7 BEST Red Bus (Tier 1 Impact Frame + snapping traffic signal!)
-    const pull = clamp(k7 / 1.8, 0, 1);
-    camPos = [5.8 + pull * 3.2, 1.8 + pull * 1.5, -3.2 + pull * 4.4];
-    camLook = [0.2, 1.6 + pull * 1.2, -10.4 - pull * 5.0];
-    fov = 48 + pull * 5;
-  } else if (t < LAUNCH7 + 1.8) {
-    // Shot 7: Quick low ground-up cutaway past the Sergeant & commuters whipping their heads STRAIGHT UP watching Fred fly overhead!
-    camPos = [-0.8, 1.2, 5.4];
+  } else if (t < HIT7 + 3.2) {
+    // Shot 6: Hero road-level angle watching the red BEST Bus DRIVE UP the northbound asphalt lane, brake hard,
+    // and take Punch #7 (Tier 1 Impact Frame + snapping traffic light + airborne bus!)
+    const approachU = smooth((t - 82.0) / 10.0);
+    const pull = smooth(k7 / 2.4);
+    camPos = [lerp(-4.2, -3.6, approachU) - pull * 2.8, 1.95 + pull * 1.6, lerp(-44.5, -43.0, approachU) - pull * 3.2];
+    camLook = [2.4, 1.85 + pull * 1.4, lerp(busPos[2] - 2.0, -34.5, approachU) + pull * 6.0];
+    fov = 48 + pull * 6;
+  } else if (t < LAUNCH7 + 2.2) {
+    // Shot 7: Dramatic low ground-up cutaway past Sergeant & crowd whipping their heads STRAIGHT UP as Fred rockets overhead!
+    camPos = [-1.2, 1.25, -31.5];
     camLook = [fredPos[0], fredPos[1] + 0.5, fredPos[2]];
     fov = 54;
   } else {
-    // Shot 8 (Active 6.4 s Aerial Spectacle Stretch): Sweeping sunlit skyscraper-canyon follow sailing backward with Fred!
-    camPos = [fredPos[0] + 6.8, fredPos[1] + 2.4, fredPos[2] + 8.8];
-    camLook = [fredPos[0] - 0.5, fredPos[1] + 0.4, fredPos[2] - 8.0];
-    fov = 54;
+    // Shot 8 (FAST 28 m/s Aerial Spectacle Stretch): Thrilling high-speed chase sailing down the open skyscraper canyon centerline!
+    camPos = [fredPos[0] + 5.8, fredPos[1] + 2.2, fredPos[2] - 9.2];
+    camLook = [fredPos[0], fredPos[1] + 0.3, fredPos[2] + 6.0];
+    fov = 58;
   }
 
   const mood =
@@ -310,7 +455,7 @@ export const V010Act2: React.FC = () => {
           <AimedCamera makeDefault position={camPos} look={camLook} fov={fov} near={0.12} far={1800} />
           <WorldLightingRig mood={mood} target={[fredPos[0], 1, fredPos[2]]} camPos={camPos} t={t} shadowExtent={76} />
 
-          {/* Flagship Sunlit CinematicCity + Downtown Times Square Plaza visible down -Z! */}
+          {/* Flagship Sunlit CinematicCity + Downtown Times Square Plaza straight down -Z! */}
           <CinematicCity
             flavor="mumbai"
             t={t}
@@ -321,12 +466,43 @@ export const V010Act2: React.FC = () => {
             plazaSubline="LIVE SKYCAM · POLICE CORDON ACTIVE"
           />
 
-          {/* Gym sits intact/breached behind Fred at corner [13.2, 0.13, 18.0] for full world continuity! */}
+          {/* Seamless Extended Asphalt Road, Double Yellow Stripes & Sidewalks from z = -290..-540 so road NEVER ends! */}
+          <mesh position={[0, -0.04, -415]} receiveShadow material={surfaceMat("#4c5460", "asphalt")}>
+            <boxGeometry args={[16.2, 0.08, 250]} />
+          </mesh>
+          <mesh position={[-0.14, 0.006, -415]} material={surfaceMat("#f6c438", "matte")}>
+            <boxGeometry args={[0.12, 0.01, 250]} />
+          </mesh>
+          <mesh position={[0.14, 0.006, -415]} material={surfaceMat("#f6c438", "matte")}>
+            <boxGeometry args={[0.12, 0.01, 250]} />
+          </mesh>
+          <mesh position={[-48, 0.04, -415]} receiveShadow material={surfaceMat("#c9ced6", "matte")}>
+            <boxGeometry args={[80, 0.18, 250]} />
+          </mesh>
+          <mesh position={[48, 0.04, -415]} receiveShadow material={surfaceMat("#c9ced6", "matte")}>
+            <boxGeometry args={[80, 0.18, 250]} />
+          </mesh>
+
+          {/* Extended deep multi-row skyscraper canyon flanking x = ±24.5, ±48, ±74 from z = -196..-448 (ZERO buildings on road, ZERO empty void!) */}
+          {FAR_CANYON_TOWERS.map((b) => (
+            <ArchitecturalTower
+              key={b.seed}
+              position={[b.x, 0, b.z]}
+              w={b.w}
+              d={b.d}
+              h={b.h}
+              wall={b.wall}
+              glassTower={b.glass}
+              seed={b.seed}
+            />
+          ))}
+
+          {/* Gym sits intact/breached behind Fred at corner [16.6, 0.13, 20.6] for full world continuity! */}
           <GymV010 position={GYM_ORIGIN} k3={25} droppedDuffle />
 
           {/* Live Flush Avenue Billboard */}
           <PlazaBillboard
-            position={[-15.65, 11.8, -24.0]}
+            position={[-15.65, 11.8, -28.0]}
             rotation={[0, Math.PI * 0.5, 0]}
             width={12.0}
             height={6.2}
@@ -338,96 +514,125 @@ export const V010Act2: React.FC = () => {
 
           {/* COLLATERAL ENVIRONMENT REACTIONS: Traffic Signals & Lamps visibly whip, flicker, snap & topple! */}
           <ReactiveTrafficSignal
-            position={[8.6, 0.13, 8.6]}
+            position={[8.6, 0.13, -29.0]}
             yaw={Math.PI}
             baseState="green"
             walk={k5 < 0}
             blastK={k5}
-            severity={0.65}
+            severity={0.68}
             pushDir={[0.4, 0.9]}
           />
           <ReactiveTrafficSignal
-            position={[-8.6, 0.13, -8.6]}
+            position={[-8.6, 0.13, -37.2]}
             yaw={0}
             baseState="red"
             blastK={k7}
             severity={1.0}
-            pushDir={[-0.5, -0.85]}
+            pushDir={[-0.45, 0.85]}
           />
-          <ReactiveStreetLamp position={[8.8, 0.13, -12]} armSign={-1} blastK={k7} topple pushDir={[0.6, -0.8]} />
-          <ReactiveStreetLamp position={[-8.8, 0.13, 4]} armSign={1} blastK={k6} topple={false} pushDir={[-0.7, 0.7]} />
+          <ReactiveStreetLamp position={[-8.4, 0.13, -13.2]} armSign={1} blastK={k4} pushDir={[-0.4, -0.8]} />
+          <ReactiveStreetLamp position={[8.4, 0.13, -38.8]} armSign={-1} blastK={k7} topple pushDir={[0.5, 0.85]} />
+          <ReactiveGlassBurst origin={[15.5, 2.2, -34.4]} blastK={k5} count={28} seed="a2g5" />
 
-          {/* PRIMARY DESTRUCTIBLE HERO TARGETS (#4 Tree, #5 Lamppost, #6 Sedan, #7 BEST Red Bus!) */}
+          {/* PRIMARY DESTRUCTIBLE TARGETS (#4 Tree, #5 Lamppost, #6 Sedan in lane, #7 BEST Bus DRIVING UP NORTHBOUND LANE!) */}
           <DestructibleTree position={TREE_POS} hitK={k4} dir={[0.15, 0, -1]} />
-          <DestructibleLamppost position={LAMP_POS} hitK={k5} dir={[0.2, 0, -1]} />
-          <DestructibleSedan position={SEDAN_POS} hitK={k6} color="#287ad6" />
-          <DestructibleBestBus position={BUS_POS} hitK={k7} />
+          <DestructibleLamppost position={LAMP_POS} hitK={k5} dir={[0.25, 0, -1]} />
+          <DestructibleSedan position={SEDAN_POS} hitK={k6} />
+          <DestructibleBestBus position={busPos} yaw={Math.PI / 2} hitK={k7} pushDir={[0, 0, 1]} />
 
-          {/* Glittering shattered storefront glass on Mach 2.4 (#5) & Bus (#7) shockwaves! */}
-          <ReactiveGlassBurst origin={[10.5, 0, 2.2]} blastK={k5} count={28} seed="gl5" />
-          <ReactiveGlassBurst origin={[-10.5, 0, -10.2]} blastK={k7} count={36} seed="gl7" />
-
-          {/* ACTIVE NPC CAST: Waving Street Friend, Commuters Filming, Flashing PoliceCruiser + Sergeant, SurveillanceDrone! */}
-          <NpcActor
-            position={friendPos}
-            yaw={k4 >= 0.28 ? friendFlee.yaw : -1.8}
-            look={FRIEND_STREET_LOOK}
-            behavior={friendBeh}
-            lookAt={k4 >= 0.28 ? undefined : fredPos}
-            t={t}
-          />
-          {/* Commuter holding live SmartphoneScreen filming Fred */}
-          <NpcActor
-            position={[9.6, 0.13, 4.6]}
-            yaw={-1.55}
-            look={CROWD_LOOKS[0]}
-            behavior={k7 >= 0.5 ? "point" : "raiseDevice"}
-            lookAt={fredPos}
-            t={t}
-            holdR={<SmartphoneScreen position={[0, -0.05, 0.12]} rotation={[1.4, 0, 0]} mode={k5 >= 0 ? "alert" : "camera"} t={t} />}
-          />
-          {/* Bystanders diving behind awnings on Punch #6 */}
-          <NpcActor
-            position={diveCrowd.pos}
-            yaw={k6 >= 0.1 ? diveCrowd.yaw : -1.7}
-            look={CROWD_LOOKS[3]}
-            behavior={k6 >= 0.1 ? (diveCrowd.moving ? "sprint" : "backAway") : "idle"}
-            lookAt={fredPos}
-            t={t}
-            phase={1.4}
-          />
-          {/* Glossy Police Patrol Cruiser rocking visibly on its suspension from blasts! */}
-          <group position={cruiserDrive.pos} rotation={[cruiserRock * 0.4, 0.18, cruiserRock]}>
+          {/* POLICE CRUISER ROADBLOCK ON ASPHALT LANE + ACTIVE ACTING NPCs! */}
+          <group rotation={[0, 0, cruiserRock]}>
             <PoliceCruiser
-              position={[0, 0, 0]}
-              yaw={0}
+              position={cruiserDrive.pos}
+              yaw={cruiserYaw}
               t={t}
-              strobes={t >= S_POLICE.start - 0.5}
-              doorOpen={clamp((t - (S_POLICE.start + 1.8)) / 0.6, 0, 0.85)}
+              strobes
+              doorOpen={clamp((t - (S_POLICE.start + 1.8)) / 0.8, 0, 1)}
             />
           </group>
-          {/* Police Sergeant interacting -> staggering -> pointing straight up at airborne Fred! */}
+
+          {/* 1. Street Friend by Chai Stall WAVING BIG OVERHEAD -> FLINCHING & SPRINTING behind awning! */}
+          <NpcActor
+            position={friendPos}
+            yaw={friendYaw}
+            look={FRIEND_STREET_LOOK}
+            behavior={friendBeh}
+            lookAt={fredPos}
+            t={t}
+            phase={0.5}
+          />
+          {/* 2. Police Sergeant stepping out gesturing urgent HALT -> FLINCHING & staggering back on #5 -> pointing UP on #7! */}
           <NpcActor
             position={sgtPos}
-            yaw={k5 >= 0.08 ? 1.4 : 1.55}
+            yaw={sgtYaw}
             look={RESPONDER_LOOKS.sergeant}
             behavior={sgtBeh}
             lookAt={fredPos}
             t={t}
+            phase={1.1}
           />
-          {/* Second officer waving crowd safely back behind cruiser */}
+          {/* 3. Commuter filming with glowing live SmartphoneScreen */}
           <NpcActor
-            position={[-5.2, 0, 3.6]}
-            yaw={0.8}
+            position={[-9.8, 0.13, -15.5]}
+            yaw={npcFace([-9.8, 0.13, -15.5], fredPos)}
+            look={CROWD_LOOKS[1]}
+            behavior={k4 >= 0 && k4 < 0.55 ? "flinch" : k4 >= 0.55 ? "raiseDevice" : "idle"}
+            lookAt={fredPos}
+            t={t}
+            holdR={k4 >= 0.55 ? <SmartphoneScreen mode={k6 >= 0 ? "alert" : "camera"} t={t} /> : undefined}
+          />
+          {/* 4. Commuters flinching & sprinting clear on Punch #6 + pointing skyward on Punch #7 */}
+          <NpcActor
+            position={diveCrowd1.pos}
+            yaw={diveCrowd1.moving ? diveCrowd1.yaw : npcFace(diveCrowd1.pos, fredPos)}
+            look={CROWD_LOOKS[3]}
+            behavior={
+              k6 >= 0 && k6 < 0.45
+                ? "flinch"
+                : diveCrowd1.moving
+                  ? "sprint"
+                  : k7 >= 0.5
+                    ? "point"
+                    : "backAway"
+            }
+            lookAt={fredPos}
+            t={t}
+            phase={1.7}
+          />
+          <NpcActor
+            position={diveCrowd2.pos}
+            yaw={diveCrowd2.moving ? diveCrowd2.yaw : npcFace(diveCrowd2.pos, fredPos)}
+            look={CROWD_LOOKS[4]}
+            behavior={
+              k6 >= 0 && k6 < 0.40
+                ? "flinch"
+                : diveCrowd2.moving
+                  ? "sprint"
+                  : k7 >= 0.5
+                    ? "point"
+                    : "backAway"
+            }
+            lookAt={fredPos}
+            t={t}
+            phase={2.5}
+          />
+          {/* 5. Second Police Officer behind cruiser waving pedestrians back -> pointing straight UP at airborne Fred! */}
+          <NpcActor
+            position={[-5.4, 0, -33.2]}
+            yaw={npcFace([-5.4, 0, -33.2], fredPos)}
             look={RESPONDER_LOOKS.police}
-            behavior={k7 >= 0.5 ? "point" : "cordon"}
+            behavior={k5 >= 0 && k5 < 0.5 ? "flinch" : k7 >= 0.5 ? "point" : "halt"}
             lookAt={fredPos}
             t={t}
             phase={2.2}
           />
           {/* Surveillance Drone dropping in overhead during Punch #6-#7 */}
           {t >= S_P6.start - 0.5 && (
-            <SurveillanceDrone position={[-3.6, 5.2, Math.min(2, fredPos[2] + 3.5)]} t={t} failAge={-1} />
+            <SurveillanceDrone
+              position={[-3.6, lerp(14.5, 5.4, smooth((t - (S_P6.start - 0.5)) / 3.5)), Math.min(-32, fredPos[2] + 4.5)]}
+              t={t}
+              failAge={-1}
+            />
           )}
 
           {/* ARTICULATED MINECRAFT+ FRED */}
@@ -441,24 +646,39 @@ export const V010Act2: React.FC = () => {
             fistGlowColor={fistColor}
           />
 
+          {/* Aerodynamic white speed-streak lines whipping past during fast 28 m/s canyon recoil flight! */}
+          {inFastFlight && (
+            <group position={[fredPos[0], fredPos[1], fredPos[2]]}>
+              {speedLines.map((s, i) => {
+                const zOff = ((s.oz + (t * 48)) % 40) - 20;
+                return (
+                  <mesh key={i} position={[s.ox, s.oy, zOff]} userData={{ noAO: true }}>
+                    <boxGeometry args={[0.045, 0.045, s.len]} />
+                    <meshBasicMaterial color="#ffffff" transparent opacity={0.45} depthWrite={false} toneMapped={false} />
+                  </mesh>
+                );
+              })}
+            </group>
+          )}
+
           {/* CONE-FREE, BUBBLE-FREE ENGINE v5.4 VOLUMETRIC SHOCKWAVES (#4, #5, #6, #7!) */}
-          <PunchShockwave origin={[7.2, 1.2, 8.6]} dir={[0.1, 0, -1]} k={k4} radius={3.6} life={1.1} dustCount={22} seed="a2p4" />
-          <PunchShockwave origin={[6.3, 1.15, 2.4]} dir={[0.2, 0, -1]} k={k5} radius={6.8} life={1.35} shredWraps dustCount={30} seed="a2p5" />
-          <PunchShockwave origin={[2.2, 1.1, -3.0]} dir={[0, 0, -1]} k={k6} radius={9.2} life={1.45} fiery dustCount={34} seed="a2p6" />
-          <PunchShockwave origin={[0.4, 1.15, -9.2]} dir={[0, 0, -1]} k={k7} radius={13.5} life={1.65} fiery dustCount={40} seed="a2p7" />
+          <PunchShockwave origin={[7.8, 1.2, -13.0]} dir={[0.15, 0, -1]} k={k4} radius={3.6} life={1.1} dustCount={22} seed="a2p4" />
+          <PunchShockwave origin={[7.6, 1.15, -34.2]} dir={[0.25, 0, -1]} k={k5} radius={6.8} life={1.35} shredWraps dustCount={30} seed="a2p5" />
+          <PunchShockwave origin={[2.4, 1.1, -48.6]} dir={[0, 0, -1]} k={k6} radius={9.2} life={1.45} fiery dustCount={34} seed="a2p6" />
+          <PunchShockwave origin={[2.8, 1.35, -36.8]} dir={[0, 0, 1]} k={k7} radius={13.5} life={1.65} fiery dustCount={40} seed="a2p7" />
 
           <PostFX
             ao={0.8}
             aoRadius={0.85}
-            strength={0.28}
+            strength={0.32}
             radius={0.38}
             threshold={0.89}
             grade
             exposure={mood.exposure}
             vibrance={mood.vibrance}
-            contrast={1.06}
-            warmth={0.03}
-            vignette={0.10}
+            contrast={1.04}
+            warmth={0.04}
+            vignette={0.06}
             focusBlur={focusBlur}
           />
         </ThreeCanvas>

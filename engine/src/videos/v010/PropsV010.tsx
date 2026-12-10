@@ -8,7 +8,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random } from "remotion";
 import { surfaceMat } from "../../three/Flat";
-import { GlossyCar, GlossyCityBus } from "../../worlds/CinematicCity";
+import { ArchitecturalTower, GlossyCar, GlossyCityBus } from "../../worlds/CinematicCity";
 import { TrafficSignalPost } from "../../three/DiegeticScreen";
 import { EmberSwarm, RadiantBlastDome, StylizedFlame, VolumetricSmokeColumn } from "../../three/CinematicVFX";
 import { ArabianSeaBoats } from "../../worlds/OceanShipWorld";
@@ -172,18 +172,23 @@ export const DestructibleSedan: React.FC<{ position: V3; hitK: number; color?: s
   );
 };
 
-/** PUNCH #7 TARGET (100 MJ, Mach 24.2): 11-ton red Mumbai BEST Bus launching airborne! */
-export const DestructibleBestBus: React.FC<{ position: V3; hitK: number }> = ({ position, hitK }) => {
+/** PUNCH #7 TARGET (100 MJ, Mach 24.2): 11-ton red Mumbai BEST Bus aligned cleanly in its road lane & launching airborne! */
+export const DestructibleBestBus: React.FC<{
+  position: V3;
+  yaw?: number;
+  hitK: number;
+  pushDir?: V3;
+}> = ({ position, yaw = Math.PI / 2, hitK, pushDir = [0, 0, 1] }) => {
   const hit = hitK >= 0;
   const k = Math.max(0, hitK);
   const pos: V3 = !hit
     ? position
     : [
-        position[0] + k * 2.0,
-        Math.max(0.0, position[1] + 9.5 * k - 4.7 * k * k),
-        position[2] - k * 22.0,
+        position[0] + pushDir[0] * k * 24.0 + k * 0.8,
+        Math.max(0.0, position[1] + 10.5 * k - 4.7 * k * k),
+        position[2] + pushDir[2] * k * 24.0,
       ];
-  const rot: V3 = !hit ? [0, 0.08, 0] : [k * 2.1, 0.08 - k * 1.1, k * 1.5];
+  const rot: V3 = !hit ? [0, yaw, 0] : [pushDir[2] * k * 1.4, yaw - k * 0.9, k * 1.2];
   return (
     <group position={pos} rotation={rot}>
       <GlossyCityBus position={[0, 0, 0]} color="#e0352b" stripe="#fff3d6" />
@@ -191,26 +196,26 @@ export const DestructibleBestBus: React.FC<{ position: V3; hitK: number }> = ({ 
   );
 };
 
-/** PUNCH #8 TARGET (1 GJ, Tomahawk warhead): 3-story concrete corner building shattering into masonry & glass! */
+/** PUNCH #8 TARGET (1 GJ): Native CinematicCity ArchitecturalTower flush on the real building line (x = -16.0, ZERO footpath overlap!) */
 export const DestructibleCornerBuilding: React.FC<{ position: V3; hitK: number }> = ({ position, hitK }) => {
   const chunks = useMemo(
     () =>
-      Array.from({ length: 36 }, (_, i) => {
-        const col = i % 6;
-        const row = Math.floor(i / 6);
+      Array.from({ length: 42 }, (_, i) => {
+        const col = i % 7;
+        const row = Math.floor(i / 7);
         const isGlass = i % 4 === 1;
         return {
-          x0: -3.2 + col * 1.28,
-          y0: 1.2 + row * 1.65,
-          z0: (random(`cbz${i}`) - 0.5) * 4.0,
-          vx: (random(`cbvx${i}`) - 0.5) * 14.0 - 4.5,
-          vy: 2.5 + random(`cbvy${i}`) * 11.0,
-          vz: -(6.0 + random(`cbvz${i}`) * 15.0),
+          x0: -6.0 + col * 2.0,
+          y0: 1.4 + row * 1.9,
+          z0: (random(`cbz${i}`) - 0.5) * 12.0,
+          vx: -(6.0 + random(`cbvx${i}`) * 18.0),
+          vy: 3.0 + random(`cbvy${i}`) * 12.0,
+          vz: (random(`cbvz${i}`) - 0.5) * 14.0,
           rx: (random(`cbrx${i}`) - 0.5) * 9.0,
           ry: (random(`cbry${i}`) - 0.5) * 9.0,
           isGlass,
-          sz: isGlass ? 0.55 + random(`cbg${i}`) * 0.45 : 0.75 + random(`cbs${i}`) * 0.72,
-          c: isGlass ? "#7bc6f2" : i % 3 === 0 ? "#d9cfc0" : "#b8b0a2",
+          sz: isGlass ? 0.65 + random(`cbg${i}`) * 0.5 : 0.95 + random(`cbs${i}`) * 0.85,
+          c: isGlass ? "#7bc6f2" : i % 3 === 0 ? "#f0e4ce" : "#d8c4a6",
         };
       }),
     [],
@@ -222,41 +227,22 @@ export const DestructibleCornerBuilding: React.FC<{ position: V3; hitK: number }
   return (
     <group position={position}>
       {!hit ? (
-        <>
-          {/* Intact 3-story concrete shop corner building */}
-          <mesh position={[0, 5.4, 0]} castShadow receiveShadow material={surfaceMat("#d9cfc0", "matte")}>
-            <boxGeometry args={[8.4, 10.8, 7.6]} />
-          </mesh>
-          {/* Ground glass storefronts & warm awning */}
-          <mesh position={[0, 1.8, 3.84]} material={surfaceMat("#2d5a80", "glass")}>
-            <boxGeometry args={[7.4, 3.1, 0.12]} />
-          </mesh>
-          <mesh position={[0, 3.55, 4.35]} rotation={[0.25, 0, 0]} castShadow material={surfaceMat("#e0483f", "paint")}>
-            <boxGeometry args={[7.8, 0.10, 1.1]} />
-          </mesh>
-          {/* Upper floors reflective windows */}
-          {[5.4, 8.6].map((wy) =>
-            [-2.4, 0, 2.4].map((wx) => (
-              <mesh key={`${wy}_${wx}`} position={[wx, wy, 3.84]} material={surfaceMat("#3c74a4", "glass")}>
-                <boxGeometry args={[1.6, 1.9, 0.10]} />
-              </mesh>
-            )),
-          )}
-          {/* Roof parapet & black water tank */}
-          <mesh position={[0, 10.95, 0]} castShadow material={surfaceMat("#8b95a3", "matte")}>
-            <boxGeometry args={[8.6, 0.36, 7.8]} />
-          </mesh>
-          <mesh position={[2.2, 11.8, -1.5]} castShadow material={surfaceMat("#1e2530", "matte")}>
-            <cylinderGeometry args={[0.75, 0.75, 1.4, 8]} />
-          </mesh>
-        </>
+        <ArchitecturalTower
+          position={[0, 0, 0]}
+          w={16}
+          d={16}
+          h={12.5}
+          wall="#f0e4ce"
+          seed="v010_bldg8"
+          shop={{ name: "MUMBAI BAKERY", hindi: "मुंबई बेकरी", bg: "#d93626", fg: "#fff5d6", awn: ["#d93626", "#f4d35e"] }}
+        />
       ) : (
         <>
-          {/* Sheared concrete rubble base mound */}
-          <mesh position={[0, 1.1, 0]} castShadow receiveShadow material={surfaceMat("#9e9688", "matte")}>
-            <boxGeometry args={[7.8, 2.2, 7.0]} />
+          {/* Sheared concrete rubble mound inside its real lot */}
+          <mesh position={[0, 1.3, 0]} castShadow receiveShadow material={surfaceMat("#b8ad9b", "matte")}>
+            <boxGeometry args={[14.5, 2.6, 14.5]} />
           </mesh>
-          {/* 36 tumbling masonry chunks & glittering glass shards (spin eases out on landing!) */}
+          {/* 42 tumbling masonry chunks & glittering glass shards */}
           {chunks.map((c, i) => {
             const py = Math.max(c.sz * 0.45, c.y0 + c.vy * k - 4.9 * k * k);
             const landed = py <= c.sz * 0.46 && k > 0.35;
@@ -270,30 +256,29 @@ export const DestructibleCornerBuilding: React.FC<{ position: V3; hitK: number }
                 castShadow={!c.isGlass}
                 material={surfaceMat(c.c, c.isGlass ? "glass" : "matte")}
               >
-                <boxGeometry args={c.isGlass ? [c.sz, c.sz * 0.8, 0.05] : [c.sz, c.sz * 0.72, c.sz * 0.9]} />
+                <boxGeometry args={c.isGlass ? [c.sz, c.sz * 0.8, 0.06] : [c.sz, c.sz * 0.72, c.sz * 0.9]} />
               </mesh>
             );
           })}
-          {/* Engine v5.4 Volumetric Smoke Plume & Embers rising out of the shattered corner */}
           <VolumetricSmokeColumn
-            position={[0, 0.8, 0]}
-            radius={4.6}
-            height={22}
-            count={36}
+            position={[4.0, 1.0, 0]}
+            radius={6.2}
+            height={26}
+            count={38}
             t={k * 1.9}
             smokeColor="#5a5d66"
             fireGlow={Math.max(0.1, 0.65 - k * 0.15)}
             opacity={Math.min(0.85, k * 2.2)}
             seed="p8smk"
           />
-          <EmberSwarm position={[0, 1.2, 0]} radius={9} height={14} count={80} t={k * 1.4} seed="p8emb" />
+          <EmberSwarm position={[4.0, 1.5, 0]} radius={11} height={16} count={90} t={k * 1.4} seed="p8emb" />
         </>
       )}
     </group>
   );
 };
 
-/** PUNCH #9 TARGET (10 GJ, 2.4 tons TNT): 28-story Mumbai glass skyscraper — sheared base + towering fire & smoke! */
+/** PUNCH #9 TARGET (10 GJ): Native CinematicCity 28-story glass ArchitecturalTower flush on the real east building line (x = +16.0!) */
 export const DestructibleSkyscraper: React.FC<{ position: V3; hitK: number; t: number }> = ({
   position,
   hitK,
@@ -301,45 +286,40 @@ export const DestructibleSkyscraper: React.FC<{ position: V3; hitK: number; t: n
 }) => {
   const hit = hitK >= 0;
   const k = Math.max(0, hitK);
-  const tilt = hit ? Math.min(0.42, k * k * 0.085) : 0;
-  const dropY = hit ? Math.min(8.5, k * k * 1.45) : 0;
+  const tilt = hit ? Math.min(0.38, k * k * 0.075) : 0;
+  const dropY = hit ? Math.min(9.5, k * k * 1.5) : 0;
 
   return (
     <group position={position}>
-      {/* Sheared lower podium */}
-      <mesh position={[0, 2.2, 0]} castShadow receiveShadow material={surfaceMat("#2b3646", "matte")}>
-        <boxGeometry args={[15.2, 4.4, 15.2]} />
-      </mesh>
-      {/* Upper 28-story reflective glass shaft (shears & leans dramatically into billowing dust!) */}
-      <group position={[0, 4.4 - dropY, 0]} rotation={[tilt * 0.65, 0, -tilt]}>
-        <mesh position={[0, 34, 0]} castShadow receiveShadow material={surfaceMat("#356d9c", "glass")}>
-          <boxGeometry args={[14.4, 68, 14.4]} />
-        </mesh>
-        {[12, 24, 36, 48, 60].map((ly) => (
-          <mesh key={ly} position={[0, ly, 0]} material={surfaceMat("#dbe5f0", "metal")}>
-            <boxGeometry args={[14.9, 0.65, 14.9]} />
-          </mesh>
-        ))}
-        <mesh position={[0, 71, 0]} castShadow material={surfaceMat("#5a6778", "metal")}>
-          <boxGeometry args={[10.5, 6.2, 10.5]} />
-        </mesh>
+      {/* Real native CinematicCity glass ArchitecturalTower shearing & tilting right in its real lot! */}
+      <group position={[0, -dropY, 0]} rotation={[tilt * 0.45, 0, -tilt]}>
+        <ArchitecturalTower
+          position={[0, 0, 0]}
+          w={17}
+          d={18}
+          h={68}
+          wall="#8cc2eb"
+          glassTower
+          seed="v010_tower9"
+          shop={{ name: "STAR MOBILE 5G", bg: "#2673d9", fg: "#ffffff", awn: ["#2673d9", "#d6ecff"] }}
+        />
       </group>
 
       {hit && (
         <>
           <RadiantBlastDome
-            position={[0, 1.5, 6.5]}
+            position={[-7.5, 2.0, 0]}
             radius={Math.min(7.5, 1.0 + k * 6.5)}
             domeRadius={Math.min(24, 2.0 + Math.pow(k, 0.5) * 16.0)}
             t={t}
             intensity={Math.max(0, 1 - k / 3.4)}
           />
-          <StylizedFlame position={[-3.2, 1.0, 6.8]} scale={2.4} height={6.5} t={t} seed={91} />
-          <StylizedFlame position={[3.6, 1.2, 6.2]} scale={2.0} height={5.2} t={t} seed={92} />
+          <StylizedFlame position={[-8.2, 1.2, -3.0]} scale={2.5} height={7.0} t={t} seed={91} />
+          <StylizedFlame position={[-8.2, 1.4, 3.2]} scale={2.2} height={5.8} t={t} seed={92} />
           <VolumetricSmokeColumn
-            position={[0, 1.5, 5.5]}
-            radius={7.2}
-            height={38}
+            position={[-7.0, 1.8, 0]}
+            radius={7.6}
+            height={42}
             count={46}
             t={k * 1.7}
             smokeColor="#474b54"
@@ -347,7 +327,7 @@ export const DestructibleSkyscraper: React.FC<{ position: V3; hitK: number; t: n
             opacity={Math.min(0.90, k * 2.0)}
             seed="p9smk"
           />
-          <EmberSwarm position={[0, 2.0, 5.5]} radius={16} height={28} count={130} t={t} seed="p9emb" />
+          <EmberSwarm position={[-7.0, 2.5, 0]} radius={16} height={30} count={130} t={t} seed="p9emb" />
         </>
       )}
     </group>
@@ -493,22 +473,18 @@ export const ReactiveGlassBurst: React.FC<{ origin: V3; blastK: number; count?: 
 };
 
 /**
- * MARINE DRIVE SEAWALL & UPGRADED ENGINE v5.2 ARABIAN SEA (Act 3 Punches #10, #11, #12):
- *   - Concrete Marine Drive promenade + tetrapods + railing + Mumbai skyline landmarks (Antilia, Taj, Gateway, Sea Link)
- *   - Horizon-wide displaced 3D Arabian Sea + surrounding `ArabianSeaBoats`
- *   - Punch #10 (100 GJ, 2x MOAB): 90 m seawater spray curtain
- *   - Punches #11 & #12 (1 TJ -> 10 TJ): sculpted translucent crown-curtain splash + 700 ballistic water droplets!
+ * ICONIC CURVED MUMBAI MARINE DRIVE ("QUEEN'S NECKLACE") & ARABIAN SEA (Act 3 Punches #10, #11, #12):
+ *   - Graceful crescent-curved Marine Drive seawall & tiled promenade wrapping around Back Bay (17 arc segments!)
+ *   - Row of 17 pastel Art Deco Marine Drive apartment buildings + tall South Mumbai skyline & landmarks directly behind the 6-lane boulevard!
+ *   - Signature curved-neck Queen's Necklace streetlamps, swaying coconut palms, Kaali-Peeli taxis & BEST buses!
+ *   - Vibrant sapphire-blue Arabian Sea (roughness 0.58 -> ZERO blinding mirror sun-blob glare!) + shore foam & chunky tetrapods!
  */
 export const MarineDriveCoastV010: React.FC<{
   t: number;
-  /** Seconds since Punch #10 seawall hit (negative = intact). */
   k10: number;
-  /** Seconds since Punch #11 ocean crown hit (negative = calm sea). */
   k11: number;
-  /** Seconds since Punch #12 harbor mega crown hit. */
   k12: number;
 }> = ({ t, k10, k11, k12 }) => {
-  // 700 ballistic seawater crown droplets for Engine v5.2 ocean cavity splash!
   const drops = useMemo(
     () =>
       Array.from({ length: 560 }, (_, i) => {
@@ -517,6 +493,31 @@ export const MarineDriveCoastV010: React.FC<{
         const vy = 16.0 + random(`mdV${i}`) * 44.0;
         const sz = 0.45 + random(`mdZ${i}`) * 1.15;
         return { a, spd, vy, sz, foam: i % 3 === 0 };
+      }),
+    [],
+  );
+
+  // Curved Queen's Necklace bay arc centered at (0, 0, -280) with radius R = 280 m (passes cleanly through [0, 0, 0] tangent to X!)
+  const BAY_R = 280;
+  const arcSegs = useMemo(
+    () =>
+      Array.from({ length: 17 }, (_, i) => {
+        const ang = (i - 8) * 0.085; // spans ~82 degrees graceful bay curve!
+        const cx = Math.sin(ang) * BAY_R;
+        const cz = -BAY_R + Math.cos(ang) * BAY_R; // 0 at center, curves toward -Z (Back Bay crescent!) on both flanks!
+        const artDecoPal = ["#f4e6cf", "#f0cfa8", "#e8b99a", "#dfecd9", "#f5ebd6", "#d8e4ec"];
+        const bH = 16 + ((i * 5) % 10);
+        return {
+          ang,
+          cx,
+          cz,
+          bWall: artDecoPal[i % artDecoPal.length],
+          bAccent: i % 2 === 0 ? "#e06d53" : "#2f78a8",
+          bH,
+          hasSkyscraper: i % 2 === 0,
+          skyH: 48 + ((i * 19) % 44),
+          skyCol: ["#8cc2eb", "#cfdbe6", "#f0e4ce", "#b2cde0"][i % 4],
+        };
       }),
     [],
   );
@@ -530,58 +531,143 @@ export const MarineDriveCoastV010: React.FC<{
   const kSea = k12 >= 0 ? k12 : k11;
   const crownActive = kSea >= 0;
   const crownScale = crownActive ? Math.min(1, Math.pow(kSea / 1.4, 0.55)) : 0;
-  const crownH = k12 >= 0 ? 78 * Math.sin(clamp(k12 / 3.8, 0, 1) * Math.PI * 0.72) : 42 * Math.sin(clamp(Math.max(0, k11) / 3.2, 0, 1) * Math.PI * 0.75);
-  const crownR = k12 >= 0 ? 18 + Math.pow(Math.max(0, k12), 0.55) * 46 : 10 + Math.pow(Math.max(0, k11), 0.55) * 26;
+  const crownH =
+    k12 >= 0
+      ? 82 * Math.sin(clamp(k12 / 3.8, 0, 1) * Math.PI * 0.72)
+      : 44 * Math.sin(clamp(Math.max(0, k11) / 3.2, 0, 1) * Math.PI * 0.75);
+  const crownR =
+    k12 >= 0 ? 18 + Math.pow(Math.max(0, k12), 0.55) * 46 : 10 + Math.pow(Math.max(0, k11), 0.55) * 26;
 
   return (
     <group>
-      {/* Horizon-wide displaced 3D Arabian Sea */}
-      <mesh
-        geometry={seaGeo}
-        position={[0, -0.4 + Math.sin(t * 1.5) * 0.14, -460]}
-        receiveShadow
-        material={surfaceMat("#166aa8", "glass")}
-      />
-      {/* Marine Drive concrete promenade & seawall running along X at z = 0..+24 */}
-      <mesh position={[0, 1.2, 12]} receiveShadow material={surfaceMat("#c8c2b4", "matte")}>
-        <boxGeometry args={[460, 2.4, 24]} />
+      {/* Rich sunlit sapphire-blue Arabian Sea (roughness 0.58 -> NO mirror whiteout glare!) */}
+      <mesh geometry={seaGeo} position={[0, -0.4 + Math.sin(t * 1.5) * 0.12, -420]} receiveShadow>
+        <meshStandardMaterial color="#1476b8" roughness={0.58} metalness={0.04} />
       </mesh>
-      <mesh position={[0, 2.45, 22]} receiveShadow material={surfaceMat("#353c46", "asphalt")}>
-        <boxGeometry args={[460, 0.12, 16]} />
+      {/* Vast land base slab behind the crescent so there is ZERO horizon gap behind the city! */}
+      <mesh position={[0, 1.0, 210]} receiveShadow material={surfaceMat("#b5b0a4", "matte")}>
+        <boxGeometry args={[1200, 2.0, 420]} />
       </mesh>
-      {/* Concrete seawall parapet & iconic Mumbai tetrapod armor blocks along z = -1.5 */}
-      <mesh position={[0, 2.75, 0.2]} castShadow receiveShadow material={surfaceMat("#b8b2a6", "matte")}>
-        <boxGeometry args={[460, 0.78, 0.65]} />
-      </mesh>
-      {Array.from({ length: 42 }, (_, i) => {
-        const tx = -120 + i * 6.0;
-        const blown = k10 >= 0 && Math.abs(tx) < 18;
+
+      {/* CURVED QUEEN'S NECKLACE MARINE DRIVE: Promenade + Parapet + Tetrapods + 6-Lane Road + Palms + Art Deco Skyline! */}
+      {arcSegs.map((s, i) => {
+        const blown = k10 >= 0 && i === 8;
         const bk = Math.max(0, k10);
         return (
-          <mesh
-            key={i}
-            position={[
-              tx + (blown ? (tx >= 0 ? 1 : -1) * bk * 18 : 0),
-              blown ? Math.max(0.6, 0.9 + 14 * bk - 4.9 * bk * bk) : 0.75,
-              blown ? -2.2 - bk * 22 : -2.2,
-            ]}
-            rotation={[i * 0.5 + (blown ? bk * 5 : 0), i * 0.9, 0.4]}
-            castShadow
-            material={surfaceMat("#949ba4", "matte")}
-          >
-            <icosahedronGeometry args={[1.15, 0]} />
-          </mesh>
+          <group key={i} position={[s.cx, 0, s.cz]} rotation={[0, s.ang, 0]}>
+            {/* Tiled sunlit concrete Marine Drive promenade (z = 0..11) */}
+            <mesh position={[0, 1.2, 5.5]} receiveShadow material={surfaceMat("#dfd6c5", "matte")}>
+              <boxGeometry args={[25.5, 2.4, 11.2]} />
+            </mesh>
+            {/* Sea-facing concrete Marine Drive sitting parapet wall (z = 0.35) */}
+            <mesh position={[0, 2.75, 0.35]} castShadow receiveShadow material={surfaceMat("#cbc2b2", "matte")}>
+              <boxGeometry args={[25.5, 0.82, 0.72]} />
+            </mesh>
+            {/* White surf foam strip gently lapping against the tetrapods */}
+            <mesh position={[0, -0.15, -3.2 + Math.sin(t * 2.2 + i) * 0.45]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noAO: true }}>
+              <planeGeometry args={[25.8, 2.6]} />
+              <meshBasicMaterial color="#dcf4ff" transparent opacity={0.55} depthWrite={false} />
+            </mesh>
+            {/* Iconic Mumbai concrete tetrapods armor blocks along waterline (z = -2.2) */}
+            {[-8, -2, 4, 10].map((tx, ti) => (
+              <mesh
+                key={ti}
+                position={[
+                  tx + (blown ? (tx >= 0 ? 1 : -1) * bk * 18 : 0),
+                  blown ? Math.max(0.6, 0.8 + 15 * bk - 4.9 * bk * bk) : 0.72,
+                  blown ? -2.2 - bk * 24 : -2.2,
+                ]}
+                rotation={[ti * 0.6 + (blown ? bk * 5 : 0), i * 0.7, 0.35]}
+                castShadow
+                material={surfaceMat("#9ba2ab", "matte")}
+              >
+                <icosahedronGeometry args={[1.18, 0]} />
+              </mesh>
+            ))}
+            {/* 6-Lane Marine Drive Coastal Boulevard Asphalt + Yellow Median & Lane Dashes (z = 11..29) */}
+            <mesh position={[0, 2.42, 20.0]} receiveShadow material={surfaceMat("#3c434f", "asphalt")}>
+              <boxGeometry args={[26.2, 0.14, 18.2]} />
+            </mesh>
+            <mesh position={[0, 2.51, 20.0]} material={surfaceMat("#f6c438", "matte")}>
+              <boxGeometry args={[25.8, 0.04, 0.32]} />
+            </mesh>
+            {/* Signature Queen's Necklace Curved Streetlamp + Coconut Palm Tree along the promenade! */}
+            <group position={[-6.0, 2.42, 9.6]}>
+              <mesh position={[0, 3.8, 0]} castShadow material={surfaceMat("#424d5c", "metal")}>
+                <cylinderGeometry args={[0.09, 0.13, 7.6, 6]} />
+              </mesh>
+              <mesh position={[0, 7.6, -0.9]} castShadow material={surfaceMat("#424d5c", "metal")}>
+                <boxGeometry args={[0.14, 0.14, 2.0]} />
+              </mesh>
+              <mesh position={[0, 7.45, -1.7]} userData={{ noAO: true }}>
+                <sphereGeometry args={[0.34, 8, 8]} />
+                <meshBasicMaterial color="#ffe5a3" toneMapped={false} />
+              </mesh>
+            </group>
+            {/* Swaying Mumbai Coconut Palm Tree */}
+            <group position={[5.5, 2.42, 10.2]} rotation={[0, i * 1.1, Math.sin(t * 1.4 + i) * 0.04]}>
+              <mesh position={[0, 3.8, 0]} castShadow material={surfaceMat("#8a623f", "matte")}>
+                <cylinderGeometry args={[0.16, 0.28, 7.6, 6]} />
+              </mesh>
+              {[0, 1.05, 2.1, 3.15, 4.2, 5.25].map((pa) => (
+                <mesh key={pa} position={[Math.cos(pa) * 1.4, 7.5, Math.sin(pa) * 1.4]} rotation={[0.42 * Math.sin(pa), -pa, -0.42 * Math.cos(pa)]} castShadow material={surfaceMat("#3da644", "foliage")}>
+                  <boxGeometry args={[2.9, 0.16, 0.62]} />
+                </mesh>
+              ))}
+            </group>
+            {/* Iconic Warm Pastel Mumbai Art Deco Marine Drive Apartment Building directly across the road (z = 38)! */}
+            <group position={[0, 2.4, 38.5]}>
+              <mesh position={[0, s.bH * 0.5, 0]} castShadow receiveShadow material={surfaceMat(s.bWall, "matte")}>
+                <boxGeometry args={[22.2, s.bH, 14.5]} />
+              </mesh>
+              {/* Art Deco horizontal curved balcony bands & accent trim */}
+              {[4.8, 8.8, 12.8].filter((by) => by < s.bH - 1.5).map((by) => (
+                <group key={by}>
+                  <mesh position={[0, by, -7.55]} castShadow material={surfaceMat("#faf3e6", "matte")}>
+                    <boxGeometry args={[20.4, 0.95, 0.9]} />
+                  </mesh>
+                  <mesh position={[0, by + 0.52, -7.75]} material={surfaceMat(s.bAccent, "paint")}>
+                    <boxGeometry args={[20.6, 0.22, 0.55]} />
+                  </mesh>
+                  {/* Warm sunlit Art Deco windows */}
+                  {[-7.2, -3.6, 0, 3.6, 7.2].map((wx) => (
+                    <mesh key={wx} position={[wx, by + 1.45, -7.28]} material={surfaceMat("#2b5678", "glass")}>
+                      <boxGeometry args={[2.1, 1.75, 0.12]} />
+                    </mesh>
+                  ))}
+                </group>
+              ))}
+              {/* Ground-floor awning & dark shopfront */}
+              <mesh position={[0, 1.8, -7.30]} material={surfaceMat("#23364a", "glass")}>
+                <boxGeometry args={[19.5, 3.0, 0.12]} />
+              </mesh>
+              <mesh position={[0, 3.45, -7.95]} rotation={[-0.25, 0, 0]} castShadow material={surfaceMat(s.bAccent, "paint")}>
+                <boxGeometry args={[20.5, 0.12, 1.4]} />
+              </mesh>
+            </group>
+            {/* Tall South Mumbai Glass Skyscrapers rising behind the Art Deco waterfront row (z = 68)! */}
+            {s.hasSkyscraper && (
+              <mesh position={[0, 2.4 + s.skyH * 0.5, 68.0]} castShadow receiveShadow material={surfaceMat(s.skyCol, "glass")}>
+                <boxGeometry args={[19.0, s.skyH, 18.0]} />
+              </mesh>
+            )}
+          </group>
         );
       })}
 
-      {/* Iconic Mumbai Skyline Landmarks behind Marine Drive (+Z) & Harbor Boats on Arabian Sea (-Z)! */}
-      <group position={[110, 2.4, 95]} scale={0.95}>
+      {/* Moving/braking Marine Drive Kaali-Peeli Taxis & Red BEST Bus along the coastal boulevard! */}
+      <GlossyCar position={[((t * 9.5) % 140) - 70, 2.48, 15.6]} yaw={0} color="#f5c22c" />
+      <GlossyCar position={[70 - ((t * 11.0) % 140), 2.48, 24.4]} yaw={Math.PI} color="#2882db" />
+      <GlossyCityBus position={[-28 + ((t * 7.2) % 110), 2.48, 15.8]} yaw={0} color="#e0352b" stripe="#fff3d6" />
+
+      {/* Iconic Mumbai Landmarks behind the skyline + Harbor Boats on the Arabian Sea */}
+      <group position={[95, 2.4, 96]} scale={0.95}>
         <AntiliaTower position={[0, 0, 0]} />
       </group>
-      <group position={[-95, 2.4, 72]}>
+      <group position={[-110, 2.4, 78]}>
         <GatewayOfIndia position={[0, 0, 0]} />
       </group>
-      <group position={[-145, 2.4, 92]}>
+      <group position={[-155, 2.4, 95]}>
         <TajMahalPalace position={[0, 0, 0]} />
       </group>
       <group position={[210, 0, -240]}>
@@ -608,45 +694,40 @@ export const MarineDriveCoastV010: React.FC<{
 
       {/* Punches #11 & #12 (1 TJ -> 10 TJ): Sculpted Translucent Crown-Curtain Ocean Splash + Ballistic Droplets! */}
       {crownActive && (
-        <group position={[0, -0.2, -55]}>
-          {/* Dark recessed water crater cavity */}
+        <group position={[0, -0.2, -58]}>
           <mesh position={[0, 0.1, 0]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noAO: true }}>
             <circleGeometry args={[Math.max(4, crownR * 0.86), 36]} />
             <meshBasicMaterial color="#082848" transparent opacity={0.85} />
           </mesh>
-          {/* Glowing steam & cyan ionization core */}
           <VolumetricSmokeColumn
             position={[0, 2, 0]}
-            radius={crownR * 0.45}
-            height={Math.max(25, crownH * 1.45)}
-            count={44}
+            radius={crownR * 0.42}
+            height={Math.max(22, crownH * 1.15)}
+            count={26}
             t={kSea * 1.6}
             smokeColor="#e6f5ff"
-            fireGlow={k12 >= 0 ? 0.55 : 0.20}
-            opacity={0.82}
+            fireGlow={k12 >= 0 ? 0.45 : 0.15}
+            opacity={0.34}
             seed="seastm"
           />
-          {/* Sculpted curved translucent water crown curtain wall (flared open cylinder) */}
           <mesh position={[0, crownH * 0.48, 0]} userData={{ noAO: true }}>
             <cylinderGeometry args={[crownR * 1.32, crownR * 0.88, Math.max(4, crownH), 36, 1, true]} />
             <meshStandardMaterial
               color="#58b8eb"
               emissive="#9ce4ff"
               emissiveIntensity={0.28}
-              roughness={0.18}
-              metalness={0.08}
+              roughness={0.28}
+              metalness={0.05}
               transparent
               opacity={0.68 * crownScale}
               side={THREE.DoubleSide}
               depthWrite={false}
             />
           </mesh>
-          {/* Frothy white crown lip rim */}
           <mesh position={[0, crownH * 0.96, 0]} rotation={[Math.PI / 2, 0, 0]} userData={{ noAO: true }}>
             <torusGeometry args={[crownR * 1.32, Math.max(1.2, crownR * 0.09), 10, 36]} />
             <meshBasicMaterial color="#eef9ff" transparent opacity={0.88 * crownScale} />
           </mesh>
-          {/* Ballistic seawater & foam droplets arching outward from the crown lip */}
           {drops.slice(0, 180).map((d, i) => {
             const dk = Math.min(kSea, 3.8);
             const r = crownR * 0.85 + d.spd * dk;

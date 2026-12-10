@@ -106,26 +106,27 @@ const CinematicGradeShader = {
         }
       }
 
-      // Exposure & smooth ACES highlight roll-off (preserves bright skies without clipping pastel detail)
-      c *= uExposure;
-      c = mix(c, acesFilm(c * 1.12), 0.42);
+      // Clean sRGB sunlit lift & exposure (NO second ACES pass — OutputPass already tone-mapped linear HDR!)
+      // Gentle shadow lift (gamma 0.95) keeps shadowed walls, concrete & interiors bright, airy, and readable
+      c = pow(max(c, vec3(0.0)), vec3(0.95)) * uExposure;
+      c = clamp(c, 0.0, 1.0);
 
-      // Gentle sunlit warmth bias on highlights, cool clean shadows
+      // Gentle sunlit warmth bias on highlights, clean neutral shadows
       float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      c.r *= 1.0 + uWarmth * smoothstep(0.35, 0.95, luma);
-      c.b *= 1.0 + uWarmth * 0.55 * (1.0 - smoothstep(0.05, 0.55, luma));
+      c.r *= 1.0 + uWarmth * smoothstep(0.25, 0.95, luma);
+      c.g *= 1.0 + uWarmth * 0.35 * smoothstep(0.30, 0.95, luma);
 
-      // Smart vibrance (boosts mid-saturated colors like red buses, blue skies & green leaves without blowing out skin)
+      // Smart vibrance (boosts mid-saturated colors like red buses, blue skies, warm bricks & green leaves cleanly)
       float mx = max(c.r, max(c.g, c.b));
       float mn = min(c.r, min(c.g, c.b));
       float sat = mx - mn;
-      c = mix(vec3(luma), c, 1.0 + uVibrance * (1.0 - sat));
+      c = mix(vec3(luma), c, 1.0 + uVibrance * (1.0 - sat * 0.75));
 
-      // Crisp subtle contrast around midtone
-      c = clamp((c - 0.5) * uContrast + 0.5, 0.0, 1.0);
+      // Crisp subtle contrast around midtone without crushing shadows
+      c = clamp((c - 0.48) * uContrast + 0.48, 0.0, 1.0);
 
-      // Clean feathered cinema vignette (very light so daylight stays bright & airy)
-      float vig = 1.0 - smoothstep(0.22, 0.82, r2) * uVignette;
+      // Ultra-light cinema vignette so daylight edges stay bright & clean
+      float vig = 1.0 - smoothstep(0.30, 0.92, r2) * uVignette;
       c *= vig;
 
       gl_FragColor = vec4(c, base.a);

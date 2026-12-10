@@ -71,11 +71,8 @@ export const lineDur = (id: string) => durMap.get(id) ?? VO_TRACKS[id]?.duration
 // ---- MODULAR 5-ACT TIMELINE (Active 5.5-8.0 s visual & NPC stretches — DIRECTION_GITA §6!) ----
 export const ACT1_SEQ = sequencePaced(
   [
-    // 3-Step Visual Rule Demo Hook + 5.8 s Live Title Card over sunlit street commuters!
-    { key: "hook_1",      lines: ["L001"], lead: 0.35, tail: 0.35 },
-    { key: "hook_2",      lines: ["L002"], lead: 0.20, tail: 0.35 },
-    { key: "hook_3",      lines: ["L003"], lead: 0.20, tail: 5.80 },
-    { key: "rules",       lines: ["L004", "L005"], lead: 0.20, tail: 0.35 },
+    // Opens straight in the sunlit Shakti Boxing Club (zero hook repetition!)
+    { key: "rules",       lines: ["L004", "L005"], lead: 0.35, tail: 0.35 },
     { key: "gym_p1",      lines: ["L006"], lead: 0.20, tail: 0.45 },
     { key: "gym_p2",      lines: ["L007"], lead: 0.20, tail: 0.35 },
     { key: "gym_test",    lines: ["L008"], lead: 0.20, tail: 0.25 },

@@ -222,15 +222,15 @@ export const V010Act5: React.FC = () => {
           <PostFX
             ao={0.8}
             aoRadius={0.8}
-            strength={0.26}
-            radius={0.36}
+            strength={0.30}
+            radius={0.38}
             threshold={0.90}
             grade
             exposure={mood.exposure}
             vibrance={mood.vibrance}
-            contrast={1.06}
+            contrast={1.04}
             warmth={0.04}
-            vignette={0.10}
+            vignette={0.06}
           />
         </ThreeCanvas>
 

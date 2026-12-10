@@ -66,18 +66,18 @@ export const GymV010: React.FC<{
           vz: -(10.5 + random(`gbz${i}`) * 9.5),
           rx: (random(`grx${i}`) - 0.5) * 11,
           ry: (random(`gry${i}`) - 0.5) * 11,
-          shade: i % 3 === 0 ? "#a84a32" : i % 2 === 0 ? "#bd583d" : "#963f2a",
+          shade: i % 3 === 0 ? "#cf583c" : i % 2 === 0 ? "#de6848" : "#bd4c32",
         };
       }),
     [],
   );
 
-  // Heavy bag pendulum swing physics (Punches #1 & #2) -> snaps & rockets through -Z wall on Punch #3!
+  // Heavy bag pendulum swing physics (Punches #1 & #2): POSITIVE X-rotation pushes the bottom (y=-2.18) AWAY along -Z toward the wall!
   let bagSwingX = 0;
   if (k1 >= 0 && k2 < 0) {
-    bagSwingX = -Math.sin(k1 * 4.6) * Math.exp(-k1 * 1.4) * 0.24; // gentle 100 J warm-up swing along -Z!
+    bagSwingX = Math.sin(k1 * 4.6) * Math.exp(-k1 * 1.4) * 0.26; // gentle 100 J warm-up push away along -Z!
   } else if (k2 >= 0 && k3 < 0) {
-    bagSwingX = -Math.sin(k2 * 5.8) * Math.exp(-k2 * 0.9) * 1.02; // violent 1 kJ heavyweight whip!
+    bagSwingX = Math.sin(k2 * 5.8) * Math.exp(-k2 * 0.9) * 1.05; // violent 1 kJ heavyweight push away along -Z!
   }
 
   const breached = k3 >= 0;
@@ -85,65 +85,80 @@ export const GymV010: React.FC<{
 
   return (
     <group position={position} rotation={[0, yaw, 0]}>
-      {/* Rubberized dark-slate gym floor mat + concrete slab */}
-      <mesh position={[0, 0.05, 0]} receiveShadow material={surfaceMat("#353c48", "matte")}>
+      {/* Warm interior gym lighting + glowing overhead LED tube fixtures (bright & crisp with zero wall glare!) */}
+      <pointLight position={[0.0, 3.85, -0.4]} color="#fff3d6" intensity={8.5} distance={14} decay={2} />
+      <pointLight position={[1.4, 3.65, 1.8]} color="#ffeed0" intensity={5.5} distance={12} decay={2} />
+      {[-1.5, 1.5].map((lz) => (
+        <group key={`led${lz}`} position={[0.2, 4.24, lz]}>
+          <mesh material={surfaceMat("#cfd8e3", "metal")}>
+            <boxGeometry args={[3.6, 0.08, 0.22]} />
+          </mesh>
+          <mesh position={[0, -0.05, 0]} userData={{ noAO: true }}>
+            <boxGeometry args={[3.4, 0.05, 0.14]} />
+            <meshBasicMaterial color="#fff3d6" toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Rubberized athletic-slate gym floor mat + concrete slab */}
+      <mesh position={[0, 0.05, 0]} receiveShadow material={surfaceMat("#4a576b", "matte")}>
         <boxGeometry args={[7.2, 0.10, 7.2]} />
       </mesh>
-      {/* Blue & red training ring mat inlays */}
-      <mesh position={[0, 0.11, -0.3]} receiveShadow material={surfaceMat("#28649e", "matte")}>
+      {/* Vibrant boxing-ring cobalt blue & red training mat inlays */}
+      <mesh position={[0, 0.11, -0.3]} receiveShadow material={surfaceMat("#2d82db", "matte")}>
         <boxGeometry args={[4.4, 0.02, 4.4]} />
       </mesh>
-      <mesh position={[0, 0.115, -0.3]} receiveShadow material={surfaceMat("#d64550", "matte")}>
+      <mesh position={[0, 0.115, -0.3]} receiveShadow material={surfaceMat("#f04854", "matte")}>
         <boxGeometry args={[4.0, 0.015, 0.12]} />
       </mesh>
 
-      {/* Back (+X) plaster wall & South (+Z) brick wall */}
-      <mesh position={[3.5, 2.2, 0]} castShadow receiveShadow material={surfaceMat("#e6dac4", "matte")}>
+      {/* Back (+X) warm sunlit cream plaster wall & South (+Z) wall */}
+      <mesh position={[3.5, 2.2, 0]} castShadow receiveShadow material={surfaceMat("#e4d8be", "matte")}>
         <boxGeometry args={[0.28, 4.4, 7.2]} />
       </mesh>
-      <mesh position={[0, 2.2, 3.5]} castShadow receiveShadow material={surfaceMat("#d9cab2", "matte")}>
+      <mesh position={[0, 2.2, 3.5]} castShadow receiveShadow material={surfaceMat("#dcd0b4", "matte")}>
         <boxGeometry args={[7.2, 4.4, 0.28]} />
       </mesh>
 
-      {/* North (-Z) brick wall with central destructible breach window (left pier, right pier, top lintel, bottom sill + 28 bricks!) */}
-      <mesh position={[-2.45, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#b55138", "matte")}>
-        <boxGeometry args={[2.3, 4.4, 0.30]} />
-      </mesh>
-      <mesh position={[2.45, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#b55138", "matte")}>
-        <boxGeometry args={[2.3, 4.4, 0.30]} />
-      </mesh>
-      <mesh position={[0, 3.65, -3.5]} castShadow receiveShadow material={surfaceMat("#b55138", "matte")}>
-        <boxGeometry args={[2.7, 1.5, 0.30]} />
-      </mesh>
-      <mesh position={[0, 0.45, -3.5]} castShadow receiveShadow material={surfaceMat("#b55138", "matte")}>
-        <boxGeometry args={[2.7, 0.90, 0.30]} />
-      </mesh>
-
-      {/* Destructible brick center panel (intact until Punch #3, then blasts straight out into the sunlit street!) */}
-      {breachBricks.map((b, i) => {
-        if (!breached) {
-          return (
-            <mesh key={i} position={[b.bx, b.by, -3.5]} castShadow receiveShadow material={surfaceMat(b.shade, "matte")}>
-              <boxGeometry args={[0.37, 0.40, 0.30]} />
-            </mesh>
-          );
-        }
-        const bk = Math.min(3.5, bagFlyK);
-        const py = Math.max(0.18, b.by + b.vy * bk - 4.9 * bk * bk);
-        const settled = py <= 0.19;
-        const spin = settled ? 0.8 : bk;
-        return (
-          <mesh
-            key={i}
-            position={[b.bx + b.vx * Math.min(bk, 1.6), py, -3.5 + b.vz * Math.min(bk, 1.8)]}
-            rotation={[b.rx * spin, b.ry * spin, b.rx * 0.5 * spin]}
-            castShadow
-            material={surfaceMat(b.shade, "matte")}
-          >
-            <boxGeometry args={[0.35, 0.32, 0.28]} />
+      {/* North (-Z) warm terracotta wall: 100% SOLID & SEAMLESS until Punch #3 (`breached`), THEN swaps cleanly to hole + exploding bricks! */}
+      {!breached ? (
+        <mesh position={[0, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+          <boxGeometry args={[7.2, 4.4, 0.30]} />
+        </mesh>
+      ) : (
+        <>
+          <mesh position={[-2.45, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+            <boxGeometry args={[2.3, 4.4, 0.30]} />
           </mesh>
-        );
-      })}
+          <mesh position={[2.45, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+            <boxGeometry args={[2.3, 4.4, 0.30]} />
+          </mesh>
+          <mesh position={[0, 3.65, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+            <boxGeometry args={[2.7, 1.5, 0.30]} />
+          </mesh>
+          <mesh position={[0, 0.45, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+            <boxGeometry args={[2.7, 0.90, 0.30]} />
+          </mesh>
+          {/* 28 exploding terracotta brick chunks blasting straight out into the sunlit street on Punch #3! */}
+          {breachBricks.map((b, i) => {
+            const bk = Math.min(3.5, bagFlyK);
+            const py = Math.max(0.18, b.by + b.vy * bk - 4.9 * bk * bk);
+            const settled = py <= 0.19;
+            const spin = settled ? 0.8 : bk;
+            return (
+              <mesh
+                key={i}
+                position={[b.bx + b.vx * Math.min(bk, 1.6), py, -3.5 + b.vz * Math.min(bk, 1.8)]}
+                rotation={[b.rx * spin, b.ry * spin, b.rx * 0.5 * spin]}
+                castShadow
+                material={surfaceMat(b.shade, "matte")}
+              >
+                <boxGeometry args={[0.35, 0.32, 0.28]} />
+              </mesh>
+            );
+          })}
+        </>
+      )}
 
       {/* Roof slab + rolled-up open metal front shutter on -X facing the live sunlit Mumbai street! */}
       <mesh position={[0, 4.45, 0]} castShadow receiveShadow material={surfaceMat("#56606d", "matte")}>
@@ -248,7 +263,7 @@ export const GymV010: React.FC<{
             </mesh>
           ))}
           {/* Heavy leather bag (center ~1.55 m height — perfect chest/punch height for Fred!) */}
-          <mesh position={[0, -2.18, 0]} castShadow receiveShadow material={surfaceMat("#c92a2a", "paint")}>
+          <mesh position={[0, -2.18, 0]} castShadow receiveShadow material={surfaceMat("#e33232", "paint")}>
             <cylinderGeometry args={[0.26, 0.27, 1.48, 10]} />
           </mesh>
           <mesh position={[0, -1.62, 0]} material={surfaceMat("#1e242e", "paint")}>

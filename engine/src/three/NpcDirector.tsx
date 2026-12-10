@@ -39,6 +39,9 @@ export type NpcBehavior =
   | "backAway"
   | "raiseDevice"
   | "point"
+  | "wave"
+  | "halt"
+  | "flinch"
   | "cordon";
 
 export type NpcActorProps = {
@@ -104,23 +107,60 @@ export const NpcActor: React.FC<NpcActorProps> = ({
       headPitch,
     };
   } else if (behavior === "raiseDevice") {
+    const sway = Math.sin(t * 2.4 + phase) * 0.08;
     pose = {
-      lArm: { pitch: 0.12 },
-      rArm: { pitch: 1.38, yaw: -0.12, roll: 0.05 },
+      lArm: { pitch: 0.18 + sway },
+      rArm: { pitch: 1.42 + sway * 0.6, yaw: -0.12 + sway, roll: 0.05 },
       headYaw,
       headPitch: headPitch + 0.08,
     };
-  } else if (behavior === "point") {
+  } else if (behavior === "wave") {
+    // Expressive overhead friendly wave: arm lifted high waving clearly side-to-side!
+    const w = Math.sin(t * 10.5 + phase);
+    yBob = Math.abs(Math.sin(t * 5.25 + phase)) * 0.035;
     pose = {
-      lArm: { pitch: 0.15 },
-      rArm: { pitch: 1.48, roll: 0.08 },
+      lean: 0.03,
+      lArm: { pitch: 0.14 + w * 0.06, roll: 0.12 },
+      rArm: { pitch: 2.38 + w * 0.18, roll: -0.34 + w * 0.46, yaw: 0.12 },
+      headYaw: headYaw + w * 0.05,
+      headPitch: headPitch - 0.05,
+    };
+  } else if (behavior === "halt") {
+    // Urgent animated STOP gesture (Police Sergeant / warning bystanders back!)
+    const p = Math.sin(t * 8.5 + phase);
+    yBob = Math.abs(p) * 0.02;
+    pose = {
+      lean: 0.06,
+      lArm: { pitch: 1.52 + p * 0.18, roll: 0.28 + p * 0.14 },
+      rArm: { pitch: 1.66 - p * 0.18, roll: -0.24 - p * 0.14 },
+      headYaw,
+      headPitch,
+    };
+  } else if (behavior === "flinch") {
+    // Visibly startled crouch throwing both arms up defensively shielding head from a blast!
+    const sh = Math.sin(t * 28 + phase) * 0.06;
+    yBob = -0.14;
+    pose = {
+      lean: -0.22,
+      step: -0.25,
+      lArm: { pitch: 1.98 + sh, roll: 0.36 },
+      rArm: { pitch: 2.04 - sh, roll: -0.36 },
+      headYaw,
+      headPitch: 0.24,
+    };
+  } else if (behavior === "point") {
+    const g = Math.sin(t * 5.0 + phase) * 0.12;
+    pose = {
+      lArm: { pitch: 0.18 },
+      rArm: { pitch: 1.55 + g, roll: 0.08 + g * 0.4 },
       headYaw,
       headPitch,
     };
   } else if (behavior === "cordon") {
+    const g = Math.sin(t * 4.5 + phase) * 0.10;
     pose = {
-      lArm: { pitch: 0.85, roll: 0.62 },
-      rArm: { pitch: 0.85, roll: -0.62 },
+      lArm: { pitch: 0.92 + g, roll: 0.62 },
+      rArm: { pitch: 0.92 - g, roll: -0.62 },
       headYaw,
       headPitch,
     };
@@ -137,6 +177,11 @@ export const NpcActor: React.FC<NpcActorProps> = ({
     />
   );
 };
+
+/** Helper to orient an NPC's full body directly toward a world target point. */
+export function npcFace(from: V3, to: V3): number {
+  return Math.atan2(to[0] - from[0], to[2] - from[2]);
+}
 
 /** Helper to move an NPC smoothly between A and B over `[t0, t1]` and orient automatically along motion (or face target). */
 export function moveBetween(a: V3, b: V3, t: number, t0: number, t1: number): { pos: V3; yaw: number; moving: boolean } {

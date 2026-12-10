@@ -35,62 +35,62 @@ const mixHex = (a: string, b: string, k: number) =>
   `#${new THREE.Color(a).lerp(new THREE.Color(b), clamp01(k)).getHexString()}`;
 
 export const WORLD_MOODS: Record<MoodPresetName, WorldMoodPreset> = {
-  // Flagship vibrant sunny daytime: rich azure sky, sunlit horizon glow, warm directional key + cool sky shadow fill!
+  // Flagship vibrant sunny daytime: rich azure sky, sunlit horizon glow, warm directional key + bright sunlit bounce!
   sunlitPop: {
-    top: "#156fe0",
-    mid: "#4caeff",
-    horizon: "#d8f0ff",
-    fog: "#cde8fc",
-    fogDensity: 0.0036,
-    sunColor: "#fff1cf",
-    sunInt: 2.55,
-    sunDir: [-0.46, 0.56, -0.68],
-    sunGlowColor: "#fff4cc",
-    hemiSky: "#8ed0ff",
-    hemiGround: "#6f8665",
-    hemiInt: 1.05,
-    ambientColor: "#dceeff",
-    ambientInt: 0.24,
-    exposure: 1.06,
-    vibrance: 0.18,
+    top: "#1578f0",
+    mid: "#52b8ff",
+    horizon: "#e2f4ff",
+    fog: "#d6eefc",
+    fogDensity: 0.0022,
+    sunColor: "#fff5dc",
+    sunInt: 2.75,
+    sunDir: [-0.46, 0.58, -0.66],
+    sunGlowColor: "#fff6d4",
+    hemiSky: "#a8dcff",
+    hemiGround: "#b0a288",
+    hemiInt: 1.25,
+    ambientColor: "#fff8eb",
+    ambientInt: 0.48,
+    exposure: 1.05,
+    vibrance: 0.22,
   },
   // Vibrant golden-hour afternoon: bright sapphire zenith + warm golden sunlit canyon haze (poppy, never dull/brown!)
   goldenPop: {
     top: "#2268cc",
     mid: "#6da9e8",
     horizon: "#ffd8a6",
-    fog: "#f4d5b2",
-    fogDensity: 0.0044,
-    sunColor: "#ffc882",
-    sunInt: 2.65,
-    sunDir: [-0.28, 0.30, -0.91],
-    sunGlowColor: "#ffe2a8",
-    hemiSky: "#9cc9ff",
-    hemiGround: "#7b6550",
-    hemiInt: 0.92,
-    ambientColor: "#ffe8d0",
-    ambientInt: 0.20,
-    exposure: 1.08,
-    vibrance: 0.20,
+    fog: "#f5dbb8",
+    fogDensity: 0.0028,
+    sunColor: "#ffcf8a",
+    sunInt: 2.75,
+    sunDir: [-0.28, 0.34, -0.89],
+    sunGlowColor: "#ffe4ae",
+    hemiSky: "#aad4ff",
+    hemiGround: "#b89670",
+    hemiInt: 1.12,
+    ambientColor: "#fff0dc",
+    ambientInt: 0.42,
+    exposure: 1.06,
+    vibrance: 0.24,
   },
   // High-contrast dramatic storm build (still crisp & readable, rich cyan-steel skies, bright specular accents)
   overcastTension: {
-    top: "#23426b",
-    mid: "#5879a0",
-    horizon: "#a8bfd6",
-    fog: "#9ab2ca",
-    fogDensity: 0.0052,
-    sunColor: "#e4efff",
-    sunInt: 1.65,
-    sunDir: [-0.4, 0.48, -0.78],
-    sunGlowColor: "#d6e8ff",
-    hemiSky: "#96b8de",
-    hemiGround: "#4f5e56",
-    hemiInt: 0.95,
-    ambientColor: "#c8daf0",
-    ambientInt: 0.22,
-    exposure: 1.02,
-    vibrance: 0.12,
+    top: "#254a78",
+    mid: "#6286b0",
+    horizon: "#b4cbe2",
+    fog: "#a8bfd6",
+    fogDensity: 0.0034,
+    sunColor: "#eef4ff",
+    sunInt: 1.95,
+    sunDir: [-0.4, 0.50, -0.76],
+    sunGlowColor: "#ddeeff",
+    hemiSky: "#a6c6ea",
+    hemiGround: "#748078",
+    hemiInt: 1.10,
+    ambientColor: "#dce8f6",
+    ambientInt: 0.40,
+    exposure: 1.04,
+    vibrance: 0.18,
   },
   // Fire / radiation / heat climax (auto-exposure pulls ambient sky dark so glowing fire & white-hot anomaly POP!)
   crimsonClimax: {
@@ -330,10 +330,14 @@ export const WorldLightingRig: React.FC<{
   clouds?: boolean;
 }> = ({ mood, target, camPos, t = 0, shadowExtent = 75, fogScale = 1, clouds = true }) => {
   const sunOffset: V3 = [mood.sunDir[0] * 110, Math.max(24, mood.sunDir[1] * 110), mood.sunDir[2] * 110];
+  // Linear aerial perspective fog starting WELL past the foreground (0% haze on foreground hero props & buildings!)
+  const effDensity = Math.max(0.0005, mood.fogDensity * fogScale);
+  const fogNear = Math.max(45, Math.min(180, 0.16 / effDensity));
+  const fogFar = Math.max(fogNear + 240, Math.min(1350, 1.15 / effDensity));
   return (
     <>
       <color attach="background" args={[mood.fog]} />
-      <fogExp2 attach="fog" args={[mood.fog, mood.fogDensity * fogScale]} />
+      <fog attach="fog" args={[mood.fog, fogNear, fogFar]} />
       <SunlitSkyDome mood={mood} at={camPos} t={t} cloudOpacity={clouds ? 0.88 : 0} />
       <ambientLight color={mood.ambientColor} intensity={mood.ambientInt} />
       <hemisphereLight args={[mood.hemiSky, mood.hemiGround, mood.hemiInt]} />

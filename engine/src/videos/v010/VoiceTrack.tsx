@@ -8,6 +8,8 @@ export type V010Cue = {
   file: string;
   volume: number;
   duration: number;
+  /** Crisp transient impact (instant 8 ms attack & lighter voice ducking so punch thumps ALWAYS land!). */
+  punch?: boolean;
 };
 
 export const V010Voice: React.FC<{ lines: LinePlacement[] }> = ({ lines }) => {
@@ -48,9 +50,9 @@ export const V010Sfx: React.FC<{ cues: V010Cue[]; lines: LinePlacement[] }> = ({
               volume={(localF) => {
                 const localS = localF / fps;
                 const absS = c.at + localS;
-                const envIn = Math.min(1, localS / 0.08);
+                const envIn = Math.min(1, localS / (c.punch ? 0.008 : 0.08));
                 const envOut = Math.min(1, Math.max(0, (c.duration - localS) / 0.35));
-                const duck = isSpeaking(lines)(absS) ? 0.30 : 0.85;
+                const duck = isSpeaking(lines)(absS) ? (c.punch ? 0.72 : 0.30) : (c.punch ? 1.05 : 0.85);
                 return c.volume * SFX_MASTER_GAIN * envIn * envOut * duck;
               }}
             />

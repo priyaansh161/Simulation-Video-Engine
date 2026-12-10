@@ -331,6 +331,8 @@ export const CinematicCity: React.FC<{
   plazaHeadline?: string;
   plazaSubline?: string;
   plazaSpecks?: number;
+  /** Optional list of deterministic building seeds (e.g. ["cb6_-1", "cb5_1"]) to omit so a destructible ArchitecturalTower can occupy that exact lot cleanly! */
+  hideSeeds?: string[];
 }> = memo(({
   flavor = "mumbai",
   t = 0,
@@ -340,6 +342,7 @@ export const CinematicCity: React.FC<{
   plazaHeadline = "LIVE DOWNTOWN PLAZA",
   plazaSubline = "BREAKING COVERAGE · STAY CLEAR",
   plazaSpecks = 0,
+  hideSeeds,
 }) => {
   const walls = flavor === "mumbai" ? TOWER_WALLS_MUMBAI : TOWER_WALLS_METRO;
 
@@ -389,7 +392,7 @@ export const CinematicCity: React.FC<{
       const r = 130 + random(`shr${i}`) * 130;
       const x = Math.cos(a) * r;
       const z = Math.sin(a) * r;
-      if (Math.abs(x) < 16 && Math.abs(z) < 190) continue; // keep the main avenue sightline open to the horizon!
+      if (Math.abs(x) < 18) continue; // keep the entire main avenue corridor 100% clear of buildings to the horizon!
       if (downtownPlaza && Math.abs(x) < 42 && z < -48 && z > -126) continue;
       const w = 16 + random(`shw${i}`) * 14;
       const d = 16 + random(`shd${i}`) * 14;
@@ -583,19 +586,21 @@ export const CinematicCity: React.FC<{
       </group>
 
       {/* Architectural Skyscrapers & 360° Horizon Skyline */}
-      {buildings.map((b) => (
-        <ArchitecturalTower
-          key={b.seed}
-          position={[b.x, 0, b.z]}
-          w={b.w}
-          d={b.d}
-          h={b.h}
-          wall={b.wall}
-          seed={b.seed}
-          glassTower={b.glass}
-          shop={b.shop}
-        />
-      ))}
+      {buildings.map((b) =>
+        hideSeeds?.includes(b.seed) ? null : (
+          <ArchitecturalTower
+            key={b.seed}
+            position={[b.x, 0, b.z]}
+            w={b.w}
+            d={b.d}
+            h={b.h}
+            wall={b.wall}
+            seed={b.seed}
+            glassTower={b.glass}
+            shop={b.shop}
+          />
+        ),
+      )}
 
       {/* Integrated Downtown Times Square–Style Billboard Plaza right down the -Z boulevard! */}
       {downtownPlaza && (

@@ -171,10 +171,10 @@ function zoneColor(z: Zone, east: number, north: number, h: number): [number, nu
     case "city": {
       const gx = ((Math.floor(east) % 240) + 240) % 240;
       const gz = ((Math.floor(north) % 240) + 240) % 240;
-      // Crisp dark asphalt street grid painted directly on the urban floor (zero blank tan slab!)
-      if (gx < 26 || gz < 26) return c("#4b5059", 0.05);
+      // Crisp dark asphalt street grid on clean sunlit urban concrete (zero ugly lime-green blotches!)
+      if (gx < 34 || gz < 34) return c("#3b414c", 0.04);
       const cell = random(`cb${Math.floor(east / 240)},${Math.floor(north / 240)}`);
-      return c(cell > 0.84 ? "#4c8f43" : ["#7c8087", "#87847d", "#747982", "#8e8980"][Math.floor(cell * 4)], 0.06);
+      return c(["#8b8f96", "#969289", "#818690", "#9c978d"][Math.floor(cell * 4)], 0.05);
     }
     case "farm": return c(FARM[Math.floor(random(`fm${Math.floor(east / 1400)},${Math.floor(north / 1000)}`) * FARM.length)], 0.1);
     case "forest": return c(n > 0.55 ? "#3f8a35" : "#357a2f", 0.22);
@@ -432,27 +432,74 @@ function getSprawlRoofTex(): THREE.CanvasTexture {
   return sprawlRoofTex;
 }
 
-/** Windowed City Sprawl: dense instanced windowed towers & apartments across the entire Mumbai city zone! */
+/** Windowed City Sprawl + Real 3D Arterial & Cross-Street Asphalt Road Network across Mumbai! */
 const Sprawl: React.FC<{ g: Geo; inner: number }> = ({ g, inner }) => {
-  const im = useMemo(() => {
-    const m = landMask(g, REGION_E * 1.1, 2048), P = 96, out: THREE.Matrix4[] = [], cols: string[] = [];
+  const { bldgs, roads, stripes } = useMemo(() => {
+    const m = landMask(g, REGION_E * 1.1, 2048), P = 96;
+    const out: THREE.Matrix4[] = [], cols: string[] = [];
+    const roadMats: THREE.Matrix4[] = [], stripeMats: THREE.Matrix4[] = [];
+    const qId = new THREE.Quaternion();
+
     for (let i = -105; i <= 105; i++) for (let j = -105; j <= 105; j++) {
-      const e = i * P + (random(`sx${i},${j}`) - 0.5) * 16, n = j * P + (random(`sz${i},${j}`) - 0.5) * 16, r = Math.hypot(e, n);
-      // Offset arterial avenues off center (i=0) so foreground below camera stays rich and dense!
-      if (r < inner || (Math.abs(i) + 3) % 7 === 0 || (Math.abs(j) + 3) % 7 === 0) continue;
-      if (zoneAt(m, e, n).z !== "city" || random(`se${i},${j}`) > 0.92) continue;
+      const cx = i * P, cn = j * P, r0 = Math.hypot(cx, cn);
+      if (r0 < inner || zoneAt(m, cx, cn).z !== "city") continue;
+      const isAveX = (Math.abs(i) + 2) % 5 === 0;
+      const isAveZ = (Math.abs(j) + 2) % 5 === 0;
+
+      // Real 3D dark asphalt avenues & cross-streets right between organized city blocks!
+      if (isAveX || isAveZ) {
+        const yRoad = surfY(cx, cn) + 0.35;
+        if (isAveX) {
+          roadMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx, yRoad, -cn), qId, new THREE.Vector3(44, 0.7, P + 2)));
+          if (!isAveZ) stripeMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx, yRoad + 0.42, -cn), qId, new THREE.Vector3(2.2, 0.15, P * 0.62)));
+        }
+        if (isAveZ) {
+          roadMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx, yRoad, -cn), qId, new THREE.Vector3(P + 2, 0.7, 44)));
+          if (!isAveX) stripeMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx, yRoad + 0.42, -cn), qId, new THREE.Vector3(P * 0.62, 0.15, 2.2)));
+        }
+        continue;
+      }
+
+      // Secondary local streets framing every city block cleanly (dark narrow asphalt strip along +E & +N edge)
+      if ((i + j) % 2 === 0 && r0 < 7800) {
+        const yLoc = surfY(cx + P * 0.5, cn) + 0.25;
+        roadMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx + P * 0.5, yLoc, -cn), qId, new THREE.Vector3(16, 0.5, P)));
+        roadMats.push(new THREE.Matrix4().compose(new THREE.Vector3(cx, yLoc, -(cn + P * 0.5)), qId, new THREE.Vector3(P, 0.5, 16)));
+      }
+
+      if (random(`se${i},${j}`) > 0.94) continue;
+      const e = cx + (random(`sx${i},${j}`) - 0.5) * 6, n = cn + (random(`sz${i},${j}`) - 0.5) * 6, r = Math.hypot(e, n);
       const core = Math.max(0, 1 - r / 6500), h = 14 + random(`sh${i},${j}`) ** 2.0 * (45 + core * 165) + core * 28;
-      const w = 44 + random(`sw${i},${j}`) * 38, d = 44 + random(`sd${i},${j}`) * 38;
-      out.push(new THREE.Matrix4().compose(new THREE.Vector3(e, surfY(e, n) + h / 2 - 0.5, -n), new THREE.Quaternion(), new THREE.Vector3(w, h, d)));
+      const w = 38 + random(`sw${i},${j}`) * 26, d = 38 + random(`sd${i},${j}`) * 26;
+      out.push(new THREE.Matrix4().compose(new THREE.Vector3(e, surfY(e, n) + h / 2 - 0.5, -n), qId, new THREE.Vector3(w, h, d)));
       cols.push(BUILD_PAL[Math.floor(random(`sc${i},${j}`) * BUILD_PAL.length)]);
     }
+
     const sideMat = withConsume(new THREE.MeshStandardMaterial({ map: getSprawlWinTex(), roughness: 0.78, flatShading: true }), "sprawlWinSide");
     const topMat = withConsume(new THREE.MeshStandardMaterial({ map: getSprawlRoofTex(), roughness: 0.92, flatShading: true }), "sprawlWinTop");
-    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), [sideMat, sideMat, topMat, topMat, sideMat, sideMat], out.length);
-    const c = new THREE.Color(); out.forEach((x, k) => { mesh.setMatrixAt(k, x); mesh.setColorAt(k, c.set(cols[k]).offsetHSL(0, 0, (random(`sl${k}`) - 0.5) * 0.08)); });
-    mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = true; return mesh;
+    const bMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), [sideMat, sideMat, topMat, topMat, sideMat, sideMat], out.length);
+    const c = new THREE.Color(); out.forEach((x, k) => { bMesh.setMatrixAt(k, x); bMesh.setColorAt(k, c.set(cols[k]).offsetHSL(0, 0, (random(`sl${k}`) - 0.5) * 0.08)); });
+    bMesh.frustumCulled = false; bMesh.castShadow = false; bMesh.receiveShadow = true;
+
+    const rMat = withConsume(new THREE.MeshStandardMaterial({ color: "#323842", roughness: 0.92 }), "sprawlRoads");
+    const rMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), rMat, Math.max(1, roadMats.length));
+    roadMats.forEach((x, k) => rMesh.setMatrixAt(k, x));
+    rMesh.count = roadMats.length; rMesh.frustumCulled = false; rMesh.receiveShadow = true;
+
+    const sMat = withConsume(new THREE.MeshLambertMaterial({ color: "#e8c454", emissive: "#b89630", emissiveIntensity: 0.25 }), "sprawlRoadStripes");
+    const sMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), sMat, Math.max(1, stripeMats.length));
+    stripeMats.forEach((x, k) => sMesh.setMatrixAt(k, x));
+    sMesh.count = stripeMats.length; sMesh.frustumCulled = false;
+
+    return { bldgs: bMesh, roads: rMesh, stripes: sMesh };
   }, [g, inner]);
-  return <primitive object={im} />;
+  return (
+    <group>
+      <primitive object={roads} />
+      <primitive object={stripes} />
+      <primitive object={bldgs} />
+    </group>
+  );
 };
 
 /** Coastal Ships, Ferries & Fishing Boats dotting the Arabian Sea off the Mumbai coastline during PlanetPullOut! */
