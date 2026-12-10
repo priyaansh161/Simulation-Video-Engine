@@ -13,6 +13,33 @@ import type { V3 } from "../../physics/sim";
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 
+/**
+ * v2: 45 kg bag after Punch #3. Ballistic at 19.5 m/s until it lands (~0.86 s, ~17 m out),
+ * then tumbles and slides to a stop under friction (~9 m/s^2), resting ~38 m from the bag hook.
+ */
+export function bagFlight(k: number): { pos: V3; rot: V3 } {
+  const V = 19.5, TL = 0.855, DEC = 9.0;
+  if (k <= TL) {
+    return {
+      pos: [0, Math.max(0.27 + 0.47 * Math.abs(Math.cos(k * 8.5)), 1.85 + 2.4 * k - 4.9 * k * k), -1.2 - V * k],
+      rot: [k * 8.5, k * 3.2, k * 5.1],
+    };
+  }
+  const sMax = V / DEC;
+  const s = Math.min(k - TL, sMax);
+  const d = V * s - 0.5 * DEC * s * s;
+  const dMax = V * sMax - 0.5 * DEC * sMax * sMax;
+  // tumbles end over end, then comes to rest lying on its side
+  const rxRaw = TL * 8.5 + d * 1.2;
+  const rxFinal = Math.PI / 2 + Math.round((TL * 8.5 + dMax * 1.2 - Math.PI / 2) / Math.PI) * Math.PI;
+  const u = s / sMax;
+  const rx = rxRaw + (rxFinal - (TL * 8.5 + dMax * 1.2)) * u * u;
+  return {
+    pos: [0, 0.27 + 0.47 * Math.abs(Math.cos(rx)), -1.2 - V * TL - d],
+    rot: [rx, TL * 3.2, TL * 5.1],
+  };
+}
+
 export const GymV010: React.FC<{
   position?: V3;
   yaw?: number;
@@ -52,25 +79,42 @@ export const GymV010: React.FC<{
     [],
   );
 
-  // Brick breach blocks on the -Z wall (center [0, 1.8, -3.5]): intact when k3 < 0, blast outward along -Z when k3 >= 0!
-  const breachBricks = useMemo(
-    () =>
-      Array.from({ length: 28 }, (_, i) => {
-        const col = i % 7;
-        const row = Math.floor(i / 7);
-        return {
-          bx: -1.15 + col * 0.38 + (row % 2) * 0.12,
-          by: 1.05 + row * 0.42,
-          vx: (random(`gbx${i}`) - 0.5) * 6.5,
-          vy: 1.8 + random(`gby${i}`) * 4.8,
-          vz: -(10.5 + random(`gbz${i}`) * 9.5),
-          rx: (random(`grx${i}`) - 0.5) * 11,
-          ry: (random(`gry${i}`) - 0.5) * 11,
-          shade: i % 3 === 0 ? "#cf583c" : i % 2 === 0 ? "#de6848" : "#bd4c32",
-        };
-      }),
-    [],
-  );
+  // v2: the breach section of the -Z wall is 160 real bricks (running bond). Bricks inside an irregular
+  // outline around the bag blast out on Punch #3; edge bricks shake loose and drop a moment later;
+  // the rest stay. Gives a ragged hole instead of a clean rectangular cut. Pure function of k3, so it rewinds.
+  const breachBricks = useMemo(() => {
+    const out: {
+      bx: number; by: number; mode: "fly" | "loose" | "stay"; delay: number;
+      vx: number; vy: number; vz: number; rx: number; ry: number; shade: string;
+    }[] = [];
+    const BW = 0.34, BH = 0.2;
+    const shades = ["#d45c3e", "#cf583b", "#d86142", "#cc5639"];
+    for (let row = 0; row < 16; row++) {
+      for (let col = 0; col < 10; col++) {
+        const off = row % 2 ? BW / 2 : 0;
+        const bx = -1.7 + BW / 2 + col * BW + off;
+        if (bx > 1.7) continue;
+        const by = 0.2 + BH / 2 + row * BH;
+        const dx = bx, dy = by - 1.55;
+        const ang = Math.atan2(dy, dx);
+        const r = 0.92 * (1 + 0.22 * Math.sin(ang * 3 + 1.3) + 0.12 * Math.sin(ang * 7 + 0.4));
+        const d = Math.hypot(dx, dy * 1.05);
+        const id = `${row}_${col}`;
+        const mode = d < r ? "fly" : d < r + 0.34 && random(`gl${id}`) < 0.45 ? "loose" : "stay";
+        out.push({
+          bx, by, mode,
+          delay: 0.25 + random(`gd${id}`) * 1.4,
+          vx: mode === "fly" ? dx * 3.2 + (random(`gbx${id}`) - 0.5) * 3 : (random(`gbx${id}`) - 0.5) * 0.6,
+          vy: mode === "fly" ? 1.2 + random(`gby${id}`) * 3.6 : 0,
+          vz: mode === "fly" ? -(8 + random(`gbz${id}`) * 10) : -(0.4 + random(`gbz${id}`) * 0.8),
+          rx: (random(`grx${id}`) - 0.5) * 11,
+          ry: (random(`gry${id}`) - 0.5) * 11,
+          shade: shades[(row * 7 + col * 3) % shades.length],
+        });
+      }
+    }
+    return out;
+  }, []);
 
   // Heavy bag pendulum swing physics (Punches #1 & #2): POSITIVE X-rotation pushes the bottom (y=-2.18) AWAY along -Z toward the wall!
   let bagSwingX = 0;
@@ -120,45 +164,52 @@ export const GymV010: React.FC<{
         <boxGeometry args={[7.2, 4.4, 0.28]} />
       </mesh>
 
-      {/* North (-Z) warm terracotta wall: 100% SOLID & SEAMLESS until Punch #3 (`breached`), THEN swaps cleanly to hole + exploding bricks! */}
-      {!breached ? (
-        <mesh position={[0, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
-          <boxGeometry args={[7.2, 4.4, 0.30]} />
-        </mesh>
-      ) : (
-        <>
-          <mesh position={[-2.45, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
-            <boxGeometry args={[2.3, 4.4, 0.30]} />
+      {/* North (-Z) terracotta wall: solid frame + 160-brick breach panel (ragged hole on Punch #3). */}
+      <mesh position={[-2.65, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+        <boxGeometry args={[1.9, 4.4, 0.30]} />
+      </mesh>
+      <mesh position={[2.65, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+        <boxGeometry args={[1.9, 4.4, 0.30]} />
+      </mesh>
+      <mesh position={[0, 3.9, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+        <boxGeometry args={[3.4, 1.0, 0.30]} />
+      </mesh>
+      <mesh position={[0, 0.1, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
+        <boxGeometry args={[3.4, 0.2, 0.30]} />
+      </mesh>
+      {breachBricks.map((b, i) => {
+        let x = b.bx, y = b.by, z = -3.5, rx = 0, ry = 0, rz = 0;
+        if (breached && b.mode === "fly") {
+          // bricks burst when the bag actually reaches the wall (~0.12 s after the hit)
+          const bk = Math.min(3.5, Math.max(0, bagFlyK - 0.12));
+          const yy = b.by + b.vy * bk - 4.9 * bk * bk;
+          const settled = yy <= 0.1;
+          const tk = settled ? Math.min(bk, 1.6) : bk;
+          x = b.bx + b.vx * Math.min(bk, 1.6) * 0.55;
+          y = Math.max(0.1, yy);
+          z = -3.5 + b.vz * Math.min(bk, 1.8) * 0.55;
+          rx = b.rx * tk; ry = b.ry * tk; rz = b.rx * 0.5 * tk;
+        } else if (breached && b.mode === "loose") {
+          const lk = bagFlyK - b.delay;
+          if (lk < 0) {
+            // shudder in place before letting go
+            const sh = Math.sin(bagFlyK * 55 + i) * 0.012 * Math.min(1, bagFlyK * 4);
+            x = b.bx + sh; y = b.by + sh * 0.5;
+          } else {
+            const fall = Math.min(lk, 2.5);
+            y = Math.max(0.1, b.by - 4.9 * fall * fall);
+            z = -3.5 + b.vz * Math.min(fall, 0.8);
+            x = b.bx + b.vx * Math.min(fall, 0.8);
+            const ts = y <= 0.1 ? 0.9 : fall * 2.2;
+            rx = b.rx * 0.3 * ts; ry = b.ry * 0.3 * ts;
+          }
+        }
+        return (
+          <mesh key={i} position={[x, y, z]} rotation={[rx, ry, rz]} castShadow receiveShadow material={surfaceMat(b.shade, "matte")}>
+            <boxGeometry args={[0.34, 0.2, 0.30]} />
           </mesh>
-          <mesh position={[2.45, 2.2, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
-            <boxGeometry args={[2.3, 4.4, 0.30]} />
-          </mesh>
-          <mesh position={[0, 3.65, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
-            <boxGeometry args={[2.7, 1.5, 0.30]} />
-          </mesh>
-          <mesh position={[0, 0.45, -3.5]} castShadow receiveShadow material={surfaceMat("#d45c3e", "matte")}>
-            <boxGeometry args={[2.7, 0.90, 0.30]} />
-          </mesh>
-          {/* 28 exploding terracotta brick chunks blasting straight out into the sunlit street on Punch #3! */}
-          {breachBricks.map((b, i) => {
-            const bk = Math.min(3.5, bagFlyK);
-            const py = Math.max(0.18, b.by + b.vy * bk - 4.9 * bk * bk);
-            const settled = py <= 0.19;
-            const spin = settled ? 0.8 : bk;
-            return (
-              <mesh
-                key={i}
-                position={[b.bx + b.vx * Math.min(bk, 1.6), py, -3.5 + b.vz * Math.min(bk, 1.8)]}
-                rotation={[b.rx * spin, b.ry * spin, b.rx * 0.5 * spin]}
-                castShadow
-                material={surfaceMat(b.shade, "matte")}
-              >
-                <boxGeometry args={[0.35, 0.32, 0.28]} />
-              </mesh>
-            );
-          })}
-        </>
-      )}
+        );
+      })}
 
       {/* Roof slab + rolled-up open metal front shutter on -X facing the live sunlit Mumbai street! */}
       <mesh position={[0, 4.45, 0]} castShadow receiveShadow material={surfaceMat("#56606d", "matte")}>
@@ -282,10 +333,7 @@ export const GymV010: React.FC<{
             </mesh>
           </group>
           {/* Burst heavy leather bag rocketing straight through the brick wall at 21.1 m/s (76 km/h)! */}
-          <group
-            position={[0, Math.max(0.32, 1.85 + 2.4 * bagFlyK - 4.9 * bagFlyK * bagFlyK), -1.2 - bagFlyK * 19.5]}
-            rotation={[bagFlyK * 8.5, bagFlyK * 3.2, bagFlyK * 5.1]}
-          >
+          <group position={bagFlight(bagFlyK).pos} rotation={bagFlight(bagFlyK).rot}>
             <mesh castShadow material={surfaceMat("#c92a2a", "paint")}>
               <cylinderGeometry args={[0.26, 0.27, 1.48, 10]} />
             </mesh>

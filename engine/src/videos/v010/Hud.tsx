@@ -22,53 +22,15 @@ export const V010Hud: React.FC<{
   accentColor?: string;
   opacity?: number;
 }> = ({ punchNum, accent, accentColor = "#7fe9ff", opacity = 1 }) => {
-  if (opacity <= 0.01) return null;
-
-  if (punchNum <= 0) {
-    return (
-      <>
-        <MinimalHud
-          primary="PUNCH #0 · READY"
-          secondary="RULE: ×10 ENERGY EVERY PUNCH"
-          corner="top-left"
-          scrim
-          opacity={opacity}
-        />
-        <MinimalHud
-          primary="0 J · BASELINE"
-          secondary="PUBLIC DAMAGE $0"
-          corner="top-right"
-          scrim
-          opacity={opacity}
-        />
-      </>
-    );
-  }
-
+  // v2 re-cut (owner): ONE line, top-left only. Big numbers live in the world (billboards, phones, watch).
+  if (opacity <= 0.01 || punchNum <= 0) return null;
   const p = getPunch(punchNum);
-  const expSup = p.energy_sci.replace("10^", "10^");
-  const isDanger = punchNum >= 7;
-
+  void accent; void accentColor;
   return (
-    <>
-      <MinimalHud
-        primary={`PUNCH #${p.punch} · ${p.energy_si}`}
-        secondary={`${expSup} · ${p.tnt.toUpperCase()}`}
-        accent={p.tag}
-        accentColor={isDanger ? "#ff7a90" : "#7fe9ff"}
-        corner="top-left"
-        scrim
-        opacity={opacity}
-      />
-      <MinimalHud
-        primary={`${p.speed.display.toUpperCase()} · ${p.blast_radius_display.toUpperCase()}`}
-        secondary={`PUBLIC DAMAGE ${p.public_damage}`}
-        accent={accent}
-        accentColor={accentColor}
-        corner="top-right"
-        scrim
-        opacity={opacity}
-      />
-    </>
+    <MinimalHud
+      primary={`PUNCH ${p.punch} · ${p.energy_si}`}
+      corner="top-left"
+      opacity={opacity}
+    />
   );
 };

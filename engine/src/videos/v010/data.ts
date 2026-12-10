@@ -65,14 +65,34 @@ export const VO_TRACKS: Record<string, VoiceTrack> = {
   L041, L042, L043, L044, L045, L046, L047, L048, L049, L050,
 };
 
+/**
+ * v2 re-cut: seconds cut from the START of a paid line (clean word boundary).
+ * L010 drops "Your friend drops his bag and stumbles back." and starts at "Then".
+ */
+export const VO_TRIM: Record<string, number> = { L010: 2.90 };
+
+for (const [id, cut] of Object.entries(VO_TRIM)) {
+  const tr = VO_TRACKS[id];
+  VO_TRACKS[id] = {
+    duration: tr.duration - cut,
+    words: tr.words.filter((w) => w.start >= cut).map((w) => ({ ...w, start: w.start - cut, end: w.end - cut })),
+  };
+}
+
 const durMap = new Map<string, number>(manifest.map((m) => [m.id, m.duration]));
-export const lineDur = (id: string) => durMap.get(id) ?? VO_TRACKS[id]?.duration ?? 5;
+export const lineDur = (id: string) => (durMap.get(id) ?? VO_TRACKS[id]?.duration ?? 5) - (VO_TRIM[id] ?? 0);
 
 // ---- MODULAR 5-ACT TIMELINE (Active 5.5-8.0 s visual & NPC stretches — DIRECTION_GITA §6!) ----
 export const ACT1_SEQ = sequencePaced(
   [
-    // Opens straight in the sunlit Shakti Boxing Club (zero hook repetition!)
-    { key: "rules",       lines: ["L004", "L005"], lead: 0.35, tail: 0.35 },
+    // v2 HOOK: 3-step visual rule demo (flash-forward), each punch a tighter contact insert.
+    { key: "hook_1",      lines: ["L001"], lead: 0.60, tail: 0.30 },
+    { key: "hook_2",      lines: ["L002"], lead: 0.15, tail: 0.30 },
+    // Wall breach + 6 s outside title stretch (dust over the street).
+    { key: "hook_3",      lines: ["L003"], lead: 0.15, tail: 6.00 },
+    // v2: L004 plays over a REWIND back to the quiet gym; L005 over a tight insert of the wrapped fists.
+    { key: "rewind",      lines: ["L004"], lead: 0.30, tail: 0.30 },
+    { key: "rules",       lines: ["L005"], lead: 0.15, tail: 0.45 },
     { key: "gym_p1",      lines: ["L006"], lead: 0.20, tail: 0.45 },
     { key: "gym_p2",      lines: ["L007"], lead: 0.20, tail: 0.35 },
     { key: "gym_test",    lines: ["L008"], lead: 0.20, tail: 0.25 },

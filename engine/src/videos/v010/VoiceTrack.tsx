@@ -2,6 +2,7 @@
 import React from "react";
 import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
 import { isSpeaking, type LinePlacement } from "../../lib/pacing";
+import { VO_TRIM } from "./data";
 
 export type V010Cue = {
   at: number;
@@ -25,7 +26,11 @@ export const V010Voice: React.FC<{ lines: LinePlacement[] }> = ({ lines }) => {
             durationInFrames={Math.ceil((dur + 0.18) * fps)}
             layout="none"
           >
-            <Audio src={staticFile(`voice/v010/${l.id}.mp3`)} volume={1} />
+            <Audio
+              src={staticFile(`voice/v010/${l.id}.mp3`)}
+              startFrom={Math.round((VO_TRIM[l.id] ?? 0) * fps)}
+              volume={1}
+            />
           </Sequence>
         );
       })}
@@ -34,7 +39,10 @@ export const V010Voice: React.FC<{ lines: LinePlacement[] }> = ({ lines }) => {
 };
 
 /** Calibrated SFX gain (30% quieter than Ep 09 per owner review so Brandon stays effortlessly clear!). */
-const SFX_MASTER_GAIN = 0.44;
+// v2 re-cut (owner 2026-12-10: "music and SFX too much"): 0.44 -> 0.30, voice duck 0.30 -> 0.20.
+const SFX_MASTER_GAIN = 0.30;
+/** v2: every act's music bed scaled down (~0.056 -> ~0.035). */
+const MUSIC_TRIM = 0.62;
 
 export const V010Sfx: React.FC<{ cues: V010Cue[]; lines: LinePlacement[] }> = ({ cues, lines }) => {
   const { fps } = useVideoConfig();
@@ -52,7 +60,7 @@ export const V010Sfx: React.FC<{ cues: V010Cue[]; lines: LinePlacement[] }> = ({
                 const absS = c.at + localS;
                 const envIn = Math.min(1, localS / (c.punch ? 0.008 : 0.08));
                 const envOut = Math.min(1, Math.max(0, (c.duration - localS) / 0.35));
-                const duck = isSpeaking(lines)(absS) ? (c.punch ? 0.72 : 0.30) : (c.punch ? 1.05 : 0.85);
+                const duck = isSpeaking(lines)(absS) ? (c.punch ? 0.55 : 0.20) : (c.punch ? 1.0 : 0.80);
                 return c.volume * SFX_MASTER_GAIN * envIn * envOut * duck;
               }}
             />
@@ -91,7 +99,7 @@ export const V010MusicBed: React.FC<{
             drop = Math.max(0.12, Math.max(fadeDown, fadeUp));
           }
         }
-        return volume * fadeIn * fadeOut * drop;
+        return volume * MUSIC_TRIM * fadeIn * fadeOut * drop;
       }}
     />
   );

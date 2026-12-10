@@ -1,0 +1,50 @@
+L001   2.5s One hundred joules. A normal gym jab.
+L002   4.4s Ten times stronger -- one kilojoule. A heavyweight cross.
+L003   6.9s Ten times stronger again -- ten kilojoules. Ten metric tons of force... straight through a brick wall.
+L004   6.2s Two rules. You cannot be hurt. And every punch packs ten times more energy than the last.
+L005   6.1s Once it starts, your right arm won't stop. And Newton's third law is wide awake.
+L006  10.7s Inside the quiet gym, your training partner waves goodbye and heads for the door. Punch one lands at thirty kilometers an hour. The bag barely sways.
+L007  10.1s Punch two hits ninety-five kilometers an hour. The steel chain screeches, nudging your sneakers back. Your friend pauses by the shutter and looks over.
+L008   3.8s You stare at your red wraps... and test one more.
+L009  10.9s Punch three cracks nearly three hundred kilometers an hour! The ceiling bolt snaps, leather bursts, and the bag blasts straight through the brick wall right past your friend!
+L010  10.3s Your friend drops his bag and stumbles back. Then your elbow cocks back on its own. You grab your wrist, lose, and sprint outside for empty space.
+L011   6.4s By the chai stall, a friend spots you running, smiles, and raises a hand to wave hello.
+L012   6.4s Then your shoulder locks beside the roadside tree right next to him. Punch four -- one hundred kilojoules!
+L013  10.7s Five times a fifty-caliber sniper round, at jetliner speed! The trunk snaps clean in half, showering leaves as your friend freezes mid-wave and bolts for cover!
+L014  10.3s Commuters freeze and pull out their phones. Ahead, a police cruiser blocks the lane with strobes flashing, and a sergeant steps out raising a hand to stop you.
+L015   8.3s You wave him back -- too late! Your elbow snaps into the steel streetlamp between you. Punch five -- one megajoule!
+L016  12.1s Mach two point four! Nearly three thousand kilometers an hour. The blast shreds your red wraps, blows out shop glass, staggers the sergeant back, and skids you across the crosswalk!
+L017   9.6s Officers wave everyone behind the cruiser as a drone drops overhead. You dodge into the open lane -- and your arm winds back beside a parked sedan.
+L018  12.1s Punch six -- ten megajoules, Mach seven point seven! The blast flips the car forty meters down the avenue, sending bystanders diving as recoil slides you eight meters back!
+L019   5.9s Behind the cordon, officers shout as your arm locks in front of an eleven-ton red BEST bus.
+L020   4.9s Punch seven -- one hundred megajoules! Mach twenty-four -- orbital velocity!
+L021  11.5s A thirteen-meter shockwave heaves the bus airborne... and equal-and-opposite recoil launches you backward over the rooftops as the whole street stares straight up at the sky!
+L022   4.6s From here, you aren't running. Newton's third law is driving.
+L023  11.1s Across the downtown plaza, crowds look up as every giant billboard flips to live skycam news. You skid onto the boulevard... beside a three-story corner building.
+L024  13.5s Punch eight -- one gigajoule! A Tomahawk missile warhead. A twenty-nine-meter blast shatters the columns, sends shoppers sprinting indoors under slamming shutters, and drops the drone out of the sky!
+L025  10.0s Recoil slides you to a twenty-eight-story skyscraper. Punch nine -- ten gigajoules! Two point four tons of TNT at Mach two hundred and forty-two!
+L026  10.0s Fire and billowing smoke tear out the base... rocketing you across South Mumbai, past stunned promenade crowds, straight onto the Marine Drive seawall!
+L027   4.5s Open Arabian Sea behind you. Maybe water can swallow the next one.
+L028   9.1s Punch ten hits the seawall at one hundred gigajoules -- double the Mother of All Bombs! Ninety-meter spray erupts, skipping you out over the harbor!
+L029  15.9s Punches eleven and twelve fire downward -- one terajoule, then ten. Nearly one percent light speed. Seawater flashes to steam in a glowing crown cavity... blasting you straight into the sky!
+L030   8.8s Climbing smoothly on every downward recoil, your punches stop acting like impacts... and act like nuclear blasts.
+L031   8.4s Punch thirteen -- one hundred terajoules, one point six times Hiroshima. A mushroom plume rises over Mumbai Bay.
+L032  10.9s Punch fourteen, one petajoule. Fifteen, ten petajoules -- two point four megatons, shaving the Western Ghats ridge flat into the purple stratosphere!
+L033   4.0s Then, at punch sixteen, classical physics breaks.
+L034  17.3s One hundred petajoules pushes your fist to sixty-nine percent light speed. Air can't escape. Nitrogen and oxygen nuclei slam head-on into your knuckles at three hundred and sixty mega-electronvolts... igniting atmospheric nuclear fusion!
+L035  11.4s Every swing ignites a miniature star! Punch seventeen hits one exajoule -- ninety-seven point eight percent light speed, nearly five times the Tsar Bomba -- kicking you into orbit!
+L036   6.8s Punch eighteen packs a magnitude nine point five quake. Glowing orange fissures tear across India.
+L037   8.3s Punch nineteen blasts air into space. Punch twenty crosses one zettajoule -- more than all humanity uses in a year.
+L038   4.8s Punches twenty-one and twenty-two strip the clouds in a supersonic ring around Earth.
+L039  10.7s Punch twenty-three slams one yottajoule -- over twice the Chicxulub dinosaur-killer! Molten rock erupts into orbit, pushing you twenty thousand kilometers into deep space!
+L040  11.3s Twenty thousand kilometers out, Einstein's relativity takes over. Your fist can never reach light speed... so your Lorentz factor climbs into the trillions instead.
+L041   5.3s Punch twenty-four sparks a global firestorm. Twenty-five boils the coastal shelves.
+L042  11.7s Punch twenty-six hits one ronnajoule -- turning a quarter of Earth's oceans to steam. Twenty-seven slams ten ronnajoules -- nearly triple the energy to boil every drop of water on Earth!
+L043   6.6s In seconds, the blue marble turns dark and bare. The atmosphere strips into space.
+L044   8.0s Twenty-eight melts the crust to magma. Twenty-nine splits the mantle. Thirty lifts glowing continents off the globe.
+L045  10.6s Punch thirty-one hits one hundred quettajoules -- forty percent of Earth's gravitational binding energy. The planet cracks open... as your right elbow cocks back one last time.
+L046   8.9s Punch thirty-two. One thousand quettajoules -- ten to the thirty-three joules. Four times the energy holding Earth together.
+L047   7.8s Ten to the power of thirty-three... from one hundred joules, multiplied by ten just thirty-one times.
+L048   1.6s Let's put the planet back together.
+L049  12.1s Back in the sunlit gym, the bag sways untouched, and your friend waves goodbye at the door. You unwrap your hands, set the cloth on the bench... and walk out behind him.
+L050   5.5s Awkward Scale. Simulations where reality gets pushed... until it gets awkward.

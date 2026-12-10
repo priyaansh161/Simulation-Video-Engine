@@ -278,6 +278,8 @@ export const PunchShockwave: React.FC<{
   radius: number;
   life?: number;
   hemisphere?: boolean;
+  /** Draw the translucent pressure-ripple dome (default true). v010 v2 turns it off. */
+  dome?: boolean;
   fusion?: boolean;
   fiery?: boolean;
   shredWraps?: boolean;
@@ -290,6 +292,7 @@ export const PunchShockwave: React.FC<{
   radius,
   life = 1.45,
   hemisphere = true,
+  dome = true,
   fusion = false,
   fiery = false,
   shredWraps = false,
@@ -395,7 +398,7 @@ export const PunchShockwave: React.FC<{
       )}
 
       {/* Razor-fast atmospheric pressure ripple + dual ground rings (ZERO lingering bubble!) */}
-      <ShockwaveDome
+      {dome && <ShockwaveDome
         origin={[0, 0, 0]}
         k={k}
         maxRadius={radius}
@@ -404,7 +407,7 @@ export const PunchShockwave: React.FC<{
         color={domeColor}
         rimColor={rimColor}
         opacity={fusion ? 0.88 : 0.72}
-      />
+      />}
 
       {/* Directional Engine v5.4 Billowing Volumetric FBM Ground Dust Blast */}
       {hemisphere && (
