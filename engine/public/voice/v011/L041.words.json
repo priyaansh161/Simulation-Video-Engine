@@ -1,0 +1,83 @@
+{
+ "duration": 5.97,
+ "words": [
+  {
+   "w": "In",
+   "start": 0.0,
+   "end": 0.7,
+   "p": ""
+  },
+  {
+   "w": "India",
+   "start": 0.7,
+   "end": 1.08,
+   "p": ","
+  },
+  {
+   "w": "the",
+   "start": 1.4,
+   "end": 1.42,
+   "p": ""
+  },
+  {
+   "w": "same",
+   "start": 1.42,
+   "end": 1.72,
+   "p": ""
+  },
+  {
+   "w": "tech",
+   "start": 1.72,
+   "end": 1.98,
+   "p": ""
+  },
+  {
+   "w": "now",
+   "start": 1.98,
+   "end": 2.28,
+   "p": ""
+  },
+  {
+   "w": "translates",
+   "start": 2.28,
+   "end": 2.74,
+   "p": ""
+  },
+  {
+   "w": "across",
+   "start": 2.74,
+   "end": 3.12,
+   "p": ""
+  },
+  {
+   "w": "twenty-two",
+   "start": 3.275,
+   "end": 3.615,
+   "p": ""
+  },
+  {
+   "w": "official",
+   "start": 3.8,
+   "end": 4.32,
+   "p": ""
+  },
+  {
+   "w": "languages",
+   "start": 4.32,
+   "end": 4.88,
+   "p": ","
+  },
+  {
+   "w": "in",
+   "start": 5.14,
+   "end": 5.3,
+   "p": ""
+  },
+  {
+   "w": "seconds",
+   "start": 5.3,
+   "end": 5.76,
+   "p": "."
+  }
+ ]
+}
