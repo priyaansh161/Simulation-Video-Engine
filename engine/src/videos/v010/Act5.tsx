@@ -148,6 +148,7 @@ export const V010Act5: React.FC = () => {
     return (
       <AbsoluteFill style={{ backgroundColor: "#071a3a" }}>
         <V010Voice lines={ACT5_SEQ.lines} />
+        <V010MusicBed src="music/v005_bed_end_flat.mp3" volume={0.055} fadeOutAt={ACT5_DURATION} />
         <Sequence from={Math.round(OUTRO_AT * fps)} durationInFrames={Math.ceil(OUTRO_LEN * fps)}>
           <Outro line="NEXT: WHAT IF THE SUN KEPT GETTING BIGGER?" stingVolume={0.3} />
         </Sequence>
@@ -203,7 +204,7 @@ export const V010Act5: React.FC = () => {
       <AbsoluteFill style={{ backgroundColor: mood.fog }}>
         <V010Voice lines={ACT5_SEQ.lines} />
         <V010Sfx cues={ACT5_SFX} lines={ACT5_SEQ.lines} />
-        <V010MusicBed src="music/v005_bed_end_flat.mp3" volume={0.055} fadeOutAt={OUTRO_AT} />
+        <V010MusicBed src="music/v005_bed_end_flat.mp3" volume={0.055} fadeOutAt={ACT5_DURATION} />
 
         <ThreeCanvas
           width={1920}
@@ -267,7 +268,10 @@ export const V010Act5: React.FC = () => {
   const k32 = tw - HIT32;
   const pull = clamp(tw / Math.max(1, HIT32), 0, 1);
   const postPull = k32 > 0 ? clamp(k32 / 7.5, 0, 1) : 0;
-  const camPos: V3 = [Math.sin(tw * 0.05) * 4.0, 5.0 + pull * 2.0 + postPull * 6.0, 62.0 + pull * 6.0 + postPull * 22.0];
+  // v2: slow drift around the planet + a floating bob, so deep space never freezes.
+  const orbitA = tw * 0.004 + Math.sin(tw * 0.035) * 0.18;
+  const camR = 62.0 + pull * 6.0 + postPull * 22.0;
+  const camPos: V3 = [Math.sin(orbitA) * camR + Math.sin(t * 0.37) * 1.2, 5.0 + pull * 2.0 + postPull * 6.0 + Math.sin(t * 0.51) * 1.0, Math.cos(orbitA) * camR];
   const camLook: V3 = [0, 0, 0];
 
   // Gradual planet change (one continuous state, no jumps): firestorm glow -> steam veil -> steam blows off -> bare brown -> magma.
@@ -299,7 +303,7 @@ export const V010Act5: React.FC = () => {
   const REST: V3 = [0.24, -0.25, -0.64];
   const OUT: V3 = [0.08, -0.1, -0.95];
   const COCKED: V3 = [0.62, -0.95, 0.15];
-  let fist: V3 = [REST[0], REST[1] + Math.sin(t * 1.2) * 0.01, REST[2]];
+  let fist: V3 = [REST[0] + Math.sin(t * 0.9) * 0.012, REST[1] + Math.sin(t * 1.2) * 0.02, REST[2]];
   const cockU = smooth((t - COCK) / 0.6) * (1 - smooth((t - (HIT32 - 0.35)) / 0.3));
   fist = [lerp(fist[0], COCKED[0], cockU), lerp(fist[1], COCKED[1], cockU), lerp(fist[2], COCKED[2], cockU)];
   for (const h of hits) {
@@ -311,7 +315,7 @@ export const V010Act5: React.FC = () => {
   }
   if (rewinding) fist = REST;
   // Left wrist raised so the watch is readable: the only big number is the Lorentz factor.
-  const L_FIST: V3 = [-0.2, -0.1, -0.56];
+  const L_FIST: V3 = [-0.2 + Math.sin(t * 0.8 + 1) * 0.01, -0.1 + Math.sin(t * 1.1 + 1) * 0.015, -0.56];
   const hudPunchW = tw >= HIT32 ? 32 : tw >= HIT31 ? 31 : tw >= HIT30 ? 30 : tw >= HIT29 ? 29 : tw >= HIT28 ? 28 : tw >= HIT27 ? 27 : tw >= HIT26 ? 26 : tw >= HIT25 ? 25 : tw >= HIT24 ? 24 : 23;
   const gamma = getPunch(hudPunchW).speed.gamma as number;
   const FOV = 46;
@@ -356,7 +360,7 @@ export const V010Act5: React.FC = () => {
 
           {/* PLANET EARTH (official world_ind.json India facing camera!) -> SCORCHED -> MAGMA SPLIT -> 360° RADIAL SHATTER! */}
           {k32 < 0.12 && (
-            <group rotation={[0, -0.52 + tw * 0.015, 0]}>
+            <group rotation={[0, -0.52 + tw * 0.022, 0]}>
               <group quaternion={earthQuat}>
                 <mesh>
                   <sphereGeometry args={[10, 48, 36]} />

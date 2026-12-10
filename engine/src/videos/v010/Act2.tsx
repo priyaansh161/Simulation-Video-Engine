@@ -161,6 +161,7 @@ const ACT2_SFX: V010Cue[] = [
   { at: 0, file: "sfx/v005_mumbai_street.mp3", volume: 0.25, duration: ACT2_DURATION },
   { at: 0, file: "sfx/footsteps_run.mp3", volume: 0.48, duration: 3.4 },
   { at: 24.8, file: "sfx/footsteps_run.mp3", volume: 0.48, duration: 4.1 },
+  { at: 82.0, file: "sfx/v005_mumbai_street.mp3", volume: 0.6, duration: 9.0 }, // bus pulling up: fills the quiet gap
   { at: 64.5, file: "sfx/footsteps_run.mp3", volume: 0.48, duration: 3.3 },
   { at: HIT4 - 0.04, file: "sfx/v002_wood_rip.mp3", volume: 1.15, duration: 2.8, punch: true },
   { at: S_POLICE.start - 0.5, file: "sfx/v010_police_siren_pass.mp3", volume: 0.72, duration: 4.2 },
@@ -400,7 +401,8 @@ export const V010Act2: React.FC = () => {
   } else if (t < S_POLICE.start - 4.4) {
     // Shot 2: Hero 3/4 framing Punch #4 snapping the tree + waving friend flinching & bolting behind awning!
     const pull = smooth(k4 / 2.6);
-    camPos = [1.8 - pull * 1.4, 1.75 + pull * 0.5, -7.2 + pull * 1.8];
+    const drift = Math.max(0, k4 - 2.6); // v2: keep the camera moving through the aftermath (no frozen stretch)
+    camPos = [1.8 - pull * 1.4 - drift * 0.4, 1.75 + pull * 0.5 + drift * 0.05, -7.2 + pull * 1.8 - drift * 0.45];
     camLook = [8.0, 1.55, -13.2 - pull * 2.2];
     fov = 50;
   } else if (t < S_POLICE.start + 1.6) {

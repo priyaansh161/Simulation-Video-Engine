@@ -279,7 +279,7 @@ export const V010Act4: React.FC = () => {
           dpr={1}
           gl={{ antialias: true, powerPreference: "high-performance" }}
         >
-          <AimedCamera makeDefault position={cam.pos} look={cam.look} fov={cam.fov} near={cam.near} far={cam.far} />
+          <AimedCamera makeDefault position={cam.pos} look={[cam.look[0] + Math.sin(t * 37) * alt * 0.006 * build17 * (t < HIT17 ? 1 : 0), cam.look[1], cam.look[2] + Math.sin(t * 29 + 1) * alt * 0.006 * build17 * (t < HIT17 ? 1 : 0)]} fov={cam.fov} near={cam.near} far={cam.far} />
           <FrameKick />
           {/* Full sunlit-to-orbital lighting so PlanetPullOut India coastlines & Earth render BRIGHT & VIBRANT! */}
           <ambientLight intensity={0.64} color="#dceeff" />
