@@ -139,10 +139,12 @@ export const ACT3_SEQ = sequencePaced(
 export const ACT4_SEQ = sequencePaced(
   [
     // Seamless PlanetPullOut climb from 1,800 m -> 18,500 km over official India coastlines!
-    { key: "p13_hiro",    lines: ["L030", "L031"], lead: 0.30, tail: 0.80 },
+    { key: "p13_climb",   lines: ["L030"], lead: 0.30, tail: 3.90 }, // tail = slot for NEW-1 ("Mumbai is a grey smudge now...")
+    { key: "p13_hiro",    lines: ["L031"], lead: 0.20, tail: 0.80 },
     { key: "p14_15_ghat", lines: ["L032"], lead: 0.20, tail: 0.90 },
     // Mid-video twist: Punch #16 Relativistic Atmospheric Fusion (69.1% c) + auto-exposure!
-    { key: "p16_twist",   lines: ["L033", "L034"], lead: 0.25, tail: 5.50 },
+    { key: "p16_twist",   lines: ["L033"], lead: 0.25, tail: 2.00 }, // two seconds of near silence (script)
+    { key: "p16_fusion",  lines: ["L034"], lead: 0.00, tail: 5.50 },
     // Punch #17 4.8x Tsar Bomba -> kicks Fred into orbit!
     { key: "p17_tsar",    lines: ["L035"], lead: 0.20, tail: 1.10 },
     // Punches #18-#22 Indian tectonic fissures -> stratosphere -> cloud-stripping global shock ring!

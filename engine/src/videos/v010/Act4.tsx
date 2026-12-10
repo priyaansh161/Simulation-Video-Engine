@@ -15,7 +15,7 @@ import { AimedCamera } from "../../three/AimedCamera";
 import { PostFX } from "../../three/PostFX";
 import { FrameKick } from "../../three/SpaceKit";
 import { PlanetPullOut, altAt } from "../../worlds/PlanetPullOut";
-import { ArticulatedFred, posePunch, poseSpaceBrace } from "../../three/ArticulatedFred";
+import { surfaceMat } from "../../three/Flat";
 import { ImpactFrameWrapper, type ImpactFrameSpec } from "../../kit/ImpactFrame";
 import { at } from "../../lib/voice";
 import type { V3 } from "../../physics/sim";
@@ -34,9 +34,10 @@ import { V010MusicBed, V010Sfx, V010Voice, type V010Cue } from "./VoiceTrack";
 
 export const ACT4_DURATION = ACT4_SEQ.duration;
 
-const S_P13  = shotOf(ACT4_SEQ.shots, "p13_hiro");
 const S_P14  = shotOf(ACT4_SEQ.shots, "p14_15_ghat");
 const S_P16  = shotOf(ACT4_SEQ.shots, "p16_twist");
+const L30 = linePlacement(ACT4_SEQ.lines, "L030");
+const L33 = linePlacement(ACT4_SEQ.lines, "L033");
 const S_P17  = shotOf(ACT4_SEQ.shots, "p17_tsar");
 const S_P18  = shotOf(ACT4_SEQ.shots, "p18_quake");
 const S_P19  = shotOf(ACT4_SEQ.shots, "p19_20_zj");
@@ -67,6 +68,85 @@ const HIT23 = L39.start + at(VO_TRACKS.L039, "twenty-three");
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 
+const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+const smooth = (u: number) => { const c = clamp(u, 0, 1); return c * c * (3 - 2 * c); };
+
+/** One limb segment (box) from a to b in camera space. */
+const Seg: React.FC<{ a: V3; b: V3; w: number; color: string }> = ({ a, b, w, color }) => {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+  const d = B.clone().sub(A);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.clone().normalize());
+  const m = A.clone().add(B).multiplyScalar(0.5);
+  return (
+    <mesh position={[m.x, m.y, m.z]} quaternion={q} material={surfaceMat(color, "matte")}>
+      <boxGeometry args={[w, w, d.length()]} />
+    </mesh>
+  );
+};
+
+/** v2 POV in space: Fred's own arms enter from the bottom of frame (sleeves from the shoulders), right fist punches
+ *  down at the planet, left wrist carries the watch. Built in camera space, scaled to the near plane. */
+const PovSpaceArms: React.FC<{ camPos: V3; camLook: V3; near: number; fist: V3; glow: number; glowColor: string; watch: number }> = ({
+  camPos, camLook, near, fist, glow, glowColor, watch,
+}) => {
+  const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...camPos), new THREE.Vector3(...camLook), new THREE.Vector3(0, 1, 0));
+  const q = new THREE.Quaternion().setFromRotationMatrix(m);
+  const s = near * 5;
+  const SLEEVE = "#2196f3", SKIN = "#e0ac82";
+  const rSh: V3 = [0.46, -0.66, 0.08];
+  const rEl: V3 = [lerp(rSh[0], fist[0], 0.55) + 0.04, lerp(rSh[1], fist[1], 0.55) - 0.03, lerp(rSh[2], fist[2], 0.55)];
+  const lSh: V3 = [-0.46, -0.66, 0.08];
+  const lFist: V3 = [-0.3, -0.4, -0.58];
+  const lEl: V3 = [-0.42, -0.55, -0.25];
+  return (
+    <group position={camPos} quaternion={q} scale={s}>
+      <Seg a={rSh} b={rEl} w={0.13} color={SLEEVE} />
+      <Seg a={rEl} b={fist} w={0.105} color={SKIN} />
+      <mesh position={fist} material={surfaceMat(SKIN, "matte")}><boxGeometry args={[0.14, 0.14, 0.14]} /></mesh>
+      {glow > 0.02 && (
+        <mesh position={fist} userData={{ noAO: true }}>
+          <icosahedronGeometry args={[0.1 + glow * 0.09, 1]} />
+          <meshBasicMaterial color={glowColor} transparent opacity={0.55 * glow} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
+      <Seg a={lSh} b={lEl} w={0.13} color={SLEEVE} />
+      <Seg a={lEl} b={lFist} w={0.105} color={SKIN} />
+      <mesh position={lFist} material={surfaceMat(SKIN, "matte")}><boxGeometry args={[0.13, 0.13, 0.13]} /></mesh>
+      {/* watch */}
+      <mesh position={[lerp(lEl[0], lFist[0], 0.72), lerp(lEl[1], lFist[1], 0.72) + 0.05, lerp(lEl[2], lFist[2], 0.72)]} userData={{ noAO: true }}>
+        <boxGeometry args={[0.09, 0.03, 0.07]} />
+        <meshBasicMaterial color={watch > 0.5 ? "#bff6ff" : "#5fd8f0"} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Mushroom cloud of fixed physical size (metres) rising from the strike point. */
+const Mushroom: React.FC<{ k: number; height: number; seed: number }> = ({ k, height, seed }) => {
+  if (k < 0) return null;
+  const rise = 1 - Math.exp(-k / 2.2);
+  const h = height * rise;
+  const capR = height * 0.32 * (0.4 + 0.6 * rise);
+  const fade = clamp(1 - (k - 9) / 4, 0, 1);
+  const off = (seed % 3) * height * 0.25;
+  return (
+    <group position={[off, 0, -off * 0.6]}>
+      <mesh position={[0, h * 0.45, 0]} userData={{ noAO: true }}>
+        <cylinderGeometry args={[capR * 0.22, capR * 0.38, h * 0.9, 14]} />
+        <meshStandardMaterial color="#d9cfc4" transparent opacity={0.85 * fade} roughness={1} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, h, 0]} scale={[1, 0.55, 1]} userData={{ noAO: true }}>
+        <sphereGeometry args={[capR, 20, 14]} />
+        <meshStandardMaterial color={k < 0.8 ? "#ffd7a0" : "#efe6dc"} emissive="#ff8a3c" emissiveIntensity={Math.max(0, 0.9 - k * 0.3)} transparent opacity={0.9 * fade} roughness={1} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, h * 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={capR * (1.2 + k * 0.9)} userData={{ noAO: true }}>
+        <ringGeometry args={[0.85, 1.0, 48]} />
+        <meshBasicMaterial color="#f4efe6" transparent opacity={0.6 * clamp(1 - k / 5, 0, 1)} side={THREE.DoubleSide} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+};
+
 const ACT4_SFX: V010Cue[] = [
   { at: 0, file: "sfx/v001_wind_high.mp3", volume: 0.42, duration: S_P17.start },
   { at: S_P17.start, file: "sfx/space_ambience.mp3", volume: 0.45, duration: ACT4_DURATION - S_P17.start },
@@ -87,6 +167,7 @@ export const V010Act4: React.FC = () => {
   //   #17 Tsar Bomba = Tier 4 Extreme Sakuga (0.92, 3 frames)
   //   #23 Chicxulub  = Tier 5 Max Sakuga (0.96, 4 frames, darkScene: true!)
   const impacts: ImpactFrameSpec[] = [
+    { atFrame: Math.round(HIT16 * fps), intensity: 0.86, durationFrames: 2, cx: 0.50, cy: 0.52, darkScene: true, seed: "a4p16" },
     { atFrame: Math.round(HIT17 * fps), intensity: 0.92, durationFrames: 3, cx: 0.50, cy: 0.52, darkScene: true, seed: "a4p17" },
     { atFrame: Math.round(HIT23 * fps), intensity: 0.96, durationFrames: 4, cx: 0.50, cy: 0.50, darkScene: true, seed: "a4p23" },
   ];
@@ -94,9 +175,10 @@ export const V010Act4: React.FC = () => {
   // Unbroken log-smooth altitude curve (1,800 m -> 18,500 km whole Earth globe!)
   const alt = altAt(t, [
     [0, SEAM_3_4_ALT],
-    [S_P14.start, 14_000],
-    [S_P16.start, 68_000],
-    [S_P17.start, 240_000],
+    [L30.end + 0.3, 70_000],   // NEW-1: "Mumbai is a grey smudge now" — the fist covers the whole city
+    [S_P14.start, 110_000],
+    [S_P16.start, 180_000],
+    [S_P17.start, 320_000],
     [S_P18.start, 880_000],
     [S_P19.start, 2_400_000],
     [S_P21.start, 6_200_000],
@@ -145,28 +227,27 @@ export const V010Act4: React.FC = () => {
     [],
   );
 
-  // Camera-space foreground articulated Fred silhouette cleanly framed in lower-left during Relativistic Fusion (#16-#17)!
-  const showHeroFred = t >= S_P16.start + 1.2 && t <= S_P17.start + 6.5;
-  const fredScale = Math.max(0.4, cam.near * 1.32);
-  const camVec = useMemo(() => {
-    const p = new THREE.Vector3(...cam.pos);
-    const l = new THREE.Vector3(...cam.look);
-    const fwd = l.clone().sub(p).normalize();
-    const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
-    const up = new THREE.Vector3().crossVectors(right, fwd).normalize();
-    const dist = cam.near * 9.5;
-    const pos = p.clone().addScaledVector(fwd, dist).addScaledVector(right, -dist * 0.30).addScaledVector(up, -dist * 0.18);
-    const m = new THREE.Matrix4().lookAt(pos, l, up);
-    const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromRotationMatrix(m), "YXZ");
-    return { pos: [pos.x, pos.y, pos.z] as V3, rot: [e.x, e.y + Math.PI, e.z] as V3 };
-  }, [cam.pos[0], cam.pos[1], cam.pos[2], cam.look[0], cam.look[1], cam.look[2], cam.near]);
-
-  const fredPose =
-    Math.abs(t - HIT16) < 0.75
-      ? posePunch(clamp((t - (HIT16 - 0.55)) / 1.25, 0, 1), "downward", "grimace")
-      : Math.abs(t - HIT17) < 0.75
-        ? posePunch(clamp((t - (HIT17 - 0.55)) / 1.25, 0, 1), "downward", "grimace")
-        : poseSpaceBrace(t, t > HIT17 - 1.5 && t < HIT17 ? 0.85 : 0.25);
+  // v2 POV fist: rests low-right, drives down at each hit, and at NEW-1 is held out over Mumbai (it covers the city).
+  const hits = [HIT13, HIT14, HIT15, HIT16, HIT17, HIT18, HIT19, HIT20, HIT21, HIT22, HIT23];
+  const REST: V3 = [0.24, -0.25, -0.64];
+  const OUT: V3 = [0.1, -0.13, -0.92];
+  const COVER: V3 = [0.0, -0.02, -0.78];
+  let fist: V3 = [REST[0], REST[1] + Math.sin(t * 1.3) * 0.01, REST[2]];
+  const coverU = smooth((t - (L30.end + 0.05)) / 0.8) * (1 - smooth((t - (L31.start - 0.5)) / 0.6));
+  fist = [lerp(fist[0], COVER[0], coverU), lerp(fist[1], COVER[1], coverU), lerp(fist[2], COVER[2], coverU)];
+  for (const h of hits) {
+    const d = t - h;
+    if (d > -0.35 && d < 0.6) {
+      const u = d < 0 ? smooth((d + 0.35) / 0.35) : 1 - smooth(d / 0.6);
+      fist = [lerp(fist[0], OUT[0], u), lerp(fist[1], OUT[1], u), lerp(fist[2], OUT[2], u)];
+    }
+  }
+  // Punch 17 anime beat: knuckles glow blue, then white, in slow build; star flash whites out the frame.
+  const build17 = smooth((t - (HIT17 - 1.8)) / 1.8);
+  const glow = t < HIT16 - 1.2 ? 0.35 : t < HIT17 + 0.2 ? 0.55 + 0.45 * build17 : 0.5;
+  const glowColor = build17 > 0.6 ? "#ffffff" : "#7fe9ff";
+  const starFlash = t >= HIT17 ? clamp(1 - (t - HIT17 - 0.25) / 1.8, 0, 1) : 0;
+  const quiet = t >= L33.end && t < L34.start; // two seconds of near silence: watch glows
 
   const hudPunch =
     t >= HIT23 ? 23 :
@@ -181,19 +262,11 @@ export const V010Act4: React.FC = () => {
     t >= HIT14 ? 14 :
     t >= HIT13 ? 13 : 12;
 
-  const accentText =
-    t >= HIT23 ? "2.4× CHICXULUB EJECTA PLUME" :
-    t >= HIT21 ? "GLOBE-WRAPPING SHOCKWAVE RING" :
-    t >= HIT18 ? "TECTONIC CRUST FRACTURING" :
-    t >= HIT17 ? "4.8× TSAR BOMBA · LOW EARTH ORBIT" :
-    t >= HIT16 ? "69.1% c · ATMOSPHERIC NUCLEAR FUSION" :
-    t >= HIT13 ? "1.6× HIROSHIMA · MUMBAI BAY" : undefined;
-
   return (
     <AbsoluteFill style={{ backgroundColor: "#040914" }}>
       <V010Voice lines={ACT4_SEQ.lines} />
       <V010Sfx cues={ACT4_SFX} lines={ACT4_SEQ.lines} />
-      <V010MusicBed src="music/v004_battle_overdrive.mp3" volume={0.056} />
+      <V010MusicBed src="music/v004_battle_tension.mp3" volume={0.056} />
 
       <ImpactFrameWrapper frame={frame} impacts={impacts}>
         <ThreeCanvas
@@ -220,20 +293,6 @@ export const V010Act4: React.FC = () => {
             inner={200}
           />
 
-          {/* Glowing Volcanic/Plasma Impact Caldera hugging curved Earth surface (fades in smoothly after seam & capped cleanly on globe!) */}
-          {t > 1.2 && (
-            <mesh position={[0, Math.max(40, alt * 0.002), 0]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noAO: true }}>
-              <circleGeometry args={[Math.min(1_250_000, Math.max(80, rHole * (t >= HIT16 ? 0.45 : 0.30))), 36]} />
-              <meshBasicMaterial
-                color={t >= HIT16 ? "#ff7228" : "#ffe6b8"}
-                transparent
-                opacity={(t >= HIT16 ? 0.72 : 0.45) * clamp((t - 1.2) / 1.5, 0, 1)}
-                depthWrite={false}
-                toneMapped={false}
-              />
-            </mesh>
-          )}
-
           {/* Glowing Expanding Shockwave Rings & Relativistic Fusion Flash anchored on Mumbai epicenter! */}
           {hitTimes.map((h, i) => {
             const hk = t - h.at;
@@ -257,7 +316,7 @@ export const V010Act4: React.FC = () => {
                 </mesh>
                 {/* Blinding relativistic fusion / Chicxulub core glow */}
                 {hk < 1.1 && (
-                  <mesh scale={alt * 0.14 * (1 - hk / 1.1)} userData={{ noAO: true }}>
+                  <mesh scale={alt * 0.035 * (1 - hk / 1.1)} userData={{ noAO: true }}>
                     <sphereGeometry args={[1, 20, 14]} />
                     <meshBasicMaterial
                       color="#ffffff"
@@ -277,17 +336,19 @@ export const V010Act4: React.FC = () => {
           {t >= HIT18 && (
             <group position={[0, 0, 0]}>
               {fissures.map((chain, ci) => {
-                const grow = clamp((t - HIT18) / 3.5, 0, 1);
-                const scaleR = Math.min(2_100_000, rHole * 1.25) * grow;
+                const grow = clamp((t - HIT18 - ci * 0.08) / 3.2, 0, 1);
+                const scaleR = Math.min(2_100_000, rHole * 1.25);
                 return chain.map((seg, si) => {
-                  const mx = ((seg.x0 + seg.x1) * 0.5) * scaleR;
-                  const mz = ((seg.z0 + seg.z1) * 0.5) * scaleR;
+                  const f = clamp(grow * 5 - si, 0, 1);
+                  if (f <= 0) return null;
+                  const mx = (seg.x0 + (seg.x1 - seg.x0) * f * 0.5) * scaleR;
+                  const mz = (seg.z0 + (seg.z1 - seg.z0) * f * 0.5) * scaleR;
                   const dist = Math.hypot(mx, mz);
                   if (dist > 3_400_000) return null;
                   const yCurve = -(dist * dist) / (2 * 6_371_000) + Math.max(160, alt * 0.002);
-                  const len = Math.hypot(seg.x1 - seg.x0, seg.z1 - seg.z0) * scaleR;
+                  const len = Math.hypot(seg.x1 - seg.x0, seg.z1 - seg.z0) * scaleR * f;
                   const ang = Math.atan2(seg.z1 - seg.z0, seg.x1 - seg.x0);
-                  const w = Math.max(450, Math.min(48_000, scaleR * seg.w));
+                  const w = Math.max(300, Math.min(26_000, scaleR * seg.w * 0.5));
                   return (
                     <mesh key={`${ci}_${si}`} position={[mx, yCurve, mz]} rotation={[0, -ang, 0]} userData={{ noAO: true }}>
                       <boxGeometry args={[len, w * 0.35, w]} />
@@ -305,8 +366,8 @@ export const V010Act4: React.FC = () => {
               {Array.from({ length: 32 }, (_, i) => {
                 const pk = t - HIT23;
                 const ang = (i / 32) * Math.PI * 2 + random(`ejA${i}`) * 0.3;
-                const rad = (0.04 + random(`ejR${i}`) * 0.22) * alt * Math.min(1, pk / 4.5);
-                const h = (0.08 + random(`ejH${i}`) * 0.38) * alt * Math.pow(Math.min(1, pk / 4.0), 0.7);
+                const rad = (i % 4 === 0 ? 0.01 + random(`ejR${i}`) * 0.05 : 0.04 + random(`ejR${i}`) * 0.22) * alt * Math.min(1, pk / 4.5);
+                const h = (i % 4 === 0 ? 0.6 + random(`ejH${i}`) * 0.9 : 0.08 + random(`ejH${i}`) * 0.38) * alt * Math.pow(Math.min(1, pk / 4.0), 0.7);
                 const sz = alt * (0.006 + random(`ejZ${i}`) * 0.009);
                 return (
                   <mesh key={i} position={[Math.cos(ang) * rad, h, Math.sin(ang) * rad]} rotation={[pk * 2 + i, i, pk]} userData={{ noAO: true }}>
@@ -318,25 +379,18 @@ export const V010Act4: React.FC = () => {
             </group>
           )}
 
-          {/* Foreground Hero Articulated Fred riding the recoil skyward during Relativistic Fusion (#16-#17)! */}
-          {showHeroFred && (
-            <ArticulatedFred
-              position={camVec.pos}
-              rotation={camVec.rot}
-              scale={fredScale}
-              pose={fredPose}
-              t={t}
-              wraps={false}
-              fistGlow={1.0}
-              fistGlowColor="#7fe9ff"
-            />
-          )}
+          <Mushroom k={t - HIT13} height={16_000} seed={0} />
+          <Mushroom k={t - HIT14} height={26_000} seed={1} />
+          <Mushroom k={t - HIT15} height={42_000} seed={2} />
+
+          <PovSpaceArms camPos={cam.pos} camLook={cam.look} near={cam.near} fist={fist} glow={glow} glowColor={glowColor} watch={quiet ? 1 : 0} />
 
           <PostFX ao={0} strength={0.44} radius={0.48} threshold={0.82} sanitize />
         </ThreeCanvas>
       </ImpactFrameWrapper>
 
-      <V010Hud punchNum={hudPunch} accent={accentText} accentColor={t >= HIT16 ? "#ff7a90" : "#7fe9ff"} />
+      {starFlash > 0 && <AbsoluteFill style={{ backgroundColor: "#ffffff", opacity: starFlash }} />}
+      <V010Hud punchNum={hudPunch} sinceHit={t - (hits.filter((h) => h <= t).pop() ?? -99)} opacity={1 - starFlash} />
     </AbsoluteFill>
   );
 };
