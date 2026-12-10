@@ -1,0 +1,21 @@
+{
+  "title": "What If Every Punch Got 10× Stronger? (100 J to Planet Killer)",
+  "description": "Simulations where reality gets pushed until it gets awkward.\n\nEvery punch you throw carries ten times more energy than the last. You can't get hurt, your right arm won't stop, and Newton's third law throws you back every time. It starts with a 100 J jab in a Mumbai boxing gym. Thirty-two punches later, it's 10^33 joules, four times the energy holding Earth together.\n\nCHAPTERS\n0:00 Three punches, three walls\n0:28 The rules\n1:23 The street: tree, police, car\n2:52 The bus and the launch\n3:22 Downtown and the skyscraper\n4:12 Marine Drive and the Arabian Sea\n4:55 Climbing over Mumbai\n5:34 Punch 16: fusion at 69% light speed\n6:10 In orbit: cracks across India\n6:53 Deep space\n8:01 Punch 32\n8:24 Back in the gym\n\nThe numbers: E(n) = 100 x 10^(n-1) J. Fist speed from relativistic kinetic energy with a 2.9 kg effective striking mass (Walilko et al., 2005). Blast radii from Hopkinson-Cranz scaling, quake magnitudes from Gutenberg-Richter, Earth's binding energy from PREM (~2.49e32 J). India shown with its official map boundaries.\n\nMade with AI: script, physics, narration (ElevenLabs), animation (Three.js + Remotion), sound and editing were produced with AI tools under human creative direction.\n",
+  "tags": [
+    "what if",
+    "what if every punch got 10x stronger",
+    "what if every punch was stronger",
+    "10x punch",
+    "physics simulation",
+    "3d simulation",
+    "relativistic punch",
+    "shockwave",
+    "planet killer",
+    "mumbai",
+    "science simulation",
+    "anime impact frame",
+    "awkward scale"
+  ],
+  "categoryId": "28",
+  "containsSyntheticMedia": true
+}
