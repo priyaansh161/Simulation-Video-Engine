@@ -51,11 +51,11 @@ Rules from Pi stay: show, don't tell; numbers on screen, spoken only as the punc
 
 ## 4. THE FIRST DOOR CLOSES (2:05-3:05)
 
-*[Title: "Could a human still win?" Black-and-white board, gold pieces. 1997, Deep Blue vs Kasparov, "3½ – 2½". Then a door labelled CHESS swings shut with a heavy clunk. Behind it, a counter: phones running a free chess app multiply across a world map (India lit, official map). A rating ladder: "World champion ~2,830" far below "Phone app 3,000+", "Top engine ~3,600".]*
+*[Title: "Could a human still win?" Black-and-white board, gold pieces. 1997, Deep Blue vs Kasparov, "3½ – 2½". Then a door labelled CHESS swings shut with a heavy clunk; caption "last big match: 2006, machine won". Behind it, a counter: phones running a free chess app multiply across a world map (India lit, official map). A rating ladder: "World champion ~2,830" far below "Phone app 3,000+", "Top engine ~3,600".]*
 
 **VO (excited):** In 1997, a computer beat the world chess champion.
 **VO (neutral):** People said fine, it's just a calculator searching moves. Humans will catch up.
-**VO (tense):** We never did. For about twenty years, no human has beaten a top chess engine in a serious match.
+**VO (tense):** We never did. The last big human-versus-machine match was in 2006. The machine won. Nobody has seriously tried since.
 **VO (awe):** And it didn't stay in one big machine. Today a free app on an ordinary phone plays better than the world champion. On a billion phones at once.
 **VO (calm):** That's the pattern to watch. Once a machine passes the best human at something, the door closes. And it never opens again.
 
@@ -123,7 +123,7 @@ Rules from Pi stay: show, don't tell; numbers on screen, spoken only as the punc
 
 ## 9. FROM CHAT TO SCIENCE (7:05-7:45)
 
-*[Full spectrum. A protein ribbon folds itself: "~200 million structures". Door PROTEIN FOLDING swings shut. Nobel medal spins twice, "2024 Physics" and "2024 Chemistry". Olympiad paper, gold medal drops, "2025". Door OLYMPIAD MATHS swings shut. Last dots: "agents that code for hours", "2026: [fresh check]".]*
+*[Full spectrum. A protein ribbon folds itself: "~200 million structures". Door PROTEIN FOLDING swings shut. Nobel medal spins twice, "2024 Physics" and "2024 Chemistry". Olympiad paper, gold medal drops, "2025". Door OLYMPIAD MATHS swings shut. Last dots: "2025: agents that code for hours", "2026: agents working 5+ hours on their own".]*
 
 **VO (excited):** Then it stopped being just a chatbot.
 **VO (neutral):** One system predicted the shapes of almost every known protein, a puzzle biologists had chased for fifty years.
@@ -156,18 +156,19 @@ Rules from Pi stay: show, don't tell; numbers on screen, spoken only as the punc
 
 ## 11. HOW FAST IS THIS GOING? (8:55-9:30)
 
-*[Title: "How fast is this going?" Log chart. "Task length an AI can finish on its own": seconds (2019) → about an hour (2025) → [latest, VERIFY]. "Doubles every ~7 months". A slower grey line: "chips: doubles every ~2 years".]*
+*[Title: "How fast is this going?" Log chart. "Task length an AI can finish on its own (METR)": seconds (2019) → ~1 hour (early 2025) → ~5 hours (Jan 2026, Claude Opus 4.5). "Long run: doubles every ~7 months · since 2024: every ~3". A slower grey line: "chips: doubles every ~2 years".]*
 
 **VO (curious):** So how fast is it moving?
 **VO (neutral):** One research group times it. How long a task, measured by a human expert, can an AI finish on its own?
-**VO (excited):** A few years ago, a few seconds. By 2025, about an hour. Doubling roughly every seven months.
+**VO (excited):** A few years ago, a few seconds. By early 2025, about an hour. A year later, more than five.
+**VO (tense):** For years it doubled every seven months. Lately, closer to every three.
 
 ## 12. WHICH DOOR IS NEXT? (9:30-10:20) — signature set piece
 
-*[The doubling line runs into the future as a dotted path, a corridor of doors on both sides, labelled "IF the trend holds". Doors swing shut faster and faster as it passes: "a day's work" (~2027), "a week", "a month-long project" (~2030), "a year". Doors still open far ahead, unlabelled. Three coloured paths split off: flattening (blue, "power ~945 TWh by 2030 ≈ Japan", "running out of human text"), steady (orange), curving up (white-hot). Text: "Expert survey 2023: 50% chance of human-level AI by 2047. A year earlier: 2060."]*
+*[The doubling line runs into the future as a dotted path, a corridor of doors on both sides, labelled "IF the trend holds". Doors swing shut faster and faster as it passes: "a day's work" (~now), "a week" (~2027-28), "a month-long project" (~2029), "a year". Doors still open far ahead, unlabelled. Three coloured paths split off: flattening (blue, "power ~945 TWh by 2030 ≈ Japan", "running out of human text"), steady (orange), curving up (white-hot). Text: "Expert survey 2023: 50% chance of human-level AI by 2047. A year earlier: 2060."]*
 
 **VO (curious):** Now push it. What if that line keeps doubling?
-**VO (neutral):** A day's work, done alone. Then a week. Somewhere around 2030, a month-long project.
+**VO (neutral):** A full working day, done alone. That's about where it is now. Then a week. Before the decade is out, a month-long project.
 ⏸ *[4 s. Doors slam in sequence, faster. SFX: rising clunks, tight whooshes.]*
 **VO (tense):** Every door it passes, it never gives back.
 **VO (calm):** It might slow down. These machines eat electricity, and they're running out of human words to learn from. Or it might speed up.

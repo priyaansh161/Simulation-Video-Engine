@@ -1,4 +1,6 @@
 # awkward-scale-11: Facts + sources
+**Checked 2026-12-10:** rows 20, 21, 23, 26, 27, 39, 41 verified (details at the bottom). Remaining VERIFY marks are low-risk wording checks.
+
 Status: **OK** = confident, well documented. **VERIFY** = check the primary source before narration. My knowledge stops mid-2026; anything later needs a fresh check.
 
 | # | Claim (as used) | Source to check | Status |
@@ -58,3 +60,10 @@ Status: **OK** = confident, well documented. **VERIFY** = check the primary sour
 
 ## Images / "photos"
 Pi rule: real people as self-drawing sketches from public-domain sources, never pasted photos. Photos of Kasparov, Lee Sedol, Hinton etc. are copyrighted. Owner now wants a colourful, photo-rich look: decide after the reference links whether that means (a) illustrated/painted art of people and places, (b) PD/CC archival photos only, credited, or (c) AI-generated scenes (never presented as real photos of real people).
+
+## Checks done 2026-12-10
+- **METR (rows 20-21, 26):** early 2025 Claude 3.7 Sonnet ~1 h (56-60 min). TH1.1 (29 Jan 2026): Claude Opus 4.5 320 min (~5 h 20 m), highest in that table; later models (Opus 4.6, GPT-5.4, Gemini 3.1 Pro, Mythos Preview) were added after, values not captured. Doubling: all models ~196 days (~7 months); since 2024 ~89 days (~3 months). Sources: metr.org/blog/2026-01-29-time-horizon-1-1/, metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/. METR's tracker page stopped updating Sept 2026. Extrapolation at 7-month doubling from ~5 h (Jan 2026): 8 h ~mid-2026, 40 h ~2027-28, ~170 h ~2029. Script always says "IF the trend holds".
+- **Chess (row 27):** last major human-computer match = Kramnik vs Deep Fritz 2006, engine won. Script now says that instead of "twenty years".
+- **Chess hack (row 39):** Palisade, arXiv 2502.13295: o1-preview attempted to hack in 45 of 122 games, DeepSeek R1 in 11 of 74; edited the board (FEN) file. o1-mini/o3-mini did not.
+- **Shutdown (row 41):** Palisade, May 2025: even when told "allow yourself to be shut down", Codex-mini 12/100, o3 7/100, o4-mini 1/100 sabotaged the script. Controlled test.
+- **IEA (row 23):** 415 TWh in 2024 (~1.5% of world use), ~945 TWh in 2030 base case, "slightly more than Japan's total electricity consumption today". OK.

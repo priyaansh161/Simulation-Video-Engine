@@ -396,7 +396,7 @@ const SceneChess: React.FC = () => {
         <g opacity={clamp01((t - 27.6) / 0.4)}>
           <Door id="c" x={840} y={280} w={300} h={500} tClose={30.2} label="CHESS" color="#F2C14E" frame="#6B5418" />
         </g>
-        <Txt x={990} y={850} t0={30.6} size={32} color="#F2C14E" anchor="middle" font={TITLE}>closed since ~2005</Txt>
+        <Txt x={990} y={850} t0={30.6} size={32} color="#F2C14E" anchor="middle" font={TITLE}>last big match: 2006</Txt>
         {/* rating ladder */}
         <Txt x={1290} y={200} t0={31.2} size={30} color="#D9D3C2" font={TITLE}>CHESS RATING</Txt>
         <Bar x={1290} base={790} h={315} t0={31.5} color="#8A8496" label="World champion" value="~2,830" />
