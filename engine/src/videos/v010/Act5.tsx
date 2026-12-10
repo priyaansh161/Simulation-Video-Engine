@@ -32,7 +32,11 @@ import { PovSpaceArms } from "./Act4";
 import { V010MusicBed, V010Sfx, V010Voice, type V010Cue } from "./VoiceTrack";
 
 const ACT5_BODY_DUR = ACT5_SEQ.duration;
-export const ACT5_DURATION = ACT5_BODY_DUR + OUTRO_SECONDS;
+// Owner (2026-12-10): the tagline "Awkward Scale. Simulations where reality gets pushed..." is spoken OVER the outro card,
+// so the brand name and the logo land together. The card starts with the tagline line and holds 2 s after it.
+const OUTRO_AT = shotOf(ACT5_SEQ.shots, "tagline").start;
+const OUTRO_LEN = Math.max(OUTRO_SECONDS, ACT5_BODY_DUR - OUTRO_AT + 2.0);
+export const ACT5_DURATION = OUTRO_AT + OUTRO_LEN;
 
 const S_P24  = shotOf(ACT5_SEQ.shots, "p24_25");
 const S_P26  = shotOf(ACT5_SEQ.shots, "p26_27_boil");
@@ -140,11 +144,12 @@ export const V010Act5: React.FC = () => {
   );
 
   // Mandatory 5-Second Channel Outro
-  if (t >= ACT5_BODY_DUR) {
+  if (t >= OUTRO_AT) {
     return (
       <AbsoluteFill style={{ backgroundColor: "#071a3a" }}>
-        <Sequence from={Math.round(ACT5_BODY_DUR * fps)} durationInFrames={Math.ceil(OUTRO_SECONDS * fps)}>
-          <Outro line="NEXT: WHAT IF THE SUN KEPT GETTING BIGGER?" stingVolume={0.48} />
+        <V010Voice lines={ACT5_SEQ.lines} />
+        <Sequence from={Math.round(OUTRO_AT * fps)} durationInFrames={Math.ceil(OUTRO_LEN * fps)}>
+          <Outro line="NEXT: WHAT IF THE SUN KEPT GETTING BIGGER?" stingVolume={0.3} />
         </Sequence>
       </AbsoluteFill>
     );
@@ -198,7 +203,7 @@ export const V010Act5: React.FC = () => {
       <AbsoluteFill style={{ backgroundColor: mood.fog }}>
         <V010Voice lines={ACT5_SEQ.lines} />
         <V010Sfx cues={ACT5_SFX} lines={ACT5_SEQ.lines} />
-        <V010MusicBed src="music/v005_bed_end_flat.mp3" volume={0.055} fadeOutAt={ACT5_BODY_DUR} />
+        <V010MusicBed src="music/v005_bed_end_flat.mp3" volume={0.055} fadeOutAt={OUTRO_AT} />
 
         <ThreeCanvas
           width={1920}

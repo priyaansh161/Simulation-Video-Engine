@@ -1,352 +1,373 @@
 [
- {
-  "id": "L001",
-  "text": "One hundred joules. A normal gym jab.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "calm",
-  "duration": 2.51
- },
- {
-  "id": "L002",
-  "text": "Ten times stronger \u2014 one kilojoule. A heavyweight cross.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "curious",
-  "duration": 4.4
- },
- {
-  "id": "L003",
-  "text": "Ten times stronger again \u2014 ten kilojoules. Ten metric tons of force... straight through a brick wall.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "urgent",
-  "duration": 6.92
- },
- {
-  "id": "L004",
-  "text": "Two rules. You cannot be hurt. And every punch packs ten times more energy than the last.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "neutral",
-  "duration": 6.16
- },
- {
-  "id": "L005",
-  "text": "Once it starts, your right arm won't stop. And Newton's third law is wide awake.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "tense",
-  "duration": 6.06
- },
- {
-  "id": "L006",
-  "text": "Inside the quiet gym, your training partner waves goodbye and heads for the door. Punch one lands at thirty kilometers an hour. The bag barely sways.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "calm",
-  "duration": 10.67
- },
- {
-  "id": "L007",
-  "text": "Punch two hits ninety-five kilometers an hour. The steel chain screeches, nudging your sneakers back. Your friend pauses by the shutter and looks over.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "curious",
-  "duration": 10.13
- },
- {
-  "id": "L008",
-  "text": "You stare at your red wraps... and test one more.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "tense",
-  "duration": 3.78
- },
- {
-  "id": "L009",
-  "text": "Punch three cracks nearly three hundred kilometers an hour! The ceiling bolt snaps, leather bursts, and the bag blasts straight through the brick wall right past your friend!",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "excited",
-  "duration": 10.88
- },
- {
-  "id": "L010",
-  "text": "Your friend drops his bag and stumbles back. Then your elbow cocks back on its own. You grab your wrist, lose, and sprint outside for empty space.",
-  "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
-  "mood": "urgent",
-  "duration": 10.31
- },
- {
-  "id": "L011",
-  "text": "By the chai stall, a friend spots you running, smiles, and raises a hand to wave hello.",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "curious",
-  "duration": 6.39
- },
- {
-  "id": "L012",
-  "text": "Then your shoulder locks beside the roadside tree right next to him. Punch four \u2014 one hundred kilojoules!",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "urgent",
-  "duration": 6.38
- },
- {
-  "id": "L013",
-  "text": "Five times a fifty-caliber sniper round, at jetliner speed! The trunk snaps clean in half, showering leaves as your friend freezes mid-wave and bolts for cover!",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "excited",
-  "duration": 10.66
- },
- {
-  "id": "L014",
-  "text": "Commuters freeze and pull out their phones. Ahead, a police cruiser blocks the lane with strobes flashing, and a sergeant steps out raising a hand to stop you.",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "tense",
-  "duration": 10.33
- },
- {
-  "id": "L015",
-  "text": "You wave him back \u2014 too late! Your elbow snaps into the steel streetlamp between you. Punch five \u2014 one megajoule!",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "urgent",
-  "duration": 8.33
- },
- {
-  "id": "L016",
-  "text": "Mach two point four! Nearly three thousand kilometers an hour. The blast shreds your red wraps, blows out shop glass, staggers the sergeant back, and skids you across the crosswalk!",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "excited",
-  "duration": 12.1
- },
- {
-  "id": "L017",
-  "text": "Officers wave everyone behind the cruiser as a drone drops overhead. You dodge into the open lane \u2014 and your arm winds back beside a parked sedan.",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "tense",
-  "duration": 9.62
- },
- {
-  "id": "L018",
-  "text": "Punch six \u2014 ten megajoules, Mach seven point seven! The blast flips the car forty meters down the avenue, sending bystanders diving as recoil slides you eight meters back!",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "urgent",
-  "duration": 12.14
- },
- {
-  "id": "L019",
-  "text": "Behind the cordon, officers shout as your arm locks in front of an eleven-ton red BEST bus.",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "tense",
-  "duration": 5.92
- },
- {
-  "id": "L020",
-  "text": "Punch seven \u2014 one hundred megajoules! Mach twenty-four \u2014 orbital velocity!",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "urgent",
-  "duration": 4.86
- },
- {
-  "id": "L021",
-  "text": "A thirteen-meter shockwave heaves the bus airborne... and equal-and-opposite recoil launches you backward over the rooftops as the whole street stares straight up at the sky!",
-  "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
-  "mood": "awe",
-  "duration": 11.53
- },
- {
-  "id": "L022",
-  "text": "From here, you aren't running. Newton's third law is driving.",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "curious",
-  "duration": 4.64
- },
- {
-  "id": "L023",
-  "text": "Across the downtown plaza, crowds look up as every giant billboard flips to live skycam news. You skid onto the boulevard... beside a three-story corner building.",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "tense",
-  "duration": 11.09
- },
- {
-  "id": "L024",
-  "text": "Punch eight \u2014 one gigajoule! A Tomahawk missile warhead. A twenty-nine-meter blast shatters the columns, sends shoppers sprinting indoors under slamming shutters, and drops the drone out of the sky!",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "urgent",
-  "duration": 13.48
- },
- {
-  "id": "L025",
-  "text": "Recoil slides you to a twenty-eight-story skyscraper. Punch nine \u2014 ten gigajoules! Two point four tons of TNT at Mach two hundred and forty-two!",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "urgent",
-  "duration": 10.0
- },
- {
-  "id": "L026",
-  "text": "Fire and billowing smoke tear out the base... rocketing you across South Mumbai, past stunned promenade crowds, straight onto the Marine Drive seawall!",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "excited",
-  "duration": 9.98
- },
- {
-  "id": "L027",
-  "text": "Open Arabian Sea behind you. Maybe water can swallow the next one.",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "tense",
-  "duration": 4.52
- },
- {
-  "id": "L028",
-  "text": "Punch ten hits the seawall at one hundred gigajoules \u2014 double the Mother of All Bombs! Ninety-meter spray erupts, skipping you out over the harbor!",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "urgent",
-  "duration": 9.13
- },
- {
-  "id": "L029",
-  "text": "Punches eleven and twelve fire downward \u2014 one terajoule, then ten. Nearly one percent light speed. Seawater flashes to steam in a glowing crown cavity... blasting you straight into the sky!",
-  "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
-  "mood": "awe",
-  "duration": 15.93
- },
- {
-  "id": "L030",
-  "text": "Climbing smoothly on every downward recoil, your punches stop acting like impacts... and act like nuclear blasts.",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "calm",
-  "duration": 8.77
- },
- {
-  "id": "L031",
-  "text": "Punch thirteen \u2014 one hundred terajoules, one point six times Hiroshima. A mushroom plume rises over Mumbai Bay.",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "tense",
-  "duration": 8.41
- },
- {
-  "id": "L032",
-  "text": "Punch fourteen, one petajoule. Fifteen, ten petajoules \u2014 two point four megatons, shaving the Western Ghats ridge flat into the purple stratosphere!",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "urgent",
-  "duration": 10.94
- },
- {
-  "id": "L033",
-  "text": "Then, at punch sixteen, classical physics breaks.",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "curious",
-  "duration": 4.01
- },
- {
-  "id": "L034",
-  "text": "One hundred petajoules pushes your fist to sixty-nine percent light speed. Air can't escape. Nitrogen and oxygen nuclei slam head-on into your knuckles at three hundred and sixty mega-electronvolts... igniting atmospheric nuclear fusion!",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "awe",
-  "duration": 17.26
- },
- {
-  "id": "L035",
-  "text": "Every swing ignites a miniature star! Punch seventeen hits one exajoule \u2014 ninety-seven point eight percent light speed, nearly five times the Tsar Bomba \u2014 kicking you into orbit!",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "excited",
-  "duration": 11.38
- },
- {
-  "id": "L036",
-  "text": "Punch eighteen packs a magnitude nine point five quake. Glowing orange fissures tear across India.",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "tense",
-  "duration": 6.8
- },
- {
-  "id": "L037",
-  "text": "Punch nineteen blasts air into space. Punch twenty crosses one zettajoule \u2014 more than all humanity uses in a year.",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "urgent",
-  "duration": 8.31
- },
- {
-  "id": "L038",
-  "text": "Punches twenty-one and twenty-two strip the clouds in a supersonic ring around Earth.",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "awe",
-  "duration": 4.76
- },
- {
-  "id": "L039",
-  "text": "Punch twenty-three slams one yottajoule \u2014 over twice the Chicxulub dinosaur-killer! Molten rock erupts into orbit, pushing you twenty thousand kilometers into deep space!",
-  "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
-  "mood": "urgent",
-  "duration": 10.74
- },
- {
-  "id": "L040",
-  "text": "Twenty thousand kilometers out, Einstein's relativity takes over. Your fist can never reach light speed... so your Lorentz factor climbs into the trillions instead.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "calm",
-  "duration": 11.3
- },
- {
-  "id": "L041",
-  "text": "Punch twenty-four sparks a global firestorm. Twenty-five boils the coastal shelves.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "tense",
-  "duration": 5.28
- },
- {
-  "id": "L042",
-  "text": "Punch twenty-six hits one ronnajoule \u2014 turning a quarter of Earth's oceans to steam. Twenty-seven slams ten ronnajoules \u2014 nearly triple the energy to boil every drop of water on Earth!",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "urgent",
-  "duration": 11.66
- },
- {
-  "id": "L043",
-  "text": "In seconds, the blue marble turns dark and bare. The atmosphere strips into space.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "awe",
-  "duration": 6.56
- },
- {
-  "id": "L044",
-  "text": "Twenty-eight melts the crust to magma. Twenty-nine splits the mantle. Thirty lifts glowing continents off the globe.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "tense",
-  "duration": 7.95
- },
- {
-  "id": "L045",
-  "text": "Punch thirty-one hits one hundred quettajoules \u2014 forty percent of Earth's gravitational binding energy. The planet cracks open... as your right elbow cocks back one last time.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "urgent",
-  "duration": 10.59
- },
- {
-  "id": "L046",
-  "text": "Punch thirty-two. One thousand quettajoules \u2014 ten to the thirty-three joules. Four times the energy holding Earth together.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "awe",
-  "duration": 8.94
- },
- {
-  "id": "L047",
-  "text": "Ten to the power of thirty-three... from one hundred joules, multiplied by ten just thirty-one times.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "calm",
-  "duration": 7.81
- },
- {
-  "id": "L048",
-  "text": "Let's put the planet back together.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "deadpan",
-  "duration": 1.6
- },
- {
-  "id": "L049",
-  "text": "Back in the sunlit gym, the bag sways untouched, and your friend waves goodbye at the door. You unwrap your hands, set the cloth on the bench... and walk out behind him.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "calm",
-  "duration": 12.13
- },
- {
-  "id": "L050",
-  "text": "Awkward Scale. Simulations where reality gets pushed... until it gets awkward.",
-  "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
-  "mood": "deadpan",
-  "duration": 5.45
- }
+  {
+    "id": "L001",
+    "text": "One hundred joules. A normal gym jab.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "calm",
+    "duration": 2.51
+  },
+  {
+    "id": "L002",
+    "text": "Ten times stronger \u2014 one kilojoule. A heavyweight cross.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "curious",
+    "duration": 4.4
+  },
+  {
+    "id": "L003",
+    "text": "Ten times stronger again \u2014 ten kilojoules. Ten metric tons of force... straight through a brick wall.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "urgent",
+    "duration": 6.92
+  },
+  {
+    "id": "L004",
+    "text": "Two rules. You cannot be hurt. And every punch packs ten times more energy than the last.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "neutral",
+    "duration": 6.16
+  },
+  {
+    "id": "L005",
+    "text": "Once it starts, your right arm won't stop. And Newton's third law is wide awake.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "tense",
+    "duration": 6.06
+  },
+  {
+    "id": "L006",
+    "text": "Inside the quiet gym, your training partner waves goodbye and heads for the door. Punch one lands at thirty kilometers an hour. The bag barely sways.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "calm",
+    "duration": 10.67
+  },
+  {
+    "id": "L007",
+    "text": "Punch two hits ninety-five kilometers an hour. The steel chain screeches, nudging your sneakers back. Your friend pauses by the shutter and looks over.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "curious",
+    "duration": 10.13
+  },
+  {
+    "id": "L008",
+    "text": "You stare at your red wraps... and test one more.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "tense",
+    "duration": 3.78
+  },
+  {
+    "id": "L009",
+    "text": "Punch three cracks nearly three hundred kilometers an hour! The ceiling bolt snaps, leather bursts, and the bag blasts straight through the brick wall right past your friend!",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "excited",
+    "duration": 10.88
+  },
+  {
+    "id": "L010",
+    "text": "Your friend drops his bag and stumbles back. Then your elbow cocks back on its own. You grab your wrist, lose, and sprint outside for empty space.",
+    "section": "1 Hook and the Boxing Gym (Punches 1 to 3)",
+    "mood": "urgent",
+    "duration": 10.31
+  },
+  {
+    "id": "L011",
+    "text": "By the chai stall, a friend spots you running, smiles, and raises a hand to wave hello.",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "curious",
+    "duration": 6.39
+  },
+  {
+    "id": "L012",
+    "text": "Then your shoulder locks beside the roadside tree right next to him. Punch four \u2014 one hundred kilojoules!",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "urgent",
+    "duration": 6.38
+  },
+  {
+    "id": "L013",
+    "text": "Five times a fifty-caliber sniper round, at jetliner speed! The trunk snaps clean in half, showering leaves as your friend freezes mid-wave and bolts for cover!",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "excited",
+    "duration": 10.66
+  },
+  {
+    "id": "L014",
+    "text": "Commuters freeze and pull out their phones. Ahead, a police cruiser blocks the lane with strobes flashing, and a sergeant steps out raising a hand to stop you.",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "tense",
+    "duration": 10.33
+  },
+  {
+    "id": "L015",
+    "text": "You wave him back \u2014 too late! Your elbow snaps into the steel streetlamp between you. Punch five \u2014 one megajoule!",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "urgent",
+    "duration": 8.33
+  },
+  {
+    "id": "L016",
+    "text": "Mach two point four! Nearly three thousand kilometers an hour. The blast shreds your red wraps, blows out shop glass, staggers the sergeant back, and skids you across the crosswalk!",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "excited",
+    "duration": 12.1
+  },
+  {
+    "id": "L017",
+    "text": "Officers wave everyone behind the cruiser as a drone drops overhead. You dodge into the open lane \u2014 and your arm winds back beside a parked sedan.",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "tense",
+    "duration": 9.62
+  },
+  {
+    "id": "L018",
+    "text": "Punch six \u2014 ten megajoules, Mach seven point seven! The blast flips the car forty meters down the avenue, sending bystanders diving as recoil slides you eight meters back!",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "urgent",
+    "duration": 12.14
+  },
+  {
+    "id": "L019",
+    "text": "Behind the cordon, officers shout as your arm locks in front of an eleven-ton red BEST bus.",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "tense",
+    "duration": 5.92
+  },
+  {
+    "id": "L020",
+    "text": "Punch seven \u2014 one hundred megajoules! Mach twenty-four \u2014 orbital velocity!",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "urgent",
+    "duration": 4.86
+  },
+  {
+    "id": "L021",
+    "text": "A thirteen-meter shockwave heaves the bus airborne... and equal-and-opposite recoil launches you backward over the rooftops as the whole street stares straight up at the sky!",
+    "section": "2 Street Escalation, Friends, Police and First Recoil Launch (Punches 4 to 7)",
+    "mood": "awe",
+    "duration": 11.53
+  },
+  {
+    "id": "L022",
+    "text": "From here, you aren't running. Newton's third law is driving.",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "curious",
+    "duration": 4.64
+  },
+  {
+    "id": "L023",
+    "text": "Across the downtown plaza, crowds look up as every giant billboard flips to live skycam news. You skid onto the boulevard... beside a three-story corner building.",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "tense",
+    "duration": 11.09
+  },
+  {
+    "id": "L024",
+    "text": "Punch eight \u2014 one gigajoule! A Tomahawk missile warhead. A twenty-nine-meter blast shatters the columns, sends shoppers sprinting indoors under slamming shutters, and drops the drone out of the sky!",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "urgent",
+    "duration": 13.48
+  },
+  {
+    "id": "L025",
+    "text": "Recoil slides you to a twenty-eight-story skyscraper. Punch nine \u2014 ten gigajoules! Two point four tons of TNT at Mach two hundred and forty-two!",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "urgent",
+    "duration": 10.0
+  },
+  {
+    "id": "L026",
+    "text": "Fire and billowing smoke tear out the base... rocketing you across South Mumbai, past stunned promenade crowds, straight onto the Marine Drive seawall!",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "excited",
+    "duration": 9.98
+  },
+  {
+    "id": "L027",
+    "text": "Open Arabian Sea behind you. Maybe water can swallow the next one.",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "tense",
+    "duration": 4.52
+  },
+  {
+    "id": "L028",
+    "text": "Punch ten hits the seawall at one hundred gigajoules \u2014 double the Mother of All Bombs! Ninety-meter spray erupts, skipping you out over the harbor!",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "urgent",
+    "duration": 9.13
+  },
+  {
+    "id": "L029",
+    "text": "Punches eleven and twelve fire downward \u2014 one terajoule, then ten. Nearly one percent light speed. Seawater flashes to steam in a glowing crown cavity... blasting you straight into the sky!",
+    "section": "3 Downtown Plaza, Evacuation and the Arabian Sea (Punches 8 to 12)",
+    "mood": "awe",
+    "duration": 15.93
+  },
+  {
+    "id": "L030",
+    "text": "Climbing smoothly on every downward recoil, your punches stop acting like impacts... and act like nuclear blasts.",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "calm",
+    "duration": 8.77
+  },
+  {
+    "id": "L031",
+    "text": "Punch thirteen \u2014 one hundred terajoules, one point six times Hiroshima. A mushroom plume rises over Mumbai Bay.",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "tense",
+    "duration": 8.41
+  },
+  {
+    "id": "L032",
+    "text": "Punch fourteen, one petajoule. Fifteen, ten petajoules \u2014 two point four megatons, shaving the Western Ghats ridge flat into the purple stratosphere!",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "urgent",
+    "duration": 10.94
+  },
+  {
+    "id": "L033",
+    "text": "Then, at punch sixteen, classical physics breaks.",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "curious",
+    "duration": 4.01
+  },
+  {
+    "id": "L034",
+    "text": "One hundred petajoules pushes your fist to sixty-nine percent light speed. Air can't escape. Nitrogen and oxygen nuclei slam head-on into your knuckles at three hundred and sixty mega-electronvolts... igniting atmospheric nuclear fusion!",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "awe",
+    "duration": 17.26
+  },
+  {
+    "id": "L035",
+    "text": "Every swing ignites a miniature star! Punch seventeen hits one exajoule \u2014 ninety-seven point eight percent light speed, nearly five times the Tsar Bomba \u2014 kicking you into orbit!",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "excited",
+    "duration": 11.38
+  },
+  {
+    "id": "L036",
+    "text": "Punch eighteen packs a magnitude nine point five quake. Glowing orange fissures tear across India.",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "tense",
+    "duration": 6.8
+  },
+  {
+    "id": "L037",
+    "text": "Punch nineteen blasts air into space. Punch twenty crosses one zettajoule \u2014 more than all humanity uses in a year.",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "urgent",
+    "duration": 8.31
+  },
+  {
+    "id": "L038",
+    "text": "Punches twenty-one and twenty-two strip the clouds in a supersonic ring around Earth.",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "awe",
+    "duration": 4.76
+  },
+  {
+    "id": "L039",
+    "text": "Punch twenty-three slams one yottajoule \u2014 over twice the Chicxulub dinosaur-killer! Molten rock erupts into orbit, pushing you twenty thousand kilometers into deep space!",
+    "section": "4 Relativistic Fusion and India From Orbit (Punches 13 to 23)",
+    "mood": "urgent",
+    "duration": 10.74
+  },
+  {
+    "id": "L040",
+    "text": "Twenty thousand kilometers out, Einstein's relativity takes over. Your fist can never reach light speed... so your Lorentz factor climbs into the trillions instead.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "calm",
+    "duration": 11.3
+  },
+  {
+    "id": "L041",
+    "text": "Punch twenty-four sparks a global firestorm. Twenty-five boils the coastal shelves.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "tense",
+    "duration": 5.28
+  },
+  {
+    "id": "L042",
+    "text": "Punch twenty-six hits one ronnajoule \u2014 turning a quarter of Earth's oceans to steam. Twenty-seven slams ten ronnajoules \u2014 nearly triple the energy to boil every drop of water on Earth!",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "urgent",
+    "duration": 11.66
+  },
+  {
+    "id": "L043",
+    "text": "In seconds, the blue marble turns dark and bare. The atmosphere strips into space.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "awe",
+    "duration": 6.56
+  },
+  {
+    "id": "L044",
+    "text": "Twenty-eight melts the crust to magma. Twenty-nine splits the mantle. Thirty lifts glowing continents off the globe.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "tense",
+    "duration": 7.95
+  },
+  {
+    "id": "L045",
+    "text": "Punch thirty-one hits one hundred quettajoules \u2014 forty percent of Earth's gravitational binding energy. The planet cracks open... as your right elbow cocks back one last time.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "urgent",
+    "duration": 10.59
+  },
+  {
+    "id": "L046",
+    "text": "Punch thirty-two. One thousand quettajoules \u2014 ten to the thirty-three joules. Four times the energy holding Earth together.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "awe",
+    "duration": 8.94
+  },
+  {
+    "id": "L047",
+    "text": "Ten to the power of thirty-three... from one hundred joules, multiplied by ten just thirty-one times.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "calm",
+    "duration": 7.81
+  },
+  {
+    "id": "L048",
+    "text": "Let's put the planet back together.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "deadpan",
+    "duration": 1.6
+  },
+  {
+    "id": "L049",
+    "text": "Back in the sunlit gym, the bag sways untouched, and your friend waves goodbye at the door. You unwrap your hands, set the cloth on the bench... and walk out behind him.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "calm",
+    "duration": 12.13
+  },
+  {
+    "id": "L050",
+    "text": "Awkward Scale. Simulations where reality gets pushed... until it gets awkward.",
+    "section": "5 Planet Killer and Quiet Callback (Punches 24 to 32)",
+    "mood": "deadpan",
+    "duration": 5.45
+  },
+  {
+    "id": "N001",
+    "text": "Mumbai is a grey smudge now. Smaller than your thumbnail.",
+    "section": "6 Climbing",
+    "mood": "calm",
+    "duration": 3.8
+  },
+  {
+    "id": "N002",
+    "text": "Thirty-two punches. That's all it took.",
+    "section": "8 Deep space",
+    "mood": "calm",
+    "duration": 2.68
+  },
+  {
+    "id": "N003",
+    "text": "Gently.",
+    "section": "9 Ending",
+    "mood": "deadpan",
+    "duration": 0.59
+  }
 ]

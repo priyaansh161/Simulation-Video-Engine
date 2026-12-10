@@ -7,6 +7,9 @@ import { pullOutCam, SKY_PRESETS, lerpSky, type SkyPreset } from "../../worlds/P
 import manifest from "../../../public/voice/v010/manifest.json";
 
 import L001 from "../../../public/voice/v010/L001.words.json";
+import N001 from "../../../public/voice/v010/N001.words.json";
+import N002 from "../../../public/voice/v010/N002.words.json";
+import N003 from "../../../public/voice/v010/N003.words.json";
 import L002 from "../../../public/voice/v010/L002.words.json";
 import L003 from "../../../public/voice/v010/L003.words.json";
 import L004 from "../../../public/voice/v010/L004.words.json";
@@ -63,6 +66,7 @@ export const VO_TRACKS: Record<string, VoiceTrack> = {
   L021, L022, L023, L024, L025, L026, L027, L028, L029, L030,
   L031, L032, L033, L034, L035, L036, L037, L038, L039, L040,
   L041, L042, L043, L044, L045, L046, L047, L048, L049, L050,
+  N001, N002, N003,
 };
 
 /**
@@ -139,7 +143,7 @@ export const ACT3_SEQ = sequencePaced(
 export const ACT4_SEQ = sequencePaced(
   [
     // Seamless PlanetPullOut climb from 1,800 m -> 18,500 km over official India coastlines!
-    { key: "p13_climb",   lines: ["L030"], lead: 0.30, tail: 3.90 }, // tail = slot for NEW-1 ("Mumbai is a grey smudge now...")
+    { key: "p13_climb",   lines: ["L030", "N001"], lead: 0.30, tail: 0.80, gap: 0.6 }, // N001 = NEW-1 "Mumbai is a grey smudge now..."
     { key: "p13_hiro",    lines: ["L031"], lead: 0.20, tail: 0.80 },
     { key: "p14_15_ghat", lines: ["L032"], lead: 0.20, tail: 0.90 },
     // Mid-video twist: Punch #16 Relativistic Atmospheric Fusion (69.1% c) + auto-exposure!
@@ -167,10 +171,10 @@ export const ACT5_SEQ = sequencePaced(
     { key: "p31_split",   lines: ["L045"], lead: 0.20, tail: 1.20 },
     // Punch #32 Planet Killer (1,000 QJ) -> 7.6 s silent cosmic shatter spectacle!
     { key: "p32_earth",   lines: ["L046"], lead: 0.25, tail: 7.60 },
-    { key: "recap",       lines: ["L047"], lead: 0.25, tail: 3.20 }, // tail = slot for NEW-2 ("Thirty-two punches...")
+    { key: "recap",       lines: ["L047", "N002"], lead: 0.25, tail: 0.80, gap: 0.7 }, // N002 = NEW-2 "Thirty-two punches. That's all it took."
     { key: "rewind_line", lines: ["L048"], lead: 0.20, tail: 2.60 },
     // Quiet sunlit gym callback: intact bag, friend waves goodbye calmly, Fred unwraps hands & leaves!
-    { key: "callback",    lines: ["L049"], lead: 0.40, tail: 1.60 },
+    { key: "callback",    lines: ["L049", "N003"], lead: 0.40, tail: 1.60, gap: 0.8 }, // N003 = NEW-3 "Gently."
     { key: "tagline",     lines: ["L050"], lead: 0.25, tail: 0.55 },
   ],
   lineDur,

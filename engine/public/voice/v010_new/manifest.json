@@ -1,0 +1,23 @@
+[
+ {
+  "id": "L001",
+  "text": "Mumbai is a grey smudge now. Smaller than your thumbnail.",
+  "section": "6 Climbing",
+  "mood": "calm",
+  "duration": 3.8
+ },
+ {
+  "id": "L002",
+  "text": "Thirty-two punches. That's all it took.",
+  "section": "8 Deep space",
+  "mood": "calm",
+  "duration": 2.68
+ },
+ {
+  "id": "L003",
+  "text": "Gently.",
+  "section": "9 Ending",
+  "mood": "deadpan",
+  "duration": 0.59
+ }
+]
