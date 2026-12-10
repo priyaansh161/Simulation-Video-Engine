@@ -4,10 +4,12 @@ import { FPS } from "./theme";
 import { MathTestCard, MATH_TEST_SECONDS } from "./videos/v006/MathTestCard";
 import { KitTest, KIT_TEST_SECONDS } from "./videos/v006/KitTest";
 import { Pi, VIDEO_SECONDS as V006_SECONDS } from "./videos/v006/Pi";
+import { StyleTest, STYLE_TEST_SECONDS } from "./videos/v011/StyleTest";
 
 // One import + one <Composition> per explainer video. Newest at the top.
 export const Root: React.FC = () => (
   <>
+    <Composition id="V011-StyleTest" component={StyleTest} durationInFrames={STYLE_TEST_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="V006-Pi" component={Pi} durationInFrames={V006_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="V006-MathTest" component={MathTestCard} durationInFrames={MATH_TEST_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="V006-KitTest" component={KitTest} durationInFrames={KIT_TEST_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
