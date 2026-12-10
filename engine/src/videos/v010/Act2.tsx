@@ -7,8 +7,8 @@
 //   - Road-aligned 11-ton BEST Bus: visibly DRIVES north up the proper northbound asphalt lane (`x = +2.8`, zero sidewalk overlap!)
 //     and brakes in front of Fred -> Punch #7 (Tier 1 Impact Frame) heaves bus airborne & launches Fred FAST (`28 m/s`) straight down
 //     the wide-open skyscraper canyon centerline (`x = 0`, 16 m clear of every building -> ZERO clipping!) with aerodynamic speed streaks!
-import React, { useMemo } from "react";
-import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
+import React from "react";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { AimedCamera } from "../../three/AimedCamera";
 import { PostFX } from "../../three/PostFX";
@@ -18,6 +18,7 @@ import { ArchitecturalTower, CinematicCity } from "../../worlds/CinematicCity";
 import {
   CROWD_LOOKS,
   NpcActor,
+  type NpcBehavior,
   PoliceCruiser,
   RESPONDER_LOOKS,
   SurveillanceDrone,
@@ -34,6 +35,7 @@ import {
   posePunch,
   poseRecoilFlight,
   poseSkidLand,
+  fredEye,
   type ArticulatedPose,
 } from "../../three/ArticulatedFred";
 import { PunchShockwave } from "../../three/ShockwaveFX";
@@ -76,11 +78,47 @@ const HIT4    = L12.start + at(VO_TRACKS.L012, "four");      // ~11.54 s
 const HIT5    = L15.start + at(VO_TRACKS.L015, "five");      // ~46.80 s
 const HIT6    = L18.start + at(VO_TRACKS.L018, "six");       // ~76.71 s
 const HIT7    = L20.start + at(VO_TRACKS.L020, "seven");     // ~96.86 s
-const LAUNCH7 = L21.start + at(VO_TRACKS.L021, "launches");  // ~107.41 s
+const LAUNCH7 = L21.start + at(VO_TRACKS.L021, "launches");  // ~107.13 s
+const PHONES_AT = linePlacement(ACT2_SEQ.lines, "L014").start;  // "Commuters freeze and pull out their phones"
+const DRONE_AT  = linePlacement(ACT2_SEQ.lines, "L017").start + at(VO_TRACKS.L017, "drone");
+
+// v2: punch 7 plays in slow motion while L021 describes it. ONE warped clock drives the bus, Fred and the
+// shockwave, so they stay physically in step (recoil starts at the hit, not 10 s later).
+const SLOW_A = HIT7 + 0.12;
+const SLOW_B = LAUNCH7 - 0.7;
+const SLOW_RATE = 0.05;
+const RAMP = 0.6;
+function k7Warp(t: number): number {
+  const k = t - HIT7;
+  if (t < SLOW_A) return k;
+  const a = SLOW_A - HIT7;
+  if (t < SLOW_B) return a + (t - SLOW_A) * SLOW_RATE;
+  const b = a + (SLOW_B - SLOW_A) * SLOW_RATE;
+  const r = Math.min(t - SLOW_B, RAMP);
+  const ramped = r * SLOW_RATE + (r * r / (2 * RAMP)) * (1 - SLOW_RATE);
+  return b + ramped + Math.max(0, t - SLOW_B - RAMP);
+}
+// GTA-style push from 3rd person into Fred's head, then POV for the rest of the act.
+const PUSH_A = LAUNCH7;
+const PUSH_B = LAUNCH7 + 2.6;
+
+/** v2 recoil flight after punch 7 (world seconds since the hit): arc over the rooftops (peak ~73 m),
+ *  then skipping bounces down the avenue. Ends near z = -330, where Act 3 picks up. */
+function recoilFlight(kw: number): { dz: number; y: number; bounce: number } {
+  const g = 9.81;
+  let vh = 26, vup = 38, t = Math.max(0, kw), dz = 0;
+  for (let b = 0; b < 6; b++) {
+    const tl = (2 * vup) / g;
+    if (t <= tl) return { dz: dz + vh * t, y: vup * t - 0.5 * g * t * t, bounce: b };
+    t -= tl; dz += vh * tl; vup *= 0.55; vh *= 0.8;
+  }
+  return { dz: dz + vh * t, y: 0, bounce: 6 };
+}
 
 // Properly spaced, curb/lane-accurate street targets along the 16.2 m-wide sunlit Mumbai avenue (-Z):
 //   Road asphalt: x = -8.1 .. +8.1  |  Sidewalks: |x| = 8.1 .. 16.0  |  Building facades: |x| >= 16.0
 const TREE_POS: V3  = [8.3, 0.13, -13.2];   // East sidewalk planter beside Raju Chai stall
+const TREE_DIR: V3  = [0.85, 0, -0.53];      // v2: the top flies along the punch (Fred -> tree)
 const LAMP_POS: V3  = [8.2, 0.13, -34.4];   // East curb steel streetlamp opposite Police Cruiser roadblock
 const SEDAN_POS: V3 = [2.4, 0.0,  -49.2];   // Northbound road lane parked blue sedan (aligned along -Z!)
 const BUS_LANE_X    = 2.8;                  // Clean center of northbound asphalt lane (spans x = 1.56..4.04 -> ZERO sidewalk overlap!)
@@ -143,22 +181,10 @@ export const V010Act2: React.FC = () => {
     { atFrame: Math.round(HIT7 * fps), intensity: 0.38, durationFrames: 1, cx: 0.52, cy: 0.50, seed: "act2p7" },
   ];
 
-  // Aerodynamic speed-streak lines rushing past Fred during his fast 28 m/s recoil flight!
-  const speedLines = useMemo(
-    () =>
-      Array.from({ length: 28 }, (_, i) => ({
-        ox: (random(`slx${i}`) - 0.5) * 14,
-        oy: (random(`sly${i}`) - 0.5) * 9,
-        oz: random(`slz${i}`) * 40,
-        len: 3.2 + random(`sll${i}`) * 4.5,
-      })),
-    [],
-  );
-
   const k4 = t - HIT4;
   const k5 = t - HIT5;
   const k6 = t - HIT6;
-  const k7 = t - HIT7;
+  const k7 = k7Warp(t);
 
   // ---- BUS DRIVES VISIBLY UP THE NORTHBOUND ROAD LANE (`x = +2.8`, `yaw = Math.PI/2` facing -Z!) ----
   const busDriveU = smooth((t - 82.0) / 9.2); // arrives visibly between 82.0 s -> 91.2 s and brakes hard!
@@ -263,16 +289,16 @@ export const V010Act2: React.FC = () => {
   } else if (t < HIT6 + 2.6) {
     // PUNCH #6 (10 MJ Sedan) + hard 6.7 m smoking-sneaker recoil skid backward to z = -39.4!
     const p = clamp((t - (HIT6 - 0.62)) / 1.38, 0, 1);
-    const skid = k6 > 0 ? smooth(k6 / 0.85) * 6.7 : 0;
+    const skid = k6 > 0 ? smooth(k6 / 0.95) * 8.0 : 0;
     fredPos = [2.4, 0, -46.1 + skid];
     fredYaw = Math.PI;
     pose = k6 > 0.48 ? poseSkidLand(clamp(1.3 - k6 * 0.35, 0.25, 1)) : posePunch(p, "haymaker", "grimace");
     fistGlow = k6 < 0.5 ? 0.94 : 0.26;
     fistColor = "#7fe9ff";
   } else if (t < 89.2) {
-    // Recovers from skid -> hears red BEST Bus driving up northbound lane behind him & pivots smoothly to face +Z!
+    // Recovers from the 8 m skid -> hears the red BEST bus behind him & pivots to face +Z
     const turnU = smooth((t - 84.5) / 1.4);
-    fredPos = [2.4, 0, -39.4];
+    fredPos = [2.4, 0, -38.1];
     fredYaw = lerp(Math.PI, 0, turnU); // smoothly turns 180 deg to face the approaching red BEST bus (+Z)!
     pose = poseBoxingGuard(t, "panicked");
     fistGlow = 0.32;
@@ -281,7 +307,7 @@ export const V010Act2: React.FC = () => {
     // Takes 2 quick foot-locked steps toward the braking bus headlights [2.4, -39.4] -> [2.75, -38.1], then fights glowing arm!
     const stepU = smooth((t - 89.2) / 0.9);
     const fx = lerp(2.4, 2.75, stepU);
-    const fz = lerp(-39.4, -38.1, stepU);
+    const fz = lerp(-38.1, -37.75, stepU);
     fredPos = [fx, 0, fz];
     fredYaw = 0; // facing +Z directly at the braking red BEST Bus front grille!
     pose = t < 90.1
@@ -289,41 +315,32 @@ export const V010Act2: React.FC = () => {
       : poseFightArm(t, 1);
     fistGlow = 0.72 + Math.sin(t * 32) * 0.18;
     fistColor = "#7fe9ff";
-  } else if (t < HIT7 + 0.42) {
+  } else if (k7 < 0.12) {
     // PUNCH #7 (100 MJ BEST RED BUS — TIER 1 IMPACT FRAME!) facing +Z straight into the bus grille!
     const p = clamp((t - (HIT7 - 0.65)) / 1.35, 0, 1);
-    fredPos = [2.75, 0, -38.1];
+    fredPos = [2.75, 0, -37.75];
     fredYaw = 0;
     pose = posePunch(p, "haymaker", "grimace");
     fistGlow = 1.0;
     fistColor = "#7fe9ff";
   } else {
-    // FAST, EXPLOSIVE NEWTON'S THIRD LAW RECOIL LAUNCH!
-    // Punch pushed the bus toward +Z -> equal-and-opposite recoil ROCKETS Fred straight backward down -Z
-    // dead-center down the open 16 m street canyon (`x = 0.0`, ZERO building clipping!) at ~28 m/s!
-    const dt = t - (HIT7 + 0.42);
-    fredYaw = 0; // still facing back toward the shattered bus while hurtling backward down -Z!
-    pose = blendPose(posePunch(0.75, "haymaker", "panicked"), poseRecoilFlight(t), clamp(dt / 0.20, 0, 1));
-    // First 6.5 s (bullet-time shockwave liftoff while bus lifts airborne): ramps cleanly out of slow-mo,
-    // then snaps to full blistering 28 m/s high-altitude canyon flight through Times Square & flanking towers!
-    const fastT = Math.max(0, t - (LAUNCH7 - 1.2));
-    const liftT = Math.min(dt, LAUNCH7 - 1.2 - (HIT7 + 0.42));
-    const rx = lerp(2.75, 0.0, smooth(dt / 1.8)); // centers dead in the open avenue (16 m clear of ALL buildings!)
-    const rz = -38.1 - liftT * 3.6 - fastT * 21.0; // flies fast z=-38 -> z=-330 with 150+ m of road & flanking city still ahead!
-    const arcU = clamp(fastT / Math.max(1, ACT2_DURATION - (LAUNCH7 - 1.2)), 0, 1);
-    const ry = 0.3 + Math.min(10.5, liftT * 1.45) + Math.sin(arcU * Math.PI * 0.78) * 16.5;
-    fredPos = [rx, Math.max(0.3, ry), rz];
+    // v2 RECOIL: equal and opposite to the bus. Starts AT the hit (slow motion stretches it under L021).
+    const fl = recoilFlight(k7 - 0.12);
+    const rx = lerp(2.75, 0.0, smooth((k7 - 0.12) / 2.5)); // drifts to the avenue centreline
+    fredPos = [rx, Math.max(0, fl.y), -37.75 - fl.dz];
+    fredYaw = 0; // still facing the bus (+Z) while flying backward down -Z
+    pose = blendPose(posePunch(0.75, "haymaker", "panicked"), poseRecoilFlight(t), clamp((k7 - 0.12) / 0.2, 0, 1));
     fistGlow = 0.42;
     fistColor = "#7fe9ff";
   }
 
   // ---- ACTIVE NPC CHOREOGRAPHY (Animated Waves, Halt Gestures, Flinches & Foot-Locked Sprints!) ----
   // 1. Waving Street Friend by Chai Stall [9.8, 0.13, -13.8]: WAVES BIG OVERHEAD -> FLINCHES -> SPRINTS behind awning!
-  const friendStart: V3 = [9.8, 0.13, -13.8];
-  const friendFlee = moveBetween(friendStart, [15.0, 0.13, -17.2], t, HIT4 + 0.55, HIT4 + 1.9);
+  const friendStart: V3 = [9.9, 0.13, -10.6];
+  const friendFlee = moveBetween(friendStart, [13.6, 0.13, -4.2], t, HIT4 + 0.55, HIT4 + 2.1);
   const friendPos: V3 = k4 >= 0.55 ? friendFlee.pos : friendStart;
   const friendYaw = k4 >= 0.55 && friendFlee.moving ? friendFlee.yaw : npcFace(friendPos, fredPos);
-  const friendBeh =
+  const friendBeh: NpcBehavior =
     k4 >= 0 && k4 < 0.55
       ? "flinch"
       : friendFlee.moving
@@ -345,7 +362,7 @@ export const V010Act2: React.FC = () => {
   const sgtStagger = moveBetween([2.0, 0, -34.8], [-1.6, 0, -33.6], t, HIT5 + 0.52, HIT5 + 2.0);
   const sgtPos: V3 = t < S_POLICE.start + 2.2 ? [-0.8, 0, -35.6] : k5 >= 0.52 ? sgtStagger.pos : sgtStep.pos;
   const sgtYaw = sgtStep.moving ? sgtStep.yaw : npcFace(sgtPos, fredPos);
-  const sgtBeh =
+  const sgtBeh: NpcBehavior =
     t < S_POLICE.start + 2.2
       ? "idle"
       : k5 < 0
@@ -363,13 +380,16 @@ export const V010Act2: React.FC = () => {
   // 4. Sidewalk bystanders flinching & sprinting away on Punch #6!
   const diveCrowd1 = moveBetween([10.2, 0.13, -47.8], [15.0, 0.13, -43.5], t, HIT6 + 0.45, HIT6 + 1.8);
   const diveCrowd2 = moveBetween([-10.0, 0.13, -44.2], [-14.8, 0.13, -40.5], t, HIT6 + 0.40, HIT6 + 1.8);
-  const inFastFlight = t >= LAUNCH7 - 1.2;
 
-  // ---- MULTI-ANGLE DIRECTOR CAMERA (tracks every gesture, arrival, impact & explosive canyon flight!) ----
+  // ---- v2 DIRECTOR CAMERA ----
+  // Base shots (Antigravity's wide/medium coverage), then v2 overrides: contact inserts on every punch,
+  // phone insert, drone-camera top-down, slow-motion wide, GTA push into Fred's head, POV.
   let camPos: V3;
   let camLook: V3;
   let fov = 48;
   let focusBlur = 0;
+  let hideHead = false;
+  // ---- MULTI-ANGLE DIRECTOR CAMERA (tracks every gesture, arrival, impact & explosive canyon flight!) ----
 
   if (t < S_P4.start + 1.0) {
     // Shot 1: Sweeping street angle framing Fred sprinting up + Friend WAVING BIG by chai stall & roadside tree!
@@ -431,6 +451,61 @@ export const V010Act2: React.FC = () => {
     fov = 58;
   }
 
+
+  // Contact inserts: 0.4 s before to 0.22 s after each hit, low and close on the fist meeting the target.
+  const contact = (h: number) => t >= h - 0.4 && t < h + 0.22;
+  if (contact(HIT4)) {
+    camPos = [9.4, 1.0, -12.1]; camLook = [7.7, 1.25, -12.8]; fov = 40; focusBlur = 0.35;
+  } else if (contact(HIT5)) {
+    camPos = [8.7, 0.95, -32.4]; camLook = [7.4, 1.25, -33.9]; fov = 40; focusBlur = 0.35;
+  } else if (contact(HIT6)) {
+    camPos = [4.3, 0.8, -45.8]; camLook = [2.4, 1.0, -47.0]; fov = 40; focusBlur = 0.35;
+  } else if (t >= HIT7 - 0.4 && k7 < 0.22) {
+    camPos = [4.7, 1.0, -39.6]; camLook = [2.8, 1.4, -37.2]; fov = 40; focusBlur = 0.35;
+  }
+  // Phone insert: over a commuter's shoulder, Fred far down the street on the screen side.
+  if (t >= PHONES_AT - 0.1 && t < PHONES_AT + 2.9) {
+    const u = smooth((t - PHONES_AT) / 2.9);
+    camPos = [-10.75 + u * 0.1, 1.98, -14.55]; camLook = [-9.2, 1.05, -15.3 + u * 0.3]; fov = 42; focusBlur = 0.25;
+  }
+  // Drone camera: straight down from the police drone — a clean map of the street.
+  if (t >= DRONE_AT - 0.2 && t < DRONE_AT + 3.0) {
+    const dy = lerp(14.5, 5.4, smooth((t - (S_P6.start - 0.5)) / 3.5));
+    const dz = Math.min(-32, fredPos[2] + 4.5);
+    camPos = [-3.6, dy - 0.35, dz]; camLook = [-3.4, 0, dz - 2.2]; fov = 70; focusBlur = 0;
+  }
+  // Slow-motion wide: bus heaves up, Fred lifts off backward, the street freezes.
+  if (k7 >= 0.22 && t < PUSH_A) {
+    const u = smooth((t - (HIT7 + 0.22)) / (PUSH_A - HIT7 - 0.22));
+    camPos = [-7.6 + u * 1.6, 1.3 + u * 2.2, -45.5 + u * 1.2];
+    camLook = [lerp(2.7, fredPos[0], u * 0.7), lerp(2.2, fredPos[1] + 1.0, u * 0.7), lerp(-35.5, fredPos[2], u * 0.7)];
+    fov = 50; focusBlur = 0;
+  }
+  // POV + the push into it (POV is Fred's own eyes on his real body: owner rule).
+  if (t >= PUSH_A) {
+    const eye = fredEye(fredPos, [0, fredYaw, 0], pose);
+    // steady view: Fred faces +Z while flying backward; look along +Z, tipped down to see the street (and his legs)
+    const povLook: V3 = [eye.pos[0], eye.pos[1] - 3.4, eye.pos[2] + 10];
+    if (t < PUSH_B) {
+      const u = smooth((t - PUSH_A) / (PUSH_B - PUSH_A));
+      const u2 = u * u;
+      // start: behind his back (on the -Z side he is flying toward), up and to the right, looking at his head
+      const start: V3 = [fredPos[0] + 1.9, fredPos[1] + 2.4, fredPos[2] - 4.6];
+      // swing round behind the head, then straight in
+      const mid: V3 = [eye.pos[0] + 0.15, eye.pos[1] + 0.35, eye.pos[2] - 1.1];
+      camPos = u < 0.6
+        ? [lerp(start[0], mid[0], u / 0.6), lerp(start[1], mid[1], u / 0.6), lerp(start[2], mid[2], u / 0.6)]
+        : [lerp(mid[0], eye.pos[0], (u - 0.6) / 0.4), lerp(mid[1], eye.pos[1], (u - 0.6) / 0.4), lerp(mid[2], eye.pos[2], (u - 0.6) / 0.4)];
+      const head: V3 = [eye.pos[0], eye.pos[1], eye.pos[2] - 0.12];
+      camLook = [lerp(head[0], povLook[0], u2), lerp(head[1], povLook[1], u2), lerp(head[2], povLook[2], u2)];
+      fov = lerp(50, 74, u2);
+      hideHead = Math.hypot(camPos[0] - eye.pos[0], camPos[1] - eye.pos[1], camPos[2] - eye.pos[2]) < 0.5;
+    } else {
+      camPos = eye.pos; camLook = povLook; fov = 74; hideHead = true;
+    }
+    focusBlur = 0;
+  }
+
   const mood =
     k7 >= 0
       ? lerpWorldMood(WORLD_MOODS.sunlitPop, WORLD_MOODS.goldenPop, clamp(k7 / 6.0, 0, 0.35))
@@ -452,7 +527,7 @@ export const V010Act2: React.FC = () => {
           dpr={1}
           gl={{ antialias: true, powerPreference: "high-performance" }}
         >
-          <AimedCamera makeDefault position={camPos} look={camLook} fov={fov} near={0.12} far={1800} />
+          <AimedCamera makeDefault position={camPos} look={camLook} fov={fov} near={t >= PUSH_A ? 0.04 : 0.12} far={1800} />
           <WorldLightingRig mood={mood} target={[fredPos[0], 1, fredPos[2]]} camPos={camPos} t={t} shadowExtent={76} />
 
           {/* Flagship Sunlit CinematicCity + Downtown Times Square Plaza straight down -Z! */}
@@ -532,11 +607,39 @@ export const V010Act2: React.FC = () => {
           />
           <ReactiveStreetLamp position={[-8.4, 0.13, -13.2]} armSign={1} blastK={k4} pushDir={[-0.4, -0.8]} />
           <ReactiveStreetLamp position={[8.4, 0.13, -38.8]} armSign={-1} blastK={k7} topple pushDir={[0.5, 0.85]} />
-          <ReactiveGlassBurst origin={[15.5, 2.2, -34.4]} blastK={k5} count={28} seed="a2g5" />
+          {/* v2: shop glass blows out as a WAVE down both facades (delay = distance / shock speed) */}
+          {[-24, -12, 0, 12, 24].flatMap((dz) =>
+            [15.5, -15.5].map((x) => {
+              const dist = Math.hypot(x - 7.6, dz);
+              return (
+                <ReactiveGlassBurst
+                  key={`gw${x}_${dz}`}
+                  origin={[x, 2.2, -34.4 + dz]}
+                  blastK={k5 - dist / 150}
+                  count={x > 0 && dz === 0 ? 28 : 16}
+                  seed={`a2g5_${x}_${dz}`}
+                />
+              );
+            }),
+          )}
+          {/* v2: skid marks left by the sneakers (punch 5: 3 m, punch 6: 8 m) */}
+          {[
+            { x: 5.6, z0: -33.1, len: k5 > 0 ? smooth(k5 / 0.65) * 3.0 : 0 },
+            { x: 2.4, z0: -46.1, len: k6 > 0 ? smooth(k6 / 0.95) * 8.0 : 0 },
+          ].flatMap((m, i) =>
+            m.len > 0.05
+              ? [-0.13, 0.13].map((off) => (
+                  <mesh key={`skid${i}${off}`} position={[m.x + off, 0.012, m.z0 + m.len / 2]} userData={{ noAO: true }}>
+                    <boxGeometry args={[0.11, 0.005, m.len]} />
+                    <meshBasicMaterial color="#1b1e24" transparent opacity={0.75} depthWrite={false} />
+                  </mesh>
+                ))
+              : [],
+          )}
 
           {/* PRIMARY DESTRUCTIBLE TARGETS (#4 Tree, #5 Lamppost, #6 Sedan in lane, #7 BEST Bus DRIVING UP NORTHBOUND LANE!) */}
-          <DestructibleTree position={TREE_POS} hitK={k4} dir={[0.15, 0, -1]} />
-          <DestructibleLamppost position={LAMP_POS} hitK={k5} dir={[0.25, 0, -1]} />
+          <DestructibleTree position={TREE_POS} hitK={k4} dir={TREE_DIR} />
+          <DestructibleLamppost position={LAMP_POS} hitK={k5} dir={[0.05, 0, -1]} />
           <DestructibleSedan position={SEDAN_POS} hitK={k6} />
           <DestructibleBestBus position={busPos} yaw={Math.PI / 2} hitK={k7} pushDir={[0, 0, 1]} />
 
@@ -644,28 +747,14 @@ export const V010Act2: React.FC = () => {
             wraps={wrapsOn}
             fistGlow={fistGlow}
             fistGlowColor={fistColor}
+            hideHead={hideHead}
           />
 
-          {/* Aerodynamic white speed-streak lines whipping past during fast 28 m/s canyon recoil flight! */}
-          {inFastFlight && (
-            <group position={[fredPos[0], fredPos[1], fredPos[2]]}>
-              {speedLines.map((s, i) => {
-                const zOff = ((s.oz + (t * 48)) % 40) - 20;
-                return (
-                  <mesh key={i} position={[s.ox, s.oy, zOff]} userData={{ noAO: true }}>
-                    <boxGeometry args={[0.045, 0.045, s.len]} />
-                    <meshBasicMaterial color="#ffffff" transparent opacity={0.45} depthWrite={false} toneMapped={false} />
-                  </mesh>
-                );
-              })}
-            </group>
-          )}
-
           {/* CONE-FREE, BUBBLE-FREE ENGINE v5.4 VOLUMETRIC SHOCKWAVES (#4, #5, #6, #7!) */}
-          <PunchShockwave origin={[7.8, 1.2, -13.0]} dir={[0.15, 0, -1]} k={k4} radius={3.6} life={1.1} dustCount={22} seed="a2p4" />
-          <PunchShockwave origin={[7.6, 1.15, -34.2]} dir={[0.25, 0, -1]} k={k5} radius={6.8} life={1.35} shredWraps dustCount={30} seed="a2p5" />
-          <PunchShockwave origin={[2.4, 1.1, -48.6]} dir={[0, 0, -1]} k={k6} radius={9.2} life={1.45} fiery dustCount={34} seed="a2p6" />
-          <PunchShockwave origin={[2.8, 1.35, -36.8]} dir={[0, 0, 1]} k={k7} radius={13.5} life={1.65} fiery dustCount={40} seed="a2p7" />
+          <PunchShockwave origin={[7.8, 1.2, -13.0]} dir={TREE_DIR} k={k4} radius={3.6} life={1.1} dustCount={22} seed="a2p4" dome={false} />
+          <PunchShockwave origin={[7.6, 1.15, -34.2]} dir={[0.25, 0, -1]} k={k5} radius={6.8} life={1.35} shredWraps dustCount={30} seed="a2p5" dome={false} />
+          <PunchShockwave origin={[2.4, 1.1, -48.6]} dir={[0, 0, -1]} k={k6} radius={9.2} life={1.45} fiery dustCount={34} seed="a2p6" dome={false} />
+          <PunchShockwave origin={[2.8, 1.35, -36.8]} dir={[0, 0, 1]} k={k7} radius={13.5} life={1.65} fiery dustCount={40} seed="a2p7" dome={false} />
 
           <PostFX
             ao={0.8}
@@ -686,8 +775,7 @@ export const V010Act2: React.FC = () => {
 
       <V010Hud
         punchNum={hudPunch}
-        accent={t >= LAUNCH7 ? "NEWTON'S 3RD LAW RECOIL LAUNCH" : k5 >= 0 && k6 < 0 ? "SONIC SHOCKWAVE · WRAPS SHREDDED" : undefined}
-        accentColor={t >= LAUNCH7 ? "#ff7a90" : "#7fe9ff"}
+        sinceHit={hudPunch === 7 ? k7 : hudPunch === 6 ? k6 : hudPunch === 5 ? k5 : hudPunch === 4 ? k4 : 99}
       />
     </AbsoluteFill>
   );

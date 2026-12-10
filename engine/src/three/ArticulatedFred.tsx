@@ -69,7 +69,7 @@ export function fredEye(position: V3, rotation: V3, pose: ArticulatedPose): { po
   step(0, 0.82 + pose.hipY, 0, pose.hipPitch, 0, pose.hipRoll ?? 0);
   step(0, 0.04, 0, pose.torsoPitch, pose.torsoYaw, 0);
   step(0, 0.64, 0, pose.headPitch, pose.headYaw, 0);
-  const eye = new THREE.Vector3(0, 0.24, 0.12).applyMatrix4(m);
+  const eye = new THREE.Vector3(0, 0.27, 0.22).applyMatrix4(m);
   const fwd = new THREE.Vector3(0, 0, 1).transformDirection(m);
   return { pos: [eye.x, eye.y, eye.z], forward: [fwd.x, fwd.y, fwd.z] };
 }
