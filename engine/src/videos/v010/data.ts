@@ -125,7 +125,7 @@ export const ACT3_SEQ = sequencePaced(
     // Downtown arrival + Times Square Plaza billboards flipping to LIVE SKYCAM!
     { key: "dt_arrive",   lines: ["L022", "L023"], lead: 0.25, tail: 0.35 },
     // Punch #8 Corner Building shatters + shoppers sprint indoors + metallic shutters slam + drone crashes + top-down PerimeterRing!
-    { key: "p8_bldg",     lines: ["L024"], lead: 0.20, tail: 6.20 },
+    { key: "p8_bldg",     lines: ["L024"], lead: 0.20, tail: 3.00 },
     // Punch #9 28-Story Skyscraper -> recoil flight across South Mumbai to Marine Drive Seawall!
     { key: "p9_tower",    lines: ["L025", "L026"], lead: 0.20, tail: 1.40 },
     // Punch #10 Marine Drive Seawall (2x MOAB) -> skips Fred over Arabian Sea!

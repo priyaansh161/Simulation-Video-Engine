@@ -328,11 +328,11 @@ export const V010Act3: React.FC = () => {
     pose = poseRecoilFlight(t);
   } else if (t < 9.2) {
     const u = smooth((t - 5.4) / 3.8);
-    fredPos = [lerp(-8.5, -14.6, u), 0.13, lerp(-10.0, -24.0, u)];
+    fredPos = [lerp(-8.5, -11.0, u), 0.13, lerp(-10.0, -24.0, u)];
     fredYaw = lerp(Math.PI, Math.PI * 1.5, smooth((t - 7.8) / 1.4)); // ends facing -X (the corner building)
     pose = u < 0.72 ? poseSkidLand(1.15 - u * 0.85) : blendPose(poseSkidLand(0.3), poseBoxingGuard(t, "panicked"), (u - 0.72) / 0.28);
   } else if (t < HIT8 - 0.72) {
-    fredPos = [-14.6, 0.13, -24.0];
+    fredPos = [lerp(-11.0, -14.6, smooth((t - (HIT8 - 2.3)) / 1.5)), 0.13, -24.0];
     fredYaw = -Math.PI / 2;
     pose = poseFightArm(t, 1);
     fistGlow = 0.78 + Math.sin(t * 28) * 0.16;
@@ -414,10 +414,13 @@ export const V010Act3: React.FC = () => {
     let pitchDown = t < 5.4 ? 0.5 : t >= FLY9 ? 0.45 : 0.28;
     // Looking UP the 28-storey tower before punch 9 (shows the scale), then down to the target.
     if (t >= S_P9.start && t < HIT9) {
-      const up = smooth((t - (S_P9.start + 0.4)) / 1.4) * (1 - smooth((t - (HIT9 - 2.4)) / 1.1));
+      const up = smooth((t - (S_P9.start + 0.2)) / 1.4) * (1 - smooth((t - (HIT9 - 1.5)) / 0.9));
       pitchDown = lerp(0.28, -1.5, up);
     }
-    const pv = povCam(fredPos, fredRot, pose, pitchDown);
+    // Waiting at the corner building: look round at the plaza crowds and the billboards flipping to live news.
+    const lookRound = t >= 9.2 && t < HIT8 - 1.4 ? Math.sin(clamp((t - 9.2) / (HIT8 - 1.4 - 9.2), 0, 1) * Math.PI) * -1.4 : 0;
+    if (lookRound < 0) pitchDown = lerp(pitchDown, -0.05, -lookRound / 1.4);
+    const pv = povCam(fredPos, fredRot, pose, pitchDown, lookRound);
     camPos = pv.pos;
     camLook = pv.look;
   }

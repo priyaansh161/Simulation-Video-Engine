@@ -351,13 +351,7 @@ export const DestructibleSkyscraper: React.FC<{ position: V3; hitK: number; t: n
 
       {hit && (
         <>
-          <RadiantBlastDome
-            position={[-7.5, 2.0, 0]}
-            radius={Math.min(7.5, 1.0 + k * 6.5)}
-            domeRadius={Math.min(24, 2.0 + Math.pow(k, 0.5) * 16.0)}
-            t={t}
-            intensity={Math.max(0, 1 - k / 3.4)}
-          />
+          {/* v2: no blast dome (script): fire and smoke only */}
           <StylizedFlame position={[-8.2, 1.2, -3.0]} scale={2.5} height={7.0} t={t} seed={91} />
           <StylizedFlame position={[-8.2, 1.4, 3.2]} scale={2.2} height={5.8} t={t} seed={92} />
           <VolumetricSmokeColumn
