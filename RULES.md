@@ -1,0 +1,111 @@
+# Awkward Scale: the rules (one file, 2026-12-11)
+
+This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `archive/`). Owner asked for fewer, simpler rules that don't contradict each other.
+
+**The only goal:** the viewer is still watching at minute 9, and leaves feeling something. Part A can't bend. Everything in Part B is a tool: use it when it helps the beat, skip it when it doesn't. How to make the film itself: `.claude/skills/awkward-scale-director/SKILL.md`.
+
+---
+
+## Part A. Hard rules (never bend)
+
+1. **India maps:** official boundaries only (`engine/src/data/world_ind.json`, `explainer-engine/src/data/world_ind.json`, `procEarthTexture()` / `earthTexture()`).
+2. **Secrets:** keys in `.env`, OAuth in `secrets/`. Never print, log or commit them.
+3. **Publishing:** upload Private or Scheduled. Public only when the owner says so for that video.
+4. **Git and the two agents:** `git pull` first. Commit and push to `main` when a piece of work is done, and always before publishing. One agent per task. Never read or edit Antigravity's folder (Claude only via git, only when the owner asks). Take the next free video number from the table at the end and use it for asset ids.
+5. **Honesty:** the AI narrator never claims to be a human or an expert. The channel says it is AI-made (About, descriptions, AI label when it applies). Geopolitics stays neutral and sourced, no advice.
+6. **Real numbers:** every figure is computed (`numbers.py` / data files) from the same model that drives the visuals, with sources in the description. HUD, on-screen numbers and narration stay in sync after every timing edit. Stylised (anime) beats label their numbers as in-world.
+7. **No casualty counters:** damage metrics count property and infrastructure only.
+8. **Licences:** only assets, music and SFX we may use (CC0, CC BY with credit, our renders, generated audio). Keep a credits list per video. Never buy views or engagement.
+9. **No burned-in subtitles:** export `.srt` for YouTube CC (added by hand in Studio; the API can't).
+10. **Ending:** tagline *"Simulations where reality gets pushed until it gets awkward."* plus an "Up Next" teaser on the outro card.
+11. **Never templated:** every video has its own concept, set pieces and ending. Shared brand elements only.
+12. **Costs:** quote ElevenLabs (and any paid generation) cost plus balance before generating.
+13. **Final file checks:** `python scripts/check_motion.py`, `check_audio.py` and `check_direction.py` pass on the FINAL mp4. No frozen picture, no sound without its picture on screen.
+14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers.
+
+---
+
+## Part B. Defaults (tools, not laws)
+
+### B1. Story and script
+- Start from a premise: one feeling, one surprise, one escalation ladder (director skill, step 1).
+- **Hook:** pick the archetype that fits: 6 s eerie cold open, in-media-res micro-detail, climax flash-forward + rewind, or a 3-step rule demo. Don't repeat last video's.
+- Open three loops in the hook and pay them off at different points. A real twist or complication around minute 5-7.
+- Biggest moment at about 60-70%. End with a landing (consequence, quiet callback to the opening), not another climax.
+- Second-person "you" through Fred. Curious, concrete, short lines, about 70-90 words a minute. Never narrate what the picture already shows.
+- Humour from absurd contrast: an ordinary street, catastrophic consequences.
+- Include Indian streets, cities and benchmarks naturally beside global ones.
+
+### B2. Look
+- **3D lane:** vibrant, poppy, sunlit low-poly. Blue skies, bold reds/blues/greens. Never dim or grey the daylight (darker moods only when the story turns, and blended in continuously).
+- Low-poly is not low-effort: small details at every scale, a world that never ends (no slab edge, layered skyline in every direction).
+- Rich materials via `surfaceMat` tiers; haze that starts beyond the foreground so near colours stay sharp; local lights (strobes, fire glow); `PostFX grade`.
+- Crisp blocky architecture; fire, smoke, plasma and storms are smooth shader effects whose shape comes from translucent particles, never a solid opaque core.
+- **Explainer lane:** colourful flat 2D or black-stage Pi style (`explainer-engine/`); one palette per era or mood.
+- Thumbnails may go cinematic or photoreal; clean bold one-line header.
+
+### B3. Camera and editing
+- Every move has a reason (reveal, follow, realise, show scale). Rotate shot sizes and types (`kit/Director.tsx`: pov, insert, reverse, dolly, topDown) roughly every 5-12 s.
+- Cut freely between angles and locations of the same continuous world. Never cut to the same scene with an unexplained jump in light, damage or set (check act seams: last frame of N against first frame of N+1).
+- Scale climbs (street to orbit) are one unbroken move (`PlanetPullOut`).
+- Three layers in a 3D frame: foreground anchor, mid action, deep background. Put a human-scale object next to anything huge.
+- Cameras: `three/AimedCamera.tsx`, never aim from `onUpdate`.
+
+### B4. Fred and the people around him
+- Fred is the viewer's body, not a mascot. **POV by default**, showing his own connected hands, arms and legs. Going from 3rd person into POV is one continuous camera push, never a cut.
+- 3rd person only at human scale for body action; it breaks at city or planet scale.
+- Every character has a full connected blocky body (no floating hands).
+- Ordinary people and institutions react step by step and stay in the scene (`three/NpcDirector.tsx`): notice, respond, cordon, media, evacuate.
+- Honest physics by default; anime over-the-top allowed for spectacle beats (mark the beat in the shot list). Still needs continuity, readable motion and sound.
+
+### B5. Information on screen
+- Default: a clean 1-2 line `MinimalHud` plus in-world screens (pagers, meters, phones, billboards).
+- Use a 3-4 metric `MetricHud` when several numbers climb together.
+- Hold a milestone on screen while the narrator says it. Spoken numbers appear as they're said.
+- Bottom 150 px empty. No "Act N" labels. Any object that stands out gets a tag when first seen.
+
+### B6. Sound, voice and pacing
+- At every moment the voice, the picture or the sound is holding the viewer. Never all three idle.
+- Pauses on big beats: about 3-5 s; up to 6-12 s if the picture moves and the sound carries it. A truly empty stretch becomes a labelled fast-forward or gets cut.
+- Music: a quiet steady bed under the voice; free to swell, drone or drop to silence where nobody speaks. Silence before the biggest hit.
+- SFX: punchy, every one with a visible source, ducked under the voice.
+- Narration: ElevenLabs (current voice: Brandon), every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
+
+### B7. Production
+- Fresh session per video, Opus 5.5 by default (WORKFLOW.md has the cost rules).
+- Owner approves premise, script and shot list in text; then act by act: build, low-res preview with voice, contact sheet every 1.5 s, director's review, owner approves the act, next act. Full render at the end.
+- Build reusable parts into the engine (`engine/` for 3D, `explainer-engine/src/math/` for explainers; `engine/src/math/` is frozen).
+- After each video, add only the new, reusable lessons to `LESSONS.md` (one line each, under its topic).
+
+---
+
+## Where things live
+| Need | File |
+|---|---|
+| How to direct and review a video | `.claude/skills/awkward-scale-director/SKILL.md` |
+| Token-cheap workflow, commands | `WORKFLOW.md` |
+| Engine and render gotchas (read when you hit that topic) | `LESSONS.md` |
+| 3D engine parts | `engine/README.md` |
+| Explainer engine | `explainer-engine/README.md` |
+| Palette, fonts | `brand/STYLE_GUIDE.md` |
+| Reference-video studies (inspiration only, never copy) | `STYLE_REFERENCE.md` |
+| APIs and keys setup | `SETUP.md` |
+| Old Gitas, full history | `archive/` |
+
+## Video numbers
+| # | YouTube | Title | Folder | By |
+|---|---|---|---|---|
+| 1 | HDqBh6Qvc5E | Jump Doubled | `videos/001-twice-as-high` | Claude |
+| 2 | Pc1fTA7UHKw | Ran Twice as Fast | `videos/awkward-scale-02-fred-doubling` | Claude |
+| 3 | zIY8pb5Q8V8 | Tornado | `videos/awkward-scale-02-infinite-tornado` | Antigravity |
+| 4 | EfHuNKSrvqA | Black Hole | `videos/awkward-scale-03-black-hole` | Antigravity |
+| 5 | FLu7uJk6Tv4 | Gojo vs Minato | `videos/awkward-scale-04-gojo-vs-minato` | Antigravity |
+| 6 | 18RWqjPdCtI | Shrank by Half | `videos/awkward-scale-05-shrink-by-half` | Claude |
+| 7 (Private) | 4eyIuiAFwvQ | Phone Number Inside Pi | `videos/awkward-scale-06-pi` | Claude |
+| 8 (Private) | 2pJ8MAZDw-8 | Black Hole Remake | `videos/awkward-scale-07-black-hole` | Antigravity |
+| 9 (Private) | UL71OEShF20 | Tornado Remake | `videos/awkward-scale-08-tornado` | Antigravity |
+| 10 (Private) | 6FsAL-AwUZ4 | Gravity Off for 60 Seconds | `videos/awkward-scale-09-gravity-off-60s` | Antigravity |
+| 11 (Private) | CQgOVX_fjr8 | Every Punch 10× Stronger | `videos/awkward-scale-10-ten-x-punch` | Antigravity |
+| – | unpublished | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
+
+In progress: 11 (`awkward-scale-11-ai-timeline`, Claude), 12 (`awkward-scale-12-musk-ai-stack`). **Next free folder number: 13.** Add a row when a video is published.

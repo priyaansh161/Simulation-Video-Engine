@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "cinematography": {
+      "commit": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "computedHash": "d864d8b9dce5502c1ba7c35580031b38244fb6233c3403ec072e0a38131ad16c",
+      "skillPath": "skills/cinematography/SKILL.md",
+      "source": "fal-ai-community/skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "long-form-youtube": {
+      "commit": "24ef3c1e3d7fde66cc5f1c5953cd6c1d7afc0b4f",
+      "computedHash": "4c7860e0d89ffc58d4b7b0ff4f08aa10008305ec80408314c0326f5103134be8",
+      "skillPath": "skills/long-form-youtube/SKILL.md",
+      "source": "yaxeen/storytelling-skills",
+      "sourceType": "github"
+    },
+    "r3f-postprocessing": {
+      "commit": "4a11805f097396fb0b893172efd1e359e8051f92",
+      "computedHash": "dba891e6d07893da4fa47439e170a83aeb4d63e97918edc2ac6072d0d35b91b2",
+      "skillPath": "skills/r3f-postprocessing/SKILL.md",
+      "source": "EnzeD/r3f-skills",
+      "sourceType": "github"
+    },
+    "retention-audit": {
+      "commit": "24ef3c1e3d7fde66cc5f1c5953cd6c1d7afc0b4f",
+      "computedHash": "b92037ee81f0bf1b04794c153a4d8f81c530b42ad335c58d7b740e63e0862f30",
+      "skillPath": "skills/retention-audit/SKILL.md",
+      "source": "yaxeen/storytelling-skills",
+      "sourceType": "github"
+    },
+    "sound-design-film": {
+      "commit": "4108f5c010ccaa8b5707fa05ca1d888ae167e548",
+      "computedHash": "a0426fd7f64b2a457eb7d5ace11886bc5988cf400d7415b5192cec396f15df0f",
+      "skillPath": "skills/audio/sound-design-film/SKILL.md",
+      "source": "guia-matthieu/clawfu-skills",
+      "sourceType": "github"
+    },
+    "storytelling-hooks": {
+      "commit": "24ef3c1e3d7fde66cc5f1c5953cd6c1d7afc0b4f",
+      "computedHash": "c4756d24f3f50b826c34af8aa04da05f5cd993c07511f4cee7e29d5d1b672951",
+      "skillPath": "skills/storytelling-hooks/SKILL.md",
+      "source": "yaxeen/storytelling-skills",
+      "sourceType": "github"
+    },
+    "voiceover-direction": {
+      "commit": "4108f5c010ccaa8b5707fa05ca1d888ae167e548",
+      "computedHash": "d9811b1cf3a840cd156f825e0f408ac5e30722b6b51e4b9d5224cf752501f2d7",
+      "skillPath": "skills/audio/voiceover-direction/SKILL.md",
+      "source": "guia-matthieu/clawfu-skills",
+      "sourceType": "github"
+    },
+    "yt-retention": {
+      "commit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+      "computedHash": "86753b8ad02e72c47d35cc0d67de767d8359aa21b1a64051f9751ad2548335f5",
+      "skillPath": "skills/yt-retention/SKILL.md",
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

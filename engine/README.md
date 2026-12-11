@@ -1,6 +1,6 @@
 # Awkward Scale video engine
 
-Remotion (React → video). **A toolkit, not a template:** each video gets its own file in `src/videos/` with its own scenes, structure and set pieces. Only the parts below are shared. Visual rules: `../brand/STYLE_GUIDE.md`. Content rules: `../CHANNEL_GITA.md`.
+Remotion (React → video). **A toolkit, not a template:** each video gets its own file in `src/videos/` with its own scenes, structure and set pieces. Only the parts below are shared. Visual rules: `../brand/STYLE_GUIDE.md`. Rules: `../RULES.md`.
 
 ## Toolkit
 | Part | File | What it does |
@@ -196,7 +196,7 @@ Ground layers (`Layer.cell`) can carry per-tile jitter. Published videos 02–04
 - Textures painted into a canvas from `THREE.Color` must use `col.getRGB(o, THREE.SRGBColorSpace)`. Writing `col.r * 255` writes linear values and darkens mid-greens to near black.
 - Pre-upload: `python scripts/check_audio.py final.mp4` (−14 LUFS ±1, true peak ≤ −1 dBTP), `check_motion.py`, and `check_direction.py <SCRIPT.md> <final.mp4>`.
 
-## Engine v5.4: Sunlit Cinematic World & Direction Suite (2026-12-09 — see `DIRECTION_GITA.md`)
+## Engine v5.4: Sunlit Cinematic World & Direction Suite (2026-12-09 — see `../RULES.md` Part B)
 Upgrades low-poly worlds to vibrant, poppy sunlit cinema while keeping published videos `v001–v009` 100% pixel-identical (new grading & worlds are opt-in for new episodes). Showcase comp: `V54-WorldShowcase`.
 | Part | File | What it does |
 |---|---|---|

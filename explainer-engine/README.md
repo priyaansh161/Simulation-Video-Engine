@@ -42,7 +42,7 @@ npm run typecheck
 
 ## Rules
 
-- All channel rules still apply: `../CLAUDE.md`, `../CHANNEL_GITA.md`, `../DIRECTION_GITA.md` (where it fits a black-screen video), `../brand/STYLE_GUIDE.md`. Prime directive: hold the viewer for the full video.
+- All channel rules still apply: `../CLAUDE.md`, `../RULES.md`, the director skill (`../.claude/skills/awkward-scale-director/`), `../brand/STYLE_GUIDE.md`. Prime directive: hold the viewer for the full video.
 - Every video ends with `src/brand/Outro.tsx` plus an "Up next" line.
 - No burned-in subtitles: export `.srt` with `scripts/math_srt.py`.
 - Use `random()` from Remotion, never `Math.random` (frames flicker between render tabs).

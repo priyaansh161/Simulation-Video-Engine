@@ -1,0 +1,85 @@
+---
+name: awkward-scale-director
+description: Use BEFORE writing a script, shot list or storyboard, and again BEFORE approving any rendered act, for any Awkward Scale video (3D what-if simulation in engine/ or explainer in explainer-engine/). Runs the professional pipeline - premise, emotional arc, beat sheet, shot design with a reason for every shot, sound plan, then a director's review of rendered frames - so videos feel authored, not assembled from rules. Works with RULES.md (hard rules + defaults).
+---
+
+# Awkward Scale Director
+
+RULES.md says WHAT the channel looks like. This skill is HOW a professional gets from an idea to a film that gives viewers a feeling. Owner feedback (2026-12-11): videos came out "okay, not wow". The usual cause is that every rule was followed and nobody decided what the viewer should FEEL at each moment. Fix that first.
+
+Read order: CLAUDE.md -> RULES.md -> this skill. RULES.md Part A never bends; if a Part B default and this skill disagree, engagement wins; note why in the storyboard.
+
+Companion skills (load the one you need, do not read them all):
+- `long-form-youtube` + `storytelling-hooks`: script structure, open loops, six levers.
+- `cinematography` (+ `references/shot-language.md`, `lighting-lens-color.md`): shot sizes, angles, movement, lens, light. Ignore its genmedia commands; take the vocabulary.
+- `sound-design-film` (Murch): layering and what sound should do. `voiceover-direction`: directing the narration take by take.
+- `r3f-postprocessing`: bloom, DOF, grade for the 3D engine.
+- `retention-audit` / `yt-retention`: after a video is published and has a retention export.
+
+## The pipeline (do the steps in order; each ends in a short file the owner can read)
+
+### 1. Premise (one page, `PREMISE.md`)
+- **Logline, one sentence:** "[Subject] pushed until [awkward consequence], and the surprise is [X]."
+- **The one feeling** the film should leave (awe, dread, vertigo, absurd delight, humility). Pick ONE dominant, one supporting.
+- **The single surprise** a viewer will repeat to a friend. If you cannot name it, the concept is not ready.
+- **Escalation axis:** what gets bigger/faster/stranger every beat, and the final rung. A simulation is an escalation ladder; list the rungs with the number or image on each.
+- **Title + thumbnail promise** (what the viewer expects). The film must pay it off by minute 2, then exceed it.
+
+### 2. Emotional arc and beat sheet (`BEATS.md`)
+One row per beat, ~12-25 beats for 8-9 minutes. Columns: time | what the viewer learns | what the viewer FEELS | the question open in their head | what closes/opens a loop.
+Rules:
+- Every beat changes something: information, stakes, scale, or emotion. A beat that changes nothing is cut.
+- Alternate intensity: spike -> breather -> bigger spike. Never three spikes in a row, never two breathers.
+- Open loops: tease three payoffs in the hook, pay them off at different depths of the film.
+- Put the biggest visual or the strangest fact at about 60-70%, not at the end. The ending is a landing (consequence + one human-scale image + "Up Next"), not another climax.
+- Second-person "you" through Fred; the narrator is curious, never lecturing, never claims expertise.
+
+### 3. Script (`SCRIPT.md`, as the project already formats it)
+- Write for the ear: one idea per line, short, concrete nouns, strongest word last. Read each line aloud mentally at 70-90 wpm.
+- **Show, don't tell:** if the picture shows it, the line adds meaning (why, so what, a number as punchline), never description.
+- Every line gets a mood tag and a pause plan (see `voiceover-direction`: pick what the line is DOING - warn, confess, deadpan, marvel).
+- Comic timing: the deadpan line goes after the image lands, not before.
+- Cut test: delete each line; if nothing is missed, it stays deleted.
+
+### 4. Shot design (`STORYBOARD.md`) - the "why" column is mandatory
+Every shot row has: shot # | size + angle + lens feel | camera move | **why this shot (what it makes the viewer feel or understand)** | foreground / mid / background | duration | transition + why | SFX/music.
+Rules a cinematographer would apply:
+- **Motivated camera:** it moves because something is revealed, followed, or felt (push-in = realisation, pull-back = scale/isolation, orbit = inspection, lateral dolly = discovery, locked-off = deadpan). No decorative drift.
+- **Vary scale deliberately:** wide (where) -> medium (who/what) -> close (feel). Establish, then cut to detail, then pay the wide off again bigger. Never 5 shots of the same size in a row.
+- **One visual idea per shot.** One subject, one thing to read, an obvious focal point; the eye knows where to go in 0.3 s.
+- **Contrast makes the wow:** small beside huge, calm before chaos, silence before the hit. Stage the contrast inside the frame (human-scale anchor next to the giant thing) so scale is felt, not stated.
+- **Light and colour carry emotion:** pick a palette per beat, shift it with the story (warm/curious -> hard/cold -> blown-out). Keep sunlit poppy look for 3D (CLAUDE.md); for explainers one palette per era.
+- **Cut on action or on a sound;** hold the shot for the beat it needs (reveal 3-5 s, spectacle 6-12 s if it moves, never a dead frame). Shot lengths shorten as tension builds.
+- **Continuity rules** (RULES.md B3) still apply (continuous progression; angle/location cuts yes).
+
+### 5. Sound plan (before building, not after)
+Per Murch: sound is half the film. For each beat write: the one sound the viewer must notice, the layers under it (room tone, mid details, low rumble), where music drops out, and where silence is the effect. Silence before the biggest hit. Duck everything under the voice. Plan the first 6 s of sound with the same care as the first 6 s of picture.
+
+### 6. Build, then the DIRECTOR'S REVIEW (this is the step usually skipped)
+Never ask the owner to approve an act until you have done this yourself on rendered frames:
+1. Render a low-res act preview and a **contact sheet (a frame every 1.5 s)**, plus a full-res still of every key moment (hook frame, each reveal, last frame).
+2. Look at the frames (Read the images). Score each shot 1-5 on: **focal point clear? scale felt? motion motivated? light/colour on-story? anything overlapping/idle/muddy?** Anything under 4 gets fixed or cut. Write the scores in `REVIEW_actN.md`.
+3. Check the **thumbnail test**: pause on 5 random frames. Would each stand as a poster? If three look like diagrams or empty space, the visual design is too thin.
+4. Check the **sound-off test** (does the picture alone tell the beat?) and the **picture-off test** (does the sound alone carry the mood?).
+5. Check the **boredom test**: list the first second where nothing new happens for 4+ s. Add a change (new element, camera move, sound event) or cut.
+6. Run the repo's checks (`check_motion.py`, `check_audio.py`, `check_direction.py`) only after the above.
+7. Hand the owner: contact sheet + the 3 best frames + the 3 weakest frames and what you did about them. Ask one question.
+
+## Where videos usually go flat (diagnose these first)
+1. Beats are informative but not felt: nothing in the beat sheet says what the viewer FEELS.
+2. Shots are all the same size and angle (everything medium, centered, static-ish).
+3. Camera moves for decoration, not because something is revealed.
+4. No contrast: scale is stated by a number, never shown by a small anchor beside a huge thing.
+5. Palette never changes with the emotion.
+6. Sound is a bed plus effects on cue; no designed silence, no layered build to the big hit.
+7. Narration describes the picture instead of adding meaning; every line has the same energy.
+8. Every beat is a similar-sized spike, so nothing is the peak.
+9. The hook states the premise instead of making a promise with an unanswered question.
+10. The ending just stops (no landing, no human-scale image).
+
+## Lane notes
+**3D what-if (engine/):** compose in 3 layers; use `kit/Director.tsx` shot types and rotate every 5-12 s; use `AimedCamera`; shift `WorldMood`/`PostFX grade` with the escalation; make NPCs react to each rung so the world confirms the event is real; put one human-scale anchor in every wide shot.
+**Explainer (explainer-engine/):** the screen is a stage; one main idea per beat, drawn on the word that names it; camera (`MathCamera`) pushes in on the key thing and pulls back for context; use the era palette to carry emotion; case-file stamps/doors/slams are the "spikes", chapter changes (circle wipe) are the breathers; hold plateaus while the number is spoken.
+
+## Output discipline
+Keep PREMISE/BEATS/STORYBOARD/REVIEW files short and plain. Tell the owner in plain words, one question at a time. Quote credits and balances before any paid generation. After the video, add new reusable lessons to LESSONS.md (one line each) and, if a rule here proved wrong or missing, edit this skill.

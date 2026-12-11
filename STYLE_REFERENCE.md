@@ -67,7 +67,7 @@ Reference: 10:48 long, **535k views in 11 days**, about **28 times** that channe
 | Views | 109k | 1.69M | 535k in 11 days |
 | Tools | Remotion 2D + ElevenLabs | Three.js inside Remotion + Sketchfab | Three.js inside Remotion + Mixamo/Sketchfab + ElevenLabs |
 
-## Awkward Scale's own direction (Engine v5.4 — see DIRECTION_GITA.md)
+## Awkward Scale's own direction (Engine v5.4 — see RULES.md)
 - **Vibrant sunlit cinematic low-poly:** keep Awkward Scale's bright poppy sunlit colors, azure blue skies, and bold reds/blues/greens — paired with warm-key/cool-shadow contrast, close sunlit exponential haze, glossy/glass/metallic material tiers, local dynamic lights, and smooth volumetric natural VFX.
 - **Filmmaking over dashboard simulation:** continuous progression (zero abrupt world pops), intentional multi-angle cuts, reactive NPCs & civic escalation, clean 1–2 line HUD + diegetic in-world screens, understated 2nd-person narration, dynamic music, and rotated hook archetypes.
 
@@ -75,7 +75,7 @@ Reference: 10:48 long, **535k views in 11 days**, about **28 times** that channe
 
 # Reference 4: "What If You Became 1% More Radioactive Every Second?" (Δ Delta)
 
-Reference: 11:23 long, **1.02M views**, 11 chapters, published Nov 2026 (`l10gi_U-6rQ`). Inspiration only — never copy their muted twilight palette or video; adapt the filmmaking craft into Awkward Scale's own vibrant sunlit style (`DIRECTION_GITA.md`).
+Reference: 11:23 long, **1.02M views**, 11 chapters, published Nov 2026 (`l10gi_U-6rQ`). Inspiration only — never copy their muted twilight palette or video; adapt the filmmaking craft into Awkward Scale's own vibrant sunlit style (`RULES.md`).
 
 ## What makes it work
 - **Simpler geometry, richer lighting & atmosphere:** plain faceless blocky humans and simple box cars/buildings look cinematic because of directional sunlight, close atmospheric haze, local dynamic lights (flashing police strobes, glowing subject casting shadows outward), specular road/glass sheen, auto-exposure sky dimming, and smooth volumetric fire/smoke/blast shaders over blocky architecture.
