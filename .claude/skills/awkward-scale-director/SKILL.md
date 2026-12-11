@@ -77,6 +77,17 @@ Never ask the owner to approve an act until you have done this yourself on rende
 9. The hook states the premise instead of making a promise with an unanswered question.
 10. The ending just stops (no landing, no human-scale image).
 
+## High-intensity escalation sims (doubling, "every X gets bigger")
+Studied 2026-12-11 against a benchmark (see `videos/awkward-scale-02-fred-doubling/BENCHMARK_INTENSITY.md`): it had 62 cuts in 6.5 min; our 02 had 1 in 8.5 min. Defaults:
+- **A loop with a home base.** Each rung is one loop (wind-up, release, peak, return). Come back to the same locked-off place every rung so the viewer measures change themself.
+- **Damage persists and piles up.** Dust, cracks, debris, thrown cars, broken glass stay in the world and get worse each rung. Never reset the set. Show, don't say.
+- **A witness shot every rung:** a static outside camera that sees the event hit the world (car flips, dust wall rolls at the lens). POV is for speed; the witness shot is for power.
+- **The body stays in frame:** feet/hands in POV, a full-body shot at each peak. The human is the scale anchor.
+- **Cycle about 5 setups** (witness, POV, 3rd-person beside, top-down, landmark comparison). Fast cuts at the release, long hold at the peak. No single setup for more than about 40 s, even in abstract stretches.
+- **Every number gets a picture:** a real landmark in frame plus an inset card with its size.
+- **The HUD escalates its units** (force in tonnes, then Mach, then TNT, then km/s), so the label change itself says "new level".
+- **End on a human image,** not a stat.
+
 ## Lane notes
 **3D what-if (engine/):** compose in 3 layers; use `kit/Director.tsx` shot types and rotate every 5-12 s; use `AimedCamera`; shift `WorldMood`/`PostFX grade` with the escalation; make NPCs react to each rung so the world confirms the event is real; put one human-scale anchor in every wide shot.
 **Explainer (../Awkward Scale Explainer Engine/):** the screen is a stage; one main idea per beat, drawn on the word that names it; camera (`MathCamera`) pushes in on the key thing and pulls back for context; use the era palette to carry emotion; case-file stamps/doors/slams are the "spikes", chapter changes (circle wipe) are the breathers; hold plateaus while the number is spoken.
