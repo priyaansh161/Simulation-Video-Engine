@@ -1,5 +1,5 @@
 import React from "react";
-import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { vt } from "./timeline";
 
 /** All narration lines at their timeline positions (only lines that start before `until`). */
@@ -42,5 +42,22 @@ export const MusicBed: React.FC<{ volume?: number; endAt: number; startAt?: numb
         );
       })}
     </>
+  );
+};
+
+/** A soft light pool that drifts across the frame during held beats, so a hold never reads as a
+ *  frozen player (check_motion on the full-res render). Windows are in seconds on the video clock. */
+export const DriftLight: React.FC<{ windows: [number, number][] }> = ({ windows }) => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  const w = windows.find(([a, b]) => t >= a && t <= b);
+  if (!w) return null;
+  const [a, b] = w;
+  const p = (t - a) / (b - a);
+  const env = Math.min(1, (t - a) / 0.6, (b - t) / 0.6);
+  const x = -300 + p * 2500, y = 380 + 160 * Math.sin(p * Math.PI);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen", opacity: 0.16 * Math.max(0, env),
+      background: `radial-gradient(circle 620px at ${x}px ${y}px, rgba(255,240,210,1), rgba(255,240,210,0) 70%)` }} />
   );
 };

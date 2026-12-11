@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
 import { ACT1_END, ACT2_START, ACT2_END, ACT3_START, ACT3_END, ACT4_START, OUTRO_T, OUTRO_LEN, VIDEO_END, UP_NEXT, TAGLINE, MUSIC_DIPS } from "./timeline";
 import { Outro } from "../../brand/Outro";
-import { VoiceTrack, MusicBed } from "./common";
+import { VoiceTrack, MusicBed, DriftLight } from "./common";
 import { P0Hook, P0Sfx } from "./parts/P0Hook";
 import { P1Sepia, P1Sfx } from "./parts/P1Sepia";
 import { P2Eliza, P2Sfx } from "./parts/P2Eliza";
@@ -99,6 +99,26 @@ export const AiAct4: React.FC = () => (
       <Sequence from={Math.round(OUTRO_T * 30)} durationInFrames={Math.round(OUTRO_LEN * 30)}>
         <Outro tagline={TAGLINE} upNext={UP_NEXT} seconds={OUTRO_LEN} stingVolume={0.4} />
       </Sequence>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** The whole video, start to finish (all four approved acts + the single end slide). */
+export const VIDEO_SECONDS = Math.ceil(VIDEO_END);
+export const AiFull: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <P0Hook /><P1Sepia /><P2Eliza /><P3Winter />
+    <P4Chess /><P5Recipe /><P6Go /><P7Cases />
+    <P8Language /><P8Cases /><P9Science /><P10Clever />
+    <P11Future /><P12Awkward />
+    {/* held beats that read as still on the full-res render (check_motion, 2026-12-11) */}
+    <DriftLight windows={[[0.9, 5.4], [97.8, 101.0], [237.1, 240.6], [242.3, 245.1], [281.8, 285.0], [381.2, 386.9], [405.2, 411.0]]} />
+    <VoiceTrack />
+    <MusicBed endAt={OUTRO_T} dips={MUSIC_DIPS} />
+    <P0Sfx /><P1Sfx /><P2Sfx /><P3Sfx /><P4Sfx /><P5Sfx /><P6Sfx /><P7Sfx />
+    <P8Sfx /><P8CaseSfx /><P9Sfx /><P10Sfx /><P11Sfx />
+    <Sequence from={Math.round(OUTRO_T * 30)} durationInFrames={Math.round(OUTRO_LEN * 30)}>
+      <Outro tagline={TAGLINE} upNext={UP_NEXT} seconds={OUTRO_LEN} stingVolume={0.4} />
     </Sequence>
   </AbsoluteFill>
 );
