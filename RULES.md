@@ -22,6 +22,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 12. **Costs:** quote ElevenLabs (and any paid generation) cost plus balance before generating.
 13. **Final file checks:** `python scripts/check_motion.py`, `check_audio.py` and `check_direction.py` pass on the FINAL mp4. No frozen picture, no sound without its picture on screen.
 14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers. Short plain description (a two-line summary, chapters, one sources line, the AI note), **no hashtags** anywhere (owner, on advice from a YouTuber, 2026-12-11). The description always ends with the human-led AI note (template in `explainer-engine/README.md` → Publishing): it names the owner's part (idea, questions, story, creative decisions, review) first and the AI tools second. Keep it true to how that video was actually made.
+15. **End screen on every long video (owner, 2026-12-11):** last 10 seconds = Subscribe element + Video "Best for viewer". The API cannot set end screens: do it in YouTube Studio (Editor, End screen) after upload, before going Public. The outro card must stay clean in that window (no text under the two element spots).
 
 ---
 
