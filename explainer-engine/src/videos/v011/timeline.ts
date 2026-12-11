@@ -36,6 +36,11 @@ export const vt = makeVoiceTimeline(voice as VoiceLine[], {
     L056: 1.0, // case file slam
     L057: 0.9, // silence after "blackmail"
     L058: 1.0, // case file slam, tone flips to comic
+    L060: 1.6, // Act 3's "for now" hold ends before Act 4 speaks
+    L064: 0.8, // chart becomes a corridor
+    L066: 4.0, // doors slam faster and faster (set piece)
+    L069: 1.0, // pull out to the whole ribbon
+    L072: 3.0, // the next door creaks half open
   },
 });
 
@@ -53,6 +58,15 @@ export const ACT2_END = vt.end("L036") + 2.2;
 export const ACT3_START = ACT2_END;
 export const ACT3_END = vt.end("L059") + 2.5;
 
+/** Act 4 = script §11-13, then the end card and the channel outro. */
+export const ACT4_START = ACT3_END;
+export const CARD_T = vt.end("L072") + 2.5;
+export const OUTRO_T = CARD_T + 4.5;
+export const OUTRO_LEN = 5;
+export const VIDEO_END = OUTRO_T + OUTRO_LEN;
+export const TAGLINE = "Simulations where reality gets pushed until it gets awkward.";
+export const UP_NEXT = "The AI race Elon is quietly winning";
+
 /** Windows where the music bed dips out (designed silences). */
 export const MUSIC_DIPS: [number, number][] = [
   [vt.cue("L017", "never") - 0.05, vt.cue("L017", "won", 1, "end")],
@@ -60,6 +74,7 @@ export const MUSIC_DIPS: [number, number][] = [
   [vt.at("L025") - 3.2, vt.at("L025") + 0.4],
   [vt.at("L047") - 0.6, vt.at("L047") + 0.3],
   [vt.at("L057") - 0.9, vt.at("L057") + 0.3],
+  [vt.at("L072") - 3.0, vt.at("L072") + 0.2], // the creak, alone
 ];
 
 export const SFX = {

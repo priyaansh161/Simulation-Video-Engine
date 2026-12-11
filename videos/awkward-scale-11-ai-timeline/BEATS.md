@@ -47,3 +47,15 @@ Rhythm check: never three ▲ in a row (B13-B14 are two, B15 drops to △). Peak
 | B29 ▽ | 6:25 | the snack shop, the blazer | absurd laughter, a soft landing | "for now"... how fast is this going? | opens Act 4 |
 
 Rhythm note: B23-B25 are three spikes in a row. Kept on purpose: B24 is the act's acceleration montage and L048 "Then it stopped being just a chatbot" gives a 2 s breath inside it; engagement wins over the rule.
+
+## Act 4 (script §11-13)
+| Beat | Lines | Viewer feels | Loop |
+|---|---|---|---|
+| B30 △ | L060-L062 | "wait, it went from seconds to hours?" | opens: how fast? |
+| B31 ▲ | L063 | the line bends: unease | |
+| B32 ▲▲ | L064-L066 | doors slamming faster than you can read them: vertigo | pays every door of Acts 2-3 |
+| B33 ▽ | L067-L068 | relief: nobody knows, even experts keep moving | |
+| B34 ▲ | L069-L071 | the twist on the viewer: this video is AI | pays the title: the timeline includes its own narrator |
+| B35 ▽ | L072 | quiet, curious; a door creaks | opens: which door next? (comments) |
+| B36 | card + outro | warm close, Up Next | carries them to video 12 |
+Rhythm: build → spike → breather → twist → silence → close. Longest silence (4 s) goes to the doors, the second (3 s) to the creak.

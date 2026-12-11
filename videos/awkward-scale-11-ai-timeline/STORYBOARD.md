@@ -76,15 +76,17 @@ Beats: `BEATS.md` B17-B29. Palette per feeling: magenta (new era) → white/teal
 | 3.13 | wide sunny office shop | pop-in gags, locked-off for the blazer | absurd landing | fridge / cubes / AI in a blazer | 13 s | slam, palette to pastel | pops, comic thump |
 | 3.14 | split card | slow push on "for now" | land the act, open Act 4 | ✓ maths / ✗ business | 5 s | — | quiet |
 
-## ACT 4: Speed → future → awkward ending → outro (§11-13, ~1:45)
-| Shot | Visual | Transition | VO |
-|---|---|---|---|
-| 4.1 | Log chart: seconds → 1 h → 5 h, two doubling labels, grey chip line | wipe | §11 |
-| 4.2 | Sunset corridor of doors slamming (as style test), "IF the trend holds", 4 s hold | wipe | §12 |
-| 4.3 | Three futures split; power plug + Japan, emptying library, survey 2060 → 2047 | — | §12 |
-| 4.4 | Pull out: whole colourful ribbon 1950 → now with every door and case file; channel logo dot; "This video: written, voiced and animated with AI" | camera pull-out | §13 |
-| 4.5 | Next door creaks half open (3 s) | — | §13 |
-| 4.6 | Outro card + tagline + Up Next | — | — |
+## ACT 4: Speed → future → awkward ending → outro (§11-13, ~1:30) — director pass 2026-12-11
+Palette: violet dusk → sunset corridor (the future) → full rainbow ribbon (everything so far) → one warm door light → sunset end card.
+
+| Shot | Lines | What we see | Camera | Why this shot |
+|---|---|---|---|---|
+| 4.1 | L060-L063 | Stopwatch + task card "timed by a human expert"; log chart 1 sec → 1 year; three real dots (few seconds 2019, ~1 h early 2025, ~5 h Jan 2026) joined; "doubled every ~7 months", then "lately ~3" on the steeper tail | slow push along the line to its tip | the viewer must SEE the line bend upward before we ask "what if it keeps going" |
+| 4.2 | L064-L066 | Line runs on dotted (IF the trend holds) and the camera dives into it: sunset corridor; doors named as spoken (A DAY'S WORK · A WEEK · A MONTH); 4 s silence: they slam, faster each time, then A YEAR ?; padlocks click on "never gives back" | dive into the line, then a slow dolly down the corridor | the signature image of the video; the doors from every act now come one after another without waiting |
+| 4.3 | L067-L068 | Path splits in three: slows (plug "≈ Japan's electricity by 2030", emptying bookshelf "running out of human text"), steady, speeds up (white-hot); survey card flips 2060 → 2047, "13 years closer in one year" | lift up to see all three paths | honest uncertainty: three roads, not one prophecy |
+| 4.4 | L069-L071 | Huge pull-out: the whole rainbow ribbon 1950 → now, every door and case-file badge on it; a new dot at the end: the channel's orbit logo; "This video: written, voiced and animated with AI"; the pen drawing the ribbon's tip is held by a robot hand | pull-out from the tip to the whole timeline | the "awkward" turn: the narrator is part of the timeline. Payoff of the whole video |
+| 4.5 | L072 (+3 s before) | Past "now", one door alone in the dark creaks half open, warm light spills; "Which door is next?" / "Tell me in the comments" | slow push into the gap | ends on an open question (open loop for comments), not a full stop |
+| 4.6 | end card | Light fills the frame → sunset card: tagline + UP NEXT; then the channel outro (logo + sting) | still, then outro | rule: tagline + Up Next; the sting belongs only here |
 
 ## Sound
 Pen scratch on draws, pop on icons, thump on case files and doors (pitch rises as doors speed up), paper rustle in sepia, terminal beeps in 1960s, ice creak in winter, stone clack on Go, splash/crash on the boat. All ducked under voice. Music: quiet bed under narration; swells only in the held beats. New SFX/music cost credits: quote first.

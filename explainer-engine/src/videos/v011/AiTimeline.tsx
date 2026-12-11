@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { ACT1_END, ACT2_START, ACT2_END, ACT3_START, ACT3_END, MUSIC_DIPS } from "./timeline";
+import { ACT1_END, ACT2_START, ACT2_END, ACT3_START, ACT3_END, ACT4_START, OUTRO_T, OUTRO_LEN, VIDEO_END, UP_NEXT, MUSIC_DIPS } from "./timeline";
+import { Outro } from "../../brand/Outro";
 import { VoiceTrack, MusicBed } from "./common";
 import { P0Hook, P0Sfx } from "./parts/P0Hook";
 import { P1Sepia, P1Sfx } from "./parts/P1Sepia";
@@ -14,6 +15,7 @@ import { P8Language, P8Sfx } from "./parts/P8Language";
 import { P8Cases, P8CaseSfx } from "./parts/P8Cases";
 import { P9Science, P9Sfx } from "./parts/P9Science";
 import { P10Clever, P10Sfx } from "./parts/P10Clever";
+import { P11Future, P12Awkward, P11Sfx } from "./parts/P11Future";
 
 // Video 11: AI timeline. Colourful flat-2D explainer (kit: math/Flat). Acts are added one at a time after owner approval.
 export const ACT1_SECONDS = Math.ceil(ACT1_END);
@@ -76,6 +78,27 @@ export const AiAct3: React.FC = () => (
       <P8CaseSfx />
       <P9Sfx />
       <P10Sfx />
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Act 4 preview (script §11-13 + end card + channel outro), with a 2.5 s lead-in from the end of Act 3. */
+export const ACT4_SECONDS = Math.ceil(VIDEO_END - ACT4_START + LEAD);
+export const AiAct4: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <Sequence from={-Math.round((ACT4_START - LEAD) * 30)} layout="none">
+      <AbsoluteFill>
+        <P10Clever />
+        <P11Future />
+        <P12Awkward />
+      </AbsoluteFill>
+      <VoiceTrack />
+      <MusicBed endAt={OUTRO_T} dips={MUSIC_DIPS} />
+      <P10Sfx />
+      <P11Sfx />
+      <Sequence from={Math.round(OUTRO_T * 30)} durationInFrames={Math.round(OUTRO_LEN * 30)}>
+        <Outro line={`Up next: ${UP_NEXT}`} stingVolume={0.4} />
+      </Sequence>
     </Sequence>
   </AbsoluteFill>
 );
