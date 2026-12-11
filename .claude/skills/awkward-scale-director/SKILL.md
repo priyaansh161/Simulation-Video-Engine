@@ -1,6 +1,6 @@
 ---
 name: awkward-scale-director
-description: Use BEFORE writing a script, shot list or storyboard, and again BEFORE approving any rendered act, for any Awkward Scale video (3D what-if simulation in engine/ or explainer in explainer-engine/). Runs the professional pipeline - premise, emotional arc, beat sheet, shot design with a reason for every shot, sound plan, then a director's review of rendered frames - so videos feel authored, not assembled from rules. Works with RULES.md (hard rules + defaults).
+description: Use BEFORE writing a script, shot list or storyboard, and again BEFORE approving any rendered act, for any Awkward Scale video (3D what-if simulation in engine/ or explainer in the sibling repo Awkward Scale Explainer Engine/). Runs the professional pipeline - premise, emotional arc, beat sheet, shot design with a reason for every shot, sound plan, then a director's review of rendered frames - so videos feel authored, not assembled from rules. Works with RULES.md (hard rules + defaults).
 ---
 
 # Awkward Scale Director
@@ -79,7 +79,7 @@ Never ask the owner to approve an act until you have done this yourself on rende
 
 ## Lane notes
 **3D what-if (engine/):** compose in 3 layers; use `kit/Director.tsx` shot types and rotate every 5-12 s; use `AimedCamera`; shift `WorldMood`/`PostFX grade` with the escalation; make NPCs react to each rung so the world confirms the event is real; put one human-scale anchor in every wide shot.
-**Explainer (explainer-engine/):** the screen is a stage; one main idea per beat, drawn on the word that names it; camera (`MathCamera`) pushes in on the key thing and pulls back for context; use the era palette to carry emotion; case-file stamps/doors/slams are the "spikes", chapter changes (circle wipe) are the breathers; hold plateaus while the number is spoken.
+**Explainer (../Awkward Scale Explainer Engine/):** the screen is a stage; one main idea per beat, drawn on the word that names it; camera (`MathCamera`) pushes in on the key thing and pulls back for context; use the era palette to carry emotion; case-file stamps/doors/slams are the "spikes", chapter changes (circle wipe) are the breathers; hold plateaus while the number is spoken.
 
 ## Output discipline
 Keep PREMISE/BEATS/STORYBOARD/REVIEW files short and plain. Tell the owner in plain words, one question at a time. Quote credits and balances before any paid generation. After the video, add new reusable lessons to LESSONS.md (one line each) and, if a rule here proved wrong or missing, edit this skill.

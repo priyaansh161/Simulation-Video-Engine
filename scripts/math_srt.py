@@ -14,8 +14,8 @@ from pathlib import Path
 
 vid, out = sys.argv[1], Path(sys.argv[2])
 root = Path(__file__).resolve().parents[1] / "engine" / "src" / "videos" / vid
-if not root.exists():  # explainer-lane videos (v011+) live in explainer-engine/
-    root = Path(__file__).resolve().parents[1] / "explainer-engine" / "src" / "videos" / vid
+if not root.exists():  # explainer-lane videos (v011+) live in the sibling repo
+    root = Path(__file__).resolve().parents[2] / "Awkward Scale Explainer Engine" / "src" / "videos" / vid
 lines = json.loads((root / "data" / "voice.json").read_text(encoding="utf-8"))
 ts = (root / "timeline.ts").read_text(encoding="utf-8")
 num = lambda k: float(re.search(rf"\b{k}:\s*([\d.]+)", ts).group(1))

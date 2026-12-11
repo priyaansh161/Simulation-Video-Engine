@@ -133,7 +133,7 @@ Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 b
 - Micro scales: place tiny objects in render space relative to the camera owner (`(q − p)·S` on the CPU), and wrap surrounding fields in a box that travels with him (`videos/v005/Micro.tsx`).
 
 ## Math lane boundary (owner rule, 2026-12-07)
-> **Moved (2026-12-10):** the explainer lane is now its own project in `../explainer-engine/`. The copy below in `src/math/` and `src/videos/v006/` is frozen; do all new explainer work there.
+> **Moved (2026-12-10, own repo 2026-12-11):** the explainer lane is now its own repo in `../../Awkward Scale Explainer Engine/`. The copy below in `src/math/` and `src/videos/v006/` is frozen; do all new explainer work there.
 
 `src/math/` is a separate add-on for black-screen math videos (video 06+). It must never change how the world engine works:
 - `src/math/` imports only `react`, `remotion`, `@remotion/*` and its own files. It never imports from `three/`, `pov/`, `kit/`, `worlds/`, `destructible/`, `physics/`.

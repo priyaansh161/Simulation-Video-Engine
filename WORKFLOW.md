@@ -21,7 +21,7 @@ Rendering and waiting on a background render cost nothing.
 1. Owner gives topic → `videos/awkward-scale-NN-slug/` with `numbers.py` or `FACTS.md`, then PREMISE → BEATS → SCRIPT (`**VO (mood):**` lines) → STORYBOARD. Owner approves.
 2. Narration: `python scripts/narrate.py videos/<folder>/SCRIPT.md vNNN --final` (current voice Brandon; quote credits first). One line: `--only L012`. Sample 2-3 lines before the full run.
 3. SFX: `python scripts/sfx.py name "prompt" --seconds N --final`. Music: `python scripts/music.py name "prompt" SECONDS --final`.
-4. Build act by act (3D: `engine/src/videos/vNNN/`; explainer: `explainer-engine/src/videos/vNNN/`), low-res preview + contact sheet + director's review → owner approves each act.
+4. Build act by act (3D: `engine/src/videos/vNNN/`; explainer: `../Awkward Scale Explainer Engine/src/videos/vNNN/`, after `python scripts/pull_audio.py vNNN` there), low-res preview + contact sheet + director's review → owner approves each act.
 5. Render each act, join and mix (`scripts/assemble.py`), run the three checks on the final file.
 6. Thumbnail, `metadata.json` (title, chapters, sources, credits, AI note) → `python scripts/youtube_upload.py video.mp4 metadata.json --thumbnail thumb.png` (Private by default). Add the `.srt` by hand in Studio.
 7. Add lessons to LESSONS.md, commit and push.

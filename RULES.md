@@ -8,7 +8,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 
 ## Part A. Hard rules (never bend)
 
-1. **India maps:** official boundaries only (`engine/src/data/world_ind.json`, `explainer-engine/src/data/world_ind.json`, `procEarthTexture()` / `earthTexture()`).
+1. **India maps:** official boundaries only (`engine/src/data/world_ind.json`, `../Awkward Scale Explainer Engine/src/data/world_ind.json`, `procEarthTexture()` / `earthTexture()`).
 2. **Secrets:** keys in `.env`, OAuth in `secrets/`. Never print, log or commit them.
 3. **Publishing:** upload Private or Scheduled. Public only when the owner says so for that video.
 4. **Git and the two agents:** `git pull` first. Commit and push to `main` when a piece of work is done, and always before publishing. One agent per task. Never read or edit Antigravity's folder (Claude only via git, only when the owner asks). Take the next free video number from the table at the end and use it for asset ids.
@@ -21,7 +21,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 11. **Never templated:** every video has its own concept, set pieces and ending. Shared brand elements only.
 12. **Costs:** quote ElevenLabs (and any paid generation) cost plus balance before generating.
 13. **Final file checks:** `python scripts/check_motion.py`, `check_audio.py` and `check_direction.py` pass on the FINAL mp4. No frozen picture, no sound without its picture on screen.
-14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers. Short plain description (a two-line summary, chapters, one sources line, the AI note), **no hashtags** anywhere (owner, on advice from a YouTuber, 2026-12-11). The description always ends with the human-led AI note (template in `explainer-engine/README.md` → Publishing): it names the owner's part (idea, questions, story, creative decisions, review) first and the AI tools second. Keep it true to how that video was actually made.
+14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers. Short plain description (a two-line summary, chapters, one sources line, the AI note), **no hashtags** anywhere (owner, on advice from a YouTuber, 2026-12-11). The description always ends with the human-led AI note (template in `../Awkward Scale Explainer Engine/README.md` → Publishing): it names the owner's part (idea, questions, story, creative decisions, review) first and the AI tools second. Keep it true to how that video was actually made.
 15. **End screen on every long video (owner, 2026-12-11):** last 10 seconds = Subscribe element + Video "Best for viewer". The API cannot set end screens: do it in YouTube Studio (Editor, End screen) after upload, before going Public. The outro card must stay clean in that window (no text under the two element spots).
 
 ---
@@ -42,7 +42,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 - Low-poly is not low-effort: small details at every scale, a world that never ends (no slab edge, layered skyline in every direction).
 - Rich materials via `surfaceMat` tiers; haze that starts beyond the foreground so near colours stay sharp; local lights (strobes, fire glow); `PostFX grade`.
 - Crisp blocky architecture; fire, smoke, plasma and storms are smooth shader effects whose shape comes from translucent particles, never a solid opaque core.
-- **Explainer lane:** colourful flat 2D or black-stage Pi style (`explainer-engine/`); one palette per era or mood.
+- **Explainer lane:** colourful flat 2D or black-stage Pi style (`../Awkward Scale Explainer Engine/`); one palette per era or mood.
 - Thumbnails may go cinematic or photoreal; clean bold one-line header.
 
 ### B3. Camera and editing
@@ -75,7 +75,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 ### B7. Production
 - Fresh session per video, Opus 5.5 by default (WORKFLOW.md has the cost rules).
 - Owner approves premise, script and shot list in text; then act by act: build, low-res preview with voice, contact sheet every 1.5 s, director's review, owner approves the act, next act. Full render at the end.
-- Build reusable parts into the engine (`engine/` for 3D, `explainer-engine/src/math/` for explainers; `engine/src/math/` is frozen).
+- Build reusable parts into the engine (`engine/` for 3D, `../Awkward Scale Explainer Engine/src/math/` for explainers; `engine/src/math/` is frozen).
 - After each video, add only the new, reusable lessons to `LESSONS.md` (one line each, under its topic).
 
 ---
@@ -87,7 +87,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 | Token-cheap workflow, commands | `WORKFLOW.md` |
 | Engine and render gotchas (read when you hit that topic) | `LESSONS.md` |
 | 3D engine parts | `engine/README.md` |
-| Explainer engine | `explainer-engine/README.md` |
+| Explainer engine | `../Awkward Scale Explainer Engine/README.md` |
 | Palette, fonts | `brand/STYLE_GUIDE.md` |
 | Reference-video studies (inspiration only, never copy) | `STYLE_REFERENCE.md` |
 | APIs and keys setup | `SETUP.md` |
