@@ -38,14 +38,17 @@ export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.07 }) => (
   </svg>
 );
 
-/** A scene layer: circle-wipes in at `a` from (cx, cy), unmounts after `b`. */
-export const Scene: React.FC<{ a: number; b: number; cx?: number; cy?: number; bg: string; filter?: string; children: React.ReactNode }> = ({ a, b, cx = 960, cy = 540, bg, filter, children }) => {
+/** A scene layer: circle-wipes in at `a` from (cx, cy), unmounts after `b`.
+ * `drift` = a slow camera sway of the contents (keeps held beats alive: motion check fails on >2 s still frames). */
+export const Scene: React.FC<{ a: number; b: number; cx?: number; cy?: number; bg: string; filter?: string; drift?: boolean; children: React.ReactNode }> = ({ a, b, cx = 960, cy = 540, bg, filter, drift, children }) => {
   const t = useT();
   if (t < a || t > b) return null;
   const r = easeOut((t - a) / 0.75) * 2300;
+  const k = 1.02 + 0.015 * Math.sin((2 * Math.PI * t) / 13);
+  const dx = 10 * Math.sin((2 * Math.PI * t) / 21), dy = 7 * Math.sin((2 * Math.PI * t) / 17 + 1);
   return (
     <AbsoluteFill style={{ clipPath: a === 0 ? undefined : `circle(${r}px at ${cx}px ${cy}px)`, background: bg, filter }}>
-      {children}
+      {drift ? <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) scale(${k})` }}>{children}</AbsoluteFill> : children}
     </AbsoluteFill>
   );
 };
