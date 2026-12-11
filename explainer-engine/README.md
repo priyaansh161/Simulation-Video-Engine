@@ -51,5 +51,8 @@ npm run typecheck
 
 ## Publishing (YouTube text)
 - Description stays short and plain: a two-line summary, chapters, one sources line, the AI note. **No hashtags**, no long keyword blocks (owner, on advice from a YouTuber, 2026-12-11; RULES.md Part A #14).
+- **Last line of every description (owner, 2026-12-11):** a human-led AI note. The owner comes up with the ideas, questions and story and directs and reviews every video, so say that first, then the AI tools. Template:
+  > Created by the Awkward Scale creator: the idea, the questions, the story and every creative decision are mine. AI tools helped draft the script and made the voice, animation and sound under my direction, and I review every cut before it goes out.
+  Adjust the tool list to what that video really used, and never claim something the owner didn't do. Why: so viewers and YouTube see a human-made channel that uses AI tools, not a fully automated one (monetisation risk).
 - Worked example: `videos/awkward-scale-11-ai-timeline/metadata.json` (title, ~850-char description, 4 hidden tags).
 - Thumbnail as a still comp (e.g. `V011-Thumb`, 1280x720): one bold header line. `npx remotion still src/index.ts V011-Thumb thumbnail.png`.
