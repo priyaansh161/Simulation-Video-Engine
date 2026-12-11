@@ -78,7 +78,12 @@ Never ask the owner to approve an act until you have done this yourself on rende
 10. The ending just stops (no landing, no human-scale image).
 
 ## High-intensity escalation sims (doubling, "every X gets bigger")
-Studied 2026-12-11 against a benchmark (see `videos/awkward-scale-02-fred-doubling/BENCHMARK_INTENSITY.md`): it had 62 cuts in 6.5 min; our 02 had 1 in 8.5 min. Defaults:
+Studied 2026-12-11 against two benchmarks (see `videos/awkward-scale-02-fred-doubling/BENCHMARK_INTENSITY.md`): they cut every 6-8 s; our 02 cut once in 8.5 min. Defaults:
+- **A rival at every rung.** Turn the ladder into a race against real named things (vehicles, animals, records). Each one passes, then gets caught, in one shared frame with a name/speed/year card. A ranking list in the HUD that moves the hero up.
+- **Stay in the world the viewer can read.** Bend the setup (a rule like "his shoes grip anything") so the action stays in a known place instead of drifting into abstract space.
+- **Damage ladder tied to the numbers:** small human effects first (coffee spilled, paper flying), then cars, windows, road, street. Say the force while the picture shows what it does.
+- **One yardstick that shrinks** (for example New York to LA: 8 h, 67 min, 6 min, 21 s), repeated every few rungs with a small map card.
+- **Cold open at the peak with a debt** ("a few minutes ago you were losing to a bicycle"), paid off when the story catches up.
 - **A loop with a home base.** Each rung is one loop (wind-up, release, peak, return). Come back to the same locked-off place every rung so the viewer measures change themself.
 - **Damage persists and piles up.** Dust, cracks, debris, thrown cars, broken glass stay in the world and get worse each rung. Never reset the set. Show, don't say.
 - **A witness shot every rung:** a static outside camera that sees the event hit the world (car flips, dust wall rolls at the lens). POV is for speed; the witness shot is for power.
