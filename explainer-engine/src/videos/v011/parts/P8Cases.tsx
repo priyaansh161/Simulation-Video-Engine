@@ -170,7 +170,7 @@ export const P8CaseSfx: React.FC = () => {
   const k = T();
   return (
     <>
-      <Sfx src={SFX.thump} t0={k.l42 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
+      <Sfx src={SFX.slap} t0={k.l42 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
       <Sfx src={SFX.pop} t0={k.alive - 0.3} dur={0.4} vol={0.3} />
       <Sfx src={SFX.thump} t0={k.publicW - 0.15} dur={0.5} vol={0.4} rate={1.3} />
       <Sfx src={SFX.thump} t0={k.job - 0.05} dur={0.6} vol={0.5} rate={1.1} />
@@ -179,7 +179,7 @@ export const P8CaseSfx: React.FC = () => {
       <Sfx src={SFX.pop} t0={k.wife - 0.2} dur={0.4} vol={0.3} rate={0.8} />
       <Sfx src={SFX.thump} t0={k.room + 0.2} dur={0.9} vol={0.65} rate={0.75} />
       <Sfx src={SFX.thump} t0={k.e44 - 0.2} dur={0.5} vol={0.35} rate={1.5} />
-      <Sfx src={SFX.thump} t0={k.l45 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
+      <Sfx src={SFX.slap} t0={k.l45 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
       <Sfx src={SFX.pop} t0={k.stuck - 0.3} dur={0.4} vol={0.25} />
       <Sfx src={SFX.pop} t0={k.hired - 0.3} dur={0.4} vol={0.3} rate={1.2} />
       <Sfx src={SFX.pop} t0={k.jokingly - 0.2} dur={0.4} vol={0.3} rate={1.4} />

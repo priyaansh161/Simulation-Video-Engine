@@ -394,17 +394,19 @@ export const P11Sfx: React.FC = () => {
   const slams = slamAt(k);
   return (
     <>
-      <Sfx src={SFX.pen} t0={k.times} dur={1.6} vol={0.18} loop rate={2.4} />
+      <Sfx src={SFX.tick} t0={k.times} dur={1.8} vol={0.3} />
       <Sfx src={SFX.pop} t0={k.expert - 0.3} dur={0.3} vol={0.25} />
       <Sfx src={SFX.pen} t0={k.secs + 0.3} dur={k.five - k.secs} vol={0.18} loop />
       {[k.secs, k.hour, k.five].map((x, i) => <Sfx key={i} src={SFX.pop} t0={x - 0.15} dur={0.4} vol={0.35} rate={0.9 + i * 0.2} />)}
       <Sfx src={SFX.pop} t0={k.seven - 0.2} dur={0.3} vol={0.25} />
       <Sfx src={SFX.pop} t0={k.three - 0.2} dur={0.3} vol={0.3} rate={1.3} />
       <Sfx src={SFX.pen} t0={k.doubling - 0.6} dur={1.6} vol={0.2} loop rate={1.6} />
+      <Sfx src={SFX.whoosh} t0={k.l65 - 0.8} dur={1} vol={0.4} />
+      <Sfx src={SFX.whoosh} t0={k.l69 - 0.5} dur={1} vol={0.35} rate={0.8} />
       {[k.day, k.week, k.month].map((x, i) => <Sfx key={`a${i}`} src={SFX.pop} t0={x - 0.2} dur={0.3} vol={0.25} rate={0.8 + i * 0.2} />)}
       {/* the 4 s of slams, rising */}
       {slams.map((x, i) => <Sfx key={`s${i}`} src={SFX.thump} t0={x} dur={0.9} vol={0.85 - i * 0.08} rate={0.85 + i * 0.14} />)}
-      {[0, 1, 2, 3].map((i) => <Sfx key={`l${i}`} src={SFX.pop} t0={k.never - 0.2 + i * 0.15} dur={0.25} vol={0.3} rate={1.8} />)}
+      {[0, 1, 2, 3].map((i) => <Sfx key={`l${i}`} src={SFX.lock} t0={k.never - 0.2 + i * 0.15} dur={0.5} vol={0.45} />)}
       <Sfx src={SFX.pen} t0={k.slow - 0.2} dur={1.0} vol={0.2} loop />
       <Sfx src={SFX.pop} t0={k.elec - 0.2} dur={0.3} vol={0.25} />
       <Sfx src={SFX.pop} t0={k.words - 0.2} dur={0.3} vol={0.25} />
@@ -413,10 +415,10 @@ export const P11Sfx: React.FC = () => {
       {Array.from({ length: 6 }, (_, i) => <Sfx key={`y${i}`} src={SFX.pop} t0={k.thirteen - 0.2 + i * 0.15} dur={0.15} vol={0.18} rate={2} />)}
       <Sfx src={SFX.thump} t0={k.single - 0.3} dur={0.6} vol={0.4} rate={1.2} />
       {/* 4.4 */}
-      <Sfx src={SFX.pop} t0={k.scripted - 0.2} dur={0.5} vol={0.4} rate={0.7} />
+      <Sfx src={SFX.shimmer} t0={k.scripted - 0.2} dur={1.4} vol={0.35} />
       <Sfx src={SFX.pen} t0={k.drawn - 0.4} dur={2.4} vol={0.22} loop />
       {/* the creak: low slow pen scrape, alone */}
-      <Sfx src={SFX.pen} t0={k.l72 - 2.4} dur={2.2} vol={0.35} rate={0.35} />
+      <Sfx src={SFX.creak} t0={k.l72 - 2.4} dur={2.8} vol={0.55} />
     </>
   );
 };

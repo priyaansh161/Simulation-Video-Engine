@@ -79,8 +79,16 @@ export const MUSIC_DIPS: [number, number][] = [
 ];
 
 export const SFX = {
-  pen: staticFile("sfx/v006_pen.mp3"),
-  pop: staticFile("sfx/v006_pop.mp3"),
-  thump: staticFile("sfx/v006_thump.mp3"),
+  // ElevenLabs, generated for this video 2026-12-11
+  pen: staticFile("sfx/v011_pen.mp3"),
+  pop: staticFile("sfx/v011_pop.mp3"),
+  thump: staticFile("sfx/v011_door_slam.mp3"),
+  slap: staticFile("sfx/v011_case_slap.mp3"),
+  stamp: staticFile("sfx/v011_stamp.mp3"),
+  lock: staticFile("sfx/v011_lock_click.mp3"),
+  whoosh: staticFile("sfx/v011_whoosh.mp3"),
+  creak: staticFile("sfx/v011_creak.mp3"),
+  tick: staticFile("sfx/v011_tick.mp3"),
+  shimmer: staticFile("sfx/v011_shimmer.mp3"),
   sting: staticFile("sfx/outro_sting.mp3"),
 };

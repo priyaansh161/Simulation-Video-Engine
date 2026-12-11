@@ -284,7 +284,7 @@ export const P4Sfx: React.FC = () => {
       {Array.from({ length: 14 }, (_, i) => <Sfx key={`p${i}`} src={SFX.pop} t0={k.billion - 0.5 + i * 0.17} dur={0.2} vol={0.08 + 0.01 * (i % 3)} rate={1.4 + (i % 5) * 0.15} />)}
       {/* silence before the lock, then one click */}
       <Sfx src={SFX.pop} t0={k.closes - 0.55} dur={0.3} vol={0.2} rate={0.8} />
-      <Sfx src={SFX.thump} t0={k.closes} dur={0.4} vol={0.5} rate={2.2} />
+      <Sfx src={SFX.lock} t0={k.closes} dur={0.4} vol={0.5} rate={1} />
     </>
   );
 };

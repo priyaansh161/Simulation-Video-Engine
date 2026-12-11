@@ -244,7 +244,7 @@ export const P7Sfx: React.FC = () => {
       <Sfx src={SFX.pen} t0={k.a + 0.4} dur={8} vol={0.06} loop rate={0.4} />
       {hitsAt.map((t0, i) => <Sfx key={i} src={SFX.pop} t0={t0} dur={0.25} vol={0.22} rate={1.8} />)}
       <Sfx src={SFX.thump} t0={k.e31 - 0.4} dur={0.6} vol={0.4} rate={1.6} />
-      <Sfx src={SFX.thump} t0={k.never} dur={0.5} vol={0.35} rate={2} />
+      <Sfx src={SFX.lock} t0={k.never} dur={0.5} vol={0.35} rate={1} />
       <Sfx src={SFX.pop} t0={k.beat - 0.1} dur={0.4} vol={0.3} />
       <Sfx src={SFX.pop} t0={k.asked - 0.3} dur={0.4} vol={0.3} rate={1.1} />
       <Sfx src={SFX.pop} t0={k.meant - 0.3} dur={0.4} vol={0.3} rate={0.8} />

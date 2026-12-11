@@ -112,7 +112,7 @@ export const AiFull: React.FC = () => (
     <P8Language /><P8Cases /><P9Science /><P10Clever />
     <P11Future /><P12Awkward />
     {/* held beats that read as still on the full-res render (check_motion, 2026-12-11) */}
-    <DriftLight windows={[[0.9, 5.4], [97.8, 101.0], [237.1, 240.6], [242.3, 245.1], [281.8, 285.0], [381.2, 386.9], [405.2, 411.0]]} />
+    <DriftLight windows={[[0.9, 5.4], [97.8, 101.0], [237.1, 240.6], [242.3, 245.1], [281.8, 285.0], [381.2, 386.9], [405.2, 411.0]]} pale={[[237, 246]]} />
     <VoiceTrack />
     <MusicBed endAt={OUTRO_T} dips={MUSIC_DIPS} />
     <P0Sfx /><P1Sfx /><P2Sfx /><P3Sfx /><P4Sfx /><P5Sfx /><P6Sfx /><P7Sfx />

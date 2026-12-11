@@ -86,3 +86,8 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 
 ## Later: the 30-video audience review
 When the channel reaches 25-30 published videos, whoever publishes the 30th flags it to the owner. Then study retention drops, the funnel (impressions → CTR → first 30 s → average view duration → end-screen → subs) and compare lane, topic, length, hook, thumbnail, pacing and builder. Output: keep / stop / try lists applied to RULES.md. Until then, log each video's 48 h and 7 d numbers here. The `retention-audit` and `yt-retention` skills help.
+- (v011) Low-res act previews can pass check_motion while the full-res render fails: run check_motion on the full-res final early, not only on previews.
+- (v011) Held beats: a slow drifting light pool (screen blend) fixes "frozen" holds on dark scenes; on pale/cream scenes use a soft shade (multiply) instead — a light pool is invisible there.
+- (v011) To patch a few seconds of a long render: render only those frames (`--frames=a-b`) and overlay them with ffmpeg `overlay=enable='between(t,a,b)'` instead of re-rendering 40 min.
+- (v011) Render picture (`--muted`) and audio (`--codec=wav`) separately, then mux + loudnorm + alimiter (limit 0.82) — sound changes don't need a picture re-render, and true peak stays under -1 dBTP.
+- (v011) ElevenLabs actual costs were far under the quote: 10 SFX + 120 s music ≈ 160 credits (quote said ~2,700). Music is cheap; keep quoting, but expect less.

@@ -145,6 +145,7 @@ export const P9Sfx: React.FC = () => {
     <>
       <Sfx src={SFX.pop} t0={k.a + 0.2} dur={0.3} vol={0.25} />
       <Sfx src={SFX.thump} t0={k.chatbot} dur={0.7} vol={0.5} rate={1.2} />
+      <Sfx src={SFX.shimmer} t0={k.chatbot} dur={1.4} vol={0.35} />
       {Array.from({ length: 8 }, (_, i) => <Sfx key={i} src={SFX.pop} t0={k.chatbot + i * 0.05} dur={0.15} vol={0.1} rate={1.5 + i * 0.1} />)}
       <Sfx src={SFX.pen} t0={k.predicted - 0.2} dur={2.6} vol={0.18} loop rate={0.8} />
       <Sfx src={SFX.pop} t0={k.every - 0.1} dur={0.3} vol={0.25} />

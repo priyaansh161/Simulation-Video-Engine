@@ -288,7 +288,7 @@ export const P6Sfx: React.FC = () => {
       {GAME.map((_, i) => (i % 3 === 0 ? <Sfx key={i} src={SFX.pop} t0={k.l24 + 0.3 + i * 0.09} dur={0.15} vol={0.1} rate={2.0} /> : null))}
       {[0, 1, 2].map((i) => <Sfx key={`x${i}`} src={SFX.pop} t0={k.mistake - 0.2 + i * 0.18} dur={0.3} vol={0.2} rate={1.1 + i * 0.1} />)}
       {/* 3 s of silence (music dips), then one stone */}
-      <Sfx src={SFX.thump} t0={tLand} dur={1.2} vol={0.7} rate={1.8} />
+      <Sfx src={SFX.lock} t0={tLand} dur={1.2} vol={0.7} rate={1} />
       <Sfx src={SFX.pop} t0={tLand} dur={0.4} vol={0.4} rate={0.7} />
       <Sfx src={SFX.pop} t0={k.wasnt} dur={0.4} vol={0.25} />
       <Sfx src={SFX.thump} t0={k.own - 0.1} dur={0.8} vol={0.45} rate={1.6} />
@@ -298,7 +298,7 @@ export const P6Sfx: React.FC = () => {
       <Sfx src={SFX.thump} t0={k.human28} dur={0.4} vol={0.35} rate={1.6} />
       <Sfx src={SFX.pen} t0={k.hours - 0.6} dur={2.2} vol={0.2} loop rate={2.2} />
       <Sfx src={SFX.pop} t0={k.strongest - 0.1} dur={0.5} vol={0.4} rate={0.9} />
-      <Sfx src={SFX.thump} t0={k.l29 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
+      <Sfx src={SFX.slap} t0={k.l29 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
       {Array.from({ length: 17 }, (_, i) => <Sfx key={`r${i}`} src={SFX.pop} t0={k.amateur - 0.2 + i * ((k.fourteen - k.amateur) / 17)} dur={0.15} vol={0.12} rate={1.9} />)}
       <Sfx src={SFX.thump} t0={k.fourteen} dur={0.6} vol={0.45} rate={1.3} />
       <Sfx src={SFX.pop} t0={k.another - 0.15} dur={0.4} vol={0.35} rate={1.2} />

@@ -346,7 +346,7 @@ export const P10Sfx: React.FC = () => {
   const k = T();
   return (
     <>
-      <Sfx src={SFX.thump} t0={k.l52 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
+      <Sfx src={SFX.slap} t0={k.l52 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
       <Sfx src={SFX.thump} t0={k.door52} dur={0.5} vol={0.35} rate={1.6} />
       <Sfx src={SFX.pen} t0={k.y2025 - 0.1} dur={0.5} vol={0.12} rate={0.6} />
       <Sfx src={SFX.pop} t0={k.couldnt} dur={0.3} vol={0.2} rate={0.7} />
@@ -354,20 +354,20 @@ export const P10Sfx: React.FC = () => {
       <Sfx src={SFX.pen} t0={k.file + 0.3} dur={1.0} vol={0.2} loop rate={2.2} />
       <Sfx src={SFX.thump} t0={k.winning - 0.15} dur={0.6} vol={0.55} rate={1.3} />
       <Sfx src={SFX.pop} t0={k.winning + 0.5} dur={0.4} vol={0.3} rate={0.9} />
-      <Sfx src={SFX.thump} t0={k.l54 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
-      <Sfx src={SFX.thump} t0={k.broke} dur={0.6} vol={0.45} rate={2.0} />
+      <Sfx src={SFX.slap} t0={k.l54 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
+      <Sfx src={SFX.lock} t0={k.broke} dur={0.6} vol={0.45} rate={1} />
       <Sfx src={SFX.pen} t0={k.looked - 0.1} dur={1.2} vol={0.12} rate={0.5} />
       <Sfx src={SFX.pop} t0={k.door55 - 0.2} dur={0.4} vol={0.3} rate={0.8} />
       <Sfx src={SFX.pop} t0={k.side - 0.6} dur={0.4} vol={0.3} rate={1.3} />
-      <Sfx src={SFX.thump} t0={k.l56 - 1.0} dur={0.7} vol={0.6} rate={1.0} />
+      <Sfx src={SFX.slap} t0={k.l56 - 1.0} dur={0.7} vol={0.6} rate={1.0} />
       <Sfx src={SFX.pen} t0={k.rewrote} dur={0.8} vol={0.2} loop rate={2.2} />
       <Sfx src={SFX.pop} t0={k.madeup - 0.2} dur={0.3} vol={0.25} rate={0.9} />
       <Sfx src={SFX.thump} t0={k.blackmail - 0.2} dur={0.8} vol={0.5} rate={0.6} />
       {/* 0.9 s silence (music dips), then the lab reveal */}
       {[0, 1, 2, 3].map((i) => <Sfx key={`l${i}`} src={SFX.pop} t0={k.traps - 0.3 + i * 0.12} dur={0.2} vol={0.18} rate={1.3} />)}
       {[0, 1, 2].map((i) => <Sfx key={`t${i}`} src={SFX.pop} t0={k.test57 + i * 0.2} dur={0.2} vol={0.25} rate={1.6} />)}
-      <Sfx src={SFX.thump} t0={k.l58 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
-      {[0, 1, 2, 3, 4].map((i) => <Sfx key={`q${i}`} src={SFX.thump} t0={k.cubes - 0.1 + i * 0.12 + 0.25} dur={0.3} vol={0.3} rate={1.8} />)}
+      <Sfx src={SFX.slap} t0={k.l58 - 1.0} dur={0.7} vol={0.6} rate={1.1} />
+      {[0, 1, 2, 3, 4].map((i) => <Sfx key={`q${i}`} src={SFX.lock} t0={k.cubes - 0.1 + i * 0.12 + 0.25} dur={0.3} vol={0.3} rate={1} />)}
       <Sfx src={SFX.pop} t0={k.loss - 0.2} dur={0.3} vol={0.3} rate={0.8} />
       <Sfx src={SFX.pop} t0={k.person - 0.2} dur={0.3} vol={0.3} rate={1.2} />
       <Sfx src={SFX.pop} t0={k.blazer - 0.1} dur={0.5} vol={0.4} rate={0.7} />
