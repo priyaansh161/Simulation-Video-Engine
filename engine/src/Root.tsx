@@ -55,6 +55,7 @@ import { V010Act3, ACT3_DURATION as V010_ACT3_DUR } from "./videos/v010/Act3";
 import { V010Act4, ACT4_DURATION as V010_ACT4_DUR } from "./videos/v010/Act4";
 import { V010Act5, ACT5_DURATION as V010_ACT5_DUR } from "./videos/v010/Act5";
 import { V54WorldShowcase, V54_SHOWCASE_SECONDS } from "./videos/V54WorldShowcase";
+import { RaceKitDemo, RACE_DEMO_SECONDS } from "./videos/RaceKitDemo";
 import { V54TimesSquareShowcase, V54_TS_SECONDS } from "./videos/V54TimesSquareShowcase";
 import { V008Act1, ACT1_DURATION as V008_ACT1_DUR } from "./videos/v008/Act1";
 import { V008Act2, ACT2_DURATION as V008_ACT2_DUR } from "./videos/v008/Act2";
@@ -70,6 +71,7 @@ import { FPS } from "./theme";
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="V55-RaceKit" component={RaceKitDemo} durationInFrames={Math.ceil(RACE_DEMO_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V54-WorldShowcase" component={V54WorldShowcase} durationInFrames={Math.ceil(V54_SHOWCASE_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V54-TimesSquare" component={V54TimesSquareShowcase} durationInFrames={Math.ceil(V54_TS_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="V010-FredTest" component={FredTest} durationInFrames={Math.ceil(FRED_TEST_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />

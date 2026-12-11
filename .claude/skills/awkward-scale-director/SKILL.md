@@ -92,6 +92,7 @@ Studied 2026-12-11 against two benchmarks (see `videos/awkward-scale-02-fred-dou
 - **Every number gets a picture:** a real landmark in frame plus an inset card with its size.
 - **The HUD escalates its units** (force in tonnes, then Mach, then TNT, then km/s), so the label change itself says "new level".
 - **End on a human image,** not a stat.
+- **Engine support (v5.5 race kit, `engine/README.md`):** `lib/race.ts` (track, rivals, leaderboard, yardsticks, air physics), `lib/wake.ts` (damage ladder), `three/RaceKit.tsx` (endless avenue that keeps its damage, runner, rivals), `kit/RaceHud.tsx`, Director `witness`/`beside`/`chase`/`overShoulder` + `directorAudit()`. Sample: `V55-RaceKit`.
 
 ## Lane notes
 **3D what-if (engine/):** compose in 3 layers; use `kit/Director.tsx` shot types and rotate every 5-12 s; use `AimedCamera`; shift `WorldMood`/`PostFX grade` with the escalation; make NPCs react to each rung so the world confirms the event is real; put one human-scale anchor in every wide shot.
