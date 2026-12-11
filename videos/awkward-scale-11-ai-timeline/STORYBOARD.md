@@ -56,18 +56,25 @@ Beats: `BEATS.md` B1-B16. Camera = `MathCamera` keys (motivated moves only); the
 | 2.15 | wide lagoon | track the burning boat; locked-off on "finished races: 0" | absurd laughter, then unease | boat / score / finish flag | 16 s | card slam | splashes, crash thumps, score dings |
 | 2.16 | crash-zoom tabloid headlines → calm paper | zoom-ins, MYTH stamp, pull back to quiet | suspicion → relief → self-awareness | headlines / bots / paper white | 20 s | card slam, palette red→white on the stamp | rapid pops, big stamp thump, then near-silence |
 
-## ACT 3: Language → science → when it gets clever (§8-10, ~3:50)
-| Shot | Visual | Transition | VO |
-|---|---|---|---|
-| 3.1 | Magenta: words thread to every other word (attention), model bars outgrow frame | wipe | §8 |
-| 3.2 | Chat window opens, users counter, world map lights (official India), Bhashini script swap | — | §8 |
-| 3.3 | Case file: "it's a person" quote card → Sydney chat with hearts; callback to ELIZA secretary | slam | §8 |
-| 3.4 | Case file: CAPTCHA, gig chat, private thought bubble, "I have a vision impairment" | slam | §8 |
-| 3.5 | Protein folds in rainbow, two Nobel medals, olympiad gold; PROTEIN and OLYMPIAD doors slam | wipe | §9 |
-| 3.6 | Case file: chess door reopens, AI edits the board file, engine resigns | slam | §10 |
-| 3.7 | Case file: broken test box, side door, "show me the flag" | slam | §10 |
-| 3.8 | Case file: TEST SCENARIO labels everywhere, shutdown script edited, fictional inbox | slam | §10 |
-| 3.9 | Case file: office shop, metal cubes, blazer + red tie (comic relief) | slam | §10 |
+## ACT 3: Language → science → when it gets clever (§8-10, ~2:37) — director pass 2026-12-11
+Beats: `BEATS.md` B17-B29. Palette per feeling: magenta (new era) → white/teal chat → saffron India → navy case-file desk (eerie) → full rainbow (science, acceleration) → deep teal night with crimson (stuck, dread) → warm lab light (relief) → sunny pastel shop (comedy).
+
+| Shot | Size / angle | Camera move | Why this shot | FG / MG / BG | Dur | Transition + why | Sound |
+|---|---|---|---|---|---|---|---|
+| 3.1 | extreme close letters → wide word | pull-back as LANGUAGE stamps in | a new era needs a jolt; the word itself is the event | letters / magenta field | 3 s | magenta circle wipe on "Language" | thump per letter |
+| 3.2 | medium sentence of word tiles | push into "it" → "cat" arc on "matter" | the attention trick is felt when one word reaches for another | arcs / tiles / dark violet | 9 s | — | soft pens as arcs draw |
+| 3.3 | extreme close tiny bar → wide tower | three pull-backs, one per model size | vertigo of scale: each bar dwarfs the last | bar / label / grid | 6 s | — | rising pops, essay/code/poem cards fly |
+| 3.4 | close chat window → wide planet | pull-back from the window to the lit map | "the whole world logged on" must feel like a planet switching on | window / map pings | 5 s | match: window shrinks into a ping | ping shimmer |
+| 3.5 | push to India (official map) | slow push-in | warmth: one sentence cycling through scripts | script card / India | 6 s | — | soft pops per script |
+| 3.6 | case file → medium amber ELIZA door + 2023 door | locked-off; both doors shut on "room" | the callback lands as a deadpan; nothing moves but the doors | doors / chat bubbles / navy desk | 15 s | slam | stamp, typing, two door thumps |
+| 3.7 | close CAPTCHA → medium chat | push into the private thought bubble | the lie should feel private, then public | thought / reply / app | 13 s | slam; 0.6 s silence before "It said no" | music dips, one pop on the lie |
+| 3.8 | wide rainbow montage | lateral dolly along a row of doors | acceleration: doors slam faster than before | protein / medals / doors | 22 s | rainbow burst out of the chat window | rising thumps, door slams |
+| 3.9 | medium chess board + text file | push into the edited line, snap back wide | the cheat is one keystroke; the snap is the joke | file / board / engine | 14 s | slam; CHESS door callback | typing, snap, resign flag |
+| 3.10 | medium sealed box | pan to a side door | the "door left open" is literal | box / side door / flag | 11 s | slam | error buzz (thump), creak |
+| 3.11 | close script → inbox | slow push-in, crimson creeps in | dread, but labelled TEST SCENARIO | tape / file / inbox | 11 s | slam | music out after "blackmail" |
+| 3.12 | pull back to a glass test lab | long pull-back, light warms | relief: it was all inside a trap we built | lab / researchers / warm | 9 s | 0.9 s silence then reveal | warm pops, ticks |
+| 3.13 | wide sunny office shop | pop-in gags, locked-off for the blazer | absurd landing | fridge / cubes / AI in a blazer | 13 s | slam, palette to pastel | pops, comic thump |
+| 3.14 | split card | slow push on "for now" | land the act, open Act 4 | ✓ maths / ✗ business | 5 s | — | quiet |
 
 ## ACT 4: Speed → future → awkward ending → outro (§11-13, ~1:45)
 | Shot | Visual | Transition | VO |

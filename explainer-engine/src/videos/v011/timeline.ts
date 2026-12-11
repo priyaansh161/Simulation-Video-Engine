@@ -26,6 +26,16 @@ export const vt = makeVoiceTimeline(voice as VoiceLine[], {
     L031: 0.6,
     L032: 3.0, // the boat burns in circles, no voice
     L034: 0.8,
+    // Act 3
+    L037: 2.4, // Act 2 holds 2.2 s after L036; language starts after the wipe
+    L042: 1.0, // case file slam
+    L045: 1.0, // case file slam
+    L047: 0.6, // a beat before the lie
+    L052: 1.0, // case file slam
+    L054: 1.0, // case file slam
+    L056: 1.0, // case file slam
+    L057: 0.9, // silence after "blackmail"
+    L058: 1.0, // case file slam, tone flips to comic
   },
 });
 
@@ -39,11 +49,17 @@ export const ACT1_END = vt.end("L014") + 3.6;
 export const ACT2_START = ACT1_END;
 export const ACT2_END = vt.end("L036") + 2.2;
 
+/** Act 3 = script §8-10. */
+export const ACT3_START = ACT2_END;
+export const ACT3_END = vt.end("L059") + 2.5;
+
 /** Windows where the music bed dips out (designed silences). */
 export const MUSIC_DIPS: [number, number][] = [
   [vt.cue("L017", "never") - 0.05, vt.cue("L017", "won", 1, "end")],
   [vt.at("L019") - 1.0, vt.cue("L019", "closes", 1, "end") + 0.6],
   [vt.at("L025") - 3.2, vt.at("L025") + 0.4],
+  [vt.at("L047") - 0.6, vt.at("L047") + 0.3],
+  [vt.at("L057") - 0.9, vt.at("L057") + 0.3],
 ];
 
 export const SFX = {

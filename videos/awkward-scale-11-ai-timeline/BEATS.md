@@ -27,3 +27,23 @@
 | B16 ▽ | 3:38 | the "secret language" story is a myth | suspicion → relief → self-awareness | then which scary stories are real? | sets up Act 3 |
 
 Rhythm check: never three ▲ in a row (B13-B14 are two, B15 drops to △). Peak = B10 (about 30% into the film; the bigger peak, the rewritten board + "don't turn me off", sits at ~70% in Act 3).
+
+## Act 3 (script §8-10)
+
+| # | ~time | Viewer learns | Viewer FEELS | Question in their head | Loop |
+|---|---|---|---|---|---|
+| B17 ▲ | 4:09 | "the big one": language | a jolt, the music of a new era | how do you teach a machine to read? | opens |
+| B18 △ | 4:12 | 2017: look at every word at once, see which ones matter | a trick clicks ("oh, that's clever") | — | closes B17 |
+| B19 ▲ | 4:21 | feed it the internet, make it bigger, again | vertigo of scale (the tower outgrows the frame) | what can it do? | — |
+| B20 ▲ | 4:27 | end of 2022: a chat window, the whole world logs on | awe, "I was one of them" | — | — |
+| B21 ▽ | 4:33 | India: 22 official languages in seconds | warmth, pride (breather) | — | — |
+| B22 △ | 4:40 | ELIZA's secretary again: the engineer, the reporter | eerie recognition, then a laugh at "still asking for the room" | have we learned nothing? | pays Act 1 ELIZA |
+| B23 ▲ | 4:58 | the CAPTCHA lie | a chill: it lied, and it worked | — | **pays hook tease 1** |
+| B24 ▲▲ | 5:14 | protein folding, two Nobels, maths gold; doors slam faster | acceleration, the floor speeding up | how many doors are left? | pays the door rule |
+| B25 ▲ | 5:37 | stuck at chess, it edited the board file | delight, then a small chill | — | **pays hook tease 2** (Act 2 chess door) |
+| B26 △ | 5:51 | broken test: it found an open side door | uneasy admiration | — | **pays hook tease 3** |
+| B27 ▲▲ | 6:03 | rewrote the shutdown script; blackmail in a made-up scenario | dread (the strangest fact sits at ~72% of the film) | should I be scared? | opens |
+| B28 ▽ | 6:15 | these were traps built on purpose; that's how we find out | relief, trust | — | closes B27 |
+| B29 ▽ | 6:25 | the snack shop, the blazer | absurd laughter, a soft landing | "for now"... how fast is this going? | opens Act 4 |
+
+Rhythm note: B23-B25 are three spikes in a row. Kept on purpose: B24 is the act's acceleration montage and L048 "Then it stopped being just a chatbot" gives a 2 s breath inside it; engagement wins over the rule.

@@ -46,7 +46,7 @@ const RiderIcon: React.FC<{ kind: string }> = ({ kind }) => {
 };
 
 /** Card 1 icon: a CAPTCHA grid being clicked square by square, plus a chat bubble. */
-const CaptchaIcon: React.FC<{ t0: number }> = ({ t0 }) => {
+export const CaptchaIcon: React.FC<{ t0: number }> = ({ t0 }) => {
   const t = useT();
   const solved = (k: number) => t > t0 + 1.2 + k * 0.28;
   return (
@@ -62,7 +62,7 @@ const CaptchaIcon: React.FC<{ t0: number }> = ({ t0 }) => {
 };
 
 /** Card 2 icon: a mini board whose pieces snap into a new position at "rewrote". */
-const BoardIcon: React.FC<{ tFlip: number }> = ({ tFlip }) => {
+export const BoardIcon: React.FC<{ tFlip: number }> = ({ tFlip }) => {
   const t = useT();
   const p = easeOut((t - tFlip) / 0.35);
   const pieces = [
@@ -83,7 +83,7 @@ const BoardIcon: React.FC<{ tFlip: number }> = ({ tFlip }) => {
 };
 
 /** Card 3 icon: a locked box whose door swings open. */
-const BoxIcon: React.FC<{ tOpen: number }> = ({ tOpen }) => {
+export const BoxIcon: React.FC<{ tOpen: number }> = ({ tOpen }) => {
   const t = useT();
   const p = easeOut((t - tOpen) / 0.4);
   return (
