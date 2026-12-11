@@ -60,9 +60,10 @@ export const ACT3_END = vt.end("L059") + 2.5;
 
 /** Act 4 = script §11-13, then the end card and the channel outro. */
 export const ACT4_START = ACT3_END;
-export const CARD_T = vt.end("L072") + 2.5;
-export const OUTRO_T = CARD_T + 4.5;
-export const OUTRO_LEN = 5;
+/** One end slide only: the logo outro carries the tagline and Up Next. */
+export const OUTRO_T = vt.end("L072") + 2.5;
+export const CARD_T = OUTRO_T;
+export const OUTRO_LEN = 8;
 export const VIDEO_END = OUTRO_T + OUTRO_LEN;
 export const TAGLINE = "Simulations where reality gets pushed until it gets awkward.";
 export const UP_NEXT = "The AI race Elon is quietly winning";

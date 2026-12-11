@@ -86,7 +86,7 @@ Palette: violet dusk → sunset corridor (the future) → full rainbow ribbon (e
 | 4.3 | L067-L068 | Path splits in three: slows (plug "≈ Japan's electricity by 2030", emptying bookshelf "running out of human text"), steady, speeds up (white-hot); survey card flips 2060 → 2047, "13 years closer in one year" | lift up to see all three paths | honest uncertainty: three roads, not one prophecy |
 | 4.4 | L069-L071 | Huge pull-out: the whole rainbow ribbon 1950 → now, every door and case-file badge on it; a new dot at the end: the channel's orbit logo; "This video: written, voiced and animated with AI"; the pen drawing the ribbon's tip is held by a robot hand | pull-out from the tip to the whole timeline | the "awkward" turn: the narrator is part of the timeline. Payoff of the whole video |
 | 4.5 | L072 (+3 s before) | Past "now", one door alone in the dark creaks half open, warm light spills; "Which door is next?" / "Tell me in the comments" | slow push into the gap | ends on an open question (open loop for comments), not a full stop |
-| 4.6 | end card | Light fills the frame → sunset card: tagline + UP NEXT; then the channel outro (logo + sting) | still, then outro | rule: tagline + Up Next; the sting belongs only here |
+| 4.6 | end slide | One end slide only (owner): the logo outro carries name, tagline and UP NEXT, 8 s | still | rule: tagline + Up Next; the sting belongs only here |
 
 ## Sound
 Pen scratch on draws, pop on icons, thump on case files and doors (pitch rises as doors speed up), paper rustle in sepia, terminal beeps in 1960s, ice creak in winter, stone clack on Go, splash/crash on the boat. All ducked under voice. Music: quiet bed under narration; swells only in the held beats. New SFX/music cost credits: quote first.

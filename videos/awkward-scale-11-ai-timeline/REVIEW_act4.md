@@ -16,3 +16,4 @@ Full video length on the voice clock: **8:13** (ends at 493 s), inside the 8-9 m
 **Sound:** 4 s slam run with rising pitch; music dips for the 3 s creak; the outro sting is used only in the channel outro.
 **Checks:** `check_motion` PASS, `check_audio` PASS.
 **Open:** Up Next is set to video 12's working title; placeholder SFX/music as in Acts 1-3.
+- Owner fix (v2): sunset card removed; the logo outro is the single end slide with tagline + Up Next. Chart dots relabelled as job sizes ("a 1-hour job") so it reads as bigger jobs, not faster ones.

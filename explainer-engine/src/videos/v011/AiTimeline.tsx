@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { ACT1_END, ACT2_START, ACT2_END, ACT3_START, ACT3_END, ACT4_START, OUTRO_T, OUTRO_LEN, VIDEO_END, UP_NEXT, MUSIC_DIPS } from "./timeline";
+import { ACT1_END, ACT2_START, ACT2_END, ACT3_START, ACT3_END, ACT4_START, OUTRO_T, OUTRO_LEN, VIDEO_END, UP_NEXT, TAGLINE, MUSIC_DIPS } from "./timeline";
 import { Outro } from "../../brand/Outro";
 import { VoiceTrack, MusicBed } from "./common";
 import { P0Hook, P0Sfx } from "./parts/P0Hook";
@@ -97,7 +97,7 @@ export const AiAct4: React.FC = () => (
       <P10Sfx />
       <P11Sfx />
       <Sequence from={Math.round(OUTRO_T * 30)} durationInFrames={Math.round(OUTRO_LEN * 30)}>
-        <Outro line={`Up next: ${UP_NEXT}`} stingVolume={0.4} />
+        <Outro tagline={TAGLINE} upNext={UP_NEXT} seconds={OUTRO_LEN} stingVolume={0.4} />
       </Sequence>
     </Sequence>
   </AbsoluteFill>

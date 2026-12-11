@@ -1,12 +1,12 @@
 import React from "react";
 import { random } from "remotion";
 import { clamp01, easeOut, FLAT_TITLE as TITLE, FLAT_BODY, useT, lerp, backOut, Defs, Grain, Scene, Svg, Pop, Txt, Draw, Chapter, Sfx, Door, MathCamera } from "../../../math";
-import { vt, SFX, ACT4_START, CARD_T, OUTRO_T, TAGLINE, UP_NEXT } from "../timeline";
+import { vt, SFX, ACT4_START, CARD_T, OUTRO_T } from "../timeline";
 
 // §11-13 + end card (shots 4.1-4.6, beats B30-B36).
 // 4.1 log chart of task length (METR) · 4.2 dive into the line: corridor of doors, 4 s of slams
 // 4.3 three futures + expert guess moving · 4.4 pull out to the whole ribbon, the channel joins it
-// 4.5 one door creaks half open · 4.6 tagline + Up Next card (the brand outro follows in AiTimeline).
+// 4.5 one door creaks half open · 4.6 the logo outro carries tagline + Up Next (one end slide, AiTimeline).
 
 const T = () => ({
   a: ACT4_START, b2: vt.at("L069") - 0.6,
@@ -29,9 +29,9 @@ const T = () => ({
 const X = (yr: number) => 260 + (yr - 2019) * 130;
 const Y = (sec: number) => 860 - Math.log10(sec) * 82.7;
 const PTS: [number, number, string, string][] = [
-  [2019.2, 3, "a few seconds", "2019"],
-  [2025.2, 3600, "about an hour", "early 2025"],
-  [2026.08, 19200, "more than 5 hours", "Jan 2026"],
+  [2019.2, 3, "a few-second job", "2019"],
+  [2025.2, 3600, "a 1-hour job", "early 2025"],
+  [2026.08, 19200, "a 5-hour job", "Jan 2026"],
 ];
 // IF the trend holds: doubling every ~7 months from 5.3 h (Jan 2026)
 const futureSec = (yr: number) => 19200 * Math.pow(2, ((yr - 2026.08) * 12) / 7);
@@ -130,9 +130,9 @@ export const P11Future: React.FC = () => {
                   <g transform="scale(1.3)"><rect x={-230} y={-150} width={460} height={300} rx={20} fill="#FFFFFF" filter="url(#sh-f)" />
                   <text x={-200} y={-96} fontSize={30} fontFamily={TITLE} fill="#3B0F6E">TASK</text>
                   {[0, 1, 2].map((i) => <rect key={i} x={-200} y={-66 + i * 40} width={[380, 320, 250][i]} height={18} rx={9} fill="#E1D5EE" />)}
-                  <text x={-200} y={110} fontSize={28} fontFamily={FLAT_BODY} fontWeight={700} fill="#8A1F8F">timed by a human expert</text></g>
+                  <text x={-200} y={110} fontSize={28} fontFamily={FLAT_BODY} fontWeight={700} fill="#8A1F8F">how long it takes a person</text></g>
                 </Pop>
-                <Txt x={960} y={850} t0={k.e61 - 1.5} size={36} color="#FFE9C4" font={TITLE} anchor="middle">…can an AI finish it alone?</Txt>
+                <Txt x={960} y={850} t0={k.e61 - 1.5} size={36} color="#FFE9C4" font={TITLE} anchor="middle">Can an AI do the whole job alone?</Txt>
               </g>
               <g opacity={clamp01((t - (k.secs - 0.4)) / 0.4)}>
                 {GRID.map(([s, l]) => (
@@ -144,6 +144,9 @@ export const P11Future: React.FC = () => {
                 {[2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030].map((y) => (
                   <text key={y} x={X(y)} y={Y(1) + 44} fontSize={24} fontFamily={TITLE} fill="#CDB8E8" textAnchor="middle" opacity={y > 2026 ? futP : 1}>{y}</text>
                 ))}
+                <g transform={`translate(${X(2019) - 150} ${Y(3600)}) rotate(-90)`}>
+                  <text fontSize={28} fontFamily={TITLE} fill="#FFD23F" textAnchor="middle">bigger jobs →</text>
+                </g>
                 {/* slow grey reference: chips double every ~2 years */}
                 <Draw d={`M${X(2019)} ${Y(3)} L${X(2030)} ${Y(3 * Math.pow(2, 5.5))}`} t0={k.secs} t1={k.five + 0.5} color="#8E8AA0" width={4} dash="10 10" />
                 <Txt x={X(2027.4)} y={Y(3 * Math.pow(2, 4.2)) + 40} t0={k.five} size={24} color="#A8A3BC" font={TITLE}>computer chips: ×2 every ~2 years</Txt>
@@ -180,7 +183,7 @@ export const P11Future: React.FC = () => {
               </g>
             </MathCamera>
             <Chapter id="f" t0={k.l60 - 0.1} t1={k.l64 - 0.4} bg="#FFD23F" fg="#3B0F6E">How fast is this going?</Chapter>
-            <Txt x={1840} y={60} t0={k.secs} t1={k.l64 - 0.4} size={24} color="#CDB8E8" font={TITLE} anchor="end">length of task an AI finishes alone, half the time · METR</Txt>
+            <Txt x={1840} y={60} t0={k.secs} t1={k.l64 - 0.4} size={24} color="#CDB8E8" font={TITLE} anchor="end">the biggest job an AI can finish alone (half the time) · METR</Txt>
           </g>
         )}
 
@@ -301,11 +304,10 @@ export const P12Awkward: React.FC = () => {
   const pull = easeOut((t - (k.l69 - 0.5)) / 2.2);
   const tipYr = 2026.1 + clamp01((t - k.drawn) / 3) * 0.6; // the ribbon keeps being drawn
   const toDoor = easeOut((t - (k.e71 + 0.3)) / 2.4);
-  const cardO = clamp01((t - (k.card - 0.6)) / 0.6);
   const creak = clamp01((t - (k.l72 - 2.4)) / 2.2);
   const doorX = RX(2026.1) + 300;
   return (
-    <Scene drift a={a} b={k.outro + 0.3} cx={960} cy={540} bg="#14082A">
+    <Scene drift a={a} b={k.outro + 0.05} cx={960} cy={540} bg="#14082A">
       <Svg>
         <Defs id="g" shadow="#05010C" />
         <rect width={1920} height={1080} fill="#14082A" />
@@ -376,27 +378,11 @@ export const P12Awkward: React.FC = () => {
             This video: {t > k.scripted ? "written" : ""}{t > k.voiced ? ", voiced" : ""}{t > k.animated ? " and animated" : ""}{t > k.animated + 0.3 ? " with AI." : ""}
           </text>
         </Pop>
-        <Txt x={960} y={110} t0={k.door72 - 0.3} t1={k.card - 0.6} size={56} color="#FFF3C4" font={TITLE} anchor="middle">Which door is next?</Txt>
-        <Pop x={1500} y={760} t0={k.tell} t1={k.card - 0.6} rot={-3}>
+        <Txt x={960} y={110} t0={k.door72 - 0.3} t1={k.outro - 0.3} size={56} color="#FFF3C4" font={TITLE} anchor="middle">Which door is next?</Txt>
+        <Pop x={1500} y={760} t0={k.tell} t1={k.outro - 0.3} rot={-3}>
           <rect x={-250} y={-44} width={500} height={88} rx={44} fill="#14082A" stroke="#FFF3C4" strokeWidth={4} />
           <text y={13} fontSize={36} fontFamily={TITLE} fill="#FFF3C4" textAnchor="middle">tell me in the comments</text>
         </Pop>
-        {/* 4.6 the light fills the frame → end card */}
-        {cardO > 0 && (
-          <g opacity={cardO}>
-            <defs>
-              <linearGradient id="card-g" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#3B0F6E" /><stop offset="0.55" stopColor="#8A1F8F" /><stop offset="1" stopColor="#FF6A3D" />
-              </linearGradient>
-            </defs>
-            <rect width={1920} height={1080} fill="url(#card-g)" />
-            <circle cx={960} cy={420} r={200 + 10 * Math.sin(t * 2)} fill="#FFD23F" opacity={0.16} />
-            <Txt x={960} y={400} t0={k.card + 0.2} size={54} color="#FFFFFF" font={TITLE} anchor="middle">{TAGLINE}</Txt>
-            <Txt x={960} y={560} t0={k.card + 1.0} size={34} color="#FFD23F" font={TITLE} anchor="middle">UP NEXT</Txt>
-            <Txt x={960} y={650} t0={k.card + 1.3} size={60} color="#FFFFFF" font={TITLE} anchor="middle">{UP_NEXT}</Txt>
-            <g transform={`translate(960 760) scale(${0.5 + 0.03 * Math.sin(t * 3)})`}><Logo t={t} /></g>
-          </g>
-        )}
       </Svg>
       <Grain opacity={0.06} />
     </Scene>
@@ -431,7 +417,6 @@ export const P11Sfx: React.FC = () => {
       <Sfx src={SFX.pen} t0={k.drawn - 0.4} dur={2.4} vol={0.22} loop />
       {/* the creak: low slow pen scrape, alone */}
       <Sfx src={SFX.pen} t0={k.l72 - 2.4} dur={2.2} vol={0.35} rate={0.35} />
-      <Sfx src={SFX.pop} t0={k.card + 1.0} dur={0.4} vol={0.25} />
     </>
   );
 };
