@@ -1,11 +1,15 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
-import { ACT1_END } from "./timeline";
+import { AbsoluteFill, Sequence } from "remotion";
+import { ACT1_END, ACT2_START, ACT2_END, MUSIC_DIPS } from "./timeline";
 import { VoiceTrack, MusicBed } from "./common";
 import { P0Hook, P0Sfx } from "./parts/P0Hook";
 import { P1Sepia, P1Sfx } from "./parts/P1Sepia";
 import { P2Eliza, P2Sfx } from "./parts/P2Eliza";
 import { P3Winter, P3Sfx } from "./parts/P3Winter";
+import { P4Chess, P4Sfx } from "./parts/P4Chess";
+import { P5Recipe, P5Sfx } from "./parts/P5Recipe";
+import { P6Go, P6Sfx } from "./parts/P6Go";
+import { P7Cases, P7Sfx } from "./parts/P7Cases";
 
 // Video 11: AI timeline. Colourful flat-2D explainer (kit: math/Flat). Acts are added one at a time after owner approval.
 export const ACT1_SECONDS = Math.ceil(ACT1_END);
@@ -22,5 +26,29 @@ export const AiAct1: React.FC = () => (
     <P1Sfx />
     <P2Sfx />
     <P3Sfx />
+  </AbsoluteFill>
+);
+
+/** Act 2 preview (script §4-7), with a 2.5 s lead-in from the end of Act 1 to check the seam. */
+const LEAD = 2.5;
+export const ACT2_SECONDS = Math.ceil(ACT2_END - ACT2_START + LEAD);
+export const AiAct2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <Sequence from={-Math.round((ACT2_START - LEAD) * 30)} layout="none">
+      <AbsoluteFill>
+        <P3Winter />
+        <P4Chess />
+        <P5Recipe />
+        <P6Go />
+        <P7Cases />
+      </AbsoluteFill>
+      <VoiceTrack until={ACT2_END} />
+      <MusicBed endAt={ACT2_END} dips={MUSIC_DIPS} />
+      <P3Sfx />
+      <P4Sfx />
+      <P5Sfx />
+      <P6Sfx />
+      <P7Sfx />
+    </Sequence>
   </AbsoluteFill>
 );

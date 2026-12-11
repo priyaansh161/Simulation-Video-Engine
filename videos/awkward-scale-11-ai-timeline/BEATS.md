@@ -1,0 +1,29 @@
+# awkward-scale-11: Beat sheet (director pipeline, 2026-12-11)
+
+**Logline:** AI pushed from a left/right-sorting toy to Nobel prizes, until it starts quietly closing doors behind us, and the surprise is that the most capable systems also cheat, flatter and dodge, in tests built to catch them.
+**One feeling:** vertigo (the floor moving under a thing we thought was ours). **Supporting:** absurd delight (the case files).
+**Escalation axis:** the doors. Chess (1997) → seeing (2012) → Go (2016) → protein folding (2020) → olympiad maths (2025) → "a day's work" → "a month" → ? Each door slams louder and faster.
+**Open loops from the hook:** (1) the lie to a stranger → paid Act 3, (2) the rewritten chess board → paid Act 3, using the chess door from Act 2, (3) slipping out of a test → paid Act 3. Act 2 adds (4) "which door is next?" → paid in the final scene.
+
+## Act 2 (script §4-7), intensity: ▲ spike · △ build · ▽ breather
+
+| # | ~time | Viewer learns | Viewer FEELS | Question in their head | Loop |
+|---|---|---|---|---|---|
+| B1 ▲ | 1:20 | 1997, a machine beats the chess champion | shock, a little respect | is that the end of humans at chess? | opens |
+| B2 ▽ | 1:24 | people shrugged it off | smug comfort (set-up for the fall) | will we catch up? | — |
+| B3 ▲ | 1:29 | we never did; last big match 2006 | the floor drops | so where did that power go? | closes B1/B2 |
+| B4 △ | 1:38 | it shrank into a phone, a billion of them | vertigo of scale | is it in my pocket right now? | — |
+| B5 ▽ | 1:48 | the pattern: once passed, the door closes forever | quiet unease, a rule clicks into place | **which door is next?** | opens loop 4 |
+| B6 ▽ | 1:57 | the real world is messy; can it even see a cat? | playful curiosity (breather) | can it see? | opens |
+| B7 △ | 2:04 | three ingredients arrive at once | anticipation, a recipe forming | what happens when they mix? | — |
+| B8 ▲ | 2:17 | 2012: it learns to see, by a mile | triumph | — | closes B6 |
+| B9 ▽ | 2:26 | Go was "safe": more positions than atoms | calm safety (set-up) | is Go safe? | opens |
+| B10 ▲▲ | 2:31 | Move 37: a move no human would play | eerie wonder; act peak, after 3 s of silence | is it creative? | — |
+| B11 ▽ | 2:43 | Lee Sedol wins one game with his own impossible move | warmth, human pride | — | — |
+| B12 ▽ | 2:51 | he retires: "can't be beaten"; GO door slams | melancholy | — | pays the door rule |
+| B13 ▲ | 2:57 | a version learns chess from zero in 4 hours | chill, speed | — | — |
+| B14 ▲ | 3:07 | twist: an amateur beats it, with a trick found by another AI | delight, then a wink | can doors reopen? | half-answer |
+| B15 △ | 3:19 | the boat that scores by burning in circles | absurd laughter → a small unease | does it do what we *mean*? | plants Act 3 |
+| B16 ▽ | 3:38 | the "secret language" story is a myth | suspicion → relief → self-awareness | then which scary stories are real? | sets up Act 3 |
+
+Rhythm check: never three ▲ in a row (B13-B14 are two, B15 drops to △). Peak = B10 (about 30% into the film; the bigger peak, the rewritten board + "don't turn me off", sits at ~70% in Act 3).

@@ -17,7 +17,7 @@ export const VoiceTrack: React.FC<{ until?: number }> = ({ until = Infinity }) =
 };
 
 /** Quiet steady music bed (placeholder: the Pi bed). Crossfades fresh copies so the 180 s track never fades out mid-video. */
-export const MusicBed: React.FC<{ volume?: number; endAt: number }> = ({ volume = 0.09, endAt }) => {
+export const MusicBed: React.FC<{ volume?: number; endAt: number; startAt?: number; dips?: [number, number][] }> = ({ volume = 0.09, endAt, startAt = 0, dips = [] }) => {
   const { fps } = useVideoConfig();
   const endF = Math.round(endAt * fps);
   const STEP = 160, LEN = 168;
@@ -33,7 +33,10 @@ export const MusicBed: React.FC<{ volume?: number; endAt: number }> = ({ volume 
               const fin = Math.min(1, f / (k === 0 ? 30 : 8 * fps));
               const fout = Math.min(1, (LEN * fps - f) / (8 * fps));
               const end = Math.min(1, (endF - from - f) / (1.5 * fps));
-              return volume * Math.max(0, Math.min(fin, fout, end));
+              const ts = (from + f) / fps;
+              const dip = dips.reduce((m, [a, b]) => Math.min(m, ts < a - 0.6 || ts > b + 0.8 ? 1 : ts < a ? 1 - (ts - (a - 0.6)) / 0.6 * 0.88 : ts > b ? 0.12 + ((ts - b) / 0.8) * 0.88 : 0.12), 1);
+              const st = Math.min(1, Math.max(0, (ts - startAt) / 1));
+              return volume * dip * st * Math.max(0, Math.min(fin, fout, end));
             }} />
           </Sequence>
         );

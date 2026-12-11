@@ -33,17 +33,28 @@ From the style test: `Scene` (era layer + circle wipe + CSS grade), `Pop`, `Draw
 | 1.7 | Amber terminal: ELIZA chat types itself, its tiny rule list pops out | circle wipe | §2 |
 | 1.8 | Frost creeps, funding bars shrink, flame survives; backprop signals flow backwards | colour cools | §3, 3 s pause |
 
-## ACT 2: Chess → Go → first case files (§4-7, ~3:50)
-| Shot | Visual | Transition | VO |
-|---|---|---|---|
-| 2.1 | Chess board builds, 1997 score, CHESS door slams ("last big match: 2006") | circle wipe | §4 |
-| 2.2 | Rating bars, phone with ×1 billion, phones pop across the official India-bounded world map | pan | §4 |
-| 2.3 | Three jars fill (Data / Chips / Learning) → beaker → 2012 error bars, neon-green flood | wipe | §5 |
-| 2.4 | Go board on wood, Move 37 (1 in 10,000), 3 s hold; Move 78; Lee Sedol quote card; GO door slams | wipe | §6 |
-| 2.5 | AlphaZero: empty board → "4 hours" clock → crown | — | §6 |
-| 2.6 | Case file: amateur circles a group, AI blind to it, "14 of 15", twist "found by another AI" | case card slam | §6 |
-| 2.7 | Case file: the boat (as in style test), 3 s hold | slam | §7 |
-| 2.8 | Case file: Bob & Alice shorthand, fake headlines, **MYTH** stamp | slam | §7 |
+## ACT 2: Chess → seeing → Go → first case files (§4-7, ~2:20) — director pass 2026-12-11
+Beats: `BEATS.md` B1-B16. Camera = `MathCamera` keys (motivated moves only); the Scene drift stays tiny, just enough to pass the motion check.
+**What changed vs the first Act 2 table:** every shot now has a reason; static layouts became pushes / pull-backs / dollies tied to a reveal; scale is shown by contrast (one phone → a lit world; one stone vs 10^170); the palette moves with the feeling (cold steel on "we never did", lights dim for Move 37, warm gold for Lee Sedol, dusk for his retirement, ice-blue for AlphaZero); two designed silences (1 s before the door locks, 3 s before Move 37) with the music dipping out; spikes alternate with breathers.
+
+| Shot | Size / angle | Camera move | Why this shot | FG / MG / BG | Dur | Transition + why | Sound |
+|---|---|---|---|---|---|---|---|
+| 2.1 | wide, top-down board | push-in to the black king tipping over | the loss lands on one piece: realisation | king / board / gold rim | 4 s | circle wipe from the warm flame (new era) | pen draw, pieces pop, king clack |
+| 2.2 | medium, locked-off | none (deadpan) | the shrug must feel smug, so the frame refuses to move | search arrows / "calculator?" bubble / board | 4 s | cut on the line | dry tick-tick counter |
+| 2.3 | wide, door alone | quick pull-back after the slam | isolation: the door stands alone; "2006" caption | door / dust / empty dark | 8 s | slam on "never" | music cuts out on the slam, thump + dust |
+| 2.4 | extreme close phone → extreme wide world map | long pull-back | scale by contrast: one pocket phone becomes a lit planet | phone / map / night-blue | 9 s | match cut phone screen → map | pops grow into a shimmer of pings |
+| 2.5 | medium → close on the door | slow push-in, light under the door goes out | the rule clicks; unease, not excitement | padlock / door / dark | 7 s | 1 s silence before "the door closes" | silence, then lock click |
+| 2.6 | wide messy street | lateral dolly left→right, stops on the cat | discovery: the real world is clutter; find the cat | auto, cow, signs / cat / street | 6 s | circle wipe, palette jumps to bright | street pops, a "?" blip |
+| 2.7 | medium jars | lateral dolly across three jars as each fills | a recipe assembling: anticipation | jar / label / neon lab | 12 s | — | fill trickles, one pop per jar |
+| 2.8 | close beaker → medium bars | push in, flash, pull back | the mix detonates: triumph | beaker / two cards / error bars | 7 s | green flash on "seeing" | thump + sting-like swell |
+| 2.9 | top-down wide Go board, warm | static, then very slow push | calm safety; the board is a universe (10^170 vs 10^80) | stones / board / wood | 5 s | circle wipe to warm wood | soft stone clacks |
+| 2.10 | push to one empty point | lights dim to a pool; 3 s silence; stone lands | eerie wonder, the act's peak | stone / glow ring / darkness | 8 s | — | music out, silence, one clack + echo |
+| 2.11 | close on Lee Sedol's white stone | slight push | human warmth | white stone glow / board / gold | 6 s | — | warm swell, one clack |
+| 2.12 | wide board + GO door | pull-back, light goes dusk | melancholy, then the door rule pays off | door / board / orange dusk | 6 s | slam on "beaten" | thump, quiet |
+| 2.13 | medium chess board, ice-blue | fast push through a spinning clock | chill speed: 4 hours | clock / board / crown | 9 s | circle wipe, ice palette | ticking accelerates, pop on crown |
+| 2.14 | case file → top-down board | follow the amateur's circle, then static on the capture | delight; the trick, then the wink | card / circling stones / robot icon | 11 s | card slam | stamp thump, stone clacks, deadpan beat |
+| 2.15 | wide lagoon | track the burning boat; locked-off on "finished races: 0" | absurd laughter, then unease | boat / score / finish flag | 16 s | card slam | splashes, crash thumps, score dings |
+| 2.16 | crash-zoom tabloid headlines → calm paper | zoom-ins, MYTH stamp, pull back to quiet | suspicion → relief → self-awareness | headlines / bots / paper white | 20 s | card slam, palette red→white on the stamp | rapid pops, big stamp thump, then near-silence |
 
 ## ACT 3: Language → science → when it gets clever (§8-10, ~3:50)
 | Shot | Visual | Transition | VO |

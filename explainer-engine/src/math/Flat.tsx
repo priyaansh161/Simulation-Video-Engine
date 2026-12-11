@@ -118,11 +118,11 @@ export const Sfx: React.FC<{ src: string; t0: number; dur?: number; vol?: number
   );
 };
 
-export const CaseCard: React.FC<{ x: number; y: number; t0: number; rot: number; year: string; title: string; icon: React.ReactNode; accent: string; sh?: string; stamp?: string }> = ({ x, y, t0, rot, year, title, icon, accent, sh = "a", stamp: stampText = "TRUE" }) => {
+export const CaseCard: React.FC<{ x: number; y: number; t0: number; rot: number; year: string; title: string; icon: React.ReactNode; accent: string; sh?: string; stamp?: string; stampAt?: number }> = ({ x, y, t0, rot, year, title, icon, accent, sh = "a", stamp: stampText = "TRUE", stampAt }) => {
   const t = useT();
   if (t < t0) return null;
   const s = lerp(1.9, 1, backOut((t - t0) / 0.28));
-  const stamp = clamp01((t - t0 - 0.45) / 0.15);
+  const stamp = clamp01((t - (stampAt ?? t0 + 0.45)) / 0.15);
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} filter={`url(#sh-${sh})`}>
       <path d="M-230 -150 h120 l20 -28 h110 l20 28 h-20 z" fill="#E9D7A8" />
