@@ -1,0 +1,329 @@
+[
+ {
+  "id": "v01",
+  "src": "engine/out/v001_v2_FINAL.mp4",
+  "t": 330,
+  "crop": [
+   280,
+   140,
+   1100
+  ],
+  "pos": "right",
+  "lines": [
+   [
+    "JUMP 25",
+    "#FFFFFF",
+    150
+   ],
+   [
+    "NO WAY DOWN",
+    "#FFD23F",
+    92
+   ]
+  ],
+  "out": "thumbs/out/v01.png",
+  "hide": [
+   [
+    40,
+    40,
+    420,
+    150
+   ]
+  ]
+ },
+ {
+  "id": "v02",
+  "src": "videos/awkward-scale-02-fred-doubling/awkward-scale-02-final.mp4",
+  "t": 343,
+  "crop": [
+   560,
+   100,
+   840
+  ],
+  "pos": "bottom",
+  "lines": [
+   [
+    "99.99% LIGHT",
+    "#FFFFFF",
+    130
+   ]
+  ],
+  "out": "thumbs/out/v02.png",
+  "contrast": 1.35
+ },
+ {
+  "id": "v05",
+  "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+  "t": 340,
+  "crop": [
+   400,
+   290,
+   1150
+  ],
+  "pos": "left",
+  "lines": [
+   [
+    "INSIDE",
+    "#FFFFFF",
+    140
+   ],
+   [
+    "A PROTON",
+    "#FF5A7A",
+    140
+   ]
+  ],
+  "out": "thumbs/out/v05.png"
+ },
+ {
+  "id": "v06",
+  "src": "thumbs/pi_bg.png",
+  "crop": [
+   0,
+   0,
+   1920
+  ],
+  "pos": "top",
+  "shade": 0.8,
+  "contrast": 1.0,
+  "sat": 1.0,
+  "lines": [
+   [
+    "YOUR NUMBER",
+    "#FFFFFF",
+    130
+   ],
+   [
+    "IS IN HERE",
+    "#FFD23F",
+    130
+   ]
+  ],
+  "out": "thumbs/out/v06.png"
+ },
+ {
+  "id": "v07",
+  "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+  "t": 372,
+  "crop": [
+   380,
+   130,
+   1160
+  ],
+  "pos": "left",
+  "lines": [
+   [
+    "IT ATE",
+    "#FFFFFF",
+    150
+   ],
+   [
+    "EARTH",
+    "#FF7A1A",
+    170
+   ]
+  ],
+  "out": "thumbs/out/v07.png",
+  "hide": [
+   [
+    40,
+    560,
+    830,
+    110
+   ],
+   [
+    700,
+    40,
+    530,
+    120
+   ],
+   [
+    40,
+    40,
+    320,
+    450
+   ],
+   [
+    1470,
+    40,
+    420,
+    400
+   ],
+   [
+    1470,
+    560,
+    420,
+    110
+   ]
+  ],
+  "shade": 0.85
+ },
+ {
+  "id": "v08",
+  "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+  "t": 350,
+  "crop": [
+   520,
+   40,
+   880
+  ],
+  "pos": "top",
+  "lines": [
+   [
+    "MACH 1 TORNADO",
+    "#FFFFFF",
+    120
+   ]
+  ],
+  "out": "thumbs/out/v08.png",
+  "hide": [
+   [
+    680,
+    40,
+    550,
+    90
+   ]
+  ]
+ },
+ {
+  "id": "v09",
+  "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+  "t": 235,
+  "crop": [
+   560,
+   200,
+   1360
+  ],
+  "pos": "left",
+  "lines": [
+   [
+    "GRAVITY",
+    "#FFFFFF",
+    140
+   ],
+   [
+    "OFF",
+    "#2EE6FF",
+    190
+   ]
+  ],
+  "out": "thumbs/out/v09.png",
+  "hide": [
+   [
+    1560,
+    40,
+    320,
+    270
+   ],
+   [
+    40,
+    580,
+    700,
+    110
+   ],
+   [
+    620,
+    40,
+    660,
+    75
+   ]
+  ]
+ },
+ {
+  "id": "v10",
+  "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+  "t": 486,
+  "crop": [
+   200,
+   150,
+   1500
+  ],
+  "pos": "right",
+  "lines": [
+   [
+    "PUNCH",
+    "#FFFFFF",
+    140
+   ],
+   [
+    "#32",
+    "#FF3B3B",
+    200
+   ]
+  ],
+  "out": "thumbs/out/v10.png",
+  "hide": [
+   [
+    50,
+    50,
+    420,
+    170
+   ],
+   [
+    0,
+    770,
+    560,
+    130
+   ]
+  ]
+ },
+ {
+  "id": "v03old",
+  "src": "videos/awkward-scale-02-infinite-tornado/thumbnail.png",
+  "crop": [
+   700,
+   110,
+   580
+  ],
+  "pos": "left",
+  "lines": [
+   [
+    "IT LEFT",
+    "#FFFFFF",
+    140
+   ],
+   [
+    "THE SKY",
+    "#FF7A1A",
+    140
+   ]
+  ],
+  "out": "thumbs/out/v03old.png"
+ },
+ {
+  "id": "v04old",
+  "src": "videos/awkward-scale-03-black-hole/thumbnail.png",
+  "crop": [
+   0,
+   120,
+   1280
+  ],
+  "pos": "bottom",
+  "lines": [
+   [
+    "LAB ACCIDENT",
+    "#FFFFFF",
+    130
+   ]
+  ],
+  "out": "thumbs/out/v04old.png"
+ },
+ {
+  "id": "gojo",
+  "src": "videos/awkward-scale-04-gojo-vs-minato/thumbnail.png",
+  "crop": [
+   0,
+   110,
+   1280
+  ],
+  "pos": "bottom",
+  "lines": [
+   [
+    "WHO WINS?",
+    "#FFFFFF",
+    150
+   ]
+  ],
+  "out": "thumbs/out/gojo.png"
+ }
+]
