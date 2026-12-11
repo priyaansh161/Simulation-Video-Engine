@@ -285,7 +285,6 @@ export const P5Sfx: React.FC = () => {
       <Sfx src={SFX.pen} t0={k.mixed - 0.2} dur={1.6} vol={0.25} loop rate={0.5} />
       {[0, 1].map((i) => <Sfx key={`c${i}`} src={SFX.pop} t0={k.cards - 0.25 + i * 0.15} dur={0.3} vol={0.25} rate={1.3} />)}
       <Sfx src={SFX.thump} t0={k.seeing - 0.05} dur={0.9} vol={0.6} rate={0.8} />
-      <Sfx src={SFX.sting} t0={k.seeing - 0.05} dur={1.6} vol={0.18} />
       <Sfx src={SFX.pop} t0={k.mile - 0.4} dur={0.3} vol={0.25} />
       <Sfx src={SFX.pop} t0={k.mile} dur={0.3} vol={0.3} rate={1.3} />
     </>

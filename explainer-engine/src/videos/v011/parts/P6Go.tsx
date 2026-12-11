@@ -292,7 +292,6 @@ export const P6Sfx: React.FC = () => {
       <Sfx src={SFX.pop} t0={tLand} dur={0.4} vol={0.4} rate={0.7} />
       <Sfx src={SFX.pop} t0={k.wasnt} dur={0.4} vol={0.25} />
       <Sfx src={SFX.thump} t0={k.own - 0.1} dur={0.8} vol={0.45} rate={1.6} />
-      <Sfx src={SFX.sting} t0={k.only - 0.2} dur={1.4} vol={0.12} />
       <Sfx src={SFX.pop} t0={k.said - 0.2} dur={0.4} vol={0.25} rate={0.8} />
       <Sfx src={SFX.thump} t0={k.beaten} dur={1.0} vol={0.7} rate={0.7} />
       <Sfx src={SFX.pop} t0={k.rules - 0.25} dur={0.3} vol={0.25} />
