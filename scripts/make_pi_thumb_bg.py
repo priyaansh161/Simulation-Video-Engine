@@ -30,4 +30,15 @@ for r in range(ROWS):
 x0, y0 = 22 + hc * 47.5 - 14, 18 + hr * 66 - 6
 dr.rounded_rectangle([x0, y0, x0 + 10 * 47.5 + 18, y0 + 72], 12, outline=(255, 210, 63), width=6)
 img = Image.fromarray(np.clip(np.asarray(img, dtype=int) + np.asarray(glow.filter(ImageFilter.GaussianBlur(16)), dtype=int), 0, 255).astype("uint8"))
+# the pi logo, bottom-left, on a dark disc so the digits don't fight it
+logo = Image.new("RGB", (W, H), (0, 0, 0))
+lg = ImageDraw.Draw(logo)
+pf = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 520)
+cx, cy = 360, 760
+mask = Image.new("L", (W, H), 0)
+ImageDraw.Draw(mask).ellipse([cx - 300, cy - 300, cx + 300, cy + 300], fill=255)
+img = Image.composite(Image.new("RGB", (W, H), (6, 8, 14)), img, mask.filter(ImageFilter.GaussianBlur(40)))
+lg.text((cx, cy), "\u03c0", font=pf, fill=(255, 210, 63), anchor="mm")
+img = Image.fromarray(np.clip(np.asarray(img, dtype=int) + np.asarray(logo.filter(ImageFilter.GaussianBlur(30)), dtype=int) // 2, 0, 255).astype("uint8"))
+ImageDraw.Draw(img).text((cx, cy), "\u03c0", font=pf, fill=(255, 214, 80), anchor="mm", stroke_width=10, stroke_fill=(0, 0, 0))
 img.save(Path("thumbs/pi_bg.png")); print("ok", d[:12])

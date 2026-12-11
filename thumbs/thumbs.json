@@ -161,29 +161,28 @@
  {
   "id": "v08",
   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
-  "t": 350,
+  "t": 286,
   "crop": [
-   520,
-   40,
-   880
+   730,
+   140,
+   740
   ],
-  "pos": "top",
+  "pos": "bottom",
   "lines": [
    [
-    "MACH 1 TORNADO",
+    "EF 6",
     "#FFFFFF",
-    120
+    170
+   ],
+   [
+    "DOESN'T EXIST",
+    "#FF4040",
+    96
    ]
   ],
   "out": "thumbs/out/v08.png",
-  "hide": [
-   [
-    680,
-    40,
-    550,
-    90
-   ]
-  ]
+  "hide": [],
+  "shade": 0.8
  },
  {
   "id": "v09",
