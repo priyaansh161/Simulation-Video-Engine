@@ -306,6 +306,134 @@
    "fixes": {
     "K�rm�n": "Kármán"
    }
+  },
+  {
+   "id": "reel-10a-punch-gets-10x-stronger",
+   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "cuts": [
+    [
+     34.6,
+     72.4
+    ]
+   ],
+   "title": [
+    "Every punch is",
+    "10x stronger than the last"
+   ],
+   "captions": "words:reels/captions/v10_words.txt"
+  },
+  {
+   "id": "reel-10b-punch-7-orbital-speed",
+   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "cuts": [
+    [
+     172.6,
+     207.4
+    ]
+   ],
+   "title": [
+    "Punch 7 hits",
+    "orbital speed"
+   ],
+   "captions": "words:reels/captions/v10_words.txt"
+  },
+  {
+   "id": "reel-10c-punch-16-fusion",
+   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "cuts": [
+    [
+     331.0,
+     356.8
+    ],
+    [
+     360.2,
+     372.5
+    ]
+   ],
+   "title": [
+    "Punch 16: your fist",
+    "starts nuclear fusion"
+   ],
+   "captions": "words:reels/captions/v10_words.txt"
+  },
+  {
+   "id": "reel-10d-32-punches-earth",
+   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "cuts": [
+    [
+     443.0,
+     500.8
+    ]
+   ],
+   "title": [
+    "32 punches",
+    "to break the Earth"
+   ],
+   "captions": "words:reels/captions/v10_words.txt"
+  },
+  {
+   "id": "reel-11a-ai-lied-robot-test",
+   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "cuts": [
+    [
+     298.8,
+     316.3
+    ]
+   ],
+   "title": [
+    "An AI lied to a human",
+    "to pass a robot test"
+   ],
+   "captions": "words:reels/captions/v11_words.txt"
+  },
+  {
+   "id": "reel-11b-ai-cheated-at-chess",
+   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "cuts": [
+    [
+     339.8,
+     388.8
+    ]
+   ],
+   "title": [
+    "It couldn't win at chess,",
+    "so it rewrote the board"
+   ],
+   "captions": "words:reels/captions/v11_words.txt"
+  },
+  {
+   "id": "reel-11c-alphago-move-37",
+   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "cuts": [
+    [
+     143.5,
+     179.0
+    ]
+   ],
+   "title": [
+    "The move no human",
+    "played in 3,000 years"
+   ],
+   "captions": "words:reels/captions/v11_words.txt"
+  },
+  {
+   "id": "reel-11d-eliza-leave-the-room",
+   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "cuts": [
+    [
+     44.3,
+     62.2
+    ],
+    [
+     279.6,
+     298.5
+    ]
+   ],
+   "title": [
+    "60 years later, we're",
+    "still asking for the room"
+   ],
+   "captions": "words:reels/captions/v11_words.txt"
   }
  ]
 }
