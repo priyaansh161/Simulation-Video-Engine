@@ -80,7 +80,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - Reuse paid narration: leave silent timed slots for new lines while previewing, then splice them in (v10).
 
 ## Upload
-- Custom thumbnails need a phone-verified channel (v1). Confirm `containsSyntheticMedia` with `videos.update` after upload (v1).
+- Thumbnails: dark, 1-2 huge outlined words, one glowing focus; titles tease the best true moment, never summarise (v11, owner). Custom thumbnails need a phone-verified channel (v1). Confirm `containsSyntheticMedia` with `videos.update` after upload (v1).
 - Stutter right after upload can be YouTube's HD processing; recheck later (gravity-to-sun).
 - Metadata: unique title, short plain description, chapters, sources, honest AI note, no hashtags (v6).
 
