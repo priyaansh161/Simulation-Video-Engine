@@ -48,3 +48,8 @@ npm run typecheck
 - Use `random()` from Remotion, never `Math.random` (frames flicker between render tabs).
 - **Moving enhancements here:** when a video session improves the kit, move the reusable part into `src/math/` (or `src/brand/`), keep video-only code in `src/videos/vNNN/`, run `npm run typecheck`, render one still of `V006-Pi` to prove old videos still render, and note the new part in the kit list above.
 - New npm packages: keep them light (no three.js here). Note each one in this README.
+
+## Publishing (YouTube text)
+- Description stays short and plain: a two-line summary, chapters, one sources line, the AI note. **No hashtags**, no long keyword blocks (owner, on advice from a YouTuber, 2026-12-11; RULES.md Part A #14).
+- Worked example: `videos/awkward-scale-11-ai-timeline/metadata.json` (title, ~850-char description, 4 hidden tags).
+- Thumbnail as a still comp (e.g. `V011-Thumb`, 1280x720): one bold header line. `npx remotion still src/index.ts V011-Thumb thumbnail.png`.

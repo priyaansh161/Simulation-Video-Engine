@@ -21,7 +21,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 11. **Never templated:** every video has its own concept, set pieces and ending. Shared brand elements only.
 12. **Costs:** quote ElevenLabs (and any paid generation) cost plus balance before generating.
 13. **Final file checks:** `python scripts/check_motion.py`, `check_audio.py` and `check_direction.py` pass on the FINAL mp4. No frozen picture, no sound without its picture on screen.
-14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers.
+14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers. Short plain description (a two-line summary, chapters, one sources line, the AI note), **no hashtags** anywhere (owner, on advice from a YouTuber, 2026-12-11).
 
 ---
 
@@ -106,6 +106,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 | 9 (Private) | UL71OEShF20 | Tornado Remake | `videos/awkward-scale-08-tornado` | Antigravity |
 | 10 (Private) | 6FsAL-AwUZ4 | Gravity Off for 60 Seconds | `videos/awkward-scale-09-gravity-off-60s` | Antigravity |
 | 11 (Private) | CQgOVX_fjr8 | Every Punch 10× Stronger | `videos/awkward-scale-10-ten-x-punch` | Antigravity |
+| 12 (Private) | dndIIIJqc-4 | AI Keeps Closing Doors | `videos/awkward-scale-11-ai-timeline` | Claude |
 | – | unpublished | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
 
-In progress: 11 (`awkward-scale-11-ai-timeline`, Claude), 12 (`awkward-scale-12-musk-ai-stack`). **Next free folder number: 13.** Add a row when a video is published.
+In progress: 12 (`awkward-scale-12-musk-ai-stack`). **Next free folder number: 13.** Add a row when a video is published.
