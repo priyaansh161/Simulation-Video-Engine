@@ -434,6 +434,131 @@
     "still asking for the room"
    ],
    "captions": "words:reels/captions/v11_words.txt"
+  },
+  {
+   "id": "reel-08a-tornado-never-stops",
+   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "cuts": [
+    [
+     0.0,
+     24.0
+    ],
+    [
+     118.3,
+     139.0
+    ]
+   ],
+   "title": [
+    "What if a tornado",
+    "never stopped growing?"
+   ],
+   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt"
+  },
+  {
+   "id": "reel-08b-tornado-vs-nuclear-dome",
+   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "cuts": [
+    [
+     307.1,
+     342.7
+    ]
+   ],
+   "title": [
+    "A tornado vs. a",
+    "nuclear reactor dome"
+   ],
+   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt"
+  },
+  {
+   "id": "reel-08c-supersonic-tornado",
+   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "cuts": [
+    [
+     342.8,
+     375.4
+    ]
+   ],
+   "title": [
+    "The tornado that broke",
+    "the speed of sound"
+   ],
+   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt"
+  },
+  {
+   "id": "reel-08d-tornado-wider-than-earth",
+   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "cuts": [
+    [
+     493.0,
+     543.1
+    ]
+   ],
+   "title": [
+    "A tornado wider",
+    "than the Earth"
+   ],
+   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt",
+   "push": 0.35
+  },
+  {
+   "id": "reel-09a-three-seconds-left",
+   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "cuts": [
+    [
+     0.0,
+     20.3
+    ]
+   ],
+   "title": [
+    "Gravity has been off",
+    "for 57 seconds"
+   ],
+   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
+  },
+  {
+   "id": "reel-09b-floating-chai",
+   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "cuts": [
+    [
+     65.4,
+     92.5
+    ]
+   ],
+   "title": [
+    "Chai with",
+    "no gravity"
+   ],
+   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
+  },
+  {
+   "id": "reel-09c-ocean-launches-ship",
+   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "cuts": [
+    [
+     210.6,
+     263.5
+    ]
+   ],
+   "title": [
+    "Gravity turns off.",
+    "The ocean jumps."
+   ],
+   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
+  },
+  {
+   "id": "reel-09d-plane-no-gravity",
+   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "cuts": [
+    [
+     281.6,
+     335.6
+    ]
+   ],
+   "title": [
+    "What happens to a plane",
+    "when gravity turns off?"
+   ],
+   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
   }
  ]
 }

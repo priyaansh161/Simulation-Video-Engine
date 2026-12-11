@@ -6,6 +6,7 @@ it (captions never sit on top of the picture). Original mix, short fades.
 
 Usage: python scripts/make_reel.py reels.json [reel_id ...]
 Each reel in the JSON: id, src, cuts [[start,end],...] (seconds in src),
+optional push (zoom-in over the reel, default 0.03; raise it for small subjects on still backgrounds),
 title (list of lines), captions: "srt:<path>" or "words:<path>" (whisper txt).
 """
 import json, re, subprocess, sys, os
@@ -129,7 +130,7 @@ def render(reel, outdir):
         f"[bgs]scale=-2:{H},crop={W}:{H},boxblur=28:2,eq=brightness=-0.18:saturation=1.15[bg];"
         # slow 3% push-in so held beats never read as a frozen frame
         f"[fgs]scale={2 * W}:{2 * VID_H}:flags=lanczos,"
-        f"zoompan=z='1+0.03*on/{int(dur * 30)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{VID_H}:fps=30[fg];"
+        f"zoompan=z='1+{reel.get('push', 0.03)}*on/{int(dur * 30)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{VID_H}:fps=30[fg];"
         f"[bg][fg]overlay=0:{VID_Y},"
         f"ass='{rel}':fontsdir='{fonts}',"
         f"fade=t=in:st=0:d=0.25,fade=t=out:st={fo:.2f}:d=0.6,format=yuv420p[v];"

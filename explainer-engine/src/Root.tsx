@@ -1,4 +1,5 @@
 import { V011Thumb } from "./videos/v011/Thumb";
+import { V011ThumbLied, V011ThumbChart } from "./videos/v011/ThumbB";
 import React from "react";
 import { Composition } from "remotion";
 import { FPS } from "./theme";
@@ -12,6 +13,8 @@ import { AiAct1, ACT1_SECONDS, AiAct2, ACT2_SECONDS, AiAct3, ACT3_SECONDS, AiAct
 export const Root: React.FC = () => (
   <>
     <Composition id="V011-Thumb" component={V011Thumb} durationInFrames={1} fps={FPS} width={1280} height={720} />
+    <Composition id="V011-ThumbLied" component={V011ThumbLied} durationInFrames={1} fps={FPS} width={1280} height={720} />
+    <Composition id="V011-ThumbChart" component={V011ThumbChart} durationInFrames={1} fps={FPS} width={1280} height={720} />
     <Composition id="V011" component={AiFull} durationInFrames={VIDEO_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="V011-Act4" component={AiAct4} durationInFrames={ACT4_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
     <Composition id="V011-Act3" component={AiAct3} durationInFrames={ACT3_SECONDS * FPS} fps={FPS} width={1920} height={1080} />
