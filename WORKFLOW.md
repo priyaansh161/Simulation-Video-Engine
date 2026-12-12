@@ -23,7 +23,13 @@ Rendering and waiting on a background render cost nothing.
 3. SFX: `python scripts/sfx.py name "prompt" --seconds N --final`. Music: `python scripts/music.py name "prompt" SECONDS --final`.
 4. Build act by act (3D: `engine/src/videos/vNNN/`; explainer: `../Awkward Scale Explainer Engine/src/videos/vNNN/`, after `python scripts/pull_audio.py vNNN` there), low-res preview + contact sheet + director's review → owner approves each act.
 5. Render each act, join and mix (`scripts/assemble.py`), run the three checks on the final file.
-6. Thumbnail, `metadata.json` (title, chapters, sources, credits, AI note) → `python scripts/youtube_upload.py video.mp4 metadata.json --thumbnail thumb.png` (Private by default). Add the `.srt` by hand in Studio.
+6. Packaging (title + thumbnail + description), then upload:
+   - **Plan it at PREMISE time**, not after the render: write the one-sentence viewer promise; the `youtube-packaging` skill gives 5 title + thumbnail pairs; pick before the storyboard so the video pays the promise off by minute 2.
+   - **Thumbnail** (`thumbnail-design` skill, built with `scripts/make_thumbs.py`): a real frame from the render, one subject, at most 4 words that **add to** the title, never repeat it (Pi and AI both repeated it and scored 39/36). Keep the bottom-right corner clear (duration badge). Make 3 variants.
+   - **Title**: 40-60 chars, the promise up front. **Description** (`youtube-seo` skill, within RULES #14): two-line summary with the search phrase in the first line, chapters from 0:00, `Sources:` line, AI note last.
+   - **Score** the pick with vidIQ `score_title` (needs 70 or more) and `score_thumbnail` on all 3 variants; keep the best. Put promise, `thumb_text`, `thumb_variants` and `scores` in `metadata.json` → `packaging`.
+   - `python scripts/check_packaging.py metadata.json --thumbnail thumb.png` and look at the `_feed.png` it writes. `youtube_upload.py` runs this check itself and refuses to upload on FAIL.
+   - `python scripts/youtube_upload.py video.mp4 metadata.json --thumbnail thumb.png` (Private by default). Add the `.srt` by hand in Studio, and the other 2 variants in Studio → Test & Compare.
 7. Add lessons to LESSONS.md, commit and push.
 
 ## Cheap contact sheet

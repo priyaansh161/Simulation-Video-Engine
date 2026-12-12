@@ -23,7 +23,7 @@ Companion skills (load the one you need, do not read them all):
 - **The one feeling** the film should leave (awe, dread, vertigo, absurd delight, humility). Pick ONE dominant, one supporting.
 - **The single surprise** a viewer will repeat to a friend. If you cannot name it, the concept is not ready.
 - **Escalation axis:** what gets bigger/faster/stranger every beat, and the final rung. A simulation is an escalation ladder; list the rungs with the number or image on each.
-- **Title + thumbnail promise** (what the viewer expects). The film must pay it off by minute 2, then exceed it.
+- **Title + thumbnail promise** (what the viewer expects), drafted now with the `youtube-packaging` skill (WORKFLOW step 6). The film must pay it off by minute 2, then exceed it.
 
 ### 2. Emotional arc and beat sheet (`BEATS.md`)
 One row per beat, ~12-25 beats for 8-9 minutes. Columns: time | what the viewer learns | what the viewer FEELS | the question open in their head | what closes/opens a loop.

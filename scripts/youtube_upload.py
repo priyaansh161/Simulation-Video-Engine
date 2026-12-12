@@ -54,6 +54,13 @@ def main():
     bad = [k for k in ("title", "description") if any(c in meta.get(k, "") for c in "<>")]
     if bad:
         sys.exit(f"[STOP] {', '.join(bad)} contains '<' or '>', which YouTube rejects. Use words instead (under, over, less than, more than).")
+    # Packaging gate (WORKFLOW step 6): title/thumbnail/description must pass check_packaging.py
+    import subprocess
+    cmd = [sys.executable, str(Path(__file__).with_name("check_packaging.py")), a.metadata]
+    if a.thumbnail:
+        cmd += ["--thumbnail", a.thumbnail]
+    if subprocess.run(cmd).returncode != 0:
+        sys.exit("[STOP] packaging check failed; fix it before uploading.")
     body = build_body(meta, a.public)
     video = Path(a.video)
     print("Awkward Scale Studio: upload plan")

@@ -43,7 +43,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 - Rich materials via `surfaceMat` tiers; haze that starts beyond the foreground so near colours stay sharp; local lights (strobes, fire glow); `PostFX grade`.
 - Crisp blocky architecture; fire, smoke, plasma and storms are smooth shader effects whose shape comes from translucent particles, never a solid opaque core.
 - **Explainer lane:** colourful flat 2D or black-stage Pi style (`../Awkward Scale Explainer Engine/`); one palette per era or mood.
-- Thumbnails may go cinematic or photoreal; clean bold one-line header.
+- Thumbnails may go cinematic or photoreal; clean bold one-line header of at most 4 words that adds to the title, never repeats it. Packaging must pass `scripts/check_packaging.py` (WORKFLOW step 6).
 
 ### B3. Camera and editing
 - Every move has a reason (reveal, follow, realise, show scale). Rotate shot sizes and types (`kit/Director.tsx`: pov, insert, reverse, dolly, topDown) roughly every 5-12 s.
