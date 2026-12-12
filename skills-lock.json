@@ -49,11 +49,32 @@
       "source": "yaxeen/storytelling-skills",
       "sourceType": "github"
     },
+    "thumbnail-design": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "5b4eb7099c057546d02b93255e9bf13d111ec03ef92935309eec35a6fa202c67",
+      "skillPath": "skills/thumbnail-design/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
     "voiceover-direction": {
       "commit": "4108f5c010ccaa8b5707fa05ca1d888ae167e548",
       "computedHash": "d9811b1cf3a840cd156f825e0f408ac5e30722b6b51e4b9d5224cf752501f2d7",
       "skillPath": "skills/audio/voiceover-direction/SKILL.md",
       "source": "guia-matthieu/clawfu-skills",
+      "sourceType": "github"
+    },
+    "youtube-packaging": {
+      "commit": "7173623095867e6248a2a53058aa12e715336828",
+      "computedHash": "88f7af69c6678a6563c11ff8ce9c7607688497af3ecbf78b2d915f10c5b811e2",
+      "skillPath": "skills/youtube-packaging/SKILL.md",
+      "source": "ravsau/youtuber-skills",
+      "sourceType": "github"
+    },
+    "youtube-seo": {
+      "commit": "5d0b3da9f1e994e416154a29af9e455600e80985",
+      "computedHash": "07bc892c16ebddbff127e39a62d94bd7bfaf7e849470be47794131c5f3d3b486",
+      "skillPath": "skills/platforms/youtube/SKILL.md",
+      "source": "kostja94/marketing-skills",
       "sourceType": "github"
     },
     "yt-retention": {
