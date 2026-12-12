@@ -12,7 +12,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 2. **Secrets:** keys in `.env`, OAuth in `secrets/`. Never print, log or commit them.
 3. **Publishing:** upload Private or Scheduled. Public only when the owner says so for that video.
 4. **Git and the two agents:** `git pull` first. Commit and push to `main` when a piece of work is done, and always before publishing. One agent per task. Never read or edit Antigravity's folder (Claude only via git, only when the owner asks). Take the next free video number from the table at the end and use it for asset ids.
-5. **Honesty:** the AI narrator never claims to be a human or an expert. The channel says it is AI-made (About, descriptions, AI label when it applies). Geopolitics stays neutral and sourced, no advice.
+5. **Honesty:** the AI narrator never claims to be a human or an expert. The channel says it is AI-made in every video description and the AI label when it applies (the channel About stays general without it: owner, 2026-12-12). Geopolitics stays neutral and sourced, no advice.
 6. **Real numbers:** every figure is computed (`numbers.py` / data files) from the same model that drives the visuals, with sources in the description. HUD, on-screen numbers and narration stay in sync after every timing edit. Stylised (anime) beats label their numbers as in-world.
 7. **No casualty counters:** damage metrics count property and infrastructure only.
 8. **Licences:** only assets, music and SFX we may use (CC0, CC BY with credit, our renders, generated audio). Keep a credits list per video. Never buy views or engagement.
