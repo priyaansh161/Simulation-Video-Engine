@@ -1,6 +1,6 @@
 # Awkward Scale: project rules
 
-This project makes videos for the YouTube channel **Awkward Scale** (@awkwardscale): AI-produced animated "what if" simulations and weird-world explainers. Tagline: *"Simulations where reality gets pushed until it gets awkward."*
+This project makes videos for the YouTube channel **Awkward Scale** (@awkwardscale): AI-produced animated explainers and "what if" simulations (about 3:1). Tagline: *"Big ideas, pushed until reality gets awkward."* (from 2026-12-12; older videos keep the old one).
 
 **Goal (owner, 2026-12-09):** keep the viewer watching for the full 8-9 minutes and leave them feeling something. Every default serves that goal; when two pull apart, pick what holds attention better for that beat and note why in the storyboard.
 

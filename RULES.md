@@ -17,7 +17,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 7. **No casualty counters:** damage metrics count property and infrastructure only.
 8. **Licences:** only assets, music and SFX we may use (CC0, CC BY with credit, our renders, generated audio). Keep a credits list per video. Never buy views or engagement.
 9. **No burned-in subtitles:** export `.srt` for YouTube CC (added by hand in Studio; the API can't).
-10. **Ending:** tagline *"Simulations where reality gets pushed until it gets awkward."* plus an "Up Next" teaser on the outro card.
+10. **Ending:** tagline *"Big ideas, pushed until reality gets awkward."* (from 2026-12-12; `TAGLINE` in `../Awkward Scale Explainer Engine/src/brand/Outro.tsx`) plus an "Up Next" teaser on the outro card.
 11. **Never templated:** every video has its own concept, set pieces and ending. Shared brand elements only.
 12. **Costs:** quote ElevenLabs (and any paid generation) cost plus balance before generating.
 13. **Final file checks:** `python scripts/check_motion.py`, `check_audio.py` and `check_direction.py` pass on the FINAL mp4. No frozen picture, no sound without its picture on screen.
