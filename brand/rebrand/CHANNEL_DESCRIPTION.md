@@ -1,4 +1,4 @@
-# Mostly Unpacked: channel text (approved by owner 2026-12-12; not live until the YouTube switch)
+# Mostly Unpacked: channel text (LIVE since 2026-12-12, set with scripts/youtube_branding.py)
 
 Rules kept: general (no video titles), no AI note in the About (the videos carry it), no hashtags, no < or >.
 
