@@ -1,6 +1,6 @@
-# Awkward Scale: project rules
+# Mostly Unpacked (was Awkward Scale): project rules
 
-This project makes videos for the YouTube channel **Awkward Scale** (@awkwardscale): AI-produced animated explainers and "what if" simulations (about 3:1). Tagline: *"Big ideas, pushed until reality gets awkward."* (from 2026-12-12; older videos keep the old one).
+This project makes videos for the YouTube channel **Mostly Unpacked** (@mostlyunpacked; renamed from Awkward Scale on 2026-12-12): AI-produced animated explainers about what is happening in the world (news, geopolitics, AI, big ideas), with a "what if" simulation only now and then. Tagline: *"The world's biggest stories, opened up."* Brand kit: [brand/rebrand/](brand/rebrand/) (logo "open box, world rising": ink #141414, cream #F5F1E8, orange #FF5A1F). Folder, repo and asset names keep "awkward-scale" (renaming them would break paths); older videos keep their old outro.
 
 **Goal (owner, 2026-12-09):** keep the viewer watching for the full 8-9 minutes and leave them feeling something. Every default serves that goal; when two pull apart, pick what holds attention better for that beat and note why in the storyboard.
 

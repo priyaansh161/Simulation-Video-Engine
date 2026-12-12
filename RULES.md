@@ -1,4 +1,4 @@
-# Awkward Scale: the rules (one file, 2026-12-11)
+# Mostly Unpacked (was Awkward Scale): the rules (one file, 2026-12-11; rebrand 2026-12-12)
 
 This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `archive/`). Owner asked for fewer, simpler rules that don't contradict each other.
 
@@ -17,7 +17,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 7. **No casualty counters:** damage metrics count property and infrastructure only.
 8. **Licences:** only assets, music and SFX we may use (CC0, CC BY with credit, our renders, generated audio). Keep a credits list per video. Never buy views or engagement.
 9. **No burned-in subtitles:** export `.srt` for YouTube CC (added by hand in Studio; the API can't).
-10. **Ending:** tagline *"Big ideas, pushed until reality gets awkward."* (from 2026-12-12; `TAGLINE` in `../Awkward Scale Explainer Engine/src/brand/Outro.tsx`) plus an "Up Next" teaser on the outro card.
+10. **Ending:** the Mostly Unpacked outro with tagline *"The world's biggest stories, opened up."* (rebrand 2026-12-12; `TAGLINE` in `../Awkward Scale Explainer Engine/src/brand/Outro.tsx`; videos made under the old name use `LegacyOutro.tsx`) plus an "Up Next" teaser on the outro card.
 11. **Never templated:** every video has its own concept, set pieces and ending. Shared brand elements only.
 12. **Costs:** quote ElevenLabs (and any paid generation) cost plus balance before generating.
 13. **Final file checks:** `python scripts/check_motion.py`, `check_audio.py` and `check_direction.py` pass on the FINAL mp4. No frozen picture, no sound without its picture on screen.
@@ -73,8 +73,8 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 - Narration: ElevenLabs (current voice: Brandon), every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
 
 ### B6b. Channel mix and packaging (owner, 2026-12-12)
-- **Mix:** about 3 explainers (Explainer Engine) to 1 simulation (3D engine). Explainers are faster and cheaper; simulations are the big swings.
-- **Every explainer is still an Awkward Scale video:** push an idea or number until it gets awkward ("what $400 billion actually buys"), never a plain "X explained".
+- **Mix (rebrand 2026-12-12):** the channel is **Mostly Unpacked** (@mostlyunpacked): world news, geopolitics, AI and big-idea explainers, made fast in the Explainer Engine. Simulations (3D engine) only now and then, for a crazy-good idea.
+- **Every video unpacks:** open a story up (where it came from, what the numbers really say, where it could go next), never a plain headline recap. Geopolitics stays neutral and sourced (#5).
 - **No anime crossovers** (Gojo vs Minato was a test). **No second version of a topic already on the channel** (two black holes, two tornadoes split the views).
 - **Titles never contain the channel name.** The main search phrase (from vidIQ keyword research) sits naturally in the title, near the front, without killing the curiosity.
 - **Keyword weight:** title > first line of description > chapter names > words spoken in the first 30 s > tags (a few at most).

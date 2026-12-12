@@ -1,3 +1,5 @@
+> Superseded by the Mostly Unpacked rebrand (2026-12-12): see [rebrand/CHANNEL_DESCRIPTION.md](rebrand/CHANNEL_DESCRIPTION.md). Kept for history.
+
 # Channel description (LIVE since 2026-12-12)
 
 Owner: general, no specific video titles, no AI note (the videos carry it).
