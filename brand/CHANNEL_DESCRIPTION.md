@@ -1,6 +1,6 @@
-# Channel description (draft v2 2026-12-12, waiting for owner approval)
+# Channel description (LIVE since 2026-12-12)
 
-Not live yet. Owner: general, no specific video titles, no AI note (the videos carry it).
+Owner: general, no specific video titles, no AI note (the videos carry it).
 
 ---
 
