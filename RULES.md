@@ -72,6 +72,14 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 - SFX: punchy, every one with a visible source, ducked under the voice.
 - Narration: ElevenLabs (current voice: Brandon), every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
 
+### B6b. Channel mix and packaging (owner, 2026-12-12)
+- **Mix:** about 3 explainers (Explainer Engine) to 1 simulation (3D engine). Explainers are faster and cheaper; simulations are the big swings.
+- **Every explainer is still an Awkward Scale video:** push an idea or number until it gets awkward ("what $400 billion actually buys"), never a plain "X explained".
+- **No anime crossovers** (Gojo vs Minato was a test). **No second version of a topic already on the channel** (two black holes, two tornadoes split the views).
+- **Titles never contain the channel name.** The main search phrase (from vidIQ keyword research) sits naturally in the title, near the front, without killing the curiosity.
+- **Keyword weight:** title > first line of description > chapter names > words spoken in the first 30 s > tags (a few at most).
+- **Packaging is run by vidIQ** (WORKFLOW step 6); our rule check is the gate. Real people only as clearly drawn doodle-style portraits, never photoreal.
+
 ### B7. Production
 - Fresh session per video, Opus 5.5 by default (WORKFLOW.md has the cost rules).
 - Owner approves premise, script and shot list in text; then act by act: build, low-res preview with voice, contact sheet every 1.5 s, director's review, owner approves the act, next act. Full render at the end.
