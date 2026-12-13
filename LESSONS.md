@@ -82,7 +82,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 ## Upload
 - Thumbnails: dark, 1-2 huge outlined words, one glowing focus; titles tease the best true moment, never summarise (v11, owner). Custom thumbnails need a phone-verified channel (v1). Confirm `containsSyntheticMedia` with `videos.update` after upload (v1).
 - Stutter right after upload can be YouTube's HD processing; recheck later (gravity-to-sun).
-- Metadata: unique title, short plain description, chapters, sources, honest AI note, no hashtags (v6).
+- Metadata: unique title, chapters, sources, honest AI note. Description, tags and hashtags now follow vidIQ (2026-12-13; the old no-hashtag rule from v6 is retired).
 
 - (v011) Low-res act previews can pass check_motion while the full-res render fails: run check_motion on the full-res final early, not only on previews.
 - (v011) Held beats: a slow drifting light pool (screen blend) fixes "frozen" holds on dark scenes; on pale/cream scenes use a soft shade (multiply) instead — a light pool is invisible there.

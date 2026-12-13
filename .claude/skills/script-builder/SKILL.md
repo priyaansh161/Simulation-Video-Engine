@@ -17,9 +17,17 @@ Read first: RULES.md Part A (honesty, neutral and sourced geopolitics, real numb
 The narrator is an AI and **never claims to be a human or an expert**. So "personal" is made like this, and only like this:
 - **The viewer's life, in second person:** "You've opened this app 40 times today." "Think about the last time you..." Concrete, specific, recognisable.
 - **Pause-and-guess prompts:** the narrator asks, leaves a written pause, then answers. Interactive without faking a body.
-- **The owner's real points and opinions** may be framed as the channel's view ("here is what bothers us about this"), only if the owner actually said it. Never invent a personal story, an "I remember when", a visit, a job, or a family detail for the narrator or the owner.
-- **Real people appear only as sourced cases** (what happened, to whom, when), never as made-up composites presented as true. A labelled hypothetical ("Picture a shop owner called Maya") is allowed and must be said as hypothetical.
-- Geopolitics and news: neutral, sourced, no advice, no taking a side the evidence does not force.
+- **The owner's real points and opinions** are framed as the channel's view ("here is what we think", "here is what bothers us"). Never invent a personal story, an "I remember when", a visit, a job, or a family detail for the narrator or the owner.
+- **Owner points are never silently dropped.** If a point can't be backed by tiers 1-2, reframe it (tier 3/4 wording); if it truly can't be said safely, tell the owner why and offer a framing.
+- **Real people appear only as sourced cases** (what happened, to whom, when). **No invented characters** ("Maya" was cut by the owner, 2026-12-13): use real cases, real numbers, the viewer ("you") or the people who lived it.
+- **Take a stand (owner, 2026-12-13).** Facts must be right; opinions need no apology. Say the channel's read plainly ("our read: ...", "here's what we think was going on") after the facts that support it. Do not hedge an opinion into nothing ("we can't know"). Do not state an opinion as a proven fact, and do not accuse a named person or business of a crime without a court or official finding. No advice.
+
+## Source tiers (what each kind of source may support)
+1. **Official data and documents** (StatCan, central banks, government releases, court records): stated as fact.
+2. **Established reporting** (CBC, Globe, Reuters, major outlets, investigations): stated as fact with attribution when it matters ("a CBC investigation found...").
+3. **The owner's firsthand knowledge** (things the owner lived, saw or heard while there): **never dropped**. Framed as lived experience or what insiders say ("among people waiting for PR, everyone has heard..."), paired with any tier 1-2 item that backs the pattern. The narrator never says "I"; the owner's own story is told as the channel's ("the person who made this video...") only with the owner's OK.
+4. **Forums and social posts (Reddit etc.):** only as a pattern repeated across many independent posts, framed as "people say / you'll read online", never one post, never naming a person or business. The search tool cannot read reddit.com; ask the owner to paste threads when this tier matters.
+Every claim in SOURCES.md gets its tier.
 
 ## The process (each step ends in something short the owner can skim)
 
@@ -46,6 +54,7 @@ For every kept cluster that has a gap, find **two candidate examples** and pick 
 - Present the owner a short **"what I added"** list: each added example in one line, so they can veto any that miss their point. Their original point stays visibly theirs.
 
 ### 4. Shape the beats (`BEATS.md`, feeds the director skill's step 2)
+First pick the **visual format** from `../Awkward Scale Explainer Engine/VISUAL_FORMATS.md` (Timeline Zoom for news/history), because it shapes the beats: in Timeline Zoom each beat is a point on the line, with its artefacts listed.
 Use this order, then adapt to the topic:
 1. **Hook (0-30 s):** a concrete moment or question that makes a promise with an unanswered question. Do not announce the topic; start inside the tension. Tease **three payoffs** to be paid at different depths.
 2. **Why it touches you (30-60 s):** the viewer's own life in second person. The stakes.
@@ -73,7 +82,7 @@ Check and fix, then report the **3 weakest lines** and what you did:
 3. **Loop test:** every question opened is closed or deliberately left for the next video.
 4. **Boredom test:** the first stretch of 20-30 s with no new fact, image, question or turn gets a change or a cut.
 5. **Source test:** every fact in the script has a row in `SOURCES.md`; nothing unverified is stated as certain.
-6. **Honesty test:** nothing says or implies the narrator is human, an expert, or has lived experience; no invented personal story; geopolitics is neutral.
+6. **Honesty test:** nothing says or implies the narrator is human, an expert, or has lived experience; no invented person or story; every opinion is said as opinion and sits on checked facts; no named person or business accused without an official finding.
 7. **Voice test:** read aloud; would a person say this sentence? Flatten jargon and stacked clauses.
 8. **Owner test:** is each of the owner's kept points still recognisable and still theirs?
 

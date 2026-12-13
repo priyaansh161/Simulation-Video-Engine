@@ -30,14 +30,15 @@ def same(a, b):
 
 def check_title(t):
     if "<" in t or ">" in t: fails.append("title has < or > (upload fails)")
-    if "#" in t: fails.append("title has a hashtag")
+    if "#" in t: warns.append("title has a hashtag; fine only if vidIQ suggested it (RULES #14)")
     if len(t) > 70: fails.append(f"title is {len(t)} chars; it gets cut in the feed (keep under 60)")
     elif len(t) > 60: warns.append(f"title is {len(t)} chars; aim for 40-60")
 
 
 def check_description(d):
     if "<" in d or ">" in d: fails.append("description has < or >")
-    if re.search(r"(^|\s)#\w", d): fails.append("description has a hashtag (RULES #14)")
+    tags = re.findall(r"(?:^|\s)#\w+", d)
+    if len(tags) > 15: fails.append(f"{len(tags)} hashtags; YouTube ignores all of them above 15")
     paras = [p for p in d.strip().split("\n\n") if p.strip()]
     if not paras: fails.append("description is empty"); return
     if len(paras[0]) > 300: warns.append("opening summary over 300 chars; only ~150 show before 'more'")
