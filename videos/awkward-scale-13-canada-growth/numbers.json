@@ -1,0 +1,255 @@
+{
+ "rate_2009": {
+  "value": 0.25,
+  "src": "S1",
+  "show": "0.25%",
+  "note": "BoC policy rate floor, 21 Apr 2009"
+ },
+ "wef_score": {
+  "value": 6.8,
+  "src": "S2",
+  "show": "6.8 / 7",
+  "note": "WEF 2008, soundest banks, rank 1"
+ },
+ "real_price_growth_2005_2025": {
+  "value": 101,
+  "src": "S4",
+  "show": "+101%",
+  "note": ""
+ },
+ "us_real_price_growth": {
+  "value": 30,
+  "src": "S4",
+  "show": "+30%",
+  "note": ""
+ },
+ "aus_real_price_growth": {
+  "value": 79,
+  "src": "S4",
+  "show": "+79%",
+  "note": ""
+ },
+ "peer_countries": {
+  "value": 18,
+  "src": "S4",
+  "show": "18",
+  "note": ""
+ },
+ "homes_per_1000_canada": {
+  "value": 424,
+  "src": "S5",
+  "show": "424",
+  "note": ""
+ },
+ "homes_per_1000_g7": {
+  "value": 470,
+  "src": "S5",
+  "show": "~470",
+  "note": "two Scotiabank notes say 471 and 480"
+ },
+ "homes_short": {
+  "value": 1800000,
+  "src": "S5",
+  "show": "1.8 million",
+  "note": ""
+ },
+ "rate_2020": {
+  "value": 0.25,
+  "src": "S3",
+  "show": "0.25%",
+  "note": ""
+ },
+ "pr_target_2021": {
+  "value": 401000,
+  "src": "S8",
+  "show": "401,000",
+  "note": ""
+ },
+ "pathway_2021": {
+  "value": 90000,
+  "src": "S9",
+  "show": "90,000",
+  "note": ""
+ },
+ "price_jump_2021": {
+  "value": 25.3,
+  "src": "S3",
+  "show": "+25%",
+  "note": "MLS HPI 2021"
+ },
+ "student_spend_2022_bn": {
+  "value": 37.3,
+  "src": "S10",
+  "show": "$37.3 billion",
+  "note": ""
+ },
+ "student_gdp_share": {
+  "value": 1.2,
+  "src": "S10",
+  "show": "1.2% of GDP",
+  "note": ""
+ },
+ "ontario_college_tuition_share": {
+  "value": 76,
+  "src": "S23",
+  "show": "~76%",
+  "note": "single source (consulting report via CBC)"
+ },
+ "temp_residents_2022": {
+  "value": 1500978,
+  "src": "S11",
+  "show": "1.5 million",
+  "note": ""
+ },
+ "temp_residents_2023": {
+  "value": 2198679,
+  "src": "S11",
+  "show": "2.2 million",
+  "note": ""
+ },
+ "temp_residents_growth_pct": {
+  "value": 46,
+  "src": "S11 computed",
+  "show": "+46%",
+  "note": ""
+ },
+ "pop_growth_2023": {
+  "value": 3.2,
+  "src": "S11",
+  "show": "+3.2%",
+  "note": ""
+ },
+ "pop_growth_record_year": {
+  "value": 1957,
+  "src": "S11",
+  "show": "since 1957",
+  "note": ""
+ },
+ "pr_spots_per_year": {
+  "value": 400000,
+  "src": "S8/S15",
+  "show": "~400,000 / year",
+  "note": ""
+ },
+ "queue_years": {
+  "value": 5.5,
+  "src": "S19 computed",
+  "show": "5.5 years",
+  "note": "VO says 'more than five years'"
+ },
+ "forged_letters": {
+  "value": 700,
+  "src": "S17",
+  "show": "~700",
+  "note": ""
+ },
+ "lmia_price_low": {
+  "value": 25000,
+  "src": "S21",
+  "show": "$25,000",
+  "note": ""
+ },
+ "lmia_price_high": {
+  "value": 45000,
+  "src": "S21",
+  "show": "$45,000",
+  "note": ""
+ },
+ "lmia_ads_brampton_share": {
+  "value": "almost a quarter",
+  "src": "S21",
+  "show": "~1 in 4",
+  "note": ""
+ },
+ "rent_peak_2024": {
+  "value": 2202,
+  "src": "S14",
+  "show": "$2,202 / month",
+  "note": ""
+ },
+ "pr_target_old_2025": {
+  "value": 485000,
+  "src": "S15",
+  "show": "485,000",
+  "note": ""
+ },
+ "pr_target_new_2025": {
+  "value": 395000,
+  "src": "S15",
+  "show": "395,000",
+  "note": ""
+ },
+ "encampment_days": {
+  "value": 100,
+  "src": "S27",
+  "show": "100+ days",
+  "note": ""
+ },
+ "permits_expiring": {
+  "value": "tens of thousands",
+  "src": "S27",
+  "show": "tens of thousands",
+  "note": "advocates' ~70,000; not shown as a hard number"
+ },
+ "youth_unemployment_sep_2025": {
+  "value": 14.7,
+  "src": "S13",
+  "show": "14.7%",
+  "note": ""
+ },
+ "rent_dec_2025": {
+  "value": 2060,
+  "src": "S14",
+  "show": "$2,060 / month",
+  "note": ""
+ },
+ "rent_below_peak_pct": {
+  "value": 6.4,
+  "src": "S14 computed",
+  "show": "-6.4%",
+  "note": ""
+ },
+ "cec_draws_2025": {
+  "value": [
+   [
+    "8 Jan",
+    542
+   ],
+   [
+    "12 Jun",
+    529
+   ],
+   [
+    "12 Nov",
+    533
+   ]
+  ],
+  "src": "S20",
+  "show": "8 Jan 542 / 12 Jun 529 / 12 Nov 533",
+  "note": "dated draws, shown in date order (NOT a rising flick: the script's 529-533-547 order would imply a trend that isn't there); card lands on the 2025 high"
+ },
+ "cec_cutoff_high_2025": {
+  "value": 547,
+  "src": "S20",
+  "show": "547",
+  "note": ""
+ },
+ "cec_latest_2026": {
+  "value": 518,
+  "src": "S20b",
+  "show": "518 (Sep 2026)",
+  "note": "not spoken; small print on the card"
+ },
+ "gdp_growth_since_2022": {
+  "value": 5,
+  "src": "S12",
+  "show": "+5%",
+  "note": "'more than five percent'"
+ },
+ "gdp_per_person_since_2022": {
+  "value": -1.4,
+  "src": "S12",
+  "show": "-1.4%",
+  "note": ""
+ }
+}

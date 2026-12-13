@@ -64,6 +64,7 @@ Never ask the owner to approve an act until you have done this yourself on rende
 3. Check the **thumbnail test**: pause on 5 random frames. Would each stand as a poster? If three look like diagrams or empty space, the visual design is too thin.
 4. Check the **sound-off test** (does the picture alone tell the beat?) and the **picture-off test** (does the sound alone carry the mood?).
 4b. Check the **icon test**: list every named company, product, platform or action in the act's script. Each one that has a well-known symbol (logo, heart, comment, camera, coin, car...) should show it on screen. A name written as plain text where an icon fits is a fix.
+4c. Check the **text-fit test** (owner, 2026-12-13): every word that sits in a container (stamp, sticker, card, pill, circle, button, sign) is fully inside it with padding on all sides and even spacing. Zoom on each in the full-res stills. In code, never size a box, clip or circle from `text.length`: use `measureText` / `<FitText>` / `CircledText` from the explainer kit (`src/math/TextFit.tsx`). Any `[FitText] does not fit` line in the render log is a layout bug to fix.
 5. Check the **boredom test**: list the first second where nothing new happens for 4+ s. Add a change (new element, camera move, sound event) or cut.
 6. Run the repo's checks (`check_motion.py`, `check_audio.py`, `check_direction.py`) only after the above.
 7. Hand the owner: contact sheet + the 3 best frames + the 3 weakest frames and what you did about them. Ask one question.

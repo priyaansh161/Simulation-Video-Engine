@@ -20,7 +20,7 @@ Legend: `VO (mood):` spoken. *[...]* on screen. ⏸ silence held by visuals + SF
 **VO (curious):** [leaning in] And every one of them landed on someone who wasn't in the room. A student in Punjab. A graduate in Brampton. A twenty-year-old in Toronto who couldn't find a job.
 *[The camera dives toward the 2024 dot: a flash of tents beside a highway, drawn in our style. Then pulls back.]*
 **VO (urgent):** [the promise] By 2024, former students were camping beside a highway, asking for one thing: time. How did a country that wanted them so badly end up here?
-**VO (firm):** [setting the stand] Our answer: it sold a dream it couldn't keep. Here's how it was built, one decision at a time.
+**VO (neutral):** [setting the stand] Our answer: it sold a dream it couldn't keep. Here's how it was built, one decision at a time.
 *[The camera flies to the first dot: 2008.]*
 *src: S27 (T2).*
 
@@ -65,7 +65,7 @@ Legend: `VO (mood):` spoken. *[...]* on screen. ⏸ silence held by visuals + SF
 **VO (tense):** [factual] In Ontario, around three quarters of college tuition came from international students. One immigration lawyer called them, simply, a cash cow.
 *[A counter on the wall: "Temporary residents 1.5 million → 2.2 million. +46% in one year".]*
 **VO (awe):** [quiet] In one year, temporary residents went from one and a half million to two point two million.
-**VO (firm):** [our read, no hedge] Here's our read. These weren't guests anymore. They were a revenue line. For colleges with frozen budgets. For landlords. And for a government that liked how its growth number looked.
+**VO (neutral):** [our read, no hedge] Here's our read. These weren't guests anymore. They were a revenue line. For colleges with frozen budgets. For landlords. And for a government that liked how its growth number looked.
 *[Zoom out. Residue: the student card, now gold.]*
 *src: S10 (T1), S23 (T2), S11 (T1). Opinion: ours.*
 
@@ -75,7 +75,7 @@ Legend: `VO (mood):` spoken. *[...]* on screen. ⏸ silence held by visuals + SF
 
 **VO (tense):** [steady] 2023. Canada's population grows three point two percent. The fastest since 1957.
 **VO (urgent):** [slowing for the number] Now compare two doors. Two point two million people on temporary permits. About four hundred thousand permanent spots a year. Even if every spot went to them, that's more than five years of waiting.
-**VO (quiet):** [grave] The door in was wide. The door to staying was not.
+**VO (calm):** [grave] The door in was wide. The door to staying was not.
 **VO (tense):** [serious] And when a door is that narrow, people start selling keys. That year, about seven hundred students were told the admission letters from their agent were forged. Many said they never knew.
 *[Zoom out. Residue: the FORGED stamp.]*
 *src: S11 (T1), S19 (computed), S17 (T2).*
@@ -86,7 +86,7 @@ Legend: `VO (mood):` spoken. *[...]* on screen. ⏸ silence held by visuals + SF
 
 **VO (tense):** [investigative] 2024. A CBC investigation finds job approvals, the paperwork that boosts a residency score, sold online for twenty-five to forty-five thousand dollars. Illegal. Almost a quarter of the ads traced to one city: Brampton.
 **VO (curious):** [lower, frank] And in the waiting rooms, people talk. About test centres where English scores come easy. About years of foreign work experience on profiles nobody seems able to check. Every applicant we know has heard these stories. We can't prove each one. But look at what the government did next.
-**VO (firm):** [counting] It stopped giving points for job offers. Later, it told officers to match applicants' faces against their language test results.
+**VO (neutral):** [counting] It stopped giving points for job offers. Later, it told officers to match applicants' faces against their language test results.
 **VO (deadpan):** [dry] You don't fix a lock nobody was picking.
 **VO (tense):** [turning] And rent hits a record. Two thousand, two hundred and two dollars a month.
 *[Zoom out. Residue: the $45,000 price tag.]*
@@ -97,23 +97,23 @@ Legend: `VO (mood):` spoken. *[...]* on screen. ⏸ silence held by visuals + SF
 *[Zoom into late 2024. Inside: a ballot box, "Citizens only". A headline card: "Trudeau reverses course on immigration after support plunges" (Bloomberg). Numbers stamp down: 485,000 → 395,000. Then the tents beside the highway, drawn, a banner of days counting to 100.]*
 
 **VO (curious):** [thinking aloud] Why did it take so long to change course? Look at who votes. Only citizens. Not students. Not workers. Not even permanent residents.
-**VO (firm):** [our read] The people paying the bill had no vote. So the bill kept growing.
+**VO (neutral):** [our read] The people paying the bill had no vote. So the bill kept growing.
 **VO (tense):** [reveal] Until the voters got angry. Through 2024 the government reversed: a cap on student permits, tighter rules for graduates' work permits, permanent targets cut from four hundred and eighty-five thousand to three hundred and ninety-five.
-**VO (quiet):** [heavier] And the door didn't close gently. It closed on people already inside. In Brampton, former students camped beside the highway for more than a hundred days, as tens of thousands of work permits were set to run out.
+**VO (calm):** [heavier] And the door didn't close gently. It closed on people already inside. In Brampton, former students camped beside the highway for more than a hundred days, as tens of thousands of work permits were set to run out.
 **VO (deadpan):** [dry, bitter] Invited in 2021. Told to leave in 2025.
 *[Zoom out. Residue: a single tent.]*
 *src: S16 (T1), S24 (T2), S15 (T2), S27 (T2). Opinion: ours.*
 
 ## 8. DOT 2025-26: WHO PAID (8:00-8:55)  [landing]
 
-*[Zoom into 2025. Inside: a youth-unemployment card climbs to "14.7%". A rent chart falls to "$2,060". Then the newest artefact: an Express Entry results card for people already working in Canada: cut-off scores flicking 529... 533... 547.]*
+*[Zoom into 2025. Inside: a youth-unemployment card climbs to "14.7%". A rent chart falls to "$2,060". Then the newest artefact: an Express Entry results card for people already working in Canada: dated cut-offs in date order (8 Jan 542, 12 Jun 529, 12 Nov 533), landing on the 2025 high, 547.]*
 
-**VO (quiet):** [softer] And who paid? Not only the newcomers. In 2025, unemployment for young people in Canada, aged fifteen to twenty-four, hit fourteen point seven percent. The highest in about fifteen years, outside the pandemic.
+**VO (calm):** [softer] And who paid? Not only the newcomers. In 2025, unemployment for young people in Canada, aged fifteen to twenty-four, hit fourteen point seven percent. The highest in about fifteen years, outside the pandemic.
 **VO (tense):** [the latest update] And for those still trying to stay, the bar kept rising. In 2025, the score needed by people already working in Canada went as high as five hundred and forty-seven. A strong applicant, years of work, top English marks, can still fall short.
-**VO (quiet):** [honest] Rents are finally falling. The jobs haven't come back.
+**VO (calm):** [honest] Rents are finally falling. The jobs haven't come back.
 *[Zoom out, all the way: the whole line, every residue pinned along it. The two scoreboards fade in above it: TOTAL ECONOMY up, PER PERSON down.]*
-**VO (reflective):** [slow] Since 2022, Canada's economy grew more than five percent. Per person, it shrank.
-**VO (firm):** [the answer] That's what poor policy looks like from the inside. The growth went to the scoreboard. The cost went to people who were never in the room.
+**VO (calm):** [slow] Since 2022, Canada's economy grew more than five percent. Per person, it shrank.
+**VO (neutral):** [the answer] That's what poor policy looks like from the inside. The growth went to the scoreboard. The cost went to people who were never in the room.
 **VO (curious):** [open, direct] If you were one of them, what did you see that never made the news? Tell us below.
 ⏸ *[2 s. The line glows. Cut to outro: tagline and "Up Next".]*
 *src: S13 (T1), S20 (T2), S14 (T2), S12 (T2). Opinion: ours.*

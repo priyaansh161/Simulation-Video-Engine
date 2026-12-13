@@ -1,0 +1,129 @@
+{
+  "title": "How Canada Sold a Dream It Couldn't Keep",
+  "description": "Canada invited the world in, then shut the door on people already inside. Who paid for that?\n\nWe open the case file year by year, from the 2008 crash to 2025: near-zero interest rates, a record immigration plan, a student economy worth $37.3 billion, forged admission letters, job approvals sold online, and the reversal that left former students camped beside a highway. Our read: the growth went to the scoreboard, and the cost went to people who were never in the room.\n\nIf you lived any part of this, what did you see that never made the news? Tell us in the comments.\n\n0:00 Who paid?\n0:45 2008: the soundest banks\n1:17 The long climb in home prices\n1:50 2020: the door opens\n2:32 2022: the student economy\n3:21 2023: two doors\n4:05 2024: the market for shortcuts\n5:03 The door slams\n6:00 Who else paid\n6:42 The scoreboard and the cost\n\nSources: Bank of Canada, IRCC, Statistics Canada, CMHC, World Economic Forum, Global Affairs Canada, CBC and the Investigative Journalism Foundation, Bloomberg, Rentals.ca / Urbanation, C.D. Howe Institute, CIC News. Press releases and headlines on screen are our recreations. Claims marked \"insiders say\" are what applicants report, not proven facts.\n\nIdea and direction by a human; script drafted with AI.",
+  "tags": [
+    "canada immigration",
+    "canada pr",
+    "international students canada",
+    "study in canada",
+    "express entry",
+    "canada housing crisis"
+  ],
+  "music": [
+    {
+      "track": "house bed: strings (scripts/procedural_music.py)",
+      "licence": "own (code-made)",
+      "level_db": -17.5
+    }
+  ],
+  "packaging": {
+    "status": "2026-12-13: owner asked vidIQ to choose; title 95 picked; scheduled public 2026-12-14 17:00 IST",
+    "keywords": {
+      "main": "canada immigration",
+      "supporting": [
+        "canada pr",
+        "international students canada",
+        "study in canada"
+      ],
+      "research": {
+        "canada immigration": {
+          "volume": 79,
+          "competition": 59,
+          "overall": 64,
+          "monthly": 183007,
+          "growth_pct": -39.7
+        },
+        "canada pr": {
+          "volume": 79,
+          "competition": 38,
+          "overall": 72,
+          "monthly": 209627
+        },
+        "international students canada": {
+          "volume": 66,
+          "competition": 60,
+          "overall": 55,
+          "monthly": 26033
+        },
+        "study in canada": {
+          "volume": 69,
+          "competition": 30,
+          "overall": 69,
+          "monthly": 44240,
+          "growth_pct": 82.1
+        }
+      }
+    },
+    "title_candidates_vidiq": [
+      {
+        "title": "Canada's Immigration System Is Broken. Or Is It?",
+        "score": 95,
+        "rule_check": "reject: the video doesn't argue the 'or is it' side; repeats video 12's 'Or Is He?' pattern"
+      },
+      {
+        "title": "2.2 Million People, No Way Out",
+        "score": 94,
+        "rule_check": "reject: 'no way out' is not true"
+      },
+      {
+        "title": "The End of the Canadian Dream",
+        "score": 90,
+        "rule_check": "ok, no keyword"
+      },
+      {
+        "title": "Canada's Immigration Crisis: A Case File",
+        "score": 90,
+        "rule_check": "ok, keyword at the front, matches the case-file look"
+      },
+      {
+        "title": "Why the Canadian Dream Collapsed",
+        "score": 85,
+        "rule_check": "ok"
+      },
+      {
+        "title": "The $37 Billion Immigration Scam",
+        "score": 84,
+        "rule_check": "reject: calls it a scam; no finding supports that"
+      },
+      {
+        "title": "Sold a Dream, Left with Nothing",
+        "score": 84,
+        "rule_check": "weak: 'nothing' overstates"
+      },
+      {
+        "title": "The Immigration Machine That Broke Canada",
+        "score": 84,
+        "rule_check": "reject: blames immigration itself; our stance is the design, not the newcomers"
+      }
+    ],
+    "title_shortlist": [
+      "Canada's Immigration Crisis: A Case File",
+      "How Canada Sold a Dream It Couldn't Keep",
+      "The End of the Canadian Dream"
+    ],
+    "promise": "how a decade of decisions built a dream for students and workers, and who paid when it was taken back",
+    "thumb_text": "DOOR SHUT",
+    "thumb_variants": [
+      "thumb.png",
+      "thumb_b_who_paid.png",
+      "thumb_c_invited.png"
+    ],
+    "scores": {
+      "title": 95,
+      "thumbnail": 89,
+      "other_titles": {
+        "Canada's Immigration Crisis: A Case File": 90,
+        "The End of the Canadian Dream": 90
+      },
+      "other_thumbnails": {
+        "thumb_b_who_paid.png": 58,
+        "thumb_c_invited.png": 42
+      }
+    },
+    "vidiq_credits_used": 15
+  },
+  "categoryId": "25",
+  "containsSyntheticMedia": true,
+  "privacyStatus": "private",
+  "publishAt": "2026-12-14T11:30:00Z"
+}

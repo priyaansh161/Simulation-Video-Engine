@@ -61,6 +61,12 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - Streaming props that remount every frame kill render time at high speed; test frame time at the fastest speed first (v2).
 - Explainer: use Remotion `random()`, never `Math.random`. Morphs twist unless both paths start at the same point and direction (v6). Black-screen holds need `Drift` / `DigitDust` to pass the motion check (v6). Clear the stage before the next graphic; scan previews every 1.5 s (v6).
 
+- Text in a box (stamp, sticker, card, pill, circle, folder tab) is sized from the measured text: `measureText` / `<FitText>` / `CircledText` in the explainer kit, never `text.length * k` (owner, v13). Zoom on every boxed text in full-res stills before an act goes to the owner.
+- `vt.cue()` words keep apostrophes ("graduates'" not "graduates"); a missing cue word stops the render (v13).
+- `math_srt.py` now reads pauses given as named constants (`L005: DOT_GAP`); before, those lines' captions drifted (v13).
+- Timeline Zoom (v13): fill each page's dead seconds with the next element on the line's first word; a page that sits blank 2 s while zoomed in reads as a stall.
+- Paper/desk explainers fail check_motion on held pages (v13: 35 stills): put kit `<DriftLight mode="multiply" />` in every composition from Act 1, not after the full render.
+
 ## Render
 - Programmatic `renderMedia()` ignores `remotion.config.ts`: pass `chromiumOptions: { gl: "angle" }`, `imageFormat: "jpeg"`, `concurrency: 3` (4 h → 22 min) (v4).
 - Re-encode the join if any part was re-encoded; never `-c:v copy` across mixed settings (frozen-video bug) (gravity-to-sun).
@@ -78,6 +84,8 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - Line ends must wait for real silence; soft endings fade slowly (`tighten_voice.py` handles it) (v6).
 - Music beds that fade on their own can't loop: `MusicBed` restarts every 160 s with an 8 s crossfade (v6).
 - Reuse paid narration: leave silent timed slots for new lines while previewing, then splice them in (v10).
+- Whooshes on camera travel/zoom read as too prominent (owner, v13): keep them ~0.1 (a third of other SFX), one per move, not two.
+- **Pinned for v14 on (owner, 2026-12-13): change the outro sound.** The current sting in `src/brand/Outro.tsx` is out; pick or make a new one and play it to the owner before the first render.
 
 ## Upload
 - Thumbnails: dark, 1-2 huge outlined words, one glowing focus; titles tease the best true moment, never summarise (v11, owner). Custom thumbnails need a phone-verified channel (v1). Confirm `containsSyntheticMedia` with `videos.update` after upload (v1).
