@@ -125,5 +125,11 @@
   "categoryId": "25",
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
-  "publishAt": "2026-12-14T11:30:00Z"
+  "publishAt": "2026-12-14T11:30:00Z",
+  "youtube": {
+    "videoId": "HBoJQM128L4",
+    "uploaded": "2026-12-14",
+    "publishAt": "2026-12-14T11:30:00Z",
+    "srt": "add by hand in Studio"
+  }
 }
