@@ -10,6 +10,7 @@ RULES.md says WHAT the channel looks like. This skill is HOW a professional gets
 Read order: CLAUDE.md -> RULES.md -> this skill. RULES.md Part A never bends; if a Part B default and this skill disagree, engagement wins; note why in the storyboard.
 
 Companion skills (load the one you need, do not read them all):
+- `script-builder`: use FIRST when the owner brings messy points or concepts rather than a finished idea. It builds the spine, adds verified real examples and the personal/interactive layer, and produces the PREMISE/BEATS/SCRIPT draft that steps 1-3 below then refine.
 - `long-form-youtube` + `storytelling-hooks`: script structure, open loops, six levers.
 - `cinematography` (+ `references/shot-language.md`, `lighting-lens-color.md`): shot sizes, angles, movement, lens, light. Ignore its genmedia commands; take the vocabulary.
 - `sound-design-film` (Murch): layering and what sound should do. `voiceover-direction`: directing the narration take by take.
@@ -61,6 +62,7 @@ Never ask the owner to approve an act until you have done this yourself on rende
 2. Look at the frames (Read the images). Score each shot 1-5 on: **focal point clear? scale felt? motion motivated? light/colour on-story? anything overlapping/idle/muddy?** Anything under 4 gets fixed or cut. Write the scores in `REVIEW_actN.md`.
 3. Check the **thumbnail test**: pause on 5 random frames. Would each stand as a poster? If three look like diagrams or empty space, the visual design is too thin.
 4. Check the **sound-off test** (does the picture alone tell the beat?) and the **picture-off test** (does the sound alone carry the mood?).
+4b. Check the **icon test**: list every named company, product, platform or action in the act's script. Each one that has a well-known symbol (logo, heart, comment, camera, coin, car...) should show it on screen. A name written as plain text where an icon fits is a fix.
 5. Check the **boredom test**: list the first second where nothing new happens for 4+ s. Add a change (new element, camera move, sound event) or cut.
 6. Run the repo's checks (`check_motion.py`, `check_audio.py`, `check_direction.py`) only after the above.
 7. Hand the owner: contact sheet + the 3 best frames + the 3 weakest frames and what you did about them. Ask one question.

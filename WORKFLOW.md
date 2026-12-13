@@ -18,7 +18,7 @@ Rendering and waiting on a background render cost nothing.
 - **Short output:** `--log=error`, `| tail -3`, grep only what's needed. Batch independent commands. Render in the background.
 
 ## Pipeline per video
-1. Owner gives topic → `videos/awkward-scale-NN-slug/` with `numbers.py` or `FACTS.md`, then PREMISE → BEATS → SCRIPT (`**VO (mood):**` lines) → STORYBOARD. Owner approves.
+1. Owner gives topic → `videos/awkward-scale-NN-slug/` with `numbers.py` or `FACTS.md`, then PREMISE → BEATS → SCRIPT (`**VO (mood):**` lines) → STORYBOARD. Owner approves. **When the owner gives messy points or concepts instead of a finished idea, run the `script-builder` skill first** (it sorts them into one spine, adds verified examples with `SOURCES.md`, adds the personal/interactive layer, then hands PREMISE/BEATS/SCRIPT to the director skill).
 2. Narration: `python scripts/narrate.py videos/<folder>/SCRIPT.md vNNN --final` (current voice Brandon; quote credits first). One line: `--only L012`. Sample 2-3 lines before the full run.
 3. SFX: `python scripts/sfx.py name "prompt" --seconds N --final`. Music: `python scripts/music.py name "prompt" SECONDS --final`.
 4. Build act by act (3D: `engine/src/videos/vNNN/`; explainer: `../Awkward Scale Explainer Engine/src/videos/vNNN/`, after `python scripts/pull_audio.py vNNN` there), low-res preview + contact sheet + director's review → owner approves each act.
