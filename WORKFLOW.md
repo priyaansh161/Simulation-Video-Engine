@@ -18,9 +18,14 @@ Rendering and waiting on a background render cost nothing.
 - **Short output:** `--log=error`, `| tail -3`, grep only what's needed. Batch independent commands. Render in the background.
 
 ## Pipeline per video
+0. **The owner fills three blanks; Claude builds around them (owner, 2026-12-13).** Direction, visualisation and taste are human; execution is AI.
+   - **Blank 1, the points:** the owner gives the points the script is built on (messy is fine → `script-builder`).
+   - **Blank 2, the visualisation:** BEFORE writing the script, ask the owner a few short questions on how they picture it (format from `../Awkward Scale Explainer Engine/VISUAL_FORMATS.md`, the key images, the opening shot, the feel). Build the script and storyboard on their answer.
+   - **Blank 3, the music per scene:** after the storyboard, write the music map (`brand/MUSIC.md`): each scene's mood (suspense, shock, neutral, build, resolve) with two candidate beds (house beds or the owner's starred Audio Library tracks), each as a 20-30 s sample under that scene's narration. The owner picks per scene; we crossfade with no gaps.
+   Ask one blank at a time, in plain words.
 1. Owner gives topic → `videos/awkward-scale-NN-slug/` with `numbers.py` or `FACTS.md`, then PREMISE → BEATS → SCRIPT (`**VO (mood):**` lines) → STORYBOARD. Owner approves. **When the owner gives messy points or concepts instead of a finished idea, run the `script-builder` skill first** (it sorts them into one spine, adds verified examples with `SOURCES.md`, adds the personal/interactive layer, then hands PREMISE/BEATS/SCRIPT to the director skill).
 2. Narration: `python scripts/narrate.py videos/<folder>/SCRIPT.md vNNN --final` (current voice Brandon; quote credits first). One line: `--only L012`. Sample 2-3 lines before the full run.
-3. SFX: `python scripts/sfx.py name "prompt" --seconds N --final`. Music: `python scripts/music.py name "prompt" SECONDS --final`.
+3. SFX: `python scripts/sfx.py name "prompt" --seconds N --final`. Music: the four free house beds and the owner's picks per scene (`brand/MUSIC.md`); paid `scripts/music.py` only if the owner asks.
 4. Build act by act (3D: `engine/src/videos/vNNN/`; explainer: `../Awkward Scale Explainer Engine/src/videos/vNNN/`, after `python scripts/pull_audio.py vNNN` there), low-res preview + contact sheet + director's review → owner approves each act.
 5. Render each act, join and mix (`scripts/assemble.py`), run the three checks on the final file.
 6. Packaging (title + thumbnail + description): **vidIQ leads** (owner, 2026-12-12, on the Boost plan). Our job is the brief and the rule check, not the creative call. Quote the credits first (about 100-130 a video) and check `vidiq_balance`.

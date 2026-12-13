@@ -54,6 +54,7 @@ Rules a cinematographer would apply:
 - **Continuity rules** (RULES.md B3) still apply (continuous progression; angle/location cuts yes).
 
 ### 5. Sound plan (before building, not after)
+**Music map (owner picks, 2026-12-13):** for each scene write its mood (suspense, shock, neutral, build, resolve) and two candidate beds from `brand/MUSIC.md` (house beds or the owner's starred Audio Library tracks), render a 20-30 s sample of each under that scene's narration, and let the owner choose per scene. Music never stops: crossfade about 4 s on a bar line between beds, no gaps.
 Per Murch: sound is half the film. For each beat write: the one sound the viewer must notice, the layers under it (room tone, mid details, low rumble), where music drops out, and where silence is the effect. Silence before the biggest hit. Duck everything under the voice. Plan the first 6 s of sound with the same care as the first 6 s of picture.
 
 ### 6. Build, then the DIRECTOR'S REVIEW (this is the step usually skipped)

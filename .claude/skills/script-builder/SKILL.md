@@ -29,6 +29,9 @@ The narrator is an AI and **never claims to be a human or an expert**. So "perso
 4. **Forums and social posts (Reddit etc.):** only as a pattern repeated across many independent posts, framed as "people say / you'll read online", never one post, never naming a person or business. The search tool cannot read reddit.com; ask the owner to paste threads when this tier matters.
 Every claim in SOURCES.md gets its tier.
 
+## The owner's blanks (owner, 2026-12-13)
+The owner gives the **points**, the **visualisation** and the **music per scene**; Claude builds everything around those. Before step 4 (beats), ask the owner 3-5 short questions about how they see it (format, opening image, key visuals, feel), one message, plain words. Build the beats and script on their answers. After the storyboard, the director skill's sound step makes the music map for the owner to fill (`brand/MUSIC.md`).
+
 ## The process (each step ends in something short the owner can skim)
 
 ### 1. Catch the mess (`POINTS.md`)
