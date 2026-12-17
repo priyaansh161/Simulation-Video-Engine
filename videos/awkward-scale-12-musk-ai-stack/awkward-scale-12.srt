@@ -1,0 +1,554 @@
+1
+00:00:03,000 --> 00:00:08,080
+Every month, one of Elon Musk's biggest AI
+rivals sends him about one and a quarter
+
+2
+00:00:08,120 --> 00:00:09,530
+billion dollars.
+
+3
+00:00:10,297 --> 00:00:13,547
+Not for his chatbot.
+His chatbot is losing.
+
+4
+00:00:14,182 --> 00:00:15,182
+Badly.
+
+5
+00:00:15,858 --> 00:00:17,957
+So why would a company
+that's beating him...
+
+6
+00:00:17,997 --> 00:00:21,148
+pay him about fifteen
+billion dollars a year?
+
+7
+00:00:21,978 --> 00:00:24,658
+The answer is sitting in
+an old appliance factory...
+
+8
+00:00:24,698 --> 00:00:25,827
+in Memphis.
+
+9
+00:00:30,370 --> 00:00:34,800
+Ask a chatbot anything, and the answer
+feels like it comes from nowhere.
+
+10
+00:00:36,137 --> 00:00:42,027
+It doesn't. Follow any answer back far
+enough, and it runs on four supply lines.
+
+11
+00:00:43,733 --> 00:00:46,082
+Words, to learn how people think.
+
+12
+00:00:46,232 --> 00:00:49,683
+Video of the real world,
+to learn how things move.
+
+13
+00:00:50,033 --> 00:00:52,503
+Huge computers, to do the learning.
+
+14
+00:00:52,693 --> 00:00:54,823
+And the power to keep them running.
+
+15
+00:00:55,047 --> 00:00:59,198
+Most AI companies depend on someone
+else for at least one of these.
+
+16
+00:00:59,600 --> 00:01:01,890
+So who owns all four?
+
+17
+00:01:04,050 --> 00:01:10,600
+Here's the odd part. Elon Musk helped found
+OpenAI, the lab behind ChatGPT, back in
+
+18
+00:01:10,640 --> 00:01:11,640
+2015.
+
+19
+00:01:12,507 --> 00:01:19,038
+He left its board in 2018. Five years
+later, he started a rival from scratch: xAI.
+
+20
+00:01:20,172 --> 00:01:23,262
+By then, everyone else
+had a head start of years.
+
+21
+00:01:24,027 --> 00:01:26,297
+You don't catch up from there by copying.
+
+22
+00:01:26,587 --> 00:01:29,678
+You'd need something underneath
+that nobody else has.
+
+23
+00:01:34,430 --> 00:01:36,980
+Most chatbots learned
+from the old internet.
+
+24
+00:01:37,190 --> 00:01:39,940
+A huge library... but a finished one.
+
+25
+00:01:40,748 --> 00:01:42,798
+Social media is never finished.
+
+26
+00:01:43,008 --> 00:01:46,977
+It's people arguing, joking, and
+reacting to the news, right now.
+
+27
+00:01:47,902 --> 00:01:52,672
+In 2022, Elon Musk bought Twitter
+for about forty-four billion dollars.
+
+28
+00:01:52,712 --> 00:01:56,252
+In 2025, xAI absorbed it.
+
+29
+00:01:56,423 --> 00:02:00,892
+So the chatbot and the live conversation
+now sit in the same company.
+
+30
+00:02:01,557 --> 00:02:06,597
+xAI even pitched Grok on it: a chatbot
+that knows what's happening on X, as it
+
+31
+00:02:06,637 --> 00:02:07,637
+happens.
+
+32
+00:02:08,087 --> 00:02:10,538
+How much of that conversation
+goes into training?
+
+33
+00:02:10,888 --> 00:02:15,428
+From outside, nobody knows. We know
+what he owns, not what it's worth.
+
+34
+00:02:16,488 --> 00:02:19,277
+But look at the dates. Twitter, 2022.
+
+35
+00:02:19,808 --> 00:02:21,877
+xAI, 2023.
+
+36
+00:02:24,082 --> 00:02:27,732
+This line wasn't built for
+AI. It was already there.
+
+37
+00:02:31,600 --> 00:02:33,790
+Words can describe a falling ball.
+
+38
+00:02:33,960 --> 00:02:36,270
+They can't teach a robot to catch one.
+
+39
+00:02:37,108 --> 00:02:40,137
+For that, AI needs
+video of the real world.
+
+40
+00:02:40,367 --> 00:02:45,197
+And the rare moments matter most: the sudden
+swerve, the kid chasing a ball into the
+
+41
+00:02:45,237 --> 00:02:46,237
+road.
+
+42
+00:02:46,817 --> 00:02:50,997
+Tesla has sold about nine million
+cars, almost all with cameras.
+
+43
+00:02:51,348 --> 00:02:55,928
+Owners can choose to share clips, and
+Tesla says its driver-assist has now driven
+
+44
+00:02:55,968 --> 00:02:57,858
+more than ten billion miles.
+
+45
+00:02:58,617 --> 00:03:02,788
+What a car learns about the world
+is what a walking robot would need.
+
+46
+00:03:03,018 --> 00:03:05,367
+Which is why Tesla keeps showing one off.
+
+47
+00:03:06,597 --> 00:03:10,568
+Now, the awkward part. These
+cars don't belong to xAI.
+
+48
+00:03:10,918 --> 00:03:14,487
+Tesla is a separate public
+company, with its own shareholders.
+
+49
+00:03:15,413 --> 00:03:20,792
+In January, Tesla invested about two
+billion dollars in xAI, and signed a deal to
+
+50
+00:03:20,832 --> 00:03:25,703
+look at working together. A lot of Tesla
+shareholders had voted against the idea.
+
+51
+00:03:26,497 --> 00:03:29,428
+So this line is connected, not owned.
+
+52
+00:03:29,678 --> 00:03:33,727
+And like the first one, it was built
+for something else: selling cars.
+
+53
+00:03:37,920 --> 00:03:40,890
+Computers are the line
+everyone is fighting over.
+
+54
+00:03:41,100 --> 00:03:44,180
+The chips are scarce, and
+the buildings take years.
+
+55
+00:03:45,018 --> 00:03:50,017
+And owning chips isn't enough. A hundred
+thousand of them have to be wired to think
+
+56
+00:03:50,057 --> 00:03:51,307
+as one machine.
+
+57
+00:03:52,348 --> 00:03:57,138
+In 2024, xAI moved into an old
+appliance factory in Memphis.
+
+58
+00:03:57,488 --> 00:04:02,318
+xAI and Nvidia say they filled it with
+a hundred thousand of those chips in a
+
+59
+00:04:02,358 --> 00:04:03,958
+hundred and twenty-two days.
+
+60
+00:04:08,277 --> 00:04:12,997
+They called it Colossus. A bigger
+sibling, Colossus 2, followed.
+
+61
+00:04:13,807 --> 00:04:18,038
+SpaceX's own filing says that one
+came online in ninety-one days.
+
+62
+00:04:19,288 --> 00:04:23,698
+Speed has a cost. Gas turbines were
+brought in to power these sites.
+
+63
+00:04:24,028 --> 00:04:27,858
+The NAACP is suing, saying
+they needed air permits.
+
+64
+00:04:28,207 --> 00:04:32,737
+xAI says they were exempt. A federal
+judge has let the case go ahead.
+
+65
+00:04:33,648 --> 00:04:35,358
+But notice what's different here.
+
+66
+00:04:35,548 --> 00:04:37,207
+The first two lines were inherited.
+
+67
+00:04:37,247 --> 00:04:40,977
+This one was built on purpose, for AI.
+
+68
+00:04:44,450 --> 00:04:48,440
+A site like this can use as
+much electricity as a city.
+
+69
+00:04:50,327 --> 00:04:52,497
+So the power line is a patchwork.
+
+70
+00:04:52,847 --> 00:04:57,427
+Tesla batteries on site, those turbines,
+and a grid connection that, at the end of
+
+71
+00:04:57,467 --> 00:05:00,058
+November, added almost a gigawatt.
+
+72
+00:05:01,187 --> 00:05:03,317
+And then there's the wild idea.
+
+73
+00:05:03,587 --> 00:05:06,718
+In the right orbit, the
+sun almost never sets.
+
+74
+00:05:07,067 --> 00:05:12,327
+In January, SpaceX asked US regulators
+for permission to launch up to a million
+
+75
+00:05:12,367 --> 00:05:15,954
+satellites, as solar-powered data centres.
+
+76
+00:05:16,812 --> 00:05:17,812
+A million.
+
+77
+00:05:18,747 --> 00:05:21,707
+It's an application, not a data centre.
+
+78
+00:05:21,747 --> 00:05:26,487
+Regulators haven't decided, and Amazon's
+cloud boss called it far from reality.
+
+79
+00:05:30,130 --> 00:05:36,157
+All of this costs a fortune. SpaceX's filing
+says xAI burned through about six point
+
+80
+00:05:36,197 --> 00:05:38,420
+four billion dollars last year.
+
+81
+00:05:39,137 --> 00:05:44,117
+The chips, the buildings and the power get
+paid for long before any customer does.
+
+82
+00:05:45,167 --> 00:05:47,078
+And if your chatbot isn't winning...
+
+83
+00:05:47,408 --> 00:05:48,718
+who pays for the factory?
+
+84
+00:05:55,130 --> 00:05:59,460
+In February 2026, SpaceX merged with xAI.
+
+85
+00:05:59,810 --> 00:06:05,000
+Rockets, satellites, the social network
+and the AI lab, now one company.
+
+86
+00:06:06,248 --> 00:06:12,057
+Then in May, Anthropic, the company behind
+Claude, one of the chatbots beating Grok,
+
+87
+00:06:12,107 --> 00:06:16,031
+said it would use all of the
+computing power at Colossus 1.
+
+88
+00:06:16,789 --> 00:06:20,890
+The reported price: about a billion
+and a quarter dollars a month.
+
+89
+00:06:25,187 --> 00:06:28,468
+On paper, that's about fifteen
+billion dollars a year.
+
+90
+00:06:28,508 --> 00:06:31,997
+More than twice what xAI burned last year.
+
+91
+00:06:32,997 --> 00:06:34,888
+So that's who pays for the factory.
+
+92
+00:06:35,118 --> 00:06:36,887
+Sometimes, your competition.
+
+93
+00:06:38,263 --> 00:06:43,303
+Why would a rival do that? Because computers
+are the one thing every AI lab is short
+
+94
+00:06:43,343 --> 00:06:46,913
+of. Anthropic already rents
+from Google and Amazon.
+
+95
+00:06:47,163 --> 00:06:48,893
+Now, from Elon too.
+
+96
+00:06:49,747 --> 00:06:52,557
+Either side can walk away
+with ninety days' notice.
+
+97
+00:06:52,908 --> 00:06:54,798
+It's a deal, not a destiny.
+
+98
+00:06:56,468 --> 00:07:01,608
+One more awkward detail. This channel is
+made with help from AI tools, including
+
+99
+00:07:01,648 --> 00:07:06,308
+Claude. So the company paying Elon also
+makes one of the tools that helped write
+
+100
+00:07:06,348 --> 00:07:07,348
+this video.
+
+101
+00:07:09,590 --> 00:07:14,040
+So, is this all a master plan?
+Here's the honest version.
+
+102
+00:07:14,818 --> 00:07:19,228
+Score each line. Words:
+bought before xAI existed.
+
+103
+00:07:19,578 --> 00:07:23,197
+The real world: built to sell
+cars, in a different company.
+
+104
+00:07:23,547 --> 00:07:27,148
+Computers and power:
+built on purpose, for AI.
+
+105
+00:07:28,247 --> 00:07:31,418
+Two lines inherited. Two lines built.
+
+106
+00:07:31,748 --> 00:07:34,018
+Held together not by one company...
+
+107
+00:07:34,128 --> 00:07:35,458
+but by one person.
+
+108
+00:07:36,460 --> 00:07:39,030
+And the product is still behind.
+
+109
+00:07:39,380 --> 00:07:42,601
+By web visits, Grok
+sits around two percent.
+
+110
+00:07:43,362 --> 00:07:46,572
+Owning the supply lines
+doesn't make the best chatbot.
+
+111
+00:07:46,822 --> 00:07:50,141
+Some of this was luck, some
+was money, some was planning.
+
+112
+00:07:50,391 --> 00:07:52,582
+From outside, we can't know the mix.
+
+113
+00:07:53,637 --> 00:07:57,898
+But here's what we can say. He may be
+losing the shop window, while owning the
+
+114
+00:07:57,938 --> 00:07:59,268
+factory behind it.
+
+115
+00:08:00,137 --> 00:08:04,717
+And here's the test to watch. If more
+rivals start renting his computers, the
+
+116
+00:08:04,757 --> 00:08:07,227
+factory may matter more than the chatbot.
+
+117
+00:08:07,858 --> 00:08:10,967
+If they walk away after ninety
+days, it was just a deal.
+
+118
+00:08:13,450 --> 00:08:17,900
+So the next time you ask a chatbot
+something, the answer might come from an old
+
+119
+00:08:17,940 --> 00:08:21,710
+appliance factory in Memphis.
+Whichever app you opened.
+
+120
+00:08:22,827 --> 00:08:27,568
+And when someone tells you who's winning
+AI, ask them which scoreboard they mean.
+
+121
+00:08:28,920 --> 00:08:32,130
+The world's biggest stories, opened up.

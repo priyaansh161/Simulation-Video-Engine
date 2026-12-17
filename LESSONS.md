@@ -103,6 +103,12 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - vidIQ costs: keyword research, titles, scores, chapters 5 credits each; generated or refined thumbnail 22. A full packaging pass is ~100-130 credits.
 - vidIQ thumbnails (2026-12-12): seeding with a real frame + a clear concept beat our hand-made ones (Pi 39 -> 74 "FOUND IT.", AI 36 -> 90 doors "WHAT'S NEXT?"). Busy or 3D-heavy concepts scored low (42-51). YouTube rate-limits thumbnails.set after several changes in a day (429): space out swaps.
 - Audience (to 2026-12-12): India ~79% of views (mostly Shorts, ~21 s avg), US ~11% but watches 2x longer. Exact hours are only in Studio → Analytics → Audience → "When your viewers are on YouTube" (not in the API).
+- (v012) Owner: show icons and simplified logo marks wherever a scene names something with a known symbol (likes on posts, X/Grok/Tesla marks); text boxes are the fallback. Run the director's "icon test".
+- (v012) Owner: music is one unbroken bed. No dips or mutes at designed silences; several cues only with ~4 s equal-power crossfades, levels matched by measured LUFS.
+- (v012) An always-on DriftLight (two faint pools half a cycle apart, screen blend) passes check_motion for a whole graphic explainer; one pool leaves ~3 s gaps while it is off screen.
+- (v012) Remotion's mix lands near -24 LUFS; finish with a two-pass loudnorm (I=-14, TP=-2, linear; TP=-1.5 can land at -0.9 after AAC) and `-c:v copy` on the single full render.
+- (v012) math_srt.py: the `pauses` block spans lines, so its regex needs re.S (fixed in the explainer repo).
+- (v012) common.tsx `Coin spin` is an x-scale (-1..1), not an angle: pass Math.cos(t * k).
 
 ## Later: the 30-video audience review
 When the channel reaches 25-30 published videos, whoever publishes the 30th flags it to the owner. Then study retention drops, the funnel (impressions → CTR → first 30 s → average view duration → end-screen → subs) and compare lane, topic, length, hook, thumbnail, pacing and builder. Output: keep / stop / try lists applied to RULES.md. Until then, log each video's 48 h and 7 d numbers here. The `retention-audit` and `yt-retention` skills help.

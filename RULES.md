@@ -64,11 +64,12 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 - Use a 3-4 metric `MetricHud` when several numbers climb together.
 - Hold a milestone on screen while the narrator says it. Spoken numbers appear as they're said.
 - Bottom 150 px empty. No "Act N" labels. Any object that stands out gets a tag when first seen.
+- **Icons and logos everywhere they fit (owner, 2026-12-12).** When a scene names a thing with a recognisable symbol, show the symbol: social posts get like/reply/repost/share icons and floating hearts; companies and products get their logo mark next to (or instead of) the name, e.g. X, Grok, Tesla. Numbers get a small icon (coin, gauge, ballot, chip). Text-only boxes are the fallback, not the default. Logos are editorial references only: unaltered in spirit, never implying endorsement, never mocking. Draw them as simplified SVG marks or use a licensed set; no downloads without asking.
 
 ### B6. Sound, voice and pacing
 - At every moment the voice, the picture or the sound is holding the viewer. Never all three idle.
 - Pauses on big beats: about 3-5 s; up to 6-12 s if the picture moves and the sound carries it. A truly empty stretch becomes a labelled fast-forward or gets cut.
-- Music: a quiet steady bed under the voice; free to swell, drone or drop to silence where nobody speaks. Silence before the biggest hit.
+- Music: one unbroken, quiet bed from first frame to last, so the viewer never notices it (owner, 2026-12-12). Never mute or dip it for designed silences; the voice pauses, the music keeps going. Several cues are fine if each crossfades into the next (about 4 s, level-matched by LUFS) with no gap. Swells are fine where nobody speaks.
 - SFX: punchy, every one with a visible source, ducked under the voice.
 - Narration: ElevenLabs (current voice: Brandon), every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
 
@@ -116,6 +117,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 | 10 (Private) | 6FsAL-AwUZ4 | Gravity Off for 60 Seconds | `videos/awkward-scale-09-gravity-off-60s` | Antigravity |
 | 11 (Private) | CQgOVX_fjr8 | Every Punch 10× Stronger | `videos/awkward-scale-10-ten-x-punch` | Antigravity |
 | 12 (Private) | dndIIIJqc-4 | AI Learned to Lie | `videos/awkward-scale-11-ai-timeline` | Claude |
+| 13 (Scheduled 2026-12-12 17:00 IST) | rpfW9Ll6PGo | Elon Musk Is Losing the AI Race. Or Is He? | `videos/awkward-scale-12-musk-ai-stack` | Claude |
 | – | unpublished | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
 
 In progress: 12 (`awkward-scale-12-musk-ai-stack`). **Next free folder number: 13.** Add a row when a video is published.

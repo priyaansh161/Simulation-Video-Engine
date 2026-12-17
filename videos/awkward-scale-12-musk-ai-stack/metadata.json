@@ -1,0 +1,24 @@
+{
+  "title": "Elon Musk Is Losing the AI Race. Or Is He?",
+  "description": "Grok gets about 2% of chatbot visits. But an AI company needs four things: words, the real world, computers and power. Look at who owns them, and why a rival AI lab now pays Musk's company a reported $1.25 billion a month.\n\n0:00 The scoreboard\n0:30 Follow one answer back\n1:04 The late start\n1:34 Words\n2:31 The real world\n3:37 Computers\n4:44 Power\n5:30 The bill\n5:55 The twist\n7:09 Plan or pattern?\n8:13 Who owns the factory\n\nSources: Similarweb (Sept 2026), xAI and Nvidia, SpaceX's FCC filing (Jan 2026), Bloomberg, CNBC.\n\nIdea and direction by a human; script drafted with AI.",
+  "tags": [
+    "elon musk ai",
+    "xai",
+    "grok",
+    "colossus"
+  ],
+  "categoryId": "28",
+  "containsSyntheticMedia": true,
+  "publishAt": "2026-12-12T11:30:00Z",
+  "packaging": {
+    "promise": "See the four things an AI company needs, who owns them, and why a rival lab pays Musk's company a reported $1.25B a month.",
+    "thumb_text": "$1.25B / MONTH",
+    "thumb_variants": [
+      "thumb_b_he_owns_this.png"
+    ],
+    "scores": {
+      "title": 92,
+      "thumbnail": 84
+    }
+  }
+}
