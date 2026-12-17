@@ -18,7 +18,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-17: title locked (vidIQ 93); 3 vidIQ thumbnails made (66 credits); score_thumbnail (15 credits, approved) runs after the private upload",
+    "status": "2026-12-17: title vidIQ 93; thumbnail = vidIQ improved split version (82), owner picked; score_thumbnail (15 credits, approved) after private upload",
     "keywords": {
       "main": "india canada trade deal",
       "supporting": [
@@ -35,24 +35,27 @@
     "thumb_text": "MOSTLY PAPER?",
     "thumb_variants": [
       "thumb.png",
-      "thumb_b_not_signed.png",
-      "thumb_c_real_paper.png"
+      "thumb_a1_stack.png",
+      "thumb_b_not_signed.png"
     ],
     "thumb_texts": {
       "thumb.png": "MOSTLY PAPER?",
+      "thumb_a1_stack.png": "MOSTLY PAPER?",
       "thumb_b_not_signed.png": "NOT SIGNED",
       "thumb_c_real_paper.png": "12 REAL. 9 PAPER."
     },
     "scores": {
       "title": 93,
-      "thumbnail": 78,
+      "thumbnail": 82,
       "source": "title: vidIQ score_title (2026-12-16); thumbnails: vidiq_generate_thumbnail self-scores, replace with score_thumbnail after upload",
       "other_thumbnails": {
+        "thumb_a1_stack.png": 78,
         "thumb_b_not_signed.png": 56,
         "thumb_c_real_paper.png": 63
-      }
+      },
+      "note": "thumbnail scores are vidiq_generate_thumbnail self-scores; C not for Test & Compare (manifest ticks wrong)"
     },
-    "vidiq_credits_used": 66
+    "vidiq_credits_used": 88
   },
   "categoryId": "25",
   "containsSyntheticMedia": true,
