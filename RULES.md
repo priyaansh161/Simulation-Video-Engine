@@ -36,6 +36,8 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 - Second-person "you" through Fred. Curious, concrete, short lines, about 70-90 words a minute. Never narrate what the picture already shows.
 - Humour from absurd contrast: an ordinary street, catastrophic consequences.
 - Include Indian streets, cities and benchmarks naturally beside global ones.
+- **vidIQ script check (owner, 2026-12-17, every video, every agent incl. Antigravity):** before writing or rewriting a script, hook or outline, call vidIQ `vidiq_before_scripts_outlines_and_edits` (free, 0 credits) with the owner's request and follow its guidance: open inside the subject on a concrete moment, promise only what the body pays off, cut stock habits ("it's not X, it's Y", generic recaps, intensifiers). If the owner set a length, check the spoken copy with `vidiq_before_stating_script_length` (free). Paid vidIQ tools still need a quote first.
+- **Viral demos and clips (owner, 2026-12-17):** cool viral clips can go in without a full fact-check; the owner accepts the risk. Attribute them lightly ("people posted clips…") and keep the small `VIRAL CLIP` chip; official posts the owner confirms count as official.
 
 ### B2. Look
 - **3D lane:** vibrant, poppy, sunlit low-poly. Blue skies, bold reds/blues/greens. Never dim or grey the daylight (darker moods only when the story turns, and blended in continuously).

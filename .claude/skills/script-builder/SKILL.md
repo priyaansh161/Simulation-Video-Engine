@@ -76,6 +76,7 @@ Place these deliberately, about one every 60-90 seconds, never all at once:
 Do not overuse it: a prompt that interrupts a tense beat is cut.
 
 ### 6. Write the script draft (`SCRIPT.md`, project format)
+First call vidIQ `vidiq_before_scripts_outlines_and_edits` (free) and follow its guidance (RULES.md B1, owner 2026-12-17).
 Follow `awkward-scale-director` step 3: write for the ear, one idea per line, concrete nouns, strongest word last, 70-90 wpm, mood tag and pause plan per line, show-don't-tell, cut test. Add a column or note per line for the **source id** it relies on. Do not narrate what the picture shows.
 
 ### 7. Self-review before the owner sees it (write the result in `SCRIPT_REVIEW.md`, short)
