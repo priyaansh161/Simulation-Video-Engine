@@ -29,3 +29,20 @@ Owner approved 2026-12-17 after the 75 s trailer (`V014-Trailer`). Replaces the 
 | L014 | open the headline monster: the trade deal | "monster" / "trade" | The giant crate rolls to the curtain, belt strains; CEPA tag swings in; colour starts at its leading edge | cliffhanger into Act 2 |
 
 Sources on screen as chips: S14 (expulsions), S1 (11 years), S2 (21 outcomes, CAD 10B), S12/S13 (LoIs, festival, WAVES, Raisina), S3 (CEPA unsigned).
+
+## Act 2 (L015–L026): the CEPA crate, and what they actually trade
+
+| Line | Narration (short) | On which word | What appears or changes | Why it explains the line |
+|---|---|---|---|---|
+| L015 | guess before we stamp it… signed in Ottawa? | "stamp" / "signed" | Camera to the manifest: the operator's rubber stamp hovers over row 01 CEPA, swaying between S and N; pause for the viewer's guess | the guess is literal: which box gets stamped |
+| L016 | No. 7 rounds… legal text isn't signed… 2027 | "No" / "seven" / "text" / "twenty-seven" | Stamp slams NOT SIGNED on row 01; back to the crate: 7 round seals click along the lid, "<1 YEAR"; a legal text sheet with an empty signature line; tag "SIGNING: 2027" | fast talks, no signature |
+| L017 | what's inside that draft | "inside" | Crate lid lifts, two compartments: CANADA OPENS / INDIA OPENS | the deal as two halves |
+| L018 | Canada: 97.77% lines, 18% textiles day one, leather gems pharma steel | "ninety-seven" / "eighteen" / "disappear" / each good | 100 tariff gates: 97.77 drop (2 stand, 1 at 23%); a wall marked 18% in front of a shirt collapses; briefcase, gem, pill bottle, steel beam roll through on their words | duty-free = gates gone |
+| L019 | India: 84% phasing 5–10 yrs; potash 8%→0; pulses, minerals; dairy locked | "eighty-four" / "five" "ten" / "zero" / "Pulses" "minerals" / "Locked" | 100 gates: 7 drop now, 77 sink with a YEAR 0→10 slider, 16 stay; potash sack's 8% wall sinks to 0; sack + gem pass; milk can behind a red closed padlock | slow, partial, protected |
+| L020 | $100B pledge over 15 years; pensions already hold 110B | "pledge" / "fifteen" / "hundred and ten" | 20-coin column ($5B each) spreads into 15 small yearly stacks; a bigger existing pile appears: ALREADY IN INDIA CAD 110B | the pledge is spread thin next to what exists |
+| L021 | 70 billion on every TV screen. Realistic? | "seventy" / "realistic" | Giant headline tag "CAD 70B TRADE" swings over the belt; amber "?" | sets up the trade check |
+| L022 | 33B in trade… cargo ships of lentils and clothes? | "thirty-three" / "Cargo" / "lentils" "clothes" | One container, length = CAD 33B; dashed ghosts of sacks and shirts fill it (what you picture) | the mental picture |
+| L023 | 19.4B is services: IT, travel, students. Goods only 13.6B | "nineteen" / "IT" "travel" "students" / "thirteen" | Scan: only the first 41% holds matter; the rest is empty to the x-ray, with dashed laptop, ticket, grad cap; ruler GOODS 13.6 / SERVICES 19.4 | services don't show on an x-ray |
+| L024 | doubling to 70B in four years won't happen on speeches | "Doubling" / "speeches" | Console pulls back: a dashed second container makes the 70B length; a microphone drops in and weighs nothing | the gap, to scale |
+| L025 | three quiet deals: customs, food safety, civil aviation | "customs" / "vetted" / "lentil" "ports" / "civil" "aircraft" "pilot" | Three lanes: vetted boxes speed through (green); a lentil container stuck at a red barrier, barrier lifts; an airliner scans through, pilot badge; each SIGNED; manifest rows 02, 03, 17, 16 ticked S | the plumbing is real and signed |
+| L026 | not the heaviest folders… wait for the top | "heaviest" / "top" | Three-lane view: the top lane's queue of heavy, still-grey silhouettes waits at the curtain; push toward it | handoff to Act 3 |
