@@ -41,24 +41,24 @@ Legend: `Lxxx (mood):` spoken. *[...]* on screen (the key word that triggers it 
 
 *(end of preview section)*
 
-## 4. Voice (2:15-3:15)
-- **L022 (turn):** But you still had to type, or snap, and **wait**. *[globe pulls back into its window; a wait wheel spins on the chat]*
-- **L023 (surprise):** And voice didn't wait for OpenAI. In May twenty twenty-three, in **India**, a WhatsApp bot called **Jugalbandi** let villagers ask about government **schemes** by speaking, in their own **language**. *[globe to Chennai; voice ripples spread across India; the count `10 LANGUAGES · 170+ SCHEMES`]* — src S6
-- **L024 (credit):** Built by AI4Bharat at **IIT Madras** with Microsoft, on OpenAI's models. — src S6
-- **L025 (pace):** A year later, May twenty twenty-four: **GPT-4o**. It listens and **answers** out loud, in real time. *[cell 3 lights: waveform icon; the chat window grows a speaker]* — src S7
-- **L026 (scale):** In **Stockholm**, Klarna hands its customer chats to an OpenAI-powered assistant. First month: two point three **million** conversations. *[arc SF → Stockholm; 2.3M chats pour in as stacked chat bubbles]* — src S8
-- **L027 (land):** Klarna says that's the work of about **seven hundred** full-time agents. *[bubbles resolve into 700 small figures, rows of 50, source chip `KLARNA · FEB 2024`]* — src S8
+## 4. Voice (Act 2 opens; lines tightened after the vidIQ check, 2026-12-17)
+- **L022 (turn):** But you still had to type, or snap a photo, and **wait**. *[out of the Copenhagen globe, back into the Maps window, back to the laptop; type / photo / wait icons queue on the chat; a wait wheel spins]*
+- **L023 (surprise):** Voice didn't wait for **OpenAI**. In May twenty twenty-three, in **India**, a WhatsApp bot called **Jugalbandi** let villagers ask about government **schemes** out loud, in their own **language**. *[the Maps window dives again: globe turns to India (official map); a WhatsApp-style voice note pulses; greetings in Indian scripts ripple out over the states]* — src S6
+- **L024 (credit):** **Ten** languages, more than a hundred and **seventy** schemes, built at IIT **Madras** with Microsoft, on OpenAI's models. *[ten greetings counted; 170+ scheme tick marks; pin at Chennai, IIT Madras]* — src S6
+- **L025 (pace):** A year **later**, GPT-4o could **listen** and answer out **loud**, in real time, like a phone **call**. *[back to the desk; MAY 2024 cell fills; the chat window becomes a call: a breathing orb, your bars and its bars alternate]* — src S7
+- **L026 (scale):** In **Stockholm**, Klarna gave its customer chats to an OpenAI-powered assistant. In the first **month**, two point three **million** conversations. *[Maps window hops to Stockholm; a support window floods with chat bubbles; a counter runs to 2.3M]* — src S8
+- **L027 (land):** Klarna **says** that's the work of about seven **hundred** full-time agents. *[the bubbles become 700 tiny figures in rows; chip `KLARNA · FEB 2024`]* — src S8
 
-## 5. 2024: inside the OS (3:15-3:50)
-- **L028 (turn):** But it still lived inside **one app**. *[the chat window sits alone on the desktop]*
-- **L029 (move):** June twenty twenty-four, at Apple's **WWDC**, that changes. By **December**, in iOS 18.2, Siri can **hand** your question to ChatGPT. *[globe → Cupertino; back to desktop: the chat window's border dissolves into the menu bar; a Siri glow passes the question across]* — src S9
+## 5. 2024: inside the OS
+- **L028 (turn):** Still, all of it happened inside **one** app. *[everything else fades; a dashed line rings the lone chat window]*
+- **L029 (move):** Then Apple opened a **door**. Announced in **June** twenty twenty-four, live by **December**: ask **Siri** something hard, and it **hands** your question to ChatGPT. *[the ring opens like a door; date flips JUN → DEC 2024; a Siri glow in the menu bar passes a question bubble into ChatGPT; DEC 2024 cell fills]* — src S9
 
-## 6. 2025: the slow hands (3:50-4:40)
-- **L030 (brisk):** August twenty twenty-five: **GPT-5**. A smarter **brain**. *[cell 5 lights]* — src S10
-- **L031 (deflating):** But when it used a computer, it still worked like **this**. *[the loop draws itself as a racetrack lap]*
-- **L032 (rhythm):** Take a **screenshot**. Send it. **Think**. Click **once**. Take another screenshot. ⏸ 0.6 *[each word = one station on the lap; a ghost cursor crawls one step per lap]*
-- **L033 (pivot):** October twenty twenty-five, OpenAI buys a **twelve-person** company called Software Applications. *[globe → San Francisco; 12 figures walk into the OpenAI building outline]* — src S11
-- **L034 (payoff):** Its founders built **Workflow**, the app Apple turned into **Shortcuts**. Their new Mac assistant was called **Sky**. *[Shortcuts-style tiles stack into a small sky icon]* — src S11
+## 6. 2025: the slow hands
+- **L030 (brisk):** In **August** twenty twenty-five came GPT-5, a much smarter **brain**. *[window title becomes GPT-5; a brain icon swells]* — src S10
+- **L031 (deflating):** Yet when it used a computer, it still worked like **this**. *[a racetrack loop draws itself around the screen]*
+- **L032 (rhythm):** Take a **screenshot**. **Send** it. **Think**. Click **once**. Take **another** screenshot. ⏸ 0.6 *[each word lights one station on the lap; a ghost cursor creeps one step per lap; a timer counts]*
+- **L033 (pivot):** That **October**, OpenAI bought a **twelve**-person company called Software **Applications**. *[OCT 2025 cell fills; twelve small figures walk in]* — src S11
+- **L034 (payoff):** Its founders had built **Workflow**, the app Apple turned into **Shortcuts**. Their new Mac assistant, **Sky**, could **see** your screen and **act** in your apps. *[Shortcuts-style tiles stack and fold into a small sky cloud; it floats over the screen, scans it and clicks]* — src S11
 
 ## 7. 2026: it watches (new, owner 2026-12-17)
 - **L035 (build):** September twenty twenty-six: **GPT-6 Astra**. OpenAI calls it its best model yet for **using** computers. *[cell 6 lights]* — src S12
