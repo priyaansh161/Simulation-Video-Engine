@@ -18,7 +18,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-17: title locked (vidIQ 93); thumbnail pending vidIQ generate + score",
+    "status": "2026-12-17: title locked (vidIQ 93); 3 vidIQ thumbnails made (66 credits); score_thumbnail (15 credits, approved) runs after the private upload",
     "keywords": {
       "main": "india canada trade deal",
       "supporting": [
@@ -32,8 +32,27 @@
       "India-Canada Deal: $10 Billion or Just Paper?": 90
     },
     "promise": "every one of the 21 announced India-Canada outcomes sorted into signed, not signed and just intent, and why they happened now",
-    "thumb_text": null,
-    "thumb_variants": []
+    "thumb_text": "MOSTLY PAPER?",
+    "thumb_variants": [
+      "thumb.png",
+      "thumb_b_not_signed.png",
+      "thumb_c_real_paper.png"
+    ],
+    "thumb_texts": {
+      "thumb.png": "MOSTLY PAPER?",
+      "thumb_b_not_signed.png": "NOT SIGNED",
+      "thumb_c_real_paper.png": "12 REAL. 9 PAPER."
+    },
+    "scores": {
+      "title": 93,
+      "thumbnail": 78,
+      "source": "title: vidIQ score_title (2026-12-16); thumbnails: vidiq_generate_thumbnail self-scores, replace with score_thumbnail after upload",
+      "other_thumbnails": {
+        "thumb_b_not_signed.png": 56,
+        "thumb_c_real_paper.png": 63
+      }
+    },
+    "vidiq_credits_used": 66
   },
   "categoryId": "25",
   "containsSyntheticMedia": true,
