@@ -18,7 +18,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-17: title vidIQ 93; thumbnail = vidIQ improved split version (82), owner picked; score_thumbnail (15 credits, approved) after private upload",
+    "status": "2026-12-17: uploaded PRIVATE; thumbnails scored on the video with vidiq_score_thumbnail",
     "keywords": {
       "main": "india canada trade deal",
       "supporting": [
@@ -47,17 +47,22 @@
     "scores": {
       "title": 93,
       "thumbnail": 82,
-      "source": "title: vidIQ score_title (2026-12-16); thumbnails: vidiq_generate_thumbnail self-scores, replace with score_thumbnail after upload",
+      "source": "title: vidIQ score_title 2026-12-16; thumbnails: vidiq_score_thumbnail on gd3AvWHyo0Y (C: generator self-score only, not for Test & Compare)",
       "other_thumbnails": {
         "thumb_a1_stack.png": 78,
         "thumb_b_not_signed.png": 56,
         "thumb_c_real_paper.png": 63
-      },
-      "note": "thumbnail scores are vidiq_generate_thumbnail self-scores; C not for Test & Compare (manifest ticks wrong)"
+      }
     },
-    "vidiq_credits_used": 88
+    "vidiq_credits_used": 103
   },
   "categoryId": "25",
   "containsSyntheticMedia": true,
-  "privacyStatus": "private"
+  "privacyStatus": "private",
+  "youtube": {
+    "videoId": "gd3AvWHyo0Y",
+    "uploaded": "2026-12-17",
+    "privacyStatus": "private",
+    "srt": "awkward-scale-14.srt, add by hand in Studio (owner)"
+  }
 }
