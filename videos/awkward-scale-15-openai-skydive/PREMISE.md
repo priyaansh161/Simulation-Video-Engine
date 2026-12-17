@@ -30,4 +30,6 @@
 
 **Title promise to pay off by minute 2:** by 2:00 we have the four-year ladder on screen and have shown the screenshot loop that Skydive kills.
 
-**Open process conflict (owner decides):** the owner's brief asks for a silent 2-minute preview before the voice; AGENTS.md (owner, 2026-12-17) says voice first, every visual keyed to a spoken word, and names the silent fixed-clock v015 Gemini attempt as the BAD example.
+**Owner's answers (2026-12-17):** world = **The Desktop**; process = **cheap temp voice first** (draft script → free temp voice with word timings → 2-minute preview keyed to words → owner approves → lock script → paid voice); look = **warm daylight macOS**, paper-white windows, one accent (the cursor = whatever is acting), no dark tech HUD; music = **soft pulse electronic**, pulse quickens toward Skydive and thins for the twist, one unbroken bed.
+
+**Process conflict (resolved above):** the owner's brief asks for a silent 2-minute preview before the voice; AGENTS.md (owner, 2026-12-17) says voice first, every visual keyed to a spoken word, and names the silent fixed-clock v015 Gemini attempt as the BAD example.
