@@ -12,7 +12,7 @@ Legend: `Lxxx (mood):` spoken. *[...]* on screen (the key word that triggers it 
 *[Warm desktop, a single chat window. A text box, cursor blinking (accent colour).]*
 - **L001 (quiet):** Four years ago, this was **all** it could do. ⏸ 1.0 *[the window is just a text box, nothing else on the desktop]* — src S1
 - **L002 (dry):** You **typed**. It typed **back**. *[your keystrokes fill the box; a reply types out]*
-- **L003 (lifting):** Last **Sunday**, OpenAI showed it doing **this**. *[calendar chip flips to DEC 14 2026; window expands into a muted launch-stream clip, 4 s, credited]* — src S13, S21
+- **L003 (lifting):** This **December**, OpenAI showed it doing **this**. *[menu-bar date flips to MON 14 DEC 2026; window expands into a muted launch-stream clip, 4 s, credited]* — src S13, S21
 - **L004 (wonder):** Nobody touched the **mouse**. Someone just **talked**. ⏸ 1.2 *[the mouse on the desk stays still; a voice waveform pulses; the cursor moves by itself]*
 - **L005 (curious):** So what happened in **between**? Did it get **smarter**? And what's the **catch** that the demos don't show you? *[three empty cells appear on a timeline strip along the Dock: ?, ?, ?]*
 
