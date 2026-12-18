@@ -19,7 +19,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-18: uploaded PRIVATE; refined thumbnail (85) set on the video",
+    "status": "2026-12-18: scheduled public 2026-12-19 17:00 IST; refined thumbnail (85) set",
     "keywords": {
       "main": "openai skydive",
       "supporting": [
@@ -65,6 +65,8 @@
     "videoId": "wvPhYCaZyO8",
     "uploaded": "2026-12-18",
     "privacyStatus": "private",
-    "srt": "not made yet"
-  }
+    "srt": "awkward-scale-15.srt, add by hand in Studio (owner)",
+    "publishAt": "2026-12-19T11:30:00Z"
+  },
+  "publishAt": "2026-12-19T11:30:00Z"
 }

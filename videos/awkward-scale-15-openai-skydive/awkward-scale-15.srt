@@ -1,0 +1,494 @@
+1
+00:00:01,600 --> 00:00:03,990
+Someone shows a deck of
+cards to a laptop camera.
+
+2
+00:00:04,040 --> 00:00:04,850
+Once.
+
+3
+00:00:05,333 --> 00:00:06,203
+Then they shuffle it.
+
+4
+00:00:06,253 --> 00:00:07,162
+Three times.
+
+5
+00:00:07,360 --> 00:00:09,810
+And ask the AI one
+question: what's on top?
+
+6
+00:00:10,083 --> 00:00:11,353
+It names the top five cards.
+
+7
+00:00:11,403 --> 00:00:12,573
+In order.
+
+8
+00:00:13,878 --> 00:00:17,928
+That clip was posted by OpenAI's own
+India account, days after it launched
+
+9
+00:00:17,978 --> 00:00:23,748
+GPT-6.3 Astra, a model that
+watches video and hears sound directly.
+
+10
+00:00:24,603 --> 00:00:27,592
+Three days later, OpenAI pointed
+that idea at your computer.
+
+11
+00:00:28,078 --> 00:00:29,407
+Nobody touched the mouse.
+
+12
+00:00:29,558 --> 00:00:30,587
+Someone just talked.
+
+13
+00:00:31,990 --> 00:00:36,660
+In one week, OpenAI's AI
+got eyes, ears, and hands.
+
+14
+00:00:37,652 --> 00:00:39,602
+Four years ago, this was all it could do.
+
+15
+00:00:40,848 --> 00:00:42,717
+You typed. It typed back.
+
+16
+00:00:43,607 --> 00:00:48,738
+So how did a text box learn to watch,
+to listen, and to use your computer?
+
+17
+00:00:48,788 --> 00:00:51,038
+And what's the catch the
+demos don't show you?
+
+18
+00:00:52,530 --> 00:00:54,760
+Think about the last hour
+you spent on a computer.
+
+19
+00:00:55,322 --> 00:00:56,633
+How much of it was thinking?
+
+20
+00:00:56,803 --> 00:00:59,372
+And how much was clicking,
+copying, dragging, waiting?
+
+21
+00:00:59,778 --> 00:01:02,127
+That second part is what
+this whole race is about.
+
+22
+00:01:04,120 --> 00:01:05,874
+November thirtieth, twenty twenty-two.
+
+23
+00:01:05,944 --> 00:01:08,430
+ChatGPT launches as a text box.
+
+24
+00:01:08,630 --> 00:01:12,260
+In about two months, an estimated
+hundred million people are using it.
+
+25
+00:01:12,538 --> 00:01:13,907
+But it can't see anything.
+
+26
+00:01:14,117 --> 00:01:16,827
+You describe the world to
+it, one sentence at a time.
+
+27
+00:01:18,120 --> 00:01:20,642
+March twenty twenty-three: GPT-4.
+
+28
+00:01:20,692 --> 00:01:22,322
+Better at code, better at exams.
+
+29
+00:01:22,532 --> 00:01:23,562
+Still a text box.
+
+30
+00:01:23,947 --> 00:01:25,678
+Then in September, it gets eyes.
+
+31
+00:01:26,127 --> 00:01:29,598
+Snap a photo of a handwritten equation,
+and it reads it and walks you through
+
+32
+00:01:29,648 --> 00:01:30,448
+the steps.
+
+33
+00:01:31,233 --> 00:01:35,083
+And on the same day, in Copenhagen,
+an app called Be My Eyes plugs those
+
+34
+00:01:35,133 --> 00:01:36,662
+eyes into something bigger.
+
+35
+00:01:36,942 --> 00:01:41,793
+Blind and low-vision users point their
+phone at a label, a fridge, a street,
+
+36
+00:01:41,883 --> 00:01:43,392
+and it tells them what's there.
+
+37
+00:01:48,800 --> 00:01:51,750
+But you still had to type,
+or snap a photo, and wait.
+
+38
+00:01:52,368 --> 00:01:53,997
+Voice didn't wait for OpenAI.
+
+39
+00:01:54,348 --> 00:01:59,598
+In May twenty twenty-three, in India,
+a WhatsApp bot called Jugalbandi
+
+40
+00:01:59,648 --> 00:02:04,478
+let villagers ask about government
+schemes out loud, in their own language.
+
+41
+00:02:04,837 --> 00:02:08,963
+Ten languages, more than a hundred and
+seventy schemes, built at IIT Madras
+
+42
+00:02:09,013 --> 00:02:11,403
+with Microsoft, on OpenAI's models.
+
+43
+00:02:12,888 --> 00:02:16,718
+A year later, GPT-4o could listen and
+answer out loud, in real time, like
+
+44
+00:02:16,768 --> 00:02:17,568
+a phone call.
+
+45
+00:02:18,120 --> 00:02:22,750
+In Stockholm, Klarna gave its customer
+chats to an OpenAI-powered assistant.
+
+46
+00:02:22,900 --> 00:02:25,190
+In the first month, two point
+three million conversations.
+
+47
+00:02:25,517 --> 00:02:28,427
+Klarna says that's the work of about
+seven hundred full-time agents.
+
+48
+00:02:30,050 --> 00:02:32,800
+Still, all of it happened inside one app.
+
+49
+00:02:33,207 --> 00:02:34,518
+Then Apple opened a door.
+
+50
+00:02:34,588 --> 00:02:38,378
+Announced in June twenty twenty-four,
+live by December: ask Siri something
+
+51
+00:02:38,428 --> 00:02:42,320
+hard, and it hands your
+question to ChatGPT.
+
+52
+00:02:43,470 --> 00:02:47,620
+In August twenty twenty-five
+came GPT-5, a much smarter brain.
+
+53
+00:02:47,998 --> 00:02:50,647
+Yet when it used a computer,
+it still worked like this.
+
+54
+00:02:51,153 --> 00:02:52,503
+Take a screenshot. Send it.
+
+55
+00:02:52,553 --> 00:02:55,062
+Think. Click once. Take
+another screenshot.
+
+56
+00:02:56,472 --> 00:03:01,043
+That October, OpenAI bought a twelve-person
+company called Software Applications.
+
+57
+00:03:01,542 --> 00:03:04,783
+Its founders had built Workflow,
+the app Apple turned into Shortcuts.
+
+58
+00:03:04,833 --> 00:03:09,343
+Their new Mac assistant, Sky, could
+see your screen and act in your apps.
+
+59
+00:03:12,833 --> 00:03:17,523
+In September twenty twenty-six came
+GPT-6 Astra, which OpenAI called
+
+60
+00:03:17,573 --> 00:03:20,283
+its best model yet for using computers.
+
+61
+00:03:20,770 --> 00:03:24,940
+Then, on December eleventh, GPT-6.3 Astra: a model that takes
+
+62
+00:03:24,990 --> 00:03:27,140
+in video and sound as they happen.
+
+63
+00:03:27,735 --> 00:03:32,445
+OpenAI's own demo: it watches a tennis
+rally and rebuilds every shot, from
+
+64
+00:03:32,495 --> 00:03:34,685
+the players, the ball, and
+the sound of the racket.
+
+65
+00:03:35,421 --> 00:03:38,031
+Then people started testing
+it, and the clips got wild.
+
+66
+00:03:38,446 --> 00:03:40,996
+A silent video of a
+celebrity couple talking.
+
+67
+00:03:41,046 --> 00:03:43,895
+It read their lips, and told
+you what they were saying.
+
+68
+00:03:44,295 --> 00:03:46,526
+A document fed through a shredder.
+
+69
+00:03:46,576 --> 00:03:48,945
+It put the strips back
+together, by itself.
+
+70
+00:03:49,316 --> 00:03:51,545
+Someone typing on a phone,
+the screen out of view.
+
+71
+00:03:51,595 --> 00:03:53,886
+From the fingers alone, it
+worked out what they typed.
+
+72
+00:03:54,241 --> 00:03:57,990
+And the deck of cards, shuffled
+three times, read from one look.
+
+73
+00:03:58,931 --> 00:04:00,440
+Four years ago it couldn't see a thing.
+
+74
+00:04:00,490 --> 00:04:03,200
+Now it can watch. And three
+days later, it got hands.
+
+75
+00:04:04,803 --> 00:04:06,753
+On December fourteenth: Skydive.
+
+76
+00:04:07,590 --> 00:04:08,880
+Remember that screenshot loop?
+
+77
+00:04:09,170 --> 00:04:12,741
+Skydive drops it. It watches your
+screen as live video, and listens while
+
+78
+00:04:12,791 --> 00:04:13,591
+you talk.
+
+79
+00:04:13,826 --> 00:04:16,056
+It starts moving before
+you've finished the sentence.
+
+80
+00:04:16,826 --> 00:04:21,396
+OpenAI's numbers: on a test of real
+computer tasks, the average went from
+
+81
+00:04:21,446 --> 00:04:23,315
+eleven minutes to about two.
+
+82
+00:04:23,690 --> 00:04:27,101
+In its fastest mode, up to
+three hundred clicks a minute.
+
+83
+00:04:27,520 --> 00:04:31,821
+In the launch stream, two filmmakers
+edit a cut in Premiere Pro with nothing
+
+84
+00:04:31,871 --> 00:04:32,821
+but their voice.
+
+85
+00:04:33,921 --> 00:04:35,531
+The cursor isn't yours anymore.
+
+86
+00:04:41,267 --> 00:04:45,177
+So pause and guess. It reacts
+up to twenty-six times faster.
+
+87
+00:04:45,227 --> 00:04:46,677
+How many more tasks does it get right?
+
+88
+00:04:47,705 --> 00:04:48,554
+About the same.
+
+89
+00:04:49,510 --> 00:04:50,879
+Skydive's brain is no smarter.
+
+90
+00:04:51,069 --> 00:04:54,759
+Reports say it runs on GPT-6.1 Terra, a model that was already
+
+91
+00:04:54,809 --> 00:04:56,519
+out. It just stopped waiting.
+
+92
+00:04:57,495 --> 00:04:59,355
+Our read: that's still a big deal.
+
+93
+00:04:59,585 --> 00:05:03,215
+Most of what feels slow on a computer
+is waiting, and it just removed the
+
+94
+00:05:03,265 --> 00:05:04,754
+AI's half of it.
+
+95
+00:05:05,054 --> 00:05:08,285
+Now the catch. A Pro plan,
+from a hundred dollars a month.
+
+96
+00:05:08,595 --> 00:05:11,664
+Mac only. Not in Europe,
+the UK or Switzerland.
+
+97
+00:05:12,167 --> 00:05:14,217
+It comes out of your weekly allowance.
+
+98
+00:05:14,500 --> 00:05:18,517
+PCWorld estimates about five hours
+uses up the cheapest Pro plan's whole
+
+99
+00:05:18,567 --> 00:05:21,377
+week. And OpenAI says
+it drains your battery.
+
+100
+00:05:22,377 --> 00:05:24,987
+And those speed numbers are OpenAI's own.
+
+101
+00:05:25,157 --> 00:05:27,007
+Nobody independent has tested them yet.
+
+102
+00:05:27,737 --> 00:05:30,127
+Back to that text box
+from twenty twenty-two.
+
+103
+00:05:30,810 --> 00:05:32,779
+Then, you typed, and it answered.
+
+104
+00:05:32,969 --> 00:05:34,699
+Now you talk, and the cursor moves.
+
+105
+00:05:35,690 --> 00:05:36,799
+The brain is last year's.
+
+106
+00:05:36,849 --> 00:05:39,520
+What's new is that it's finally
+fast enough to keep up with you.
+
+107
+00:05:40,859 --> 00:05:43,010
+Which part of your day
+would you hand it first?
+
+108
+00:05:43,360 --> 00:05:45,710
+And which part would
+you never let it touch?
+
+109
+00:05:46,159 --> 00:05:50,470
+Mostly Unpacked. The world's
+biggest stories, opened up.
