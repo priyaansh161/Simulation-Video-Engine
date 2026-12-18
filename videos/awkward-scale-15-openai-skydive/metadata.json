@@ -19,7 +19,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-18: uploaded PRIVATE; thumbnails scored on the video with vidiq_score_thumbnail",
+    "status": "2026-12-18: uploaded PRIVATE; refined thumbnail (85) set on the video",
     "keywords": {
       "main": "openai skydive",
       "supporting": [
@@ -36,24 +36,27 @@
     "thumb_text": "IT WATCHES NOW",
     "thumb_variants": [
       "thumb.png",
-      "thumb_a_hands_off.png",
-      "thumb_c_the_catch.png"
+      "thumb_b_it_watches.png",
+      "thumb_c_the_catch.png",
+      "thumb_a_hands_off.png"
     ],
     "thumb_texts": {
       "thumb.png": "IT WATCHES NOW",
-      "thumb_a_hands_off.png": "HANDS OFF?",
-      "thumb_c_the_catch.png": "THE CATCH"
+      "thumb_b_it_watches.png": "IT WATCHES NOW",
+      "thumb_c_the_catch.png": "THE CATCH",
+      "thumb_a_hands_off.png": "HANDS OFF?"
     },
     "scores": {
       "title": 95,
-      "thumbnail": 53,
-      "source": "title: vidIQ score_title 2026-12-18; thumbnails: vidiq_score_thumbnail on wvPhYCaZyO8",
+      "thumbnail": 85,
+      "source": "title: vidIQ score_title 2026-12-18; thumbnails: vidiq_score_thumbnail on wvPhYCaZyO8 (thumb.png = tighter refine of b, with red circle)",
       "other_thumbnails": {
-        "thumb_a_hands_off.png": 22,
-        "thumb_c_the_catch.png": 30
+        "thumb_b_it_watches.png": 53,
+        "thumb_c_the_catch.png": 30,
+        "thumb_a_hands_off.png": 22
       }
     },
-    "vidiq_credits_used": 116
+    "vidiq_credits_used": 143
   },
   "categoryId": "25",
   "containsSyntheticMedia": true,
