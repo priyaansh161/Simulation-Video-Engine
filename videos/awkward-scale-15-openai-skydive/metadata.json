@@ -1,0 +1,61 @@
+{
+  "title": "OpenAI Skydive Can Control Your Mac. Should You Let It?",
+  "description": "On December 14, OpenAI launched Skydive: ChatGPT on the Mac now watches your screen as live video, listens while you talk, and moves the cursor itself. Should you let it? We open one desktop and replay the four years it took to get here.\n\nInside: the card trick from OpenAI's own India account, the 2022 text box, GPT-4 getting eyes, a WhatsApp bot in India that took voice before OpenAI did, GPT-4o on a live call, Klarna's 700-agent claim, the slow screenshot loop of old computer use, OpenAI buying Sky, GPT-6.3 Astra watching video and sound, and the viral clips people made with it. Then Skydive: about 11 minutes down to 2 on real computer tasks, and up to 300 clicks a minute, by OpenAI's own numbers. The twist: about the same number of tasks done right. Reports say it runs on GPT-6.1 Terra, a model that was already out. It just stopped waiting.\n\nThe catch: a Pro plan from $100 a month, Mac only, not in the EU, UK or Switzerland, about 5 hours uses up the cheapest Pro plan's week (PCWorld's estimate), it drains your battery, and nobody independent has tested the speed claims yet.\n\nWhich part of your day would you hand it first? And which part would you never let it touch? Tell us in the comments.\n\n0:00 Shuffled three times, read from one look\n0:52 Your last hour on a computer\n1:04 2022: the text box\n1:18 2023: it gets eyes\n1:48 Voice, India and a phone call\n2:30 One app, then a door\n2:43 The screenshot loop\n3:12 2026: it watches\n4:04 Skydive\n4:41 Faster, not smarter\n5:04 The catch\n5:27 Back to the text box\n\nSources: OpenAI (launch posts and launch stream, Dec 2026), ChatGPT India on Instagram, MacRumors, PCWorld, Fortune, Microsoft and AI4Bharat (Jugalbandi), Be My Eyes, Klarna, Apple, OpenAI and Sky announcements. Speed and accuracy figures are OpenAI's own claims; the viral demo clips are users' tests that we did not reproduce. Screens, apps and clips on screen are our recreations, not real footage.\n\nIdea and direction by a human; script drafted with AI; narration is an AI voice.",
+  "tags": [
+    "openai skydive",
+    "chatgpt skydive",
+    "skydive",
+    "chatgpt computer use",
+    "how to let chatgpt use your computer",
+    "gpt-6.3 astra",
+    "openai",
+    "chatgpt mac"
+  ],
+  "music": [
+    {
+      "track": "house bed: soft pulse arp (v015_temp_arpdrive.mp3)",
+      "licence": "own (code-made)",
+      "level_db": -16
+    }
+  ],
+  "packaging": {
+    "status": "2026-12-18: title picked from vidIQ scores; 3 thumbnails generated with vidIQ from render frames",
+    "keywords": {
+      "main": "openai skydive",
+      "supporting": [
+        "chatgpt skydive",
+        "how to let chatgpt use your computer"
+      ],
+      "data": "openai skydive: volume 91, competition 9, ~1.26M searches/month (IN 24%, US 19%); vidIQ 2026-12-18"
+    },
+    "title_backups": {
+      "Why OpenAI Skydive Is Still Not Ready for Everyone": 94,
+      "OpenAI Skydive Got Faster, Not Smarter. Here's the Catch.": 93
+    },
+    "promise": "what Skydive actually does, the four years that led to it, why it is faster but not smarter, and the catch (price, Mac only, regions, allowance, battery, unverified numbers)",
+    "thumb_text": "IT WATCHES NOW",
+    "thumb_variants": [
+      "thumb.png",
+      "thumb_a_hands_off.png",
+      "thumb_c_the_catch.png"
+    ],
+    "thumb_texts": {
+      "thumb.png": "IT WATCHES NOW",
+      "thumb_a_hands_off.png": "HANDS OFF?",
+      "thumb_c_the_catch.png": "THE CATCH"
+    },
+    "scores": {
+      "title": 95,
+      "source": "title: vidIQ score_title 2026-12-18; thumbnails: generator self-scores only, score_thumbnail after private upload",
+      "thumbnail_generator_self": {
+        "thumb.png (b)": 53,
+        "thumb_a_hands_off.png": 22,
+        "thumb_c_the_catch.png": 30
+      }
+    },
+    "vidiq_credits_used": 101
+  },
+  "categoryId": "25",
+  "containsSyntheticMedia": true,
+  "privacyStatus": "private"
+}
