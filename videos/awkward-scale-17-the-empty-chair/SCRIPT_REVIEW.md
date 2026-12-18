@@ -77,3 +77,8 @@ Kit check (2026-12-18): `src/world/` has PostFX (bloom/grade), WorldMood (light 
 - The music map (WORKFLOW blank 3): suggested moods are calm (room) → suspense (blasts, Pahalgam) → build (thread, Sindoor) → shock/awe (roof) → resolve warm (made at home) → quiet sad (twist) → resolve proud (return).
 - Packaging: vidIQ keyword research + titles + thumbnail (WORKFLOW step 6). The script doesn't have a title yet.
 - Runtime: 1,236 spoken words at ~136 wpm ≈ 9.1 min, + 8 s silence + the L015 take + outro ≈ 9.6 min. That is inside the channel's 8-9+ minute goal.
+
+## Owner decisions (2026-12-18)
+- **Tone:** unapologetically patriotic, by design (before vs after 2014, "Hit India, and India comes for you", "Jai Hind"). The B6b neutrality default does not apply to this video. Facts stay sourced and military claims stay attributed.
+- **Applied:** L043 "designed in India and built in Kochi"; L045 ends at "a different target". L018 kept as sourced.
+- **Visuals:** 3D with the updated `src/world/` kit, per section 4.

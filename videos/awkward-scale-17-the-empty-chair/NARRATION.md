@@ -57,9 +57,9 @@ Spoken forms differ from the script only where the model would misread: "2024-25
 **VO (calm):** In twenty twenty-four to twenty-five, India produced one and a half lakh crore rupees of defence equipment of its own. Roughly three times what it made a decade earlier.
 **VO (calm):** Take one fighter jet. The Tejas first flew in 2001. It took fifteen years to reach its first squadron, and for years people laughed at it.
 **VO (excited):** Nobody's laughing now. The Air Force has ordered one hundred and eighty of them, built by H-A-L in Bengaluru.
-**VO (awe):** Take the sea. I-N-S Vikrant, a forty-five-thousand-tonne aircraft carrier, designed and built in Kochi.
+**VO (awe):** Take the sea. I-N-S Vikrant, a forty-five-thousand-tonne aircraft carrier, designed in India and built in Kochi.
 **VO (awe):** And somewhere under the ocean right now, an Indian submarine is moving that nobody can find. I-N-S Arighaat, our second nuclear missile submarine, commissioned in 2024.
-**VO (awe):** Take the missile that sits behind all of it. In 2024, one Agni five carried several warheads, each able to strike a different target, hundreds of kilometres apart.
+**VO (awe):** Take the missile that sits behind all of it. In 2024, one Agni five carried several warheads, each able to strike a different target.
 **VO (excited):** And then we started selling. In twenty thirteen to fourteen, India sold six hundred and eighty-six crore rupees of defence equipment to the world. In twenty twenty-four to twenty-five, twenty-three thousand six hundred and twenty-two crore. Thirty-four times more.
 **VO (calm):** For decades, ships came into our ports carrying other countries' weapons. Now they leave carrying ours. BrahMos missiles, made in India, guarding the coast of the Philippines.
 **VO (awe):** Things we once begged the world for, we now build. And sell.

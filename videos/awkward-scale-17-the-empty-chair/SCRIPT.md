@@ -133,13 +133,13 @@ L041 Take one fighter jet. The Tejas first flew in 2001. It took fifteen years t
 L042 Nobody's laughing now. The Air Force has ordered one hundred and eighty of them, built by HAL in Bengaluru.
 [The single jet multiplies, rank after rank, until the hangar can't hold them; they roll out into a formation in the sky. Card: 83 + 97 TEJAS MK1A · HAL.]
 
-L043 Take the sea. INS Vikrant, a forty-five-thousand-tonne aircraft carrier, designed and built in Kochi.
+L043 Take the sea. INS Vikrant, a forty-five-thousand-tonne aircraft carrier, designed in India and built in Kochi.
 [Blocks of steel float together in a dry dock and lock into a carrier's hull.]
 
 L044 And somewhere under the ocean right now, an Indian submarine is moving that nobody can find. INS Arighaat, our second nuclear missile submarine, commissioned in 2024.
 [The camera sinks below the waterline. Dark water, one long shape, one green pulse.]
 
-L045 Take the missile that sits behind all of it. In 2024, one Agni-5 carried several warheads, each able to strike a different target, hundreds of kilometres apart.
+L045 Take the missile that sits behind all of it. In 2024, one Agni-5 carried several warheads, each able to strike a different target.
 [One light climbs out of the dark, then splits into several, each curving away on its own path.]
 
 L046 And then we started selling. In 2013-14, India sold six hundred and eighty-six crore rupees of defence equipment to the world. In 2024-25, twenty-three thousand six hundred and twenty-two crore. Thirty-four times more.
