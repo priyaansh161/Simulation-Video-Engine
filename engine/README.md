@@ -132,6 +132,9 @@ Checks: `npm run pov:check` (headless: re-bake is identical, shake offset is 0 b
 - `src/three/PostFX.tsx` `sanitize`: clamps NaN/Inf after the render pass so bloom can't blank the frame at huge world scales.
 - Micro scales: place tiny objects in render space relative to the camera owner (`(q − p)·S` on the CPU), and wrap surrounding fields in a box that travels with him (`videos/v005/Micro.tsx`).
 
+## Explainer kit in this engine (owner, 2026-12-17)
+Videos built here have every explainer skill too. `src/explainer/` is an exact, generated copy of the explainer repo's kit (`math/`, `brand/`, `theme.ts`, `data/`), and `explainer_scripts/` holds its voice tools (`math_data.py`, `math_srt.py`, `temp_voice.ps1`), which work from this folder because it has the same `public/voice` + `src/videos` layout. Import from a video: `import { makeVoiceTimeline, Counter } from "../../explainer/math";`. 3D scenes and kit overlays mix freely: see `videos/ExplainerKitCheck.tsx` (composition `ExplainerKitCheck`). **Never edit `src/explainer/`:** change the master in `../../Awkward Scale Explainer Engine/src/`, then run `python scripts/sync_to_engine.py` there (`--check` reports drift). The boundary below still holds for the frozen `src/math/`; `src/explainer/` may be used next to `three/` in a video.
+
 ## Math lane boundary (owner rule, 2026-12-07)
 > **Moved (2026-12-10, own repo 2026-12-11):** the explainer lane is now its own repo in `../../Awkward Scale Explainer Engine/`. The copy below in `src/math/` and `src/videos/v006/` is frozen; do all new explainer work there.
 

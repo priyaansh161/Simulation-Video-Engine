@@ -28,40 +28,45 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 
 ## Part B. Defaults (tools, not laws)
 
+**Which rules apply to which video (owner, 2026-12-18).** The channel has two lanes:
+- **Story videos** (the main lane from video 17: explainers built as stories, in `../Awkward Scale Explainer Engine/`, which now has 3D too). Bound by Part A, **B1, B6, B6b, B7**, and the course `../Awkward Scale Explainer Engine/CRAFT.md`, which replaces B2-B5 for them. Bullets marked *(simulation)* do not apply.
+- **Simulation videos** (3D what-if with Fred, made now and then in `engine/` here). Bound by everything in this file, including B2-B5.
+If a story video and a simulation rule disagree, CRAFT.md wins for the story video. Video 15 is left as built.
+
 ### B1. Story and script
 - Start from a premise: one feeling, one surprise, one escalation ladder (director skill, step 1).
 - **Hook:** pick the archetype that fits: 6 s eerie cold open, in-media-res micro-detail, climax flash-forward + rewind, or a 3-step rule demo. Don't repeat last video's.
 - Open three loops in the hook and pay them off at different points. A real twist or complication around minute 5-7.
 - Biggest moment at about 60-70%. End with a landing (consequence, quiet callback to the opening), not another climax.
-- Second-person "you" through Fred. Curious, concrete, short lines, about 70-90 words a minute. Never narrate what the picture already shows.
-- Humour from absurd contrast: an ordinary street, catastrophic consequences.
+- Second-person "you". Curious, concrete, short lines. Never narrate what the picture already shows. *(simulation)* "You" is Fred, about 70-90 words a minute. Story videos run at a normal pace (the course film: ~136 words a minute).
+- *(simulation)* Humour from absurd contrast: an ordinary street, catastrophic consequences.
 - Include Indian streets, cities and benchmarks naturally beside global ones.
 - **vidIQ script check (owner, 2026-12-17, every video, every agent incl. Antigravity):** before writing or rewriting a script, hook or outline, call vidIQ `vidiq_before_scripts_outlines_and_edits` (free, 0 credits) with the owner's request and follow its guidance: open inside the subject on a concrete moment, promise only what the body pays off, cut stock habits ("it's not X, it's Y", generic recaps, intensifiers). If the owner set a length, check the spoken copy with `vidiq_before_stating_script_length` (free). Paid vidIQ tools still need a quote first.
 - **Viral demos and clips (owner, 2026-12-17):** cool viral clips can go in without a full fact-check; the owner accepts the risk. Attribute them lightly ("people posted clips…") and keep the small `VIRAL CLIP` chip; official posts the owner confirms count as official.
 
-### B2. Look
-- **3D lane:** vibrant, poppy, sunlit low-poly. Blue skies, bold reds/blues/greens. Never dim or grey the daylight (darker moods only when the story turns, and blended in continuously).
+### B2. Look (simulation lane; story videos follow CRAFT.md instead)
+- **3D look:** vibrant, poppy, sunlit low-poly. Blue skies, bold reds/blues/greens. Never dim or grey the daylight (darker moods only when the story turns, and blended in continuously).
 - Low-poly is not low-effort: small details at every scale, a world that never ends (no slab edge, layered skyline in every direction).
 - Rich materials via `surfaceMat` tiers; haze that starts beyond the foreground so near colours stay sharp; local lights (strobes, fire glow); `PostFX grade`.
 - Crisp blocky architecture; fire, smoke, plasma and storms are smooth shader effects whose shape comes from translucent particles, never a solid opaque core.
-- **Explainer lane:** colourful flat 2D or black-stage Pi style (`../Awkward Scale Explainer Engine/`); one palette per era or mood.
+- **Explainer look before v17 (history):** colourful flat 2D or black-stage Pi style (`../Awkward Scale Explainer Engine/`); one palette per era or mood.
 - Thumbnails may go cinematic or photoreal; clean bold one-line header of at most 4 words that adds to the title, never repeats it. Packaging must pass `scripts/check_packaging.py` (WORKFLOW step 6).
 
-### B3. Camera and editing
+### B3. Camera and editing (simulation lane; story videos follow CRAFT.md Part C)
 - Every move has a reason (reveal, follow, realise, show scale). Rotate shot sizes and types (`kit/Director.tsx`: pov, insert, reverse, dolly, topDown) roughly every 5-12 s.
 - Cut freely between angles and locations of the same continuous world. Never cut to the same scene with an unexplained jump in light, damage or set (check act seams: last frame of N against first frame of N+1).
 - Scale climbs (street to orbit) are one unbroken move (`PlanetPullOut`).
 - Three layers in a 3D frame: foreground anchor, mid action, deep background. Put a human-scale object next to anything huge.
 - Cameras: `three/AimedCamera.tsx`, never aim from `onUpdate`.
 
-### B4. Fred and the people around him
+### B4. Fred and the people around him (simulation lane)
 - Fred is the viewer's body, not a mascot. **POV by default**, showing his own connected hands, arms and legs. Going from 3rd person into POV is one continuous camera push, never a cut.
 - 3rd person only at human scale for body action; it breaks at city or planet scale.
 - Every character has a full connected blocky body (no floating hands).
 - Ordinary people and institutions react step by step and stay in the scene (`three/NpcDirector.tsx`): notice, respond, cordon, media, evacuate.
 - Honest physics by default; anime over-the-top allowed for spectacle beats (mark the beat in the shot list). Still needs continuity, readable motion and sound.
 
-### B5. Information on screen
+### B5. Information on screen (simulation lane; story videos follow CRAFT.md Part D)
 - Default: a clean 1-2 line `MinimalHud` plus in-world screens (pagers, meters, phones, billboards).
 - Use a 3-4 metric `MetricHud` when several numbers climb together.
 - Hold a milestone on screen while the narrator says it. Spoken numbers appear as they're said.
@@ -76,7 +81,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 - Narration: ElevenLabs (current voice: Brandon), every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
 
 ### B6b. Channel mix and packaging (owner, 2026-12-12)
-- **Mix (rebrand 2026-12-12):** the channel is **Mostly Unpacked** (@mostlyunpacked): world news, geopolitics, AI and big-idea explainers, made fast in the Explainer Engine. Simulations (3D engine) only now and then, for a crazy-good idea.
+- **Mix (rebrand 2026-12-12):** the channel is **Mostly Unpacked** (@mostlyunpacked): world news, geopolitics, AI and big-idea explainers, made in the Explainer Engine (story videos, 2D and 3D, from v17). Simulations (3D engine) only now and then, for a crazy-good idea.
 - **Every video unpacks:** open a story up (where it came from, what the numbers really say, where it could go next), never a plain headline recap. Geopolitics stays neutral and sourced (#5).
 - **No anime crossovers** (Gojo vs Minato was a test). **No second version of a topic already on the channel** (two black holes, two tornadoes split the views).
 - **Titles never contain the channel name.** The main search phrase (from vidIQ keyword research) sits naturally in the title, near the front, without killing the curiosity.
@@ -86,7 +91,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 ### B7. Production
 - Fresh session per video, Opus 5.5 by default (WORKFLOW.md has the cost rules).
 - Owner approves premise, script and shot list in text; then act by act: build, low-res preview with voice, contact sheet every 1.5 s, director's review, owner approves the act, next act. Full render at the end.
-- Build reusable parts into the engine (`engine/` for 3D, `../Awkward Scale Explainer Engine/src/math/` for explainers; `engine/src/math/` is frozen).
+- Build reusable parts into the right repo: story videos in `../Awkward Scale Explainer Engine/` (2D kit `src/math/`, 3D kit `src/world/`, forked from `engine/` on 2026-12-17 and now its own); simulation videos in `engine/`. `engine/src/math/` is frozen; `engine/src/explainer/` is a synced copy of the explainer 2D kit, never edited here.
 - After each video, add only the new, reusable lessons to `LESSONS.md` (one line each, under its topic).
 
 ---

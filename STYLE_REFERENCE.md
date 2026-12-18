@@ -83,3 +83,10 @@ Reference: 11:23 long, **1.02M views**, 11 chapters, published Nov 2026 (`l10gi_
 - **NPCs tell the first 4.5 minutes:** beat cop's pager → cruiser + sergeant with bigger meter → crowd pushed back → rush-hour avenue closed → hazmat team backing away → live helicopter feed on plaza billboards → cop radioed back leaving you alone → shelter-in-place alert + crowd sprinting inside + metal shutters slamming → bomb-squad robot frying → police drone wobbling and crashing.
 - **Minimal 2-line HUD + diegetic telemetry:** plain white `TIME PASSED` + `RADIATION` top-left (no boxes/cards); all rich data lives inside the 3D scene on pagers, meters, phones, and billboards.
 - **Understated writing (~63 wpm), silence & mid-video twist:** short eerie 2nd-person observations (*"The plaza is empty now, and the walk signal still changes"*), 8–14 s diegetic SFX stretches, and a brilliant mid-video physics false-ending (you run out of atoms at ~91 min → *"But that only happened because you ran out. Imagine you never run out"*) that resets retention for the cosmic act.
+
+
+---
+
+# Reference 3 (THE COURSE, owner 2026-12-17): "The Day Superintelligence Arrives" (Gentle Takeover)
+
+The owner's pick, used as a premium course, not a template: "We learn the skills from here, and then we apply them to our own topics." Binding from video 17. Skills, tests and a worked example on another topic: `../Awkward Scale Explainer Engine/CRAFT.md`. What the film itself did: `REFERENCE_FILM.md` there; frames in `docs/style-reference/TARGET_*`. Never copy its surface (dark lab, amber and cyan, clock, switch, twist).
