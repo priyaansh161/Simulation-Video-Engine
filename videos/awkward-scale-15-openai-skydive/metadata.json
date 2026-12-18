@@ -19,7 +19,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-18: title picked from vidIQ scores; 3 thumbnails generated with vidIQ from render frames",
+    "status": "2026-12-18: uploaded PRIVATE; thumbnails scored on the video with vidiq_score_thumbnail",
     "keywords": {
       "main": "openai skydive",
       "supporting": [
@@ -46,16 +46,22 @@
     },
     "scores": {
       "title": 95,
-      "source": "title: vidIQ score_title 2026-12-18; thumbnails: generator self-scores only, score_thumbnail after private upload",
-      "thumbnail_generator_self": {
-        "thumb.png (b)": 53,
+      "thumbnail": 53,
+      "source": "title: vidIQ score_title 2026-12-18; thumbnails: vidiq_score_thumbnail on wvPhYCaZyO8",
+      "other_thumbnails": {
         "thumb_a_hands_off.png": 22,
         "thumb_c_the_catch.png": 30
       }
     },
-    "vidiq_credits_used": 101
+    "vidiq_credits_used": 116
   },
   "categoryId": "25",
   "containsSyntheticMedia": true,
-  "privacyStatus": "private"
+  "privacyStatus": "private",
+  "youtube": {
+    "videoId": "wvPhYCaZyO8",
+    "uploaded": "2026-12-18",
+    "privacyStatus": "private",
+    "srt": "not made yet"
+  }
 }
