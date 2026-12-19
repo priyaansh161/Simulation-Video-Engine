@@ -6,7 +6,9 @@ Read with: SCRIPT_REVIEW.md (rules, map, build list), SOURCES.md, CRAFT.md.
 ## The look of THIS video (CRAFT D1, D2)
 
 **World:** one Mumbai flat, built once and revisited in 2006, 2026 and (re-dressed) as the soldier's village house. Everything else hangs off the **thread**, which leaves the flat's window and runs to wherever the story goes: a railway platform, a map, the sky over the city, a factory, a harbour, a ridge.
-**Style:** low-poly, hand-made, matte surfaces with soft shadows, light fog and grain (the kit's Flat look + PostFX). Not the teacher film: rooms are lit (not one lamp in black), there is daylight in four scenes, no top time chip, no glowing UI panels.
+**Style:** low-poly, hand-made, matte surfaces with soft shadows, light fog and grain (the kit's Flat look + PostFX). No top time chip, no glowing UI panels.
+
+**Light (owner, trailer reviews 2026-12-19; replaces the earlier "rooms are lit, daylight in four scenes"): dark stage, lit subject.** Every scene is near black and lit only by sources in the story (the lamp, the TV, platform lamps, floodlights, flashes, glowing pins). Whatever the voice names in a beat gets its own light: the chair on "chair", the girl, the phone, the bag, the map pins, the ships. No daylight anywhere: the platform is at night, the factory is a dark hangar under spotlights, the harbour is at night with deck and quay lights. Rule + helper: CRAFT.md D1, `src/world/three/StageLight.tsx`. The "light:" notes in the scene headings below are read through this rule.
 
 | Colour | Role (fixed for the whole video) | Hex family |
 |---|---|---|

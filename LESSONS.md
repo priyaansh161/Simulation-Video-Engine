@@ -45,6 +45,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - Dull colours came from double ACES tone-mapping, haze starting at 0 m, and unlit interiors; fixed in Engine v5.4 (v10).
 - No tabletop worlds: wide land, dense blocks, curved ground, no slab edge (gravity-to-sun). Ground voids: `outerDisc={false}` and dense surrounds (v9).
 - Huge textured planes shimmer at tiny scale; keep detail in real near tiles (v5).
+- Dark stage, lit subject (owner, v17 trailer, 2026-12-19): daylit or evenly lit 3D looks amateur; near-black worlds lit only by story sources look finished, BUT whatever the voice names must get its own light (the chair, a person, map pins, ships), or the frame reads as empty. Rule + helper: explainer repo CRAFT.md D1 and `src/world/three/StageLight.tsx`.
 
 ## Engine and code
 - One art style: props, vehicles, trees, landmarks are code-built (`three/Flat.tsx` via `<Model>`), never photo-textured GLBs (Engine v3).
