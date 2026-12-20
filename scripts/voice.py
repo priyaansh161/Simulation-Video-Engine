@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 
 from env import ROOT, load_env
+import el_budget
 from tighten_voice import PAUSE_CAPS, tighten_audio_and_words, words_from_alignment
 
 ap = argparse.ArgumentParser()
@@ -24,6 +25,7 @@ ap.add_argument("--model", default="eleven_multilingual_v2")
 ap.add_argument("--final", action="store_true", help="use the Creator-plan workspace key (final narration for upload)")
 ap.add_argument("--speed", type=float, default=1.0, help="ElevenLabs speech speed (default 1.0; 1.05 sounded rushed)")
 ap.add_argument("--max-pause", type=float, default=PAUSE_CAPS["mid"], help="Cap for mid-phrase pauses with no punctuation (s)")
+ap.add_argument("--yes", action="store_true", help="Confirm the quoted credit cost")
 ap.add_argument("--raw", action="store_true", help="Skip automatic dead-air pause tightening")
 a = ap.parse_args()
 
@@ -35,6 +37,7 @@ print("Workspace:", "CREATOR (final)" if a.final else "FREE (test)")
 voice = a.voice or env.get("ELEVENLABS_VOICE_ID") or "JBFqnCBsd6RMkjVDRZzb"  # library voice "George" until ours exists
 text = open(a.script, encoding="utf-8").read().strip()
 
+before = el_budget.gate(key, f"narration {len(text):,} chars, {a.model}", el_budget.tts_cost(len(text), a.model), a.yes)
 req = urllib.request.Request(
     f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128",
     data=json.dumps({"text": text, "model_id": a.model,

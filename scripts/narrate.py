@@ -1,6 +1,7 @@
 """Narrate a video script line by line, with per-word timings, for precise pacing.
 
-Usage: python narrate.py <SCRIPT.md> <video_id> [--final] [--voice ID] [--only L012,L013]
+Usage: python narrate.py <SCRIPT.md> <video_id> [--final] [--voice ID] [--sections 0,1]
+Defaults (owner, 2026-12-13): model eleven_v4, one take per section. --by-line + --model eleven_multilingual_v2 = the old flat mode.
        python narrate.py <SCRIPT.md> <video_id> --by-section [--sections 0,1] --model eleven_v4 ...
 --by-section (recommended for eleven_v3/v4): ONE request per `##` section, then split back into line
 files at the gaps between lines using the returned character timings. Tone no longer resets at every
@@ -27,6 +28,7 @@ import urllib.error
 import urllib.request
 
 from env import ROOT, load_env
+import el_budget
 from tighten_voice import PAUSE_CAPS, tighten_audio_and_words, words_from_alignment
 
 # mood -> (stability, style, speed). Lower stability = wider pitch/energy swings; higher style = more acting.
@@ -47,15 +49,19 @@ ap.add_argument("script")
 ap.add_argument("video_id")
 ap.add_argument("--final", action="store_true")
 ap.add_argument("--voice")
-ap.add_argument("--model", default="eleven_multilingual_v2")
+ap.add_argument("--model", default="eleven_v4")  # owner, 2026-12-13: newer model is the default (v2 sounded flat on v013)
 ap.add_argument("--only")
 ap.add_argument("--speed", type=float, default=1.0, help="Speed multiplier on top of each line's mood speed (default 1.0)")
+ap.add_argument("--stability", type=float, help="Override stability for every request (lower = more expressive, e.g. 0.3)")
 ap.add_argument("--max-pause", type=float, default=PAUSE_CAPS["mid"], help="Cap for mid-phrase pauses with no punctuation (s)")
+ap.add_argument("--yes", action="store_true", help="Confirm the quoted credit cost")
 ap.add_argument("--raw", action="store_true", help="Skip automatic dead-air pause tightening")
 ap.add_argument("--by-section", action="store_true", help="One request per ## section, split into lines by timestamps")
+ap.add_argument("--by-line", action="store_true", help="Old mode: one request per line (by-section is the default since 2026-12-13)")
 ap.add_argument("--resplit", action="store_true", help="With --by-section: re-cut the saved section takes, no API call")
 ap.add_argument("--sections", help="With --by-section: only these section numbers (the leading number of the ## heading, OUTRO = 'OUTRO')")
 a = ap.parse_args()
+a.by_section = not a.by_line  # by-section is the default (owner, 2026-12-13)
 
 env = load_env()
 key = env.get("ELEVENLABS_API_KEY_PROD") if a.final else env.get("ELEVENLABS_API_KEY")
@@ -72,12 +78,28 @@ for raw in open(a.script, encoding="utf-8").read().splitlines():
         mood = (m.group(1) or "neutral").lower()
         if mood not in MOODS:
             sys.exit(f"Unknown mood '{mood}' in: {raw.strip()[:80]}  (use one of: {', '.join(MOODS)})")
-        lines.append({"id": f"L{len(lines) + 1:03d}", "text": m.group(2).strip(), "section": section, "mood": mood})
+        say = m.group(2).strip()  # may hold inline delivery tags like "[dry]" (sent to v3/v4, never shown)
+        clean = re.sub(r"\s*\[[^\]]*\]\s*", " ", say).strip()
+        lines.append({"id": f"L{len(lines) + 1:03d}", "text": clean, "say": say, "section": section, "mood": mood})
 
 out = ROOT / "engine" / "public" / "voice" / a.video_id
 out.mkdir(parents=True, exist_ok=True)
 only = set(a.only.split(",")) if a.only else None
 print(f"{len(lines)} lines, {sum(len(x['text']) for x in lines):,} characters | workspace: {'CREATOR (final)' if a.final else 'FREE (test)'}")
+
+uses_tags_q = a.model.startswith(("eleven_v3", "eleven_v4"))
+
+
+def _sel_chars():
+    secs = set(a.sections.split(",")) if a.sections else None
+    return sum(len(x["say"] if uses_tags_q else x["text"]) for x in lines
+               if (not only or x["id"] in only)
+               and (not secs or (re.match(r"(\d+|[A-Z]+)", x["section"]) or [None, x["section"]])[1] in secs))
+
+
+_before = None
+if not a.resplit:
+    _before = el_budget.gate(key, f"narration {_sel_chars():,} chars, {a.model}", el_budget.tts_cost(_sel_chars(), a.model), a.yes)
 
 TAG_MODELS = ("eleven_v3", "eleven_v4")
 MOOD_TAGS = {"neutral": "", "calm": "[calm]", "curious": "[curious]", "excited": "[excited]", "tense": "[serious]",
@@ -122,8 +144,10 @@ if a.by_section:
             continue
         parts, spans, pos = [], [], 0
         for ln in sl:
-            tag = MOOD_TAGS[ln["mood"]] if uses_tags else ""
-            piece = (tag + " " if tag else "") + ln["text"]
+            body_t = ln["say"] if uses_tags else ln["text"]
+            # a line that opens with its own delivery tag replaces the generic mood tag
+            tag = MOOD_TAGS[ln["mood"]] if uses_tags and not body_t.startswith("[") else ""
+            piece = (tag + " " if tag else "") + body_t
             if parts:
                 pos += 1
             spans.append((pos + (len(tag) + 1 if tag else 0), pos + len(piece)))
@@ -131,7 +155,7 @@ if a.by_section:
             pos += len(piece)
         text = " ".join(parts)
         st = [MOODS[ln["mood"]] for ln in sl]
-        stab = round(sum(x[0] for x in st) / len(st), 2)
+        stab = a.stability if a.stability is not None else round(sum(x[0] for x in st) / len(st), 2)
         style = round(sum(x[1] for x in st) / len(st), 2)
         spd = round(sum(x[2] for x in st) / len(st), 3)
         prev_t = " ".join(x["text"] for x in secs[si - 1][1]) if si > 0 else None
@@ -141,7 +165,8 @@ if a.by_section:
         if a.resplit:
             saved_take = json.loads(sec_json.read_text(encoding="utf-8"))
             text, al = saved_take["text"], saved_take["alignment"]
-            spans = [(text.index(ln["text"]), text.index(ln["text"]) + len(ln["text"])) for ln in sl]
+            key_t = [ln["say"] if ln["say"] in text else ln["text"] for ln in sl]
+            spans = [(text.index(t), text.index(t) + len(t)) for t in key_t]
         else:
             data = tts(text, stab, style, spd, prev_t, next_t)
             al = data["alignment"]  # raw alignment indexes match the text we sent (tags included)
@@ -152,7 +177,14 @@ if a.by_section:
             print(f"  ! section {sk}: alignment text differs from sent text; splitting by position anyway")
         per = []
         for (c0, c1) in spans:
-            sub = {"characters": chars[c0:c1], "character_start_times_seconds": cs[c0:c1], "character_end_times_seconds": ce[c0:c1]}
+            seg, depth = [], 0  # blank out inline [tags] so they never become words / captions
+            for ch in chars[c0:c1]:
+                if ch == "[":
+                    depth += 1
+                seg.append(" " if depth else ch)
+                if ch == "]" and depth:
+                    depth -= 1
+            sub = {"characters": seg, "character_start_times_seconds": cs[c0:c1], "character_end_times_seconds": ce[c0:c1]}
             per.append(words_from_alignment(sub))
         # ElevenLabs v4 timings drift up to ~0.5 s: re-time every word from what whisper actually hears,
         # then split lines at the real silence between them (align_words.py)
