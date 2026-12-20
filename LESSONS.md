@@ -46,6 +46,8 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - No tabletop worlds: wide land, dense blocks, curved ground, no slab edge (gravity-to-sun). Ground voids: `outerDisc={false}` and dense surrounds (v9).
 - Huge textured planes shimmer at tiny scale; keep detail in real near tiles (v5).
 - Dark stage, lit subject (owner, v17 trailer, 2026-12-19): daylit or evenly lit 3D looks amateur; low-key worlds lit by story sources look finished. Low-key means readable dim grey, not black: the Act A first cut (frame median 4/255) was "way too dark"; the reference sits near 21, muted colour, soft visible sources, bloom, grain, dust. AND whatever the voice names must get its own light (the chair, a person, map pins, ships), or the frame reads as empty. Rule + helper: explainer repo CRAFT.md D1 and `src/world/three/StageLight.tsx`.
+- v017 light notes (owner, Acts B-D): too dark is the usual failure; a big hero object gets 2-3 soft keys plus a top light; small or far things the voice names get their own key; moons on water, bright snow/window textures and point lights in phones blow out into white blobs; drawn light cones read as grey blocks. Full list: explainer repo CRAFT.md Part F.
+- Coloured lines don't glow from bloom alone (only near-white does): use `GlowThread` (explainer `src/world/three/GlowThread.tsx`) with a halo in the line's own colour (v017).
 
 ## Engine and code
 - One art style: props, vehicles, trees, landmarks are code-built (`three/Flat.tsx` via `<Model>`), never photo-textured GLBs (Engine v3).
@@ -69,6 +71,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - Paper/desk explainers fail check_motion on held pages (v13: 35 stills): put kit `<DriftLight mode="multiply" />` in every composition from Act 1, not after the full render.
 
 ## Render
+- 3D story acts: one composition per act plus a `Full` composition with one continuous bed; render pictures per act muted and the soundtrack once, then join (`scripts/render_v017_final.sh` in the explainer repo). Draft 3D act ~50-60 min per 2 min; check stills at key beats before any video render (v017).
 - Programmatic `renderMedia()` ignores `remotion.config.ts`: pass `chromiumOptions: { gl: "angle" }`, `imageFormat: "jpeg"`, `concurrency: 3` (4 h → 22 min) (v4).
 - Re-encode the join if any part was re-encoded; never `-c:v copy` across mixed settings (frozen-video bug) (gravity-to-sun).
 - Single dark blink frames: drop and duplicate at assembly with `setpts=N/(30*TB)` before `select` (v9), but look first: deliberate sakuga impact frames get flagged too (v10).

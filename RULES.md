@@ -82,7 +82,7 @@ If a story video and a simulation rule disagree, CRAFT.md wins for the story vid
 
 ### B6b. Channel mix and packaging (owner, 2026-12-12)
 - **Mix (rebrand 2026-12-12):** the channel is **Mostly Unpacked** (@mostlyunpacked): world news, geopolitics, AI and big-idea explainers, made in the Explainer Engine (story videos, 2D and 3D, from v17). Simulations (3D engine) only now and then, for a crazy-good idea.
-- **Every video unpacks:** open a story up (where it came from, what the numbers really say, where it could go next), never a plain headline recap. Geopolitics stays neutral and sourced (#5).
+- **Every video unpacks:** open a story up (where it came from, what the numbers really say, where it could go next), never a plain headline recap. Facts stay sourced (#5); the **tone is the owner's call per video** (owner, 2026-12-20: "if any of the rules are a hindrance, remove them"). Neutral is the default, but a video may take a side openly, e.g. v017 on the Indian Army is unapologetically patriotic, said as our view, never by bending a fact.
 - **No anime crossovers** (Gojo vs Minato was a test). **No second version of a topic already on the channel** (two black holes, two tornadoes split the views).
 - **Titles never contain the channel name.** The main search phrase (from vidIQ keyword research) sits naturally in the title, near the front, without killing the curiosity.
 - **Keyword weight:** title > first line of description > chapter names > words spoken in the first 30 s > tags (a few at most).
