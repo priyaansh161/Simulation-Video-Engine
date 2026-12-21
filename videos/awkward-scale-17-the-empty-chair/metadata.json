@@ -47,14 +47,16 @@
       "thumb_a_empty_chair.png",
       "thumb_b_not_anymore.png",
       "thumb_c_we_hit_back.png",
-      "thumb_d_india_hits_back.png"
+      "thumb_d_india_hits_back.png",
+      "thumb_e_india_hits_back_v2.png"
     ],
     "thumb_texts": {
       "thumb.png": "WE HIT BACK",
       "thumb_a_empty_chair.png": "THE EMPTY CHAIR",
       "thumb_b_not_anymore.png": "NOT ANYMORE",
       "thumb_c_we_hit_back.png": "WE HIT BACK",
-      "thumb_d_india_hits_back.png": "INDIA HITS BACK"
+      "thumb_d_india_hits_back.png": "INDIA HITS BACK",
+      "thumb_e_india_hits_back_v2.png": "INDIA HITS BACK"
     },
     "scores": {
       "title": 95,
@@ -63,10 +65,11 @@
       "other_thumbnails": {
         "thumb_a_empty_chair.png": 63,
         "thumb_b_not_anymore.png": 42,
-        "thumb_d_india_hits_back.png": 60
+        "thumb_d_india_hits_back.png": 60,
+        "thumb_e_india_hits_back_v2.png": 67
       }
     },
-    "vidiq_credits_used": 143
+    "vidiq_credits_used": 170
   },
   "youtube": {
     "id": "79yaAdm0sRc",
