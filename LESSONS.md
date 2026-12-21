@@ -92,6 +92,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - **Pinned for v14 on (owner, 2026-12-13): change the outro sound.** The current sting in `src/brand/Outro.tsx` is out; pick or make a new one and play it to the owner before the first render.
 
 ## Upload
+- Thumbnails from our own 3D world beat vidIQ's generator (owner, v017): a Remotion still of the film's own scene + bold text scored 99 and 92 in vidiq_score_thumbnail, against 74/67/63/42 for vidIQ-generated ones, and it looks like the video. Build the thumbnail as a `V0NN-Thumb` composition first; use vidIQ to SCORE it, not to draw it. vidIQ's "improve" redraws in its own glossy style and scored lower (owner tried, 35).
 - Thumbnails: dark, 1-2 huge outlined words, one glowing focus; titles tease the best true moment, never summarise (v11, owner). Custom thumbnails need a phone-verified channel (v1). Confirm `containsSyntheticMedia` with `videos.update` after upload (v1).
 - Stutter right after upload can be YouTube's HD processing; recheck later (gravity-to-sun).
 - Metadata: unique title, chapters, sources, honest AI note. Description, tags and hashtags now follow vidIQ (2026-12-13; the old no-hashtag rule from v6 is retired).

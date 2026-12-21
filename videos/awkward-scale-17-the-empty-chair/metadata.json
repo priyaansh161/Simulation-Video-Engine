@@ -25,7 +25,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-20: uploaded 79yaAdm0sRc, scheduled public 2026-12-21 17:00 IST; thumb.png = WE HIT BACK (74); captions .srt to add in Studio (API 403)",
+    "status": "2026-12-21: scheduled public 2026-12-21 17:00 IST; thumb.png = our own art WE HIT BACK (99)",
     "keywords": {
       "main": "indian defence",
       "supporting": [
@@ -48,7 +48,9 @@
       "thumb_b_not_anymore.png",
       "thumb_c_we_hit_back.png",
       "thumb_d_india_hits_back.png",
-      "thumb_e_india_hits_back_v2.png"
+      "thumb_e_india_hits_back_v2.png",
+      "thumb_f_india_hits_back_ours.png",
+      "thumb_g_we_hit_back_ours.png"
     ],
     "thumb_texts": {
       "thumb.png": "WE HIT BACK",
@@ -56,20 +58,24 @@
       "thumb_b_not_anymore.png": "NOT ANYMORE",
       "thumb_c_we_hit_back.png": "WE HIT BACK",
       "thumb_d_india_hits_back.png": "INDIA HITS BACK",
-      "thumb_e_india_hits_back_v2.png": "INDIA HITS BACK"
+      "thumb_e_india_hits_back_v2.png": "INDIA HITS BACK",
+      "thumb_f_india_hits_back_ours.png": "INDIA HITS BACK",
+      "thumb_g_we_hit_back_ours.png": "WE HIT BACK"
     },
     "scores": {
       "title": 95,
-      "thumbnail": 74,
-      "source": "title: vidiq_score_title 2026-12-20; thumbnails: vidiq_score_thumbnail on 79yaAdm0sRc",
+      "thumbnail": 99,
+      "source": "title: vidiq_score_title 2026-12-20; thumbnails: vidiq_score_thumbnail on 79yaAdm0sRc; thumb.png = our own Remotion still V017-Thumb (top=WE, bottom=HIT BACK), 99",
       "other_thumbnails": {
         "thumb_a_empty_chair.png": 63,
         "thumb_b_not_anymore.png": 42,
         "thumb_d_india_hits_back.png": 60,
-        "thumb_e_india_hits_back_v2.png": 67
+        "thumb_e_india_hits_back_v2.png": 67,
+        "thumb_c_we_hit_back.png": 74,
+        "thumb_f_india_hits_back_ours.png": 92
       }
     },
-    "vidiq_credits_used": 170
+    "vidiq_credits_used": 180
   },
   "youtube": {
     "id": "79yaAdm0sRc",
