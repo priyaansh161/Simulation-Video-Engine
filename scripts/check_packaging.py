@@ -83,7 +83,10 @@ def check_thumb(path, title, pk):
     else:
         if len(tt.split()) > 4: fails.append(f"thumbnail text is {len(tt.split())} words; keep to 4 or fewer")
         dup = sorted({a for a in words(tt) for b in words(title) if same(a, b)})
-        if dup: fails.append(f"thumbnail repeats the title ({', '.join(dup)}): thumbnail shows, title tells")
+        ok = {w.lower() for w in pk.get("owner_ok_repeat", [])}  # owner may approve a shared word per video (2026-12-21)
+        if dup and all(d.lower() in ok for d in dup):
+            warns.append(f"thumbnail repeats the title ({', '.join(dup)}); owner approved (packaging.owner_ok_repeat)")
+        elif dup: fails.append(f"thumbnail repeats the title ({', '.join(dup)}): thumbnail shows, title tells")
 
 
 def main():

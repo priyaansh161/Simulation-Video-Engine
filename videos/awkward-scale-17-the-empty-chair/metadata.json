@@ -25,7 +25,7 @@
     }
   ],
   "packaging": {
-    "status": "2026-12-21: scheduled public 2026-12-21 17:00 IST; thumb.png = our own art WE HIT BACK (99)",
+    "status": "2026-12-21: scheduled public 2026-12-21 17:00 IST; thumb.png = INDIA HITS BACK (owner pick, vidIQ 92)",
     "keywords": {
       "main": "indian defence",
       "supporting": [
@@ -41,7 +41,7 @@
       "How the Indian Army Learned to Answer Back (2006-2026)": 83
     },
     "promise": "what changed in India's defence from 2006 to 2026: the attacks, the shift to answering back (surgical strikes, Balakot, Sindoor), air defence over cities, weapons made at home, and the soldiers' families who pay for it",
-    "thumb_text": "WE HIT BACK",
+    "thumb_text": "INDIA HITS BACK",
     "thumb_variants": [
       "thumb.png",
       "thumb_a_empty_chair.png",
@@ -53,7 +53,7 @@
       "thumb_g_we_hit_back_ours.png"
     ],
     "thumb_texts": {
-      "thumb.png": "WE HIT BACK",
+      "thumb.png": "INDIA HITS BACK",
       "thumb_a_empty_chair.png": "THE EMPTY CHAIR",
       "thumb_b_not_anymore.png": "NOT ANYMORE",
       "thumb_c_we_hit_back.png": "WE HIT BACK",
@@ -64,18 +64,22 @@
     },
     "scores": {
       "title": 95,
-      "thumbnail": 99,
-      "source": "title: vidiq_score_title 2026-12-20; thumbnails: vidiq_score_thumbnail on 79yaAdm0sRc; thumb.png = our own Remotion still V017-Thumb (top=WE, bottom=HIT BACK), 99",
+      "thumbnail": 92,
+      "source": "thumbnails: vidiq_score_thumbnail on 79yaAdm0sRc; thumb.png = our own art INDIA HITS BACK (92), owner pick over WE HIT BACK (99), 2026-12-21",
       "other_thumbnails": {
         "thumb_a_empty_chair.png": 63,
         "thumb_b_not_anymore.png": 42,
         "thumb_d_india_hits_back.png": 60,
         "thumb_e_india_hits_back_v2.png": 67,
         "thumb_c_we_hit_back.png": 74,
-        "thumb_f_india_hits_back_ours.png": 92
+        "thumb_f_india_hits_back_ours.png": 92,
+        "thumb_g_we_hit_back_ours.png": 99
       }
     },
-    "vidiq_credits_used": 180
+    "vidiq_credits_used": 180,
+    "owner_ok_repeat": [
+      "india"
+    ]
   },
   "youtube": {
     "id": "79yaAdm0sRc",
