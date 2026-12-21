@@ -117,3 +117,5 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 
 ## Later: the 30-video audience review
 When the channel reaches 25-30 published videos, whoever publishes the 30th flags it to the owner. Then study retention drops, the funnel (impressions → CTR → first 30 s → average view duration → end-screen → subs) and compare lane, topic, length, hook, thumbnail, pacing and builder. Output: keep / stop / try lists applied to RULES.md. Until then, log each video's 48 h and 7 d numbers here. The `retention-audit` and `yt-retention` skills help.
+
+- Audio (owner, 2026-12-21): background music was too loud in v017 (BED_VOL 0.12). Halve it: default BED_VOL 0.06 for every video from now on; the -14 LUFS master then lifts the voice, not the music.
