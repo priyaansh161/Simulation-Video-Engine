@@ -1,0 +1,17 @@
+# v018 Sources
+
+| ID | Claim / Number | Source | Date | Tier | Confidence |
+|---|---|---|---|---|---|
+| S1 | Nearly 80% of working adults in industrialised societies rely on an alarm clock on workdays; "social jetlag" coined by Prof. Till Roenneberg (Munich ChronoType Questionnaire) | Roenneberg et al., *Current Biology* / Munich ChronoType database (NIH/PMC) | 2006–2012+ | Tier 1 (peer-reviewed) | Checked |
+| S2 | FDA approved **Casgevy** (exagamglogene autotemcel), the first-ever CRISPR/Cas9 gene-editing therapy (for sickle cell disease) | U.S. FDA official approval announcement | Dec 8, 2023 | Tier 1 (official) | Checked |
+| S3 | AlphaFold Protein Structure Database covers 200M+ proteins; **AlphaFold 3** models joint biomolecular complexes (proteins, DNA, RNA, ligands) | Google DeepMind & Isomorphic Labs / EMBL-EBI (*Nature*) | May 2024 | Tier 1 (peer-reviewed / primary) | Checked |
+| S4 | UK 4-day workweek trial (~2,900 employees): **71% lower burnout**, **65% fewer sick days**, more exercise, hobbies, cooking, and time with friends/family | University of Cambridge, Boston College & Autonomy official trial report | Feb 2023 | Tier 1 (academic) | Checked |
+| S5 | **OpenResearch** 3-year US basic income RCT (3,000 participants, $1,000/mo vs $50/mo): modest ~1–2 hr/wk work drop, higher job selectivity, investment in learning/health | OpenResearch / NBER working papers | Jul 2024 | Tier 1 (peer-reviewed / NBER) | Checked |
+| S6 | **Finland** nationwide basic income trial (2,000 unemployed adults, €560/mo, 2017–2018): lower stress, depression, and loneliness; higher life satisfaction | Kela (Social Insurance Institution of Finland) official final report | 2020 | Tier 1 (official) | Checked |
+| S7 | John Maynard Keynes predicted a **15-hour workweek** ("Three-hour shifts or a fifteen-hour week... enough to satisfy the old Adam in most of us") | J.M. Keynes, *"Economic Possibilities for our Grandchildren"* | 1930 | Tier 1 (primary text) | Checked |
+| S8 | Global study of **87 marine reserves**: strictly enforced, no-take, old, large, isolated reserves hold **5× more large fish biomass** and **14× more shark biomass** | Edgar et al., *Nature* ("Global conservation outcomes depend on marine protected areas with five key features") | 2014 | Tier 1 (peer-reviewed) | Checked |
+| S9 | **1.19 million** people die annually in road traffic crashes worldwide; leading killer of children and young adults aged 5–29 | WHO *Global Status Report on Road Safety 2023* | Dec 2023 | Tier 1 (official) | Checked |
+| S10 | **Waymo** rider-only autonomous fleet: **84–85% fewer injury-causing crashes** and **95% fewer serious/fatal crashes** per mile vs matched human benchmarks | Waymo Safety Impact Data Hub / IIHS evaluations | 2024–2025 | Tier 1/2 (primary data & IIHS) | Checked |
+| S11 | Average private car sits **parked ~95% of the time** | Prof. Donald Shoup (UCLA), *The High Cost of Free Parking* | 2005 / ongoing | Tier 1 (academic) | Checked |
+| S12 | Urban parks cool surrounding streets by **1–3°C** (up to 5°C+ under dense tree canopy) | Global urban heat island & green-space cooling studies (Copernicus / *Frontiers*) | 2020–2024 | Tier 1 (peer-reviewed) | Checked |
+| S13 | **99% of global population** breathes air above WHO guidelines; outdoor ambient air pollution causes **4.2 million premature deaths/year** | WHO Ambient Air Pollution fact sheet | 2022–2024 | Tier 1 (official) | Checked |
