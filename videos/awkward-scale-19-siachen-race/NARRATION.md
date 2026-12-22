@@ -25,7 +25,7 @@ Voice Connery `vLZJLcQMJCqxjrHGEVDO`, eleven_v4, one take per section. Text = SC
 **VO:** But the same supplier also worked for India.
 **VO:** You don't buy clothes like that for a parade. Somebody was planning to live on the ice.
 **VO:** So India placed an order of its own. Twice as big.
-**VO:** Now it was a race for the high passes above the Siachen glacier. And India had the worse road.
+**VO:** Now it was a race for the high passes above the Siaachen glacier. And India had the worse road.
 **VO:** Kulkarni said later that Pakistan could reach the glacier in one day. India needed seven.
 **VO:** Pakistan was planning for May, when the cold lets go a little.
 **VO:** So India would go in April, when it doesn't.
@@ -53,10 +53,10 @@ Voice Connery `vLZJLcQMJCqxjrHGEVDO`, eleven_v4, one take per section. Text = SC
 **VO:** The cold finds fingers first, then toes. The flesh freezes while you are still using it.
 **VO:** Two days.
 **VO:** Down at the base, there is no word from the pass. Not a voice. Not a signal.
-**VO:** Three days.
+**VO:** [slowly] Three days.
 **VO:** Then the wind drops, and the sky opens.
 **VO:** Twenty-one of them have severe frostbite.
-**VO:** And one of them, Lance Naik Ramesh Singh, is dead. There wasn't enough air to keep him alive.
+**VO:** [quietly] And one of them, Lance Nayak Ramesh Singh, is dead. There wasn't enough air to keep him alive.
 **VO:** No one has fired a shot.
 
 ## 5 THE CALL
@@ -66,7 +66,7 @@ Voice Connery `vLZJLcQMJCqxjrHGEVDO`, eleven_v4, one take per section. Text = SC
 **VO:** But one of his men is dead, and the people below don't know.
 **VO:** He switches on the radio.
 **VO:** The message gets through. India hears it.
-**VO:** So does Pakistan.
+**VO:** [serious] So does Pakistan.
 **VO:** The next day, there is a sound in the valley. An engine. And it is not one of theirs.
 **VO:** A Pakistani helicopter comes up over the ice, close enough to see the men in the snow.
 **VO:** The men on the pass look up.
@@ -79,9 +79,9 @@ Voice Connery `vLZJLcQMJCqxjrHGEVDO`, eleven_v4, one take per section. Text = SC
 **VO:** But look at what they had won. A place where even breathing is work.
 **VO:** And if you leave it for one winter, someone else walks in. So India never left.
 **VO:** By 2019, the government said more than eleven hundred Indian soldiers had died there because of the weather.
-**VO:** Of everyone lost on Siachen, on both sides, fewer than three in a hundred died fighting.
+**VO:** Of everyone lost on Siaachen, on both sides, fewer than three in a hundred died fighting.
 **VO:** In 2003, the two armies agreed to stop shooting. The mountain never signed.
 **VO:** But the pass is still India's. More than forty years, and not one winter off.
 **VO:** Someone is on watch up there right now, while you are warm.
-**VO:** It started with a captain, a sack of flour, and one question. Will it hold?
+**VO:** [softly] It started with a captain, a sack of flour, and one question. Will it hold?
 **VO:** It held.
