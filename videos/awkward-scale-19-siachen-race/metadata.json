@@ -17,7 +17,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-22: ready, NOT uploaded; thumb.png = vidIQ SIACHEN (owner pick, 93)",
+    "status": "2026-12-22: ready, NOT uploaded; thumb.jpg = vidIQ SIACHEN (owner pick, 93)",
     "keywords": {
       "main": "siachen",
       "supporting": [
@@ -33,14 +33,14 @@
       "thumb_c2_will_it_hold_closer.png"
     ],
     "thumb_texts": {
-      "thumb.png": "SIACHEN",
+      "thumb.jpg": "SIACHEN",
       "thumb_a2_too_late_closer.png": "TOO LATE",
       "thumb_c2_will_it_hold_closer.png": "WILL IT HOLD?"
     },
     "scores": {
       "title": 95,
       "thumbnail": 93,
-      "source": "vidIQ 2026-12-22; thumb.png = vidIQ-made SIACHEN, owner pick",
+      "source": "vidIQ 2026-12-22; thumb.jpg = vidIQ-made SIACHEN, owner pick",
       "other_thumbnails": {
         "thumb_c2_will_it_hold_closer.png": 92,
         "thumb_c_will_it_hold.png": 87,
