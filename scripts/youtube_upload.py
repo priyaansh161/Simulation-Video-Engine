@@ -23,6 +23,7 @@ from youtube_auth import get_credentials
 
 def build_body(meta: dict, public: bool = False) -> dict:
     status = {"privacyStatus": "public" if public else "private", "selfDeclaredMadeForKids": False,
+              "embeddable": True, "publicStatsViewable": True,  # else the status update below switches both off
               "containsSyntheticMedia": bool(meta.get("containsSyntheticMedia", True))}
     if meta.get("publishAt"):
         status["publishAt"] = meta["publishAt"]  # scheduled: stays private until then

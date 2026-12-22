@@ -17,7 +17,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-22: ready, NOT uploaded; thumb.jpg = vidIQ SIACHEN (owner pick, 93)",
+    "status": "2026-12-22: uploaded private, scheduled public 2026-12-23 17:00 IST; thumb.jpg = vidIQ SIACHEN (owner pick, 93)",
     "keywords": {
       "main": "siachen",
       "supporting": [
@@ -63,5 +63,12 @@
     "owner_ok_repeat": [
       "siachen"
     ]
+  },
+  "publishAt": "2026-12-23T11:30:00Z",
+  "youtube": {
+    "id": "symOgv2zo1s",
+    "url": "https://youtu.be/symOgv2zo1s",
+    "uploaded": "2026-12-22",
+    "note": "scheduled public 2026-12-23 17:00 IST; captions refused by the API (403), owner adds v019_siachen.srt in Studio"
   }
 }
