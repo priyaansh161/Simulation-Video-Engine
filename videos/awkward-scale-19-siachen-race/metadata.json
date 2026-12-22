@@ -17,7 +17,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-22: draft, NOT uploaded; waiting for the owner to approve vidIQ credits, then title and thumbnail",
+    "status": "2026-12-22: draft, NOT uploaded; closer thumbnails A2 and C2 not scored yet; owner picks",
     "keywords": {
       "main": "siachen",
       "supporting": [
@@ -26,22 +26,38 @@
       ],
       "data": "vidIQ, India: siachen vol 72 comp 62 ~70k/mo (+74%); siachen glacier vol 67 comp 53 ~31k/mo; siachen indian army life vol 62 comp 46 ~14k/mo"
     },
-    "title_candidates": [
-      "How 29 Indian Soldiers Beat Pakistan to the Siachen Glacier",
-      "Siachen Glacier: 29 Indian Soldiers, 5 Days, No Radio",
-      "How India Won the Race to Siachen Glacier in 1984"
-    ],
     "promise": "how 29 Indian soldiers took the Siachen pass before Pakistan in April 1984, and what it cost them to stay",
     "thumb_text": "TOO LATE",
     "thumb_variants": [
+      "thumb_c_will_it_hold.png",
       "thumb_b_never_left.png",
-      "thumb_c_will_it_hold.png"
+      "thumb_a2_too_late_closer.png",
+      "thumb_c2_will_it_hold_closer.png"
     ],
     "thumb_texts": {
       "thumb.png": "TOO LATE",
       "thumb_b_never_left.png": "THEY NEVER LEFT",
       "thumb_c_will_it_hold.png": "WILL IT HOLD?"
     },
-    "scores": {}
+    "scores": {
+      "title": 95,
+      "thumbnail": 82,
+      "source": "vidIQ 2026-12-22; thumb.png = first version of A",
+      "other_thumbnails": {
+        "thumb_b_never_left.png": 41,
+        "thumb_c_will_it_hold.png": 87
+      }
+    },
+    "title_backups": {
+      "How India Won the Race to Siachen Glacier in 1984": 91,
+      "How 29 Indian Soldiers Beat Pakistan to the Siachen Glacier": 87,
+      "Siachen Glacier: 29 Indian Soldiers, 5 Days, No Radio": 86
+    },
+    "vidiq_title_ideas": {
+      "The Frozen Frontline: 29 Soldiers vs. The Highest Pass on Earth": "96, rejected: not the highest pass on Earth",
+      "Operation Meghdoot: How 29 Soldiers Seized the World's Highest Battlefield": "93, too long (74 characters)",
+      "The Siachen Glacier Gamble: How India Won the Race to the Top": "92"
+    },
+    "vidiq_credits_used": 40
   }
 }
