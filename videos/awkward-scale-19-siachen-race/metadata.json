@@ -17,7 +17,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-22: ready, NOT uploaded; recommended thumb.png = closer A (TOO LATE), owner to confirm",
+    "status": "2026-12-22: ready, NOT uploaded; thumb.png = vidIQ SIACHEN (owner pick, 93)",
     "keywords": {
       "main": "siachen",
       "supporting": [
@@ -27,26 +27,26 @@
       "data": "vidIQ, India: siachen vol 72 comp 62 ~70k/mo (+74%); siachen glacier vol 67 comp 53 ~31k/mo; siachen indian army life vol 62 comp 46 ~14k/mo"
     },
     "promise": "how 29 Indian soldiers took the Siachen pass before Pakistan in April 1984, and what it cost them to stay",
-    "thumb_text": "TOO LATE",
+    "thumb_text": "SIACHEN",
     "thumb_variants": [
-      "thumb_c2_will_it_hold_closer.png",
-      "thumb_v_vidiq.png"
+      "thumb_a2_too_late_closer.png",
+      "thumb_c2_will_it_hold_closer.png"
     ],
     "thumb_texts": {
-      "thumb.png": "TOO LATE",
-      "thumb_c2_will_it_hold_closer.png": "WILL IT HOLD?",
-      "thumb_v_vidiq.png": "SIACHEN"
+      "thumb.png": "SIACHEN",
+      "thumb_a2_too_late_closer.png": "TOO LATE",
+      "thumb_c2_will_it_hold_closer.png": "WILL IT HOLD?"
     },
     "scores": {
       "title": 95,
-      "thumbnail": 88,
-      "source": "vidIQ 2026-12-22; thumb.png = closer A",
+      "thumbnail": 93,
+      "source": "vidIQ 2026-12-22; thumb.png = vidIQ-made SIACHEN, owner pick",
       "other_thumbnails": {
-        "thumb_v_vidiq.png": "93, repeats a title word, glossy AI look",
         "thumb_c2_will_it_hold_closer.png": 92,
         "thumb_c_will_it_hold.png": 87,
         "thumb_a_too_late.png": 82,
-        "thumb_b_never_left.png": 41
+        "thumb_b_never_left.png": 41,
+        "thumb_a2_too_late_closer.png": 88
       }
     },
     "title_backups": {
@@ -59,6 +59,9 @@
       "Operation Meghdoot: How 29 Soldiers Seized the World's Highest Battlefield": "93, too long (74 characters)",
       "The Siachen Glacier Gamble: How India Won the Race to the Top": "92"
     },
-    "vidiq_credits_used": 77
+    "vidiq_credits_used": 77,
+    "owner_ok_repeat": [
+      "siachen"
+    ]
   }
 }
