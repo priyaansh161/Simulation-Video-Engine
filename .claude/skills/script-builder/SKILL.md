@@ -11,7 +11,7 @@ Goal (CLAUDE.md): keep the viewer for the full 8-9 minutes and leave them feelin
 
 Read first: RULES.md Part A (honesty, neutral and sourced geopolitics, real numbers), then this skill. Companions: `storytelling-hooks`, `long-form-youtube`, then `awkward-scale-director` for steps 4+.
 
-**Master copy:** this file. A copy lives in `../Awkward Scale Explainer Engine/.claude/skills/script-builder/`; after editing here, copy it over so they match. Output files always go in `videos/awkward-scale-NN-<slug>/` of the main repo, whichever repo the session runs in.
+**Master copy:** this file. A copy lives in `../Mostly-Unpacked-Explainer-Engine/.claude/skills/script-builder/`; after editing here, copy it over so they match. Output files always go in `videos/awkward-scale-NN-<slug>/` of the main repo, whichever repo the session runs in.
 
 ## Hard limits for "personal" (RULES.md #5, never bend)
 The narrator is an AI and **never claims to be a human or an expert**. So "personal" is made like this, and only like this:
@@ -57,7 +57,7 @@ For every kept cluster that has a gap, find **two candidate examples** and pick 
 - Present the owner a short **"what I added"** list: each added example in one line, so they can veto any that miss their point. Their original point stays visibly theirs.
 
 ### 4. Shape the beats (`BEATS.md`, feeds the director skill's step 2)
-First pick the **visual format** from `../Awkward Scale Explainer Engine/VISUAL_FORMATS.md` (Timeline Zoom for news/history), because it shapes the beats: in Timeline Zoom each beat is a point on the line, with its artefacts listed.
+First pick the **visual format** from `../Mostly-Unpacked-Explainer-Engine/VISUAL_FORMATS.md` (Timeline Zoom for news/history), because it shapes the beats: in Timeline Zoom each beat is a point on the line, with its artefacts listed.
 Use this order, then adapt to the topic:
 1. **Hook (0-30 s):** a concrete moment or question that makes a promise with an unanswered question. Do not announce the topic; start inside the tension. Tease **three payoffs** to be paid at different depths.
 2. **Why it touches you (30-60 s):** the viewer's own life in second person. The stakes.

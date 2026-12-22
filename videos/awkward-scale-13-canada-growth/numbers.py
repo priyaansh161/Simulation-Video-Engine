@@ -2,7 +2,7 @@
 
 Source ids (S1..S27) point to SOURCES.md. Computed values are computed here, not typed.
 Run: python numbers.py      -> prints the table and writes numbers.json for the build
-(the explainer build reads ../Awkward Scale Explainer Engine/src/videos/v013/numbers.json,
+(the explainer build reads ../Mostly-Unpacked-Explainer-Engine/src/videos/v013/numbers.json,
 copied there by hand or by the build step; never retype a number in the TSX).
 """
 import json

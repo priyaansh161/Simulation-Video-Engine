@@ -1,6 +1,6 @@
 ---
 name: awkward-scale-director
-description: Use BEFORE writing a script, shot list or storyboard, and again BEFORE approving any rendered act, for any Awkward Scale video (3D what-if simulation in engine/ or explainer in the sibling repo Awkward Scale Explainer Engine/). Runs the professional pipeline - premise, emotional arc, beat sheet, shot design with a reason for every shot, sound plan, then a director's review of rendered frames - so videos feel authored, not assembled from rules. Works with RULES.md (hard rules + defaults).
+description: Use BEFORE writing a script, shot list or storyboard, and again BEFORE approving any rendered act, for any Awkward Scale video (3D what-if simulation in engine/ or explainer in the sibling repo Mostly-Unpacked-Explainer-Engine/). Runs the professional pipeline - premise, emotional arc, beat sheet, shot design with a reason for every shot, sound plan, then a director's review of rendered frames - so videos feel authored, not assembled from rules. Works with RULES.md (hard rules + defaults).
 ---
 
 # Awkward Scale Director
@@ -49,7 +49,7 @@ Rules a cinematographer would apply:
 - **Vary scale deliberately:** wide (where) -> medium (who/what) -> close (feel). Establish, then cut to detail, then pay the wide off again bigger. Never 5 shots of the same size in a row.
 - **One visual idea per shot.** One subject, one thing to read, an obvious focal point; the eye knows where to go in 0.3 s.
 - **Contrast makes the wow:** small beside huge, calm before chaos, silence before the hit. Stage the contrast inside the frame (human-scale anchor next to the giant thing) so scale is felt, not stated.
-- **Light and colour carry emotion:** pick a palette per beat, shift it with the story (warm/curious -> hard/cold -> blown-out). For video 17 onward follow `../Awkward Scale Explainer Engine/CRAFT.md` (light decides what matters; 2-4 colours with story roles chosen per video; never copy the teacher film's look); the default story-video 3D look is the dark stage (CRAFT D1 + Part F: low-key but readable, the named subject always lit); the older sunlit poppy look for 3D (CLAUDE.md) is one option among many; for explainers one palette per era.
+- **Light and colour carry emotion:** pick a palette per beat, shift it with the story (warm/curious -> hard/cold -> blown-out). For video 17 onward follow `../Mostly-Unpacked-Explainer-Engine/CRAFT.md` (light decides what matters; 2-4 colours with story roles chosen per video; never copy the teacher film's look); the default story-video 3D look is the dark stage (CRAFT D1 + Part F: low-key but readable, the named subject always lit); the older sunlit poppy look for 3D (CLAUDE.md) is one option among many; for explainers one palette per era.
 - **Cut on action or on a sound;** hold the shot for the beat it needs (reveal 3-5 s, spectacle 6-12 s if it moves, never a dead frame). Shot lengths shorten as tension builds.
 - **Continuity rules** (RULES.md B3) still apply (continuous progression; angle/location cuts yes).
 
@@ -100,7 +100,7 @@ Studied 2026-12-11 against two benchmarks (see `videos/awkward-scale-02-fred-dou
 
 ## Lane notes
 **3D what-if (engine/):** compose in 3 layers; use `kit/Director.tsx` shot types and rotate every 5-12 s; use `AimedCamera`; shift `WorldMood`/`PostFX grade` with the escalation; make NPCs react to each rung so the world confirms the event is real; put one human-scale anchor in every wide shot.
-**Explainer (../Awkward Scale Explainer Engine/):** pick a visual format from `VISUAL_FORMATS.md` there (Timeline Zoom is the default for news/history; put artefacts on screen, not labels). The screen is a stage; one main idea per beat, drawn on the word that names it; camera (`MathCamera`) pushes in on the key thing and pulls back for context; use the era palette to carry emotion; case-file stamps/doors/slams are the "spikes", chapter changes (circle wipe) are the breathers; hold plateaus while the number is spoken.
+**Explainer (../Mostly-Unpacked-Explainer-Engine/):** pick a visual format from `VISUAL_FORMATS.md` there (Timeline Zoom is the default for news/history; put artefacts on screen, not labels). The screen is a stage; one main idea per beat, drawn on the word that names it; camera (`MathCamera`) pushes in on the key thing and pulls back for context; use the era palette to carry emotion; case-file stamps/doors/slams are the "spikes", chapter changes (circle wipe) are the breathers; hold plateaus while the number is spoken.
 
 ## Output discipline
 Keep PREMISE/BEATS/STORYBOARD/REVIEW files short and plain. Tell the owner in plain words, one question at a time. Quote credits and balances before any paid generation. After the video, add new reusable lessons to LESSONS.md (one line each) and, if a rule here proved wrong or missing, edit this skill.

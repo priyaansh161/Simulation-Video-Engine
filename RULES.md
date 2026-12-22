@@ -8,7 +8,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 
 ## Part A. Hard rules (never bend)
 
-1. **India maps:** official boundaries only (`engine/src/data/world_ind.json`, `../Awkward Scale Explainer Engine/src/data/world_ind.json`, `procEarthTexture()` / `earthTexture()`).
+1. **India maps:** official boundaries only (`engine/src/data/world_ind.json`, `../Mostly-Unpacked-Explainer-Engine/src/data/world_ind.json`, `procEarthTexture()` / `earthTexture()`).
 2. **Secrets:** keys in `.env`, OAuth in `secrets/`. Never print, log or commit them.
 3. **Publishing:** upload Private or Scheduled. Public only when the owner says so for that video.
 4. **Git and the two agents:** `git pull` first. Commit and push to `main` when a piece of work is done, and always before publishing. One agent per task. Never read or edit Antigravity's folder (Claude only via git, only when the owner asks). Take the next free video number from the table at the end and use it for asset ids.
@@ -17,11 +17,11 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 7. **No casualty counters:** damage metrics count property and infrastructure only.
 8. **Licences:** only assets, music and SFX we may use (CC0, CC BY with credit, our renders, generated audio). Keep a credits list per video. Never buy views or engagement.
 9. **No burned-in subtitles:** export `.srt` for YouTube CC (added by hand in Studio; the API can't).
-10. **Ending:** the Mostly Unpacked outro with tagline *"The world's biggest stories, opened up."* (rebrand 2026-12-12; `TAGLINE` in `../Awkward Scale Explainer Engine/src/brand/Outro.tsx`; videos made under the old name use `LegacyOutro.tsx`) plus an "Up Next" teaser on the outro card.
+10. **Ending:** the Mostly Unpacked outro with tagline *"The world's biggest stories, opened up."* (rebrand 2026-12-12; `TAGLINE` in `../Mostly-Unpacked-Explainer-Engine/src/brand/Outro.tsx`; videos made under the old name use `LegacyOutro.tsx`) plus an "Up Next" teaser on the outro card.
 11. **Never templated:** every video has its own concept, set pieces and ending. Shared brand elements only.
 12. **Costs:** quote ElevenLabs (and any paid generation) cost plus balance before generating.
 13. **Final file checks:** `python scripts/check_motion.py`, `check_audio.py` and `check_direction.py` pass on the FINAL mp4. No frozen picture, no sound without its picture on screen.
-14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers. **Description, tags and hashtags follow vidIQ (owner, 2026-12-13, replaces the 2026-12-11 no-hashtag rule):** use the description, tags and hashtags vidIQ suggests; if it suggests hashtags or tags, use them. Keep chapters and one sources line. The description always ends with the human-led AI note (template in `../Awkward Scale Explainer Engine/README.md` → Publishing): it names the owner's part (idea, questions, story, creative decisions, review) first and the AI tools second. Keep it true to how that video was actually made.
+14. **YouTube text:** no `<` or `>` anywhere in title or description (upload fails). Unique title per video that promises exactly what the video delivers. **Description, tags and hashtags follow vidIQ (owner, 2026-12-13, replaces the 2026-12-11 no-hashtag rule):** use the description, tags and hashtags vidIQ suggests; if it suggests hashtags or tags, use them. Keep chapters and one sources line. The description always ends with the human-led AI note (template in `../Mostly-Unpacked-Explainer-Engine/README.md` → Publishing): it names the owner's part (idea, questions, story, creative decisions, review) first and the AI tools second. Keep it true to how that video was actually made.
 15. **End screen on every long video (owner, 2026-12-11):** last 10 seconds = Subscribe element + Video "Best for viewer". The API cannot set end screens: do it in YouTube Studio (Editor, End screen) after upload, before going Public. The outro card must stay clean in that window (no text under the two element spots).
 
 ---
@@ -29,7 +29,7 @@ This replaces CHANNEL_GITA.md and DIRECTION_GITA.md (full old text kept in `arch
 ## Part B. Defaults (tools, not laws)
 
 **Which rules apply to which video (owner, 2026-12-18).** The channel has two lanes:
-- **Story videos** (the main lane from video 17: explainers built as stories, in `../Awkward Scale Explainer Engine/`, which now has 3D too). Bound by Part A, **B1, B6, B6b, B7**, and the course `../Awkward Scale Explainer Engine/CRAFT.md`, which replaces B2-B5 for them. Bullets marked *(simulation)* do not apply.
+- **Story videos** (the main lane from video 17: explainers built as stories, in `../Mostly-Unpacked-Explainer-Engine/`, which now has 3D too). Bound by Part A, **B1, B6, B6b, B7**, and the course `../Mostly-Unpacked-Explainer-Engine/CRAFT.md`, which replaces B2-B5 for them. Bullets marked *(simulation)* do not apply.
 - **Simulation videos** (3D what-if with Fred, made now and then in `engine/` here). Bound by everything in this file, including B2-B5.
 If a story video and a simulation rule disagree, CRAFT.md wins for the story video. Video 15 is left as built.
 
@@ -49,7 +49,7 @@ If a story video and a simulation rule disagree, CRAFT.md wins for the story vid
 - Low-poly is not low-effort: small details at every scale, a world that never ends (no slab edge, layered skyline in every direction).
 - Rich materials via `surfaceMat` tiers; haze that starts beyond the foreground so near colours stay sharp; local lights (strobes, fire glow); `PostFX grade`.
 - Crisp blocky architecture; fire, smoke, plasma and storms are smooth shader effects whose shape comes from translucent particles, never a solid opaque core.
-- **Explainer look before v17 (history):** colourful flat 2D or black-stage Pi style (`../Awkward Scale Explainer Engine/`); one palette per era or mood.
+- **Explainer look before v17 (history):** colourful flat 2D or black-stage Pi style (`../Mostly-Unpacked-Explainer-Engine/`); one palette per era or mood.
 - Thumbnails may go cinematic or photoreal; clean bold one-line header of at most 4 words that adds to the title, never repeats it. Packaging must pass `scripts/check_packaging.py` (WORKFLOW step 6).
 
 ### B3. Camera and editing (simulation lane; story videos follow CRAFT.md Part C)
@@ -91,7 +91,7 @@ If a story video and a simulation rule disagree, CRAFT.md wins for the story vid
 ### B7. Production
 - Fresh session per video, Opus 5.5 by default (WORKFLOW.md has the cost rules).
 - Owner approves premise, script and shot list in text; then act by act: build, low-res preview with voice, contact sheet every 1.5 s, director's review, owner approves the act, next act. Full render at the end.
-- Build reusable parts into the right repo: story videos in `../Awkward Scale Explainer Engine/` (2D kit `src/math/`, 3D kit `src/world/`, forked from `engine/` on 2026-12-17 and now its own); simulation videos in `engine/`. `engine/src/math/` is frozen; `engine/src/explainer/` is a synced copy of the explainer 2D kit, never edited here.
+- Build reusable parts into the right repo: story videos in `../Mostly-Unpacked-Explainer-Engine/` (2D kit `src/math/`, 3D kit `src/world/`, forked from `engine/` on 2026-12-17 and now its own); simulation videos in `engine/`. `engine/src/math/` is frozen; `engine/src/explainer/` is a synced copy of the explainer 2D kit, never edited here.
 - After each video, add only the new, reusable lessons to `LESSONS.md` (one line each, under its topic).
 
 ---
@@ -103,7 +103,7 @@ If a story video and a simulation rule disagree, CRAFT.md wins for the story vid
 | Token-cheap workflow, commands | `WORKFLOW.md` |
 | Engine and render gotchas (read when you hit that topic) | `LESSONS.md` |
 | 3D engine parts | `engine/README.md` |
-| Explainer engine | `../Awkward Scale Explainer Engine/README.md` |
+| Explainer engine | `../Mostly-Unpacked-Explainer-Engine/README.md` |
 | Palette, fonts | `brand/STYLE_GUIDE.md` |
 | Reference-video studies (inspiration only, never copy) | `STYLE_REFERENCE.md` |
 | APIs and keys setup | `SETUP.md` |

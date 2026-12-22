@@ -10,7 +10,7 @@
 
 **Target viewer (one sentence, `long-form-youtube`):** An Indian or Indo-Canadian viewer who saw the "21 historic deals" headlines (and quietly wondered if visas, trade, or relations actually changed) and wants an honest, no-spin look at what was really signed.
 
-**Channel lane:** World news / geopolitics & economics explainer (**Mostly Unpacked**). Explainer Engine (`../Awkward Scale Explainer Engine/`).
+**Channel lane:** World news / geopolitics & economics explainer (**Mostly Unpacked**). Explainer Engine (`../Mostly-Unpacked-Explainer-Engine/`).
 
 **Logline (one sentence):** India and Canada announced "21 historic deals" in 48 hours just two years after expelling each other's diplomats — until you sort the stack into binding treaties vs. non-binding paper, and the surprise is that the biggest deal isn't signed yet and the real reason they shook hands isn't even in the room.
 

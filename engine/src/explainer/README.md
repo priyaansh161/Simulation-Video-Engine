@@ -1,6 +1,6 @@
 # Explainer kit (generated copy, do not edit)
 
-Exact copy of the explainer repo's kit (`../../../Awkward Scale Explainer Engine/src/`), so videos built in
+Exact copy of the explainer repo's kit (`../../../Mostly-Unpacked-Explainer-Engine/src/`), so videos built in
 this engine have every explainer skill: voice timeline (`makeVoiceTimeline`, `vt.cue`), Counter, DrawPath,
 Morph, Globe3D, Timeline, People, Artefact, CinemaKit, SourceChip, DriftLight, Outro and the rest
 (the full list is in that repo's README).

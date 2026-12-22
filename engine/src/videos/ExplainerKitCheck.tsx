@@ -1,6 +1,6 @@
 // Proof that the explainer kit works inside the 3D engine (owner, 2026-12-17: both repos need every skill).
 // A lit 3D scene from React Three Fiber with explainer-kit pieces on top, timed by the explainer voice timeline.
-// Kit source: src/explainer/ (generated copy; master in ../../Awkward Scale Explainer Engine, synced by its
+// Kit source: src/explainer/ (generated copy; master in ../../Mostly-Unpacked-Explainer-Engine, synced by its
 // scripts/sync_to_engine.py). Render: npx remotion still src/index.ts ExplainerKitCheck out/kitcheck.png --frame=75
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";

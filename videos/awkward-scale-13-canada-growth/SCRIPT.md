@@ -3,7 +3,7 @@
 
 **What this video is (owner):** the sorry state of immigration and what happened to the students. A timeline of decisions, 2008 to now, and how poor policy-making landed on people who had nothing to do with it: students, young workers, renters. The CRS cut-off is one dot on the line, the latest update, not the story.
 
-**Format: Timeline Zoom** (`../Awkward Scale Explainer Engine/VISUAL_FORMATS.md` #1). Open on the whole line. Zoom into each dot, show the numbers and artefacts inside (letters, releases, ads, headline cards, charts, protest photos as drawn illustrations), zoom out, travel. Each dot leaves one **residue** on the line; the last pull-back shows them all.
+**Format: Timeline Zoom** (`../Mostly-Unpacked-Explainer-Engine/VISUAL_FORMATS.md` #1). Open on the whole line. Zoom into each dot, show the numbers and artefacts inside (letters, releases, ads, headline cards, charts, protest photos as drawn illustrations), zoom out, travel. Each dot leaves one **residue** on the line; the last pull-back shows them all.
 **Stance:** facts sourced; our read said plainly. Insider claims framed as what people inside say. The newcomers are not the villains; the design is.
 
 **What changed from v2:** no personal score in the opening; the video opens on the timeline. CRS moved to its own dot (2025-26). Added the 2024 Brampton work-permit protest and the PGWP squeeze (the people who paid for it). Young Canadians added to "who paid" (youth unemployment).

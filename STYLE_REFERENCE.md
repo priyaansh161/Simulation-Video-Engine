@@ -89,4 +89,4 @@ Reference: 11:23 long, **1.02M views**, 11 chapters, published Nov 2026 (`l10gi_
 
 # Reference 3 (THE COURSE, owner 2026-12-17): "The Day Superintelligence Arrives" (Gentle Takeover)
 
-The owner's pick, used as a premium course, not a template: "We learn the skills from here, and then we apply them to our own topics." Binding from video 17. Skills, tests and a worked example on another topic: `../Awkward Scale Explainer Engine/CRAFT.md`. What the film itself did: `REFERENCE_FILM.md` there; frames in `docs/style-reference/TARGET_*`. Never copy its surface (dark lab, amber and cyan, clock, switch, twist).
+The owner's pick, used as a premium course, not a template: "We learn the skills from here, and then we apply them to our own topics." Binding from video 17. Skills, tests and a worked example on another topic: `../Mostly-Unpacked-Explainer-Engine/CRAFT.md`. What the film itself did: `REFERENCE_FILM.md` there; frames in `docs/style-reference/TARGET_*`. Never copy its surface (dark lab, amber and cyan, clock, switch, twist).

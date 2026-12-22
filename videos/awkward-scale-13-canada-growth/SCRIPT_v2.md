@@ -1,7 +1,7 @@
 # awkward-scale-13: Script v2 (owner notes 2026-12-13)
 **Working title: "Canada's Economy Grew. Why Did Your Slice Shrink?"** (packaging via vidIQ later)
 
-**Format: Timeline Zoom** (`../Awkward Scale Explainer Engine/VISUAL_FORMATS.md` #1). One line from 2008 to 2026. Zoom into each point, artefacts inside (letters, headline cards, stamps, charts, thumbnails), zoom out, travel. Each point leaves one **residue** pinned to the line; the last pull-back shows them all.
+**Format: Timeline Zoom** (`../Mostly-Unpacked-Explainer-Engine/VISUAL_FORMATS.md` #1). One line from 2008 to 2026. Zoom into each point, artefacts inside (letters, headline cards, stamps, charts, thumbnails), zoom out, travel. Each point leaves one **residue** pinned to the line; the last pull-back shows them all.
 **Stance (owner, 2026-12-13):** facts sourced; our read said plainly as our read, no apology. Insider claims are framed as what people inside say (tier 3), never as proof about a named person or business. The newcomers are not the villains: the design is.
 
 **What changed from v1:** Maya cut. Opinions stated, not hedged ("we can't know" is gone). The insider strand (shortcuts, padded profiles, test scores) is back, framed and paired with reporting. The owner's own numbers open the video (**owner to confirm**). Visuals rebuilt as a timeline.

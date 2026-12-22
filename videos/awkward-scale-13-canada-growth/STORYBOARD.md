@@ -1,6 +1,6 @@
 # awkward-scale-13: Storyboard + sound plan (v1, 2026-12-13)
 
-Build: `src/videos/v013/` in `../Awkward Scale Explainer Engine/` with the new kit parts `src/math/Timeline.tsx` and `src/math/Artefact.tsx` (VISUAL_FORMATS #1). Numbers come only from `numbers.json` (made by `numbers.py`). Look test the owner chose: `look_test/look_B_case_file.png`.
+Build: `src/videos/v013/` in `../Mostly-Unpacked-Explainer-Engine/` with the new kit parts `src/math/Timeline.tsx` and `src/math/Artefact.tsx` (VISUAL_FORMATS #1). Numbers come only from `numbers.json` (made by `numbers.py`). Look test the owner chose: `look_test/look_B_case_file.png`.
 
 ## The owner's visualisation (blank 2, 2026-12-13)
 - **Look: case file on a desk** (owner picked B). A dark wooden desk under one lamp, an open manila folder on it. The timeline is **red string** pinned across the file; each year is a pinned index card with its year, an icon and one number.

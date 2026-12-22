@@ -11,7 +11,7 @@ export const OUTRO_SECONDS = 5;
 /** Channel tagline (owner, 2026-12-12). Narrate it and pass it as `tagline`. */
 export const TAGLINE = "The world's biggest stories, opened up.";
 
-/** Brand colours from ../Awkward Scale/brand/rebrand (logo 4, "open box, world rising"). */
+/** Brand colours from ../Simulation-Video-Engine/brand/rebrand (logo 4, "open box, world rising"). */
 export const MU = { ink: "#141414", cream: "#F5F1E8", creamShade: "#E3DDD0", side: "#C9C3B6", inside: "#3A3A3A", orange: "#FF5A1F", dim: "#8B867C" };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
