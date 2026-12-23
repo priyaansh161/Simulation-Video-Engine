@@ -22,14 +22,14 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v021-missing-heart/SCRIPT.t
 | Failed high-altitude tests in Russia, 2004 | Wikipedia Kaveri (Read) | Later altitude tests, by 2010, were passed |
 | Blades in gas hotter than their melting point, kept alive by cooling air; few countries can do it | asme.org single crystal blade brochure; migflug.com; globaltimes.cn | Search |
 | Fewer than 30 squadrons, 42 sanctioned | dailypioneer.com, 8 Dec 2026, citing Reuters (Read) | |
-| Tejas Mk1A engines about two years late | deccanherald.com 3463554 | Search |
+| Tejas Mk1A engines about two years late | deccanherald.com 3463554 (headline only, page blocked); defensemirror.com 41949, 3 Sep 2026 (Read) | Defense Mirror: programme more than two years behind, engine shortage a main cause |
 | Feb 2026: jets built and flown, waiting for engines | newsonair.gov.in, 5 Feb 2026 (Read) | HAL also called five "fully ready". The page is unclear which jets wait, so the script gives no number |
-| China flies stealth fighters; Pakistan's minister says J-35s will come | armyrecognition.com, Dec 2026 | Search. He denied delivery by end of 2026 |
-| India left the Russian stealth project, 2018 | thediplomat.com 2018/04 | Search |
+| China flies stealth fighters; Pakistan's minister says J-35s will come | armyrecognition.com, 14 Dec 2026 (Read) | He denied delivery by end of 2026; no contract or date confirmed |
+| Reports in 2018 that India had left the Russian stealth project | twz.com 20347, 23 Apr 2018; Wikipedia HAL_FGFA (Read) | Neither government confirmed it officially, so the line says "reports said" |
 | AMCA full-size model, Aero India, Feb 2025 | pib.gov.in PRID 2101598 | Search |
-| AMCA hidden weapons bay | edrmagazine.eu / search on Aero India 2025 | Search |
+| AMCA two engines, hidden weapons bay | flightglobal.com 161746, 11 Feb 2025 (Read) | |
 | Bharat Forge team chosen for five prototypes, first private lead | aerospaceglobalnews.com and dailypioneer.com, 8 Dec 2026 (Read) | No signed contract found. **Recheck before upload** |
-| First AMCAs use the American F414 | business-standard.com Blueprint, Jan 2026; shephardmedia.com | Search |
-| New engine with France, 10 to 12 years | idrw.org quoting the Defence Secretary; idsa.in | Government approval not found. **Recheck before upload** |
-| 16 Feb 2026: Kaveri full afterburner test, Rajnath Singh watching, redesigned afterburner | raksha-anirveda.com; zeenews.india.com; idrw.org | Search. Thrust figures conflict, so none is given |
-| Dec 2026: Air Force gives a Tejas for Kaveri ground trials, 18 months | tribuneindia.com; theprint.in 3120023; idsa.in (Read) | Ground and taxi trials first; flight only if it passes |
+| First AMCAs use the American F414 | flightglobal.com 161746 (Read); business-standard.com Blueprint | |
+| New engine with France, 10 to 12 years | idrw.org, 8 Sep 2025, quoting the Defence Secretary (Read) | Still waiting for government approval in the pages read. **Recheck before upload** |
+| Feb 2026: Kaveri full afterburner test, Rajnath Singh watching, new afterburner section | defence.newsd.in, 18 Feb; indiandefensenews.in, 19 Feb; idrw.org, 17 Feb 2026 (Read) | Newsd says 16 Feb, Wikipedia 18 Feb: the script only says February. 81-83 kN was a target, so no figure is given |
+| Dec 2026: Air Force gives a Tejas for Kaveri ground trials, 18 months | tribuneindia.com, 8 Dec; theprint.in 3120023, 7 Dec 2026 (Read) | Ground and taxi trials first; flight only if it passes |
