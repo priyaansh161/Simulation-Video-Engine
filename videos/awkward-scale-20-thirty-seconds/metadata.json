@@ -1,6 +1,6 @@
 {
-  "title": "India's BrahMos Gave Pakistan 30 Seconds to Decide",
-  "description": "On 10 May 2025, an Indian missile was flying at Rawalpindi, the home of Pakistan's army. Somebody had thirty seconds, maybe forty-five, to decide if it was nuclear. That comes from an adviser to Pakistan's own prime minister.\n\nThirteen years earlier, India's own army chief had written that our air defence was 97 percent obsolete. This is how India got from that letter to Operation Sindoor: the surgical strikes on foot in 2016, Balakot in 2019, and then the Rafale, the S-400, Akash and an air-launched BrahMos.\n\nWhat would you have done with thirty seconds? Tell us in the comments.\n\n0:00 A missile over Rawalpindi\n1:12 The letter that leaked\n1:58 On foot, then by jet\n3:20 Three answers\n4:42 Operation Sindoor\n6:35 Half past four\n7:28 The sky now\n\nSources: Rana Sanaullah to Hamid Mir (Business Today, July 2025); PM Shehbaz Sharif at Lachin (Business Today, May 2025); PIB; Ministry of External Affairs briefings; Air Chief Marshal A P Singh (Newsonair, August 2025); Gen Anil Chauhan (The Tribune, June 2025); Air Marshal A K Bharti (The Statesman, 2026); SIPRI 2026; Janes. India and Pakistan disagree on several claims, including aircraft losses; Pakistan denies losing the large aircraft. Scenes are our 3D recreations, not real footage.\n\n#OperationSindoor #BrahMos #IndianAirForce\n\nCreated by Mostly Unpacked. AI tools helped write the script and made the voice, animation and sound under my direction, and I review every cut before it goes out.",
+  "title": "Operation Sindoor: How India Built the Power to Strike",
+  "description": "On 10 May 2025, during Operation Sindoor, an Indian BrahMos missile was flying at Rawalpindi, the home of Pakistan's army. Somebody had thirty seconds, maybe forty-five, to decide if it was nuclear. That comes from an adviser to Pakistan's own prime minister.\n\nThirteen years earlier, India's own army chief had written that our air defence was 97 percent obsolete. This is how India got from that letter to Operation Sindoor: the surgical strikes on foot in 2016, Balakot in 2019, and then the Rafale, the S-400, Akash and an air-launched BrahMos.\n\nWhat would you have done with thirty seconds? Tell us in the comments.\n\n0:00 A missile over Rawalpindi\n1:12 The letter that leaked\n1:58 On foot, then by jet\n3:20 Three answers\n4:42 Operation Sindoor\n6:35 Half past four\n7:28 The sky now\n\nSources: Rana Sanaullah to Hamid Mir (Business Today, July 2025); PM Shehbaz Sharif at Lachin (Business Today, May 2025); PIB; Ministry of External Affairs briefings; Air Chief Marshal A P Singh (Newsonair, August 2025); Gen Anil Chauhan (The Tribune, June 2025); Air Marshal A K Bharti (The Statesman, 2026); SIPRI 2026; Janes. India and Pakistan disagree on several claims, including aircraft losses; Pakistan denies losing the large aircraft. Scenes are our 3D recreations, not real footage.\n\n#OperationSindoor #BrahMos #IndianAirForce\n\nCreated by Mostly Unpacked. AI tools helped write the script and made the voice, animation and sound under my direction, and I review every cut before it goes out.",
   "tags": [
     "brahmos",
     "operation sindoor",
@@ -18,12 +18,33 @@
   "privacyStatus": "private",
   "publishAt": "2026-12-24T11:30:00Z",
   "packaging": {
-    "status": "DRAFT 2026-12-23: not uploaded; waiting for the owner's yes on title, thumbnail and vidIQ credits",
+    "status": "2026-12-23: uploaded private, scheduled public 2026-12-24 17:00 IST; thumb.jpg = vidIQ BRAHMOS in the Siachen style (owner's choice)",
     "promise": "how India went from an air defence called 97 percent obsolete to a missile Pakistan had 30 seconds to judge",
-    "thumb_text": "IS IT NUCLEAR?",
+    "thumb_text": "BRAHMOS",
     "thumb_variants": [
+      "thumb_a_missile.png",
       "thumb_b_phone.png",
       "thumb_c_first.png"
-    ]
+    ],
+    "scores": {
+      "title": 93,
+      "thumbnail": 79,
+      "source": "vidIQ 2026-12-23; thumb.jpg = vidIQ-made, brightened by us",
+      "other_thumbnails": {
+        "thumb_v_vidiq.jpg": 59,
+        "thumb_a_missile.png": 86
+      }
+    },
+    "title_backups": {
+      "India's Defence Transformation: From Obsolete to BrahMos": 94,
+      "India's BrahMos Hit Pakistan: Why 30 Seconds Changed Everything": 92
+    },
+    "vidiq_credits_used": 42
+  },
+  "youtube": {
+    "id": "00HSRcbGDAw",
+    "url": "https://youtu.be/00HSRcbGDAw",
+    "uploaded": "2026-12-23",
+    "note": "owner adds v020_thirty_seconds.srt in Studio"
   }
 }
