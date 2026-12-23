@@ -18,7 +18,7 @@
   "privacyStatus": "private",
   "publishAt": "2026-12-24T11:30:00Z",
   "packaging": {
-    "status": "2026-12-23: uploaded private, scheduled public 2026-12-24 17:00 IST; thumb.jpg = vidIQ BRAHMOS in the Siachen style (owner's choice)",
+    "status": "2026-12-23: uploaded private, scheduled public 2026-12-24 17:00 IST; thumb.jpg = vidIQ-made runway BRAHMOS (owner approved), swapped on YouTube the same day",
     "promise": "how India went from an air defence called 97 percent obsolete to a missile Pakistan had 30 seconds to judge",
     "thumb_text": "BRAHMOS",
     "thumb_variants": [
@@ -28,18 +28,19 @@
     ],
     "scores": {
       "title": 93,
-      "thumbnail": 79,
-      "source": "vidIQ 2026-12-23; thumb.jpg = vidIQ-made, brightened by us",
+      "thumbnail": 94,
+      "source": "vidIQ 2026-12-23; thumb.jpg scored before a tiny touch-up",
       "other_thumbnails": {
         "thumb_v_vidiq.jpg": 59,
-        "thumb_a_missile.png": 86
+        "thumb_a_missile.png": 86,
+        "thumb_soldier_flag.jpg": 79
       }
     },
     "title_backups": {
       "India's Defence Transformation: From Obsolete to BrahMos": 94,
       "India's BrahMos Hit Pakistan: Why 30 Seconds Changed Everything": 92
     },
-    "vidiq_credits_used": 42
+    "vidiq_credits_used": 64
   },
   "youtube": {
     "id": "00HSRcbGDAw",
