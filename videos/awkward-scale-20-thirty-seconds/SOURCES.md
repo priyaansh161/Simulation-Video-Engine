@@ -23,14 +23,14 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v020-thirty-seconds/SCRIPT.
 | Three nuclear missile submarines (Aridhaman 3 Apr 2026) | aninews.in; indiatvnews.com | Search |
 | Pahalgam, 26 killed, 22 Apr 2025 | v017 SOURCES S10 | |
 | 1.05 to 1.30 am, nine sites | business-standard.com; newsonair.gov.in, 7 May 2025 | Search |
-| Weapons fired from Indian territory | orfonline.org; businesstoday.in | Search. Said as "India says" |
+| Weapons fired from Indian territory | orfonline.org (Read); businesstoday.in | No named official found, so the line says "by India's account" |
 | Chinese-supplied air defence bypassed and jammed | PIB, 14 May 2025 | Search. Government claim, said as such |
 | Jet losses admitted, number not given, tactics fixed, flew again after two days | Gen Chauhan: tribuneindia.com, 1 Jun 2025 (Read); aljazeera.com | He called Pakistan's "six" "absolutely incorrect" |
 | 300 to 400 drones, 36 places | MEA briefing, 9 May 2025: business-standard.com | Search |
 | Limited damage at a few Indian bases | armenpress.am; businesstoday.in, 10 May 2025 | Behind "not every drone is stopped" |
-| S-400 hit a large aircraft at about 300 km, longest recorded | A P Singh, 9 Aug 2025: newsonair.gov.in; janes.com | Pakistan denies any loss: dawn.com/news/1929745. Do not use v017's "314 km" |
+| S-400 hit a large aircraft at about 300 km, "largest ever recorded surface to air kill" | A P Singh, 9 Aug 2025: newsonair.gov.in (Read); janes.com | Pakistan denies any loss: dawn.com/news/1929745. Do not use v017's "314 km" |
 | Pakistan's ships in or near harbour | V Adm Pramod: businesstoday.in, 14 May 2025 | Pakistan disputes |
-| Eleven air bases | indiatvnews.com, 11 May 2025 | Indian count; early lists had six to eight |
+| Eleven air bases | Air Marshal Bharti, 2026: "We struck 11 of their airfields": thestatesman.com | NSA Doval said 13 |
 | DGMO call 3.35 pm, stop from 5 pm | Misri: businesstoday.in, 10 May 2025 | Pakistan credits US mediation |
 | India $92.1 bn, Pakistan $11.9 bn (7.7 times), 2025 | SIPRI, Apr 2026 | Search |
 | China 80% of Pakistan's arms imports, 2021-25 | SIPRI, Mar 2026; dawn.com/news/1980396 | Search. India is the second-largest importer |
