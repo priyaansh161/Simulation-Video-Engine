@@ -1,6 +1,6 @@
 # The Missing Heart: narration
 
-Draft for a voice test. Voice: the owner's own (`scripts/own_voice.py`). Text = SCRIPT.txt in the explainer repo, script not yet approved for the full recording.
+Voice: the owner's own (`scripts/own_voice.py`). Text = SCRIPT.txt in the explainer repo, script approved, full voice recorded, film finished 2026-12-24.
 
 
 ## 1 THE TWO COMPUTERS

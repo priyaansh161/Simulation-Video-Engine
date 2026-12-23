@@ -1,0 +1,571 @@
+1
+00:00:00,800 --> 00:00:05,025
+A pilot is strapped into a jet
+that nobody has ever flown.
+
+2
+00:00:05,369 --> 00:00:08,339
+It is the fourth of January,
+2001, in Bangalore.
+
+3
+00:00:08,379 --> 00:00:11,848
+And this jet has one strange weakness.
+
+4
+00:00:11,888 --> 00:00:14,887
+Without its computer, no
+human can control it.
+
+5
+00:00:15,277 --> 00:00:18,836
+An American company was helping
+India with that computer.
+
+6
+00:00:19,376 --> 00:00:23,549
+Then India tested its nuclear bombs,
+and America stopped the work.
+
+7
+00:00:23,724 --> 00:00:26,273
+Two of the flight
+computers were in America.
+
+8
+00:00:27,237 --> 00:00:29,636
+India was not allowed to take them home.
+
+9
+00:00:30,242 --> 00:00:33,496
+So Indian engineers finished
+the job themselves.
+
+10
+00:00:33,988 --> 00:00:38,157
+And now Wing Commander Rajiv Kothiyal
+has to find out if they got it right.
+
+11
+00:00:41,958 --> 00:00:43,087
+It flies.
+
+12
+00:00:44,519 --> 00:00:47,056
+India has its own fighter, the Tejas.
+
+13
+00:00:47,096 --> 00:00:48,307
+The body is ours.
+
+14
+00:00:48,347 --> 00:00:49,812
+The brain is ours.
+
+15
+00:00:50,147 --> 00:00:51,968
+But listen to the engine.
+
+16
+00:00:53,531 --> 00:00:54,964
+That is American.
+
+17
+00:00:55,837 --> 00:00:58,981
+And now India wants to
+build something far harder.
+
+18
+00:00:59,021 --> 00:01:01,241
+A stealth jet, called the AMCA.
+
+19
+00:01:01,294 --> 00:01:03,207
+So the old question is back.
+
+20
+00:01:03,442 --> 00:01:05,380
+Who will build its heart?
+
+21
+00:01:09,392 --> 00:01:11,501
+It is a very old question.
+
+22
+00:01:11,541 --> 00:01:15,640
+In 1956, India asks a
+German designer, Kurt Tank,
+
+23
+00:01:15,680 --> 00:01:17,899
+to draw a fighter from nothing.
+
+24
+00:01:18,081 --> 00:01:22,073
+He arrives at a factory that doesn't
+even have a proper workshop for it.
+
+25
+00:01:22,113 --> 00:01:23,879
+So they start with wood.
+
+26
+00:01:23,970 --> 00:01:28,598
+A glider, with no engine at all, pulled
+into the sky behind an old transport
+
+27
+00:01:28,638 --> 00:01:29,738
+plane.
+
+28
+00:01:29,924 --> 00:01:31,064
+It works.
+
+29
+00:01:31,494 --> 00:01:34,079
+In 1961, the real one takes off.
+
+30
+00:01:34,119 --> 00:01:36,966
+They call it the Marut,
+the spirit of the storm.
+
+31
+00:01:37,644 --> 00:01:40,966
+It was drawn to fly at
+twice the speed of sound.
+
+32
+00:01:41,006 --> 00:01:44,156
+But the engine it was
+drawn for never came.
+
+33
+00:01:46,360 --> 00:01:48,291
+Britain stopped paying for it.
+
+34
+00:01:48,485 --> 00:01:50,259
+India could have paid instead.
+
+35
+00:01:50,499 --> 00:01:51,616
+It said no.
+
+36
+00:01:52,361 --> 00:01:57,033
+So the Marut got a weaker engine,
+with about sixty percent of the push.
+
+37
+00:01:57,394 --> 00:02:01,931
+A jet shaped for twice the speed of
+sound could barely touch it once.
+
+38
+00:02:02,180 --> 00:02:04,996
+But our pilots took it to war anyway.
+
+39
+00:02:05,328 --> 00:02:10,231
+In 1971, not one Marut was lost
+to an enemy jet in the air.
+
+40
+00:02:10,421 --> 00:02:13,455
+Some came home with one of
+their two engines dead.
+
+41
+00:02:14,535 --> 00:02:17,985
+And all along, India was
+looking for a better one.
+
+42
+00:02:18,025 --> 00:02:21,604
+It even gave Egypt a Marut,
+to try an engine there.
+
+43
+00:02:22,173 --> 00:02:23,331
+Nothing worked.
+
+44
+00:02:23,695 --> 00:02:26,689
+By 1990, the last Marut was gone.
+
+45
+00:02:26,895 --> 00:02:29,313
+The jet had never been the problem.
+
+46
+00:02:31,233 --> 00:02:34,444
+By then, India had decided
+to build the heart itself.
+
+47
+00:02:34,498 --> 00:02:39,279
+The work starts in 1989, and the
+engine is named after a river.
+
+48
+00:02:39,577 --> 00:02:40,677
+Kaveri.
+
+49
+00:02:40,836 --> 00:02:42,727
+On paper, it is simple.
+
+50
+00:02:42,767 --> 00:02:46,762
+Pull air in, burn fuel,
+throw it out of the back.
+
+51
+00:02:46,802 --> 00:02:51,378
+But inside, small metal blades are
+spinning in gas that is hot enough to
+
+52
+00:02:51,418 --> 00:02:52,616
+melt them.
+
+53
+00:02:52,991 --> 00:02:54,928
+So what keeps them alive?
+
+54
+00:02:55,014 --> 00:02:58,468
+A thin skin of cooler air,
+pushed out through tiny holes.
+
+55
+00:02:58,852 --> 00:03:01,819
+Only a handful of countries
+have ever mastered it.
+
+56
+00:03:02,302 --> 00:03:03,961
+India builds one anyway.
+
+57
+00:03:04,001 --> 00:03:05,101
+It runs.
+
+58
+00:03:06,861 --> 00:03:09,479
+But it is too weak for the Tejas.
+
+59
+00:03:09,867 --> 00:03:13,983
+And it is too heavy, by about
+the weight of two grown men.
+
+60
+00:03:14,499 --> 00:03:19,073
+In 2004, they take it to Russia,
+to see if it can breathe in thin,
+
+61
+00:03:19,113 --> 00:03:20,286
+high air.
+
+62
+00:03:21,812 --> 00:03:23,005
+It fails.
+
+63
+00:03:24,681 --> 00:03:29,269
+Four years later, the government takes
+the Kaveri out of the Tejas programme.
+
+64
+00:03:31,257 --> 00:03:33,134
+Nineteen years of work.
+
+65
+00:03:33,293 --> 00:03:36,489
+And our jet still flies
+on somebody else's heart.
+
+66
+00:03:37,365 --> 00:03:39,038
+So what does that cost?
+
+67
+00:03:39,086 --> 00:03:42,861
+The Air Force is supposed to have
+forty-two squadrons of fighters.
+
+68
+00:03:42,901 --> 00:03:44,626
+It has fewer than thirty.
+
+69
+00:03:44,666 --> 00:03:47,179
+It needs every Tejas it can get.
+
+70
+00:03:47,308 --> 00:03:49,144
+So the factory builds them.
+
+71
+00:03:49,550 --> 00:03:53,701
+But the new engines come from America,
+and they come two years late.
+
+72
+00:03:54,046 --> 00:03:58,932
+In February 2026, the company that makes
+the Tejas had to explain the delay.
+
+73
+00:03:58,972 --> 00:04:01,107
+It had jets that were built.
+
+74
+00:04:01,147 --> 00:04:02,915
+They had even flown.
+
+75
+00:04:03,095 --> 00:04:05,416
+It was still waiting for engines.
+
+76
+00:04:07,174 --> 00:04:11,046
+You can't defend a sky with a jet
+that is waiting for a parcel.
+
+77
+00:04:11,509 --> 00:04:13,661
+And the neighbours are not waiting.
+
+78
+00:04:13,970 --> 00:04:16,626
+China already flies stealth fighters.
+
+79
+00:04:16,796 --> 00:04:19,847
+Pakistan's defence minister says
+Chinese ones are coming to his country
+
+80
+00:04:19,887 --> 00:04:20,987
+too.
+
+81
+00:04:21,075 --> 00:04:23,189
+A stealth jet isn't invisible.
+
+82
+00:04:23,229 --> 00:04:25,898
+Its shape throws the radar's signal away.
+
+83
+00:04:25,967 --> 00:04:28,842
+So by the time you see
+it, it may be too late.
+
+84
+00:04:29,438 --> 00:04:31,914
+India tried to build one with Russia.
+
+85
+00:04:32,135 --> 00:04:35,216
+In 2018, reports said it had walked away.
+
+86
+00:04:35,607 --> 00:04:37,261
+So we would do it ourselves.
+
+87
+00:04:37,301 --> 00:04:38,401
+The AMCA.
+
+88
+00:04:38,596 --> 00:04:41,509
+Two engines, and missiles
+hidden inside its belly,
+
+89
+00:04:41,549 --> 00:04:45,859
+because even one hanging under
+a wing can give a jet away.
+
+90
+00:04:46,149 --> 00:04:49,914
+In 2025, India shows the
+world a full-size model.
+
+91
+00:04:50,403 --> 00:04:51,770
+It is only a model.
+
+92
+00:04:51,810 --> 00:04:53,621
+No AMCA has flown yet.
+
+93
+00:04:55,662 --> 00:05:00,322
+But at the end of 2026, a team is
+chosen to build the first five.
+
+94
+00:05:00,460 --> 00:05:04,681
+For the first time, a private Indian
+company will lead the building of a
+
+95
+00:05:04,721 --> 00:05:05,821
+fighter.
+
+96
+00:05:05,952 --> 00:05:07,402
+And its engine?
+
+97
+00:05:08,665 --> 00:05:10,065
+For the first jets, American.
+
+98
+00:05:10,105 --> 00:05:11,205
+Again.
+
+99
+00:05:11,808 --> 00:05:14,891
+There is a plan for a new
+one, made with France.
+
+100
+00:05:15,053 --> 00:05:17,931
+But an engine like that takes ten years,
+
+101
+00:05:17,971 --> 00:05:19,071
+maybe more.
+
+102
+00:05:19,203 --> 00:05:21,485
+So do we just wait for another parcel?
+
+103
+00:05:22,607 --> 00:05:23,947
+February, 2026.
+
+104
+00:05:25,287 --> 00:05:27,407
+The same month as those waiting jets.
+
+105
+00:05:27,687 --> 00:05:29,717
+A test stand in Bengaluru.
+
+106
+00:05:29,822 --> 00:05:33,996
+Bolted to it is an engine that
+most people had forgotten.
+
+107
+00:05:34,686 --> 00:05:35,881
+The Kaveri.
+
+108
+00:05:36,858 --> 00:05:39,135
+Its engineers had never stopped.
+
+109
+00:05:39,175 --> 00:05:43,498
+They have given it a new tail, the part
+that burns extra fuel when a fighter
+
+110
+00:05:43,538 --> 00:05:45,461
+needs everything it has.
+
+111
+00:05:45,596 --> 00:05:47,301
+The defence minister is standing there,
+
+112
+00:05:47,341 --> 00:05:48,441
+watching.
+
+113
+00:05:48,714 --> 00:05:50,561
+They push it to full power.
+
+114
+00:05:55,080 --> 00:05:56,290
+It holds.
+
+115
+00:05:58,078 --> 00:06:02,468
+And ten months later, the Air Force
+hands over one of its own Tejas jets,
+
+116
+00:06:02,508 --> 00:06:05,206
+so that the Kaveri can be fitted inside.
+
+117
+00:06:05,548 --> 00:06:07,136
+It won't fly yet.
+
+118
+00:06:07,643 --> 00:06:09,627
+First it has to prove
+itself on the ground,
+
+119
+00:06:09,667 --> 00:06:12,037
+and it could still fail.
+
+120
+00:06:12,245 --> 00:06:14,391
+But look where it is going.
+
+121
+00:06:15,155 --> 00:06:18,079
+Back into the jet that
+it was thrown out of.
+
+122
+00:06:19,444 --> 00:06:22,069
+In 1961, we built the body.
+
+123
+00:06:22,153 --> 00:06:24,591
+In 2001, we built the brain.
+
+124
+00:06:24,756 --> 00:06:27,739
+The heart has beaten us
+for sixty-five years.
+
+125
+00:06:28,911 --> 00:06:32,225
+One day, a real AMCA will
+roll out into the light.
+
+126
+00:06:32,265 --> 00:06:35,501
+Its first engine will be
+American, and we know it.
+
+127
+00:06:36,581 --> 00:06:39,150
+The one after that doesn't have to be.
+
+128
+00:06:41,709 --> 00:06:46,530
+And if that one is ours, no other country
+gets to decide when it comes home.
+
+129
+00:06:52,150 --> 00:06:53,110
+Mostly Unpacked.
+
+130
+00:06:53,150 --> 00:06:55,250
+The world's biggest stories, opened up.
