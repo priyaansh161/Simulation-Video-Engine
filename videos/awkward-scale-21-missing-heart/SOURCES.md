@@ -33,3 +33,6 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v021-missing-heart/SCRIPT.t
 | New engine with France, 10 to 12 years | idrw.org, 8 Sep 2025, quoting the Defence Secretary (Read) | Still waiting for government approval in the pages read. **Recheck before upload** |
 | Feb 2026: Kaveri full afterburner test, Rajnath Singh watching, new afterburner section | defence.newsd.in, 18 Feb; indiandefensenews.in, 19 Feb; idrw.org, 17 Feb 2026 (Read) | Newsd says 16 Feb, Wikipedia 18 Feb: the script only says February. 81-83 kN was a target, so no figure is given |
 | Dec 2026: Air Force gives a Tejas for Kaveri ground trials, 18 months | tribuneindia.com, 8 Dec; theprint.in 3120023, 7 Dec 2026 (Read) | Ground and taxi trials first; flight only if it passes |
+
+## For the YouTube description
+- "The engine shown is a simplified illustration, not an exact model of the Kaveri." (No SCHEMATIC label on screen: the owner says it looks like a watermark, 2026-12-23.)
