@@ -1,5 +1,5 @@
 # One in Six (v025): narration
-Voice: to be chosen by the owner. Text = SCRIPT.txt in the explainer repo, script approved by the owner 2026-12-24.
+Voice: Nova, Voicebox (`af_nova`, free; chosen by the owner 2026-12-24). Text = SCRIPT.txt in the explainer repo, script approved by the owner 2026-12-24.
 
 
 ## 1 THE GAME
