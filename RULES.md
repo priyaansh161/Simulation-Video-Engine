@@ -78,7 +78,7 @@ If a story video and a simulation rule disagree, CRAFT.md wins for the story vid
 - Pauses on big beats: about 3-5 s; up to 6-12 s if the picture moves and the sound carries it. A truly empty stretch becomes a labelled fast-forward or gets cut.
 - Music: one unbroken, quiet bed from first frame to last, so the viewer never notices it (owner, 2026-12-12). Never mute or dip it for designed silences; the voice pauses, the music keeps going. Several cues are fine if each crossfades into the next (about 4 s, level-matched by LUFS) with no gap. Swells are fine where nobody speaks.
 - SFX: punchy, every one with a visible source, ducked under the voice.
-- Narration: ElevenLabs (current voice: Brandon), every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
+- Narration: ask the owner which voice, every video; suggest free Voicebox voices first, ElevenLabs only if the owner asks (owner, 2026-12-24). Every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
 
 ### B6b. Channel mix and packaging (owner, 2026-12-12)
 - **Mix (rebrand 2026-12-12):** the channel is **Mostly Unpacked** (@mostlyunpacked): world news, geopolitics, AI and big-idea explainers, made in the Explainer Engine (story videos, 2D and 3D, from v17). Simulations (3D engine) only now and then, for a crazy-good idea.
