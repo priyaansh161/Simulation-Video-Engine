@@ -18,8 +18,9 @@
   "categoryId": "27",
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
+  "publishAt": "2026-12-26T11:30:00Z",
   "packaging": {
-    "status": "2026-12-24: title and thumbnail approved by the owner; NOT uploaded, waiting for the owner to say when",
+    "status": "2026-12-24: uploaded private, scheduled public 2026-12-26 17:00 IST (owner approved)",
     "promise": "why India can build its own fighter jets but still needs a foreign engine, and how its own engine came back in 2026",
     "keywords": {
       "main": "amca",
@@ -49,5 +50,11 @@
       "Why India Couldn't Build Its Own Fighter Jet Engine": 94
     },
     "vidiq_credits_used": 77
+  },
+  "youtube": {
+    "id": "syOEXLn1Mtc",
+    "url": "https://youtu.be/syOEXLn1Mtc",
+    "uploaded": "2026-12-24",
+    "note": "owner adds v021_missing_heart.srt in Studio (API refused captions, 403)"
   }
 }
