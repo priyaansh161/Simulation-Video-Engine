@@ -19,7 +19,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-24: title and thumbnail picked by the owner; waiting for the upload yes",
+    "status": "2026-12-24: uploaded private, scheduled public 2026-12-28 17:00 IST (owner approved)",
     "promise": "a good future with AI, where the machines do all the work but must ask one ordinary person every morning, and she says no",
     "keywords": {
       "main": "ai",
@@ -46,5 +46,12 @@
       "What If Nobody Had to Work? Life With AI in 2058": 96
     },
     "vidiq_credits_used": 94
+  },
+  "publishAt": "2026-12-28T11:30:00Z",
+  "youtube": {
+    "id": "nvjqJvyYv78",
+    "url": "https://youtu.be/nvjqJvyYv78",
+    "uploaded": "2026-12-24",
+    "note": "owner adds v022_ai_right.srt in Studio (API refused captions, 403)"
   }
 }
