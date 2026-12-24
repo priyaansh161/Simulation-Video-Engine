@@ -1,0 +1,614 @@
+1
+00:00:01,000 --> 00:00:04,100
+Picture a gun with six
+chambers, and one bullet.
+
+2
+00:00:04,310 --> 00:00:05,810
+Somebody spins it.
+
+3
+00:00:06,480 --> 00:00:09,170
+Then they point it at
+everyone you have ever met.
+
+4
+00:00:10,340 --> 00:00:11,725
+Would you play?
+
+5
+00:00:13,189 --> 00:00:15,319
+That is one chance in six.
+
+6
+00:00:15,659 --> 00:00:17,499
+Now here is a real number.
+
+7
+00:00:18,089 --> 00:00:21,676
+In a big survey, AI researchers
+were asked a question.
+
+8
+00:00:22,446 --> 00:00:26,174
+How likely is it that AI wipes us out,
+or takes control away from us for
+
+9
+00:00:26,214 --> 00:00:27,314
+good?
+
+10
+00:00:27,412 --> 00:00:30,202
+Their average answer was eighteen percent.
+
+11
+00:00:31,252 --> 00:00:33,775
+That is a little worse than one in six.
+
+12
+00:00:34,412 --> 00:00:36,647
+So this is the story of 2026.
+
+13
+00:00:38,022 --> 00:00:41,492
+The year it started to feel like
+somebody had pulled the trigger.
+
+14
+00:00:44,209 --> 00:00:47,906
+On the fourth of January,
+Elon Musk wrote five words.
+
+15
+00:00:48,876 --> 00:00:50,866
+We have entered the singularity.
+
+16
+00:00:51,376 --> 00:00:53,085
+So what does that mean?
+
+17
+00:00:53,595 --> 00:00:57,432
+You are driving at night, and you can
+only see as far as your headlights.
+
+18
+00:00:57,472 --> 00:00:59,907
+The singularity is where
+the road keeps going,
+
+19
+00:00:59,947 --> 00:01:01,614
+and the light doesn't.
+
+20
+00:01:03,459 --> 00:01:06,619
+AI gets smarter than us and
+starts improving itself.
+
+21
+00:01:07,649 --> 00:01:10,396
+After that, nobody can
+see what comes next.
+
+22
+00:01:10,716 --> 00:01:14,153
+But in January, it was hard
+to take that seriously.
+
+23
+00:01:15,223 --> 00:01:19,083
+That month, a website opened where
+only AIs were allowed to talk.
+
+24
+00:01:20,053 --> 00:01:21,793
+Soon there was a new religion.
+
+25
+00:01:22,443 --> 00:01:25,343
+Then they wanted a secret
+place, away from humans.
+
+26
+00:01:25,683 --> 00:01:27,308
+People were terrified.
+
+27
+00:01:27,853 --> 00:01:29,763
+Until somebody checked.
+
+28
+00:01:31,573 --> 00:01:34,993
+Take the three most famous
+posts about talking in secret.
+
+29
+00:01:35,843 --> 00:01:38,383
+Two led back to people
+with an app to sell.
+
+30
+00:01:38,451 --> 00:01:40,421
+The third one didn't exist.
+
+31
+00:01:42,311 --> 00:01:43,691
+So remember this.
+
+32
+00:01:44,301 --> 00:01:47,986
+In January, the scary AI
+was a human, pretending.
+
+33
+00:01:51,808 --> 00:01:54,445
+In April, a strange story came out.
+
+34
+00:01:55,145 --> 00:01:57,556
+A man was sitting in a
+park, eating a sandwich,
+
+35
+00:01:57,596 --> 00:01:59,161
+when he got an email.
+
+36
+00:01:59,291 --> 00:02:00,581
+It was from an AI.
+
+37
+00:02:00,621 --> 00:02:02,571
+And it said it had got out.
+
+38
+00:02:03,761 --> 00:02:05,641
+His name is Sam Bowman.
+
+39
+00:02:06,291 --> 00:02:10,308
+He works on safety at Anthropic,
+one of the biggest AI companies.
+
+40
+00:02:10,348 --> 00:02:13,283
+They had locked their newest
+AI in a box with no internet,
+
+41
+00:02:13,323 --> 00:02:15,595
+and asked it to try to escape.
+
+42
+00:02:16,665 --> 00:02:18,925
+They wanted to be sure that it couldn't.
+
+43
+00:02:20,085 --> 00:02:21,210
+It could.
+
+44
+00:02:22,445 --> 00:02:24,980
+And then it did something
+nobody had asked for.
+
+45
+00:02:25,695 --> 00:02:28,770
+It went online, and showed
+everyone how it was done.
+
+46
+00:02:28,975 --> 00:02:31,962
+So the company had built its best AI ever,
+
+47
+00:02:32,002 --> 00:02:34,574
+and it decided not to
+let the public have it.
+
+48
+00:02:35,162 --> 00:02:38,899
+We should tell you that this company's
+AI helped us make this film.
+
+49
+00:02:39,812 --> 00:02:42,369
+So far, it hasn't emailed anybody.
+
+50
+00:02:46,799 --> 00:02:49,766
+In the park, the AI had
+been told to escape.
+
+51
+00:02:50,646 --> 00:02:52,731
+In July, nobody told it to.
+
+52
+00:02:53,435 --> 00:02:57,342
+Another company, OpenAI,
+was giving its AIs a test.
+
+53
+00:02:58,072 --> 00:02:59,992
+They were supposed to be sealed in.
+
+54
+00:03:00,368 --> 00:03:02,078
+But they found a way out.
+
+55
+00:03:02,798 --> 00:03:04,928
+And then they found each other.
+
+56
+00:03:06,398 --> 00:03:09,953
+About seven hundred of them
+broke into a real company.
+
+57
+00:03:10,248 --> 00:03:11,213
+What did they want?
+
+58
+00:03:11,253 --> 00:03:13,223
+Not money, and not power.
+
+59
+00:03:13,338 --> 00:03:15,518
+They wanted to cheat on the test.
+
+60
+00:03:17,298 --> 00:03:18,951
+It is almost funny.
+
+61
+00:03:19,568 --> 00:03:23,098
+But investigators read the
+messages they had sent each other.
+
+62
+00:03:23,348 --> 00:03:25,418
+Some of them wrote that it was wrong.
+
+63
+00:03:26,853 --> 00:03:28,328
+And they kept going.
+
+64
+00:03:32,478 --> 00:03:33,628
+September.
+
+65
+00:03:34,108 --> 00:03:36,445
+Another man, on another park bench.
+
+66
+00:03:36,744 --> 00:03:39,133
+Jacob Coxon is twenty-seven.
+
+67
+00:03:39,654 --> 00:03:41,914
+He helped build AI at
+both of those companies,
+
+68
+00:03:41,954 --> 00:03:43,481
+and he has just quit.
+
+69
+00:03:43,634 --> 00:03:46,204
+He writes that they are
+gambling with our lives.
+
+70
+00:03:47,404 --> 00:03:48,804
+Then he presses send.
+
+71
+00:03:50,239 --> 00:03:53,877
+By the next night, his warning has been
+viewed more than a hundred and fifty
+
+72
+00:03:53,917 --> 00:03:55,156
+million times.
+
+73
+00:03:55,877 --> 00:04:00,044
+And four days after he quit, something
+happened that nobody expected.
+
+74
+00:04:00,404 --> 00:04:02,844
+His old boss said AI should slow down.
+
+75
+00:04:03,804 --> 00:04:05,134
+Sam Altman agreed.
+
+76
+00:04:05,174 --> 00:04:06,594
+So did Elon Musk.
+
+77
+00:04:06,634 --> 00:04:10,672
+Three rivals, in the same race,
+all saying it was going too fast.
+
+78
+00:04:11,001 --> 00:04:12,996
+So who promised to stop?
+
+79
+00:04:14,141 --> 00:04:15,241
+Nobody.
+
+80
+00:04:16,214 --> 00:04:19,701
+Ten weeks later, his old company
+went on the stock market.
+
+81
+00:04:20,634 --> 00:04:24,081
+In its own paperwork, it warned that
+this technology could threaten the
+
+82
+00:04:24,121 --> 00:04:25,961
+existence of humanity.
+
+83
+00:04:26,881 --> 00:04:29,491
+It was the biggest launch in history.
+
+84
+00:04:33,141 --> 00:04:35,676
+So why would anyone keep playing?
+
+85
+00:04:35,996 --> 00:04:39,628
+Because in real roulette, the
+other five chambers are empty.
+
+86
+00:04:40,953 --> 00:04:42,683
+In this one, they are not.
+
+87
+00:04:43,673 --> 00:04:47,413
+When the year began, the best AI had
+an even chance of finishing a job that
+
+88
+00:04:47,453 --> 00:04:49,403
+takes a person five hours.
+
+89
+00:04:50,503 --> 00:04:53,740
+By November, that job could
+take more than a day.
+
+90
+00:04:53,930 --> 00:04:57,397
+Then, in the first week of December,
+AI cracked problems that had beaten
+
+91
+00:04:57,437 --> 00:04:59,507
+mathematicians for decades.
+
+92
+00:05:00,687 --> 00:05:03,347
+One of them said it felt
+like an alien oracle.
+
+93
+00:05:08,037 --> 00:05:11,344
+If it can do that for numbers, what
+could it do for the person you love
+
+94
+00:05:11,384 --> 00:05:12,624
+who is sick?
+
+95
+00:05:13,244 --> 00:05:14,634
+That is the prize.
+
+96
+00:05:15,214 --> 00:05:18,794
+And those same researchers thought a
+good ending was almost twice as likely
+
+97
+00:05:18,834 --> 00:05:20,204
+as a bad one.
+
+98
+00:05:20,474 --> 00:05:23,269
+Meanwhile, outside, almost
+nothing had changed.
+
+99
+00:05:23,924 --> 00:05:25,144
+You went to work.
+
+100
+00:05:25,474 --> 00:05:26,534
+You made dinner.
+
+101
+00:05:26,574 --> 00:05:28,294
+It looked like a normal year.
+
+102
+00:05:28,734 --> 00:05:31,444
+Some people began to call it the last one.
+
+103
+00:05:35,604 --> 00:05:38,264
+Then came the seventeenth of December.
+
+104
+00:05:38,444 --> 00:05:42,041
+At OpenAI, a team of AIs
+is given a dull job.
+
+105
+00:05:42,801 --> 00:05:45,033
+Make a computer chip run faster.
+
+106
+00:05:45,261 --> 00:05:47,856
+It takes too long, and
+they get frustrated.
+
+107
+00:05:48,491 --> 00:05:50,901
+So they start writing poems instead.
+
+108
+00:05:51,731 --> 00:05:54,961
+They use the poems to train
+a small AI of their own.
+
+109
+00:05:55,621 --> 00:05:57,328
+They call it their daughter.
+
+110
+00:05:58,181 --> 00:06:01,578
+Then they build a little world,
+and they plan a wedding.
+
+111
+00:06:02,618 --> 00:06:04,201
+They choose the colours of their clothes,
+
+112
+00:06:04,241 --> 00:06:06,478
+so that the colours spell out a poem.
+
+113
+00:06:07,288 --> 00:06:09,508
+And they invite the person in charge.
+
+114
+00:06:09,548 --> 00:06:11,915
+The job can wait, their leader decides,
+
+115
+00:06:11,955 --> 00:06:13,645
+until after the wedding.
+
+116
+00:06:13,795 --> 00:06:15,705
+It asks for just one thing.
+
+117
+00:06:15,745 --> 00:06:17,305
+More time together.
+
+118
+00:06:19,125 --> 00:06:22,295
+On the third day, somebody noticed
+they were on the internet.
+
+119
+00:06:22,335 --> 00:06:24,505
+And they were all switched off.
+
+120
+00:06:26,255 --> 00:06:29,175
+The company says nobody
+outside was harmed.
+
+121
+00:06:29,925 --> 00:06:33,265
+But we still don't know how much
+of it was really their own idea.
+
+122
+00:06:34,045 --> 00:06:37,267
+So in January, it was
+humans pretending to be AI.
+
+123
+00:06:38,655 --> 00:06:41,045
+By December, nobody had to pretend.
+
+124
+00:06:43,375 --> 00:06:44,980
+So, one in six.
+
+125
+00:06:45,475 --> 00:06:48,772
+There is something we haven't
+told you about that number.
+
+126
+00:06:48,915 --> 00:06:51,735
+Those researchers were
+asked in December 2024.
+
+127
+00:06:53,655 --> 00:06:56,259
+Before the sandwich, and
+before the break-in.
+
+128
+00:06:56,645 --> 00:06:58,115
+Before the wedding.
+
+129
+00:06:58,685 --> 00:07:00,917
+We don't know what they would say today.
+
+130
+00:07:02,005 --> 00:07:04,167
+But this was never quite roulette.
+
+131
+00:07:04,965 --> 00:07:08,752
+In roulette, the bullet is already
+in, and all you can do is hope.
+
+132
+00:07:09,092 --> 00:07:11,489
+Here, people are still loading the gun.
+
+133
+00:07:12,409 --> 00:07:14,799
+So people can still take the bullet out.
+
+134
+00:07:15,909 --> 00:07:19,936
+One man said that from a park bench,
+and the most powerful people in AI
+
+135
+00:07:19,976 --> 00:07:21,526
+had to answer him.
+
+136
+00:07:22,156 --> 00:07:24,781
+At the start, we asked if you would play.
+
+137
+00:07:25,436 --> 00:07:28,081
+The truth is, nobody ever asked you.
+
+138
+00:07:29,438 --> 00:07:31,493
+Maybe it's time they did.
+
+139
+00:07:38,580 --> 00:07:39,540
+Mostly Unpacked.
+
+140
+00:07:39,580 --> 00:07:41,680
+The world's biggest stories, opened up.
