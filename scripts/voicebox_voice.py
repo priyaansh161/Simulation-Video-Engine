@@ -5,7 +5,8 @@ Usage: python voicebox_voice.py <SCRIPT.md> <video_id> --voice af_heart [--secti
        python voicebox_voice.py --list        (every free Kokoro voice)
 Run it with Python 3.12, with the Voicebox app open. Reads the same "**VO (mood):** ..." lines as narrate.py and writes the same files:
   engine/public/voice/<video_id>/L001.mp3 + L001.words.json + manifest.json
-- Pace: never stretch audio and never use Voicebox's own speed setting (it stretches too, and smears the words). Use pauses.
+- Pace: never stretch audio and never use Voicebox's own speed setting (it stretches too, and smears the words). The script lengthens the
+  silence already there: --breath seconds after a sentence, a third of that after a comma. Longer waits belong in the film.
 - Names said wrong: add a spelling to voicebox_words.json (captions keep the script's word).
 - Kokoro voices (Apache licence, fine for YouTube) have no moods; the mood is only noted in the manifest. OmniVoice is non-commercial: never use it.
 """
@@ -52,6 +53,7 @@ ap.add_argument("script", nargs="?")
 ap.add_argument("video_id", nargs="?")
 ap.add_argument("--voice", help="the voice the owner chose, e.g. af_heart or bm_george")
 ap.add_argument("--sections")
+ap.add_argument("--breath", type=float, default=.4, help="extra silence after each sentence inside a line")
 ap.add_argument("--only")
 ap.add_argument("--overwrite", action="store_true")
 ap.add_argument("--dry", action="store_true", help="check the script and the voice, record nothing")
@@ -94,7 +96,14 @@ if clash and not a.overwrite:
 if a.dry:
     sys.exit()
 
-from align_words import heard_words, load16k, refine_words
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+
+import numpy as np
+
+import align_words
+from align_words import load16k, refine_words
+heard_words = align_words.heard_words = lru_cache(maxsize=4)(align_words.heard_words)  # listen once, use it for timing and for the check
 from tighten_voice import words_from_alignment
 
 fixes = {k: v for k, v in json.loads(Path(__file__).with_name("voicebox_words.json").read_text(encoding="utf-8")).items() if k[0] != "_"}
@@ -106,30 +115,68 @@ def spoken(t):
     return re.sub(r"\s*[—–]\s*", ", ", t)
 
 
+SR = 44100
+
+
+def breathe(y, words):
+    """Lengthen the silence after sentences and commas. Only real silence is cut open, so no word is touched."""
+    out, last, add = [], 0, 0.0
+    shift = [0.0] * len(words)
+    for k, (w, nxt) in enumerate(zip(words, words[1:])):
+        gap = a.breath if set(w["p"]) & set(".?!") else a.breath / 3 if set(w["p"]) & set(",:;") else 0
+        if gap:
+            lo, hi, n = max(last, int((w["end"] - .2) * SR)), int((nxt["start"] + .2) * SR), SR // 100
+            loud = [np.sqrt((y[i:i + n] ** 2).mean()) > .004 for i in range(lo, min(hi, len(y) - n), n)]
+            best, run = (0, 0), 0
+            for i, l in enumerate(loud + [True]):
+                if not l:
+                    run += 1
+                else:
+                    best, run = max(best, (run, i - run)), 0
+            if best[0] >= 5:
+                c = lo + (best[1] + best[0] // 2) * n
+                out += [y[last:c], np.zeros(int(gap * SR), np.float32)]
+                last, add = c, add + gap
+        shift[k + 1] = add
+    for w, s in zip(words, shift):
+        w["start"], w["end"] = round(w["start"] + s, 3), round(w["end"] + s, 3)
+    return np.concatenate(out + [y[last:]])
+
+
 name = f"Kokoro {a.voice}"
 profile = next((p["id"] for p in call("/profiles") if p["name"] == name), None) or call("/profiles", {
     "name": name, "language": "en", "voice_type": "preset", "preset_engine": "kokoro", "preset_voice_id": a.voice, "default_engine": "kokoro"})["id"]
 out.mkdir(parents=True, exist_ok=True)
 plain = lambda t: re.sub(r"[^a-z ]", "", re.sub(r"[-—–]", " ", t.lower())).split()
 listen = []
-for x in todo:
-    wav, mp3 = out / f"{x['id']}.tmp.wav", out / f"{x['id']}.mp3"
-    say(profile, spoken(x["text"]), wav)
-    trim = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.04"
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(wav), "-af", f"{trim},areverse,{trim.replace('0.04', '0.12')},areverse", "-ar", "44100", "-ac", "1",
-                    "-c:a", "libmp3lame", "-b:a", "192k", str(mp3)], check=True)
-    wav.unlink()
-    dur, n = round(len(load16k(mp3)) / 16000, 3), max(1, len(x["text"]))
-    words = refine_words(mp3, words_from_alignment({"characters": list(x["text"]), "character_start_times_seconds": [k * dur / n for k in range(n)],
+pool = ThreadPoolExecutor(1)  # the next line is spoken while this one is checked
+jobs = [pool.submit(say, profile, spoken(x["text"]), out / f"{x['id']}.tmp.wav") for x in todo]
+trim = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.04"
+for x, job in zip(todo, jobs):
+    tmp, wav, mp3 = out / f"{x['id']}.tmp.wav", out / f"{x['id']}.cut.wav", out / f"{x['id']}.mp3"
+    try:
+        job.result()
+    except BaseException:
+        pool.shutdown(wait=False, cancel_futures=True)
+        raise
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(tmp), "-af", f"{trim},areverse,{trim.replace('0.04', '0.12')},areverse", "-ar", str(SR), "-ac", "1", str(wav)], check=True)
+    dur, n = round(len(load16k(wav)) / 16000, 3), max(1, len(x["text"]))
+    words = refine_words(wav, words_from_alignment({"characters": list(x["text"]), "character_start_times_seconds": [k * dur / n for k in range(n)],
                                                     "character_end_times_seconds": [(k + 1) * dur / n for k in range(n)]}))
-    t = 0.0
+    s = 0.0
     for w in words:
-        w["start"] = round(min(max(w["start"], t), dur), 3)
+        w["start"] = round(min(max(w["start"], s), dur), 3)
         w["end"] = round(min(max(w["end"], w["start"] + .04), dur), 3)
-        t = w["start"]
+        s = w["start"]
+    y = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(wav), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    y = breathe(y, words)
+    dur = round(len(y) / SR, 3)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "libmp3lame", "-b:a", "192k", str(mp3)], input=y.tobytes(), check=True)
     (out / f"{x['id']}.words.json").write_text(json.dumps({"duration": dur, "words": words}, indent=1), encoding="utf-8")
     x.update(duration=dur, voice=a.voice)
-    heard = [h[0] for h in heard_words(mp3)]
+    heard = [h[0] for h in heard_words(wav)]
+    tmp.unlink()
+    wav.unlink()
     if difflib.SequenceMatcher(None, plain(x["text"]), plain(" ".join(heard))).ratio() < .97:
         listen.append(f"{x['id']}: heard \"{' '.join(heard)}\"")
     print(f"  {x['id']} {dur:5.2f}s {x['text'][:70]}", flush=True)

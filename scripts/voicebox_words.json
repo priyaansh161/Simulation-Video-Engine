@@ -1,3 +1,11 @@
 {
-  "_how": "script word -> spelling the Voicebox voice should read. Only changes the sound; captions keep the script word."
+  "_how": "script word -> spelling the Voicebox voice should read. Only changes the sound; captions keep the script word.",
+  "Asha": "Ah-sha",
+  "Iyer": "Eye-er",
+  "Mira": "Meera",
+  "Maa": "Mah",
+  "Kabir": "Kabeer",
+  "On the wall there": "On the wall, there",
+  "The cut had let an": "The cut had let, an",
+  "What do you know that no machine": "What do you know, that no machine"
 }
