@@ -1,5 +1,5 @@
 # The Missing Heart (v021): title and thumbnail scores (vidIQ, 2026-12-24, 77 credits used)
-Waiting for the owner to choose. Nothing uploaded.
+Owner chose the painted EMPTY thumbnail and "AMCA: Why India's Stealth Jet Needs an American Engine" (2026-12-24). Nothing uploaded.
 
 | Thumbnail | Score |
 |---|---|

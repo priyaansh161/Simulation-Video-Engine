@@ -36,3 +36,8 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v021-missing-heart/SCRIPT.t
 
 ## For the YouTube description
 - "The engine shown is a simplified illustration, not an exact model of the Kaveri." (No SCHEMATIC label on screen: the owner says it looks like a watermark, 2026-12-23.)
+
+## Rechecked 2026-12-24 (search summaries, pages not opened)
+- AMCA team: chosen (7-8 Dec 2026); no signed contract found, talks expected to end by late December (indiadefencewire.com, thedefencematrix.in). Script says "chosen": holds.
+- Engine with France: no government approval reported (idrw.org, raksha-anirveda.com). Script says "there is a plan": holds.
+- Tejas Mk1A: first five due end of December 2026 or early January 2027, no handover reported yet (thewire.in, indiastrategic.in). The film's waiting-jets line is about February 2026: holds either way.
