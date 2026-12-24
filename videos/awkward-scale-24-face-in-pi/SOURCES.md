@@ -1,5 +1,5 @@
-# The Face in Pi (v023): sources
-Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v023-face-in-pi/SCRIPT.txt`
+# The Face in Pi (v024): sources
+Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v024-face-in-pi/SCRIPT.txt`
 
 Mira, her mother and the photo are **imagined** ("Imagine a woman called Mira"). The library is our picture of pi. The rest is real.
 
