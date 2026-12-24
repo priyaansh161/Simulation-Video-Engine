@@ -104,6 +104,8 @@ def main():
         check_thumb(a.thumbnail, title, pk)
     elif not short:
         warns.append("no --thumbnail given")
+    if not meta.get("tags"): fails.append("no search keywords in tags (RULES #14)")
+    if "#" not in meta.get("description", ""): warns.append("no hashtags; add 2 to 4 if they fit (RULES #14)")
     if not pk.get("promise"): warns.append("packaging.promise missing (one-sentence viewer promise)")
     sc = pk.get("scores", {})
     if "title" not in sc or ("thumbnail" not in sc and not short):
