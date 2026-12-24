@@ -30,12 +30,12 @@ def same(a, b):
 
 def check_title(t):
     if "<" in t or ">" in t: fails.append("title has < or > (upload fails)")
-    if "#" in t: warns.append("title has a hashtag; fine only if vidIQ suggested it (RULES #14)")
+    if "#" in t: warns.append("title has a hashtag; keep it only if it earns the space (RULES #14)")
     if len(t) > 70: fails.append(f"title is {len(t)} chars; it gets cut in the feed (keep under 60)")
     elif len(t) > 60: warns.append(f"title is {len(t)} chars; aim for 40-60")
 
 
-def check_description(d):
+def check_description(d, short=False):
     if "<" in d or ">" in d: fails.append("description has < or >")
     tags = re.findall(r"(?:^|\s)#\w+", d)
     if len(tags) > 15: fails.append(f"{len(tags)} hashtags; YouTube ignores all of them above 15")
@@ -48,7 +48,7 @@ def check_description(d):
         secs = [sum(int(x) * 60 ** i for i, x in enumerate(reversed(s.split(":")))) for s in stamps]
         if len(secs) < 3: fails.append("YouTube needs at least 3 chapters")
         if any(b - a < 10 for a, b in zip(secs, secs[1:])): fails.append("a chapter is under 10 s (YouTube drops them all)")
-    else:
+    elif not short:
         warns.append("no chapters")
     if not re.search(r"^sources?:", d, re.I | re.M): fails.append("no 'Sources:' line (RULES #6)")
     if not re.search(r"\bAI\b", paras[-1]): fails.append("description must end with the AI note (RULES #14)")
@@ -98,21 +98,22 @@ def main():
     pk = meta.get("packaging", {})
     title = meta.get("title", "")
     check_title(title)
-    check_description(meta.get("description", ""))
+    short = pk.get("format") == "short"  # a Short has no chapters and no custom thumbnail
+    check_description(meta.get("description", ""), short)
     if a.thumbnail:
         check_thumb(a.thumbnail, title, pk)
-    else:
+    elif not short:
         warns.append("no --thumbnail given")
     if not pk.get("promise"): warns.append("packaging.promise missing (one-sentence viewer promise)")
     sc = pk.get("scores", {})
-    if "title" not in sc or "thumbnail" not in sc:
+    if "title" not in sc or ("thumbnail" not in sc and not short):
         fails.append("packaging.scores missing: run vidIQ score_title + score_thumbnail on the pick")
     else:
         if sc["title"] < 70: fails.append(f"vidIQ title score {sc['title']} < 70")
-        if sc["thumbnail"] < 50: warns.append(f"vidIQ thumbnail score {sc['thumbnail']} < 50; try another variant")
+        if not short and sc["thumbnail"] < 50: warns.append(f"vidIQ thumbnail score {sc['thumbnail']} < 50; try another variant")
     base = Path(a.metadata).parent
     v = [x for x in pk.get("thumb_variants", []) if (base / x).exists()]
-    if len(v) < 2: warns.append("fewer than 2 extra thumbnails for Studio Test & Compare")
+    if len(v) < 2 and not short: warns.append("fewer than 2 extra thumbnails for Studio Test & Compare")
 
     for w in warns: print("WARN", w)
     for f in fails: print("FAIL", f)
