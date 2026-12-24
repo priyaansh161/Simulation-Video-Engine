@@ -1,0 +1,490 @@
+1
+00:00:00,900 --> 00:00:03,963
+This is pi, written in ones and zeros.
+
+2
+00:00:04,433 --> 00:00:05,928
+It looks like noise.
+
+3
+00:00:05,971 --> 00:00:09,764
+But almost three million
+digits in, it does this.
+
+4
+00:00:11,759 --> 00:00:13,529
+It smiles at you.
+
+5
+00:00:14,386 --> 00:00:16,246
+Nobody drew that face.
+
+6
+00:00:16,796 --> 00:00:20,686
+We found it with a computer, and
+then we checked it a second way.
+
+7
+00:00:21,272 --> 00:00:22,792
+And pi never ends.
+
+8
+00:00:23,392 --> 00:00:26,415
+So if one face is in there, is yours?
+
+9
+00:00:27,570 --> 00:00:29,290
+You may have heard that it is.
+
+10
+00:00:29,690 --> 00:00:34,590
+Every photo ever taken, every
+film, even your phone number,
+
+11
+00:00:34,630 --> 00:00:37,170
+all hiding inside one number.
+
+12
+00:00:37,541 --> 00:00:40,241
+So let's send somebody in to look.
+
+13
+00:00:41,861 --> 00:00:44,141
+Imagine a woman called Mira.
+
+14
+00:00:44,791 --> 00:00:47,541
+Last week her phone fell into the sea.
+
+15
+00:00:47,801 --> 00:00:50,841
+On it was the only photo
+of her mother laughing,
+
+16
+00:00:50,914 --> 00:00:53,874
+with mango juice all down one sleeve.
+
+17
+00:00:54,401 --> 00:00:56,441
+Her mother died in the spring.
+
+18
+00:00:57,141 --> 00:00:58,506
+There is no copy.
+
+19
+00:01:00,163 --> 00:01:04,593
+But a photo on a phone is just
+a long row of ones and zeros.
+
+20
+00:01:04,743 --> 00:01:08,793
+And pi is an endless
+row of ones and zeros.
+
+21
+00:01:09,022 --> 00:01:14,269
+So the same row, the same photo,
+could be waiting somewhere inside pi.
+
+22
+00:01:15,201 --> 00:01:16,661
+Mira goes in.
+
+23
+00:01:18,499 --> 00:01:20,609
+Picture pi as a library.
+
+24
+00:01:21,189 --> 00:01:25,337
+The digits fill every page,
+and the corridor has no end.
+
+25
+00:01:25,521 --> 00:01:28,234
+At first, it is almost too easy.
+
+26
+00:01:28,411 --> 00:01:30,511
+She looks for her mother's birthday.
+
+27
+00:01:30,931 --> 00:01:33,324
+Day, month, year, six digits.
+
+28
+00:01:33,714 --> 00:01:34,814
+There it is.
+
+29
+00:01:34,993 --> 00:01:36,748
+Yours is there too.
+
+30
+00:01:37,093 --> 00:01:41,471
+We looked for every possible birthday,
+and every one of them turned up within
+
+31
+00:01:41,511 --> 00:01:43,186
+eleven million digits.
+
+32
+00:01:43,796 --> 00:01:46,176
+But a date is only six digits.
+
+33
+00:01:46,536 --> 00:01:49,131
+So she turns letters into ones and zeros,
+
+34
+00:01:49,171 --> 00:01:50,959
+and looks for words.
+
+35
+00:01:51,044 --> 00:01:52,924
+She finds home .
+
+36
+00:01:52,964 --> 00:01:54,538
+She finds love .
+
+37
+00:01:54,817 --> 00:01:57,350
+And just three thousand
+digits from the door,
+
+38
+00:01:57,390 --> 00:01:59,040
+she finds Maa .
+
+39
+00:02:01,871 --> 00:02:05,701
+It feels as if the universe
+is talking to her.
+
+40
+00:02:06,299 --> 00:02:09,424
+But a word is tiny, and
+she came for a face.
+
+41
+00:02:09,729 --> 00:02:11,884
+So she asks for a picture.
+
+42
+00:02:12,533 --> 00:02:16,838
+The smiling face was five
+dots wide and five dots tall.
+
+43
+00:02:17,433 --> 00:02:19,883
+Mira asks for one more dot each way.
+
+44
+00:02:19,924 --> 00:02:23,064
+But the search gets two
+thousand times longer.
+
+45
+00:02:23,700 --> 00:02:25,710
+She asks for one more dot.
+
+46
+00:02:26,260 --> 00:02:30,340
+Now she should expect to read more than
+half of all the pi that humans have
+
+47
+00:02:30,380 --> 00:02:31,835
+ever worked out.
+
+48
+00:02:31,914 --> 00:02:35,234
+That is three hundred and
+fourteen trillion digits.
+
+49
+00:02:35,794 --> 00:02:39,174
+The computer that did it
+ran for almost four months.
+
+50
+00:02:39,376 --> 00:02:42,409
+All that, for a picture seven dots wide.
+
+51
+00:02:43,693 --> 00:02:46,798
+Her mother's photo is millions of dots.
+
+52
+00:02:48,231 --> 00:02:49,581
+Then it gets worse.
+
+53
+00:02:49,811 --> 00:02:52,131
+Is the photo even in here?
+
+54
+00:02:52,594 --> 00:02:54,574
+Mathematicians think so.
+
+55
+00:02:55,174 --> 00:02:59,082
+As far as anyone has looked, the
+digits fall like a fair dice,
+
+56
+00:02:59,122 --> 00:03:00,651
+thrown forever.
+
+57
+00:03:01,071 --> 00:03:04,384
+Throw forever, and
+everything should turn up.
+
+58
+00:03:04,704 --> 00:03:06,684
+But nobody has proved it.
+
+59
+00:03:07,184 --> 00:03:10,824
+We can't even prove that pi
+never runs out of sevens.
+
+60
+00:03:10,901 --> 00:03:13,334
+Somewhere beyond the last digit we know,
+
+61
+00:03:13,374 --> 00:03:15,234
+the sevens could just stop.
+
+62
+00:03:16,734 --> 00:03:18,934
+Hardly anyone believes they do.
+
+63
+00:03:19,334 --> 00:03:21,584
+Nobody can promise you they don't.
+
+64
+00:03:21,821 --> 00:03:25,451
+So Mira is walking towards
+a photo that may not exist,
+
+65
+00:03:25,594 --> 00:03:27,814
+down a corridor that never ends.
+
+66
+00:03:33,004 --> 00:03:35,084
+Then she finds a door.
+
+67
+00:03:35,561 --> 00:03:40,794
+In the nineties, mathematicians found
+something that was thought to be impossible.
+
+68
+00:03:41,344 --> 00:03:44,479
+A formula that opens pi
+at a page far ahead,
+
+69
+00:03:44,519 --> 00:03:47,258
+without reading the pages before it.
+
+70
+00:03:47,424 --> 00:03:49,104
+She doesn't have to walk.
+
+71
+00:03:49,364 --> 00:03:51,924
+All she needs is the page number.
+
+72
+00:03:53,107 --> 00:03:57,950
+So how long is the page number,
+for one ordinary phone photo?
+
+73
+00:03:58,298 --> 00:04:00,678
+About two and a half million digits.
+
+74
+00:04:01,418 --> 00:04:05,885
+Read it aloud, one digit every second,
+and you would be talking for a month,
+
+75
+00:04:05,925 --> 00:04:07,435
+day and night.
+
+76
+00:04:07,632 --> 00:04:12,265
+Written down, it fills about as
+much space as the photo itself.
+
+77
+00:04:12,825 --> 00:04:17,198
+To find the picture, she would need as
+much information as the picture she
+
+78
+00:04:17,238 --> 00:04:18,338
+lost.
+
+79
+00:04:21,898 --> 00:04:23,943
+But say she gets there anyway.
+
+80
+00:04:24,348 --> 00:04:27,166
+She opens the right page,
+and there is her mother,
+
+81
+00:04:27,206 --> 00:04:28,306
+laughing.
+
+82
+00:04:29,176 --> 00:04:31,256
+Then she turns to another page.
+
+83
+00:04:31,816 --> 00:04:35,657
+The same photo, but the
+eyes are the wrong colour.
+
+84
+00:04:35,850 --> 00:04:40,603
+On another, her mother is laughing
+beside a man Mira has never seen.
+
+85
+00:04:40,844 --> 00:04:42,719
+On another, she is old.
+
+86
+00:04:43,324 --> 00:04:45,324
+Older than she ever lived to be.
+
+87
+00:04:48,480 --> 00:04:52,160
+Because if pi holds everything,
+it holds these too.
+
+88
+00:04:52,493 --> 00:04:57,020
+Every photo that was real, and
+countless more that never happened.
+
+89
+00:04:57,060 --> 00:05:00,190
+And nothing on the page
+says which is which.
+
+90
+00:05:00,640 --> 00:05:03,770
+The number has no idea who her mother was.
+
+91
+00:05:04,829 --> 00:05:06,169
+But Mira does.
+
+92
+00:05:06,539 --> 00:05:10,796
+The mango juice, the sleeve,
+the joke that made her laugh.
+
+93
+00:05:11,346 --> 00:05:14,714
+Out of all those pages, only
+she can point to one and say,
+
+94
+00:05:14,754 --> 00:05:16,202
+that was the day.
+
+95
+00:05:18,173 --> 00:05:21,018
+So she comes home without the photo.
+
+96
+00:05:21,401 --> 00:05:24,694
+She washes her face, and
+looks up at the mirror.
+
+97
+00:05:24,894 --> 00:05:26,184
+And she stops.
+
+98
+00:05:28,275 --> 00:05:30,255
+She has her mother's eyes.
+
+99
+00:05:31,354 --> 00:05:33,849
+And in the middle of each one is a small,
+
+100
+00:05:33,889 --> 00:05:35,156
+dark circle.
+
+101
+00:05:35,504 --> 00:05:38,497
+Wherever there is a circle, there is pi.
+
+102
+00:05:38,967 --> 00:05:42,007
+It is in the rings that
+rain makes on a pond.
+
+103
+00:05:42,537 --> 00:05:45,351
+It is in Einstein's equation for gravity,
+
+104
+00:05:45,391 --> 00:05:48,291
+the same gravity that
+holds you to the ground.
+
+105
+00:05:49,128 --> 00:05:51,612
+So is your face inside pi?
+
+106
+00:05:52,188 --> 00:05:52,908
+Probably.
+
+107
+00:05:52,948 --> 00:05:55,168
+But nobody will ever find it.
+
+108
+00:05:55,661 --> 00:05:58,091
+Go and look in a mirror instead.
+
+109
+00:05:59,310 --> 00:06:01,854
+You may never find your face in pi.
+
+110
+00:06:02,310 --> 00:06:04,795
+But pi has been in your
+face the whole time,
+
+111
+00:06:04,835 --> 00:06:06,655
+looking back at you.
+
+112
+00:06:12,480 --> 00:06:13,440
+Mostly Unpacked.
+
+113
+00:06:13,480 --> 00:06:15,580
+The world's biggest stories, opened up.
