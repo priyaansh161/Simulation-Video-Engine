@@ -10,7 +10,7 @@ import urllib.request
 
 # credits per character of text (Flash/Turbo models are half price; v2/v3/v4 are 1 per char)
 PER_CHAR = {"eleven_flash_v2_5": 0.5, "eleven_turbo_v2_5": 0.5, "eleven_flash_v2": 0.5}
-SFX_PER_SEC = 20          # with explicit duration; auto-duration is ~200 credits per generation
+SFX_PER_SEC = 40          # with explicit duration (ElevenLabs docs, checked 2026-12-24); auto-duration is ~200 credits per generation
 SFX_AUTO = 200
 MUSIC_PER_SEC = 20        # rough guess, NOT official; the real cost is printed after the run
 
