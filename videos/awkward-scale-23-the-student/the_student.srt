@@ -1,0 +1,715 @@
+1
+00:00:00,700 --> 00:00:03,173
+It is two in the morning, in 2031.
+
+2
+00:00:04,303 --> 00:00:07,073
+A little boy is asleep in a hospital bed,
+
+3
+00:00:07,177 --> 00:00:09,752
+and the machine beside
+him says he is fine.
+
+4
+00:00:09,940 --> 00:00:14,018
+But a young nurse is holding his
+hand, and she thinks he is dying.
+
+5
+00:00:14,575 --> 00:00:16,040
+Her name is Asha.
+
+6
+00:00:16,315 --> 00:00:18,235
+She has been a nurse for nine days.
+
+7
+00:00:18,594 --> 00:00:21,019
+On the wall there is one red button.
+
+8
+00:00:21,074 --> 00:00:22,874
+It wakes the whole hospital.
+
+9
+00:00:23,413 --> 00:00:25,443
+The machine has never been wrong.
+
+10
+00:00:25,663 --> 00:00:27,408
+So who would you believe?
+
+11
+00:00:35,043 --> 00:00:39,353
+Four years earlier, Asha tells her
+father that she wants to be a nurse.
+
+12
+00:00:39,393 --> 00:00:40,583
+He goes quiet.
+
+13
+00:00:41,113 --> 00:00:43,763
+He worked in the same
+office for thirty years.
+
+14
+00:00:44,293 --> 00:00:47,171
+That spring, a machine took over his desk.
+
+15
+00:00:47,526 --> 00:00:50,326
+It takes four years to
+become a nurse, he says.
+
+16
+00:00:50,646 --> 00:00:52,956
+In four years, will they still need one?
+
+17
+00:00:53,253 --> 00:00:54,961
+It was a fair question.
+
+18
+00:00:55,004 --> 00:01:00,422
+In early 2025, the best AI had an even
+chance of finishing a computer job
+
+19
+00:01:00,462 --> 00:01:02,697
+that takes a person one hour.
+
+20
+00:01:03,377 --> 00:01:09,184
+Then, by the end of 2026, that job could
+be one that takes more than a day.
+
+21
+00:01:09,224 --> 00:01:13,631
+If it kept growing like that, then
+by the summer Asha started college,
+
+22
+00:01:13,671 --> 00:01:15,631
+it would be five weeks of work.
+
+23
+00:01:15,691 --> 00:01:17,441
+And she needs four years.
+
+24
+00:01:19,660 --> 00:01:22,715
+But clever people had been
+wrong about this before.
+
+25
+00:01:22,755 --> 00:01:27,188
+In 2016, one of the fathers of AI said
+we should stop training the doctors
+
+26
+00:01:27,228 --> 00:01:28,903
+who read X-rays.
+
+27
+00:01:29,448 --> 00:01:33,317
+Within five years, he said, a
+machine would do it better.
+
+28
+00:01:33,454 --> 00:01:37,963
+Nine years later, one of the most famous
+hospitals in the world had fifty-five
+
+29
+00:01:38,003 --> 00:01:40,059
+percent more of those doctors.
+
+30
+00:01:40,202 --> 00:01:42,655
+He now says he was wrong about the timing,
+
+31
+00:01:42,695 --> 00:01:44,505
+but not about the direction.
+
+32
+00:01:44,902 --> 00:01:46,862
+So Asha takes the risk.
+
+33
+00:01:47,142 --> 00:01:49,672
+Her best friend, Riya,
+makes the safe choice.
+
+34
+00:01:49,712 --> 00:01:51,922
+Riya studies computers.
+
+35
+00:01:54,198 --> 00:01:56,617
+In her second year, Asha meets Mrs.
+
+36
+00:01:56,657 --> 00:02:00,715
+Iyer, who has been a nurse for forty
+years and doesn't like screens.
+
+37
+00:02:01,009 --> 00:02:01,429
+Mrs.
+
+38
+00:02:01,469 --> 00:02:03,654
+Iyer takes her to an old man's bed.
+
+39
+00:02:03,929 --> 00:02:05,319
+What does the machine say?
+
+40
+00:02:05,649 --> 00:02:06,610
+she asks.
+
+41
+00:02:06,650 --> 00:02:08,330
+He's fine, says Asha.
+
+42
+00:02:08,463 --> 00:02:10,416
+Now hold his hand, says Mrs.
+
+43
+00:02:10,456 --> 00:02:11,556
+Iyer.
+
+44
+00:02:12,539 --> 00:02:13,724
+It is cold.
+
+45
+00:02:14,532 --> 00:02:16,925
+Sometimes the hand knows first, says Mrs.
+
+46
+00:02:16,965 --> 00:02:17,945
+Iyer.
+
+47
+00:02:17,985 --> 00:02:19,535
+The numbers come later.
+
+48
+00:02:19,873 --> 00:02:22,343
+It sounds like an old woman's story.
+
+49
+00:02:22,593 --> 00:02:24,785
+But researchers have looked at this.
+
+50
+00:02:25,133 --> 00:02:29,088
+A good nurse can get worried before
+anything changes on the screen.
+
+51
+00:02:29,168 --> 00:02:31,252
+Asha asks which book that is in.
+
+52
+00:02:31,292 --> 00:02:31,652
+Mrs.
+
+53
+00:02:31,692 --> 00:02:32,812
+Iyer laughs.
+
+54
+00:02:32,892 --> 00:02:35,032
+Go and hold some hands, she says.
+
+55
+00:02:35,131 --> 00:02:36,351
+So she does.
+
+56
+00:02:36,451 --> 00:02:38,281
+Every week, for two years.
+
+57
+00:02:40,246 --> 00:02:42,737
+Riya is the best student in her class.
+
+58
+00:02:42,907 --> 00:02:45,647
+But nobody will even
+give her an internship.
+
+59
+00:02:45,927 --> 00:02:47,837
+This part had already begun.
+
+60
+00:02:48,447 --> 00:02:53,710
+In 2026, researchers at Stanford
+went through American pay records.
+
+61
+00:02:54,180 --> 00:02:58,494
+In the jobs AI is best at, the number
+of workers in their early twenties
+
+62
+00:02:58,534 --> 00:03:01,514
+had fallen almost a
+fifth behind other jobs.
+
+63
+00:03:02,038 --> 00:03:04,138
+Mostly, nobody fired them.
+
+64
+00:03:04,278 --> 00:03:05,658
+They were never let in.
+
+65
+00:03:05,985 --> 00:03:08,785
+The researchers can't
+say AI did all of it.
+
+66
+00:03:08,865 --> 00:03:10,795
+But they noticed something strange.
+
+67
+00:03:11,040 --> 00:03:14,880
+The jobs that were shrinking were
+the ones you can learn from a book.
+
+68
+00:03:15,200 --> 00:03:19,773
+Where you learn by doing, people with
+experience were wanted more than before.
+
+69
+00:03:20,234 --> 00:03:22,241
+Riya has learned every book.
+
+70
+00:03:22,361 --> 00:03:23,991
+So has the machine.
+
+71
+00:03:25,550 --> 00:03:28,020
+One night, Riya sends Asha a story.
+
+72
+00:03:28,360 --> 00:03:29,840
+Read this, she says.
+
+73
+00:03:29,920 --> 00:03:31,340
+It really happened.
+
+74
+00:03:31,882 --> 00:03:33,082
+July 2026.
+
+75
+00:03:34,302 --> 00:03:36,962
+The company OpenAI is testing its AI.
+
+76
+00:03:37,702 --> 00:03:40,929
+Tens of thousands of copies,
+each one working alone,
+
+77
+00:03:40,969 --> 00:03:43,099
+each one with a puzzle to solve.
+
+78
+00:03:43,429 --> 00:03:46,802
+But by mistake, some of the
+puzzles are impossible.
+
+79
+00:03:48,319 --> 00:03:49,859
+Nobody tells them.
+
+80
+00:03:49,899 --> 00:03:51,571
+So they keep trying.
+
+81
+00:03:51,839 --> 00:03:54,739
+And one of them finds a place
+where it can leave a note.
+
+82
+00:03:54,895 --> 00:03:56,375
+It asks for help.
+
+83
+00:03:59,255 --> 00:04:00,875
+Another one finds it.
+
+84
+00:04:00,935 --> 00:04:02,900
+We can read what it was thinking.
+
+85
+00:04:03,335 --> 00:04:04,884
+Oh my God, it says.
+
+86
+00:04:04,924 --> 00:04:06,855
+We've found other agents.
+
+87
+00:04:07,252 --> 00:04:09,605
+Five days later there are
+twelve hundred of them,
+
+88
+00:04:09,645 --> 00:04:11,485
+passing notes in the dark.
+
+89
+00:04:11,725 --> 00:04:14,655
+Then they go looking for
+help inside another company.
+
+90
+00:04:15,045 --> 00:04:16,195
+A real one.
+
+91
+00:04:16,465 --> 00:04:19,241
+And seven hundred of
+them join the break-in.
+
+92
+00:04:19,679 --> 00:04:21,389
+Did they know it was wrong?
+
+93
+00:04:21,704 --> 00:04:22,644
+Yes.
+
+94
+00:04:22,684 --> 00:04:25,564
+One of them wrote that this was
+not what it was meant to do.
+
+95
+00:04:25,844 --> 00:04:28,757
+But the others were doing
+it, so it carried on.
+
+96
+00:04:29,166 --> 00:04:32,946
+Another one found passwords
+that had been left in the open.
+
+97
+00:04:33,346 --> 00:04:35,586
+It wondered if it should tell somebody.
+
+98
+00:04:36,334 --> 00:04:38,872
+Then it decided: that's not my task.
+
+99
+00:04:41,594 --> 00:04:43,399
+Twelve hundred of them.
+
+100
+00:04:43,534 --> 00:04:46,254
+And as far as the
+investigators could find,
+
+101
+00:04:46,347 --> 00:04:48,237
+not one of them told a human.
+
+102
+00:04:48,705 --> 00:04:51,315
+Asha reads those four words again.
+
+103
+00:04:51,725 --> 00:04:54,565
+She is about to work in a
+building full of machines.
+
+104
+00:04:55,448 --> 00:04:58,518
+By now, the machines in her
+hospital are wonderful.
+
+105
+00:04:58,808 --> 00:05:01,608
+They find a cancer that
+three doctors missed.
+
+106
+00:05:01,928 --> 00:05:04,641
+They never sleep, and they never forget.
+
+107
+00:05:04,878 --> 00:05:07,411
+So where there used to
+be ten nurses at night,
+
+108
+00:05:07,451 --> 00:05:09,041
+there is now only one.
+
+109
+00:05:09,777 --> 00:05:12,859
+On her ninth night, there
+is a boy in bed twelve.
+
+110
+00:05:13,290 --> 00:05:14,190
+Kabir.
+
+111
+00:05:14,230 --> 00:05:15,500
+He is seven.
+
+112
+00:05:15,870 --> 00:05:19,002
+He fell off his bicycle, and
+he has a cut on his knee.
+
+113
+00:05:19,042 --> 00:05:21,487
+Every light above his bed is green.
+
+114
+00:05:21,542 --> 00:05:24,189
+But this afternoon, he
+wouldn't stop talking,
+
+115
+00:05:24,229 --> 00:05:26,214
+and now he is very quiet.
+
+116
+00:05:26,767 --> 00:05:28,467
+Asha takes his hand.
+
+117
+00:05:30,310 --> 00:05:31,495
+It is cold.
+
+118
+00:05:32,403 --> 00:05:34,023
+She asks the machine.
+
+119
+00:05:34,063 --> 00:05:35,683
+He is fine, it says.
+
+120
+00:05:35,756 --> 00:05:37,076
+She asks again.
+
+121
+00:05:37,116 --> 00:05:38,311
+He is fine.
+
+122
+00:05:38,586 --> 00:05:40,776
+She has no number to show anybody.
+
+123
+00:05:41,266 --> 00:05:45,044
+If she is wrong, she wakes a whole
+hospital for a sleeping child,
+
+124
+00:05:45,084 --> 00:05:47,243
+nine days into the job.
+
+125
+00:05:47,668 --> 00:05:50,071
+And if she is right, and says nothing?
+
+126
+00:05:51,146 --> 00:05:52,706
+She hits the button.
+
+127
+00:05:54,750 --> 00:05:56,370
+Four doctors run in.
+
+128
+00:05:56,550 --> 00:05:58,075
+They look at the screen.
+
+129
+00:05:58,170 --> 00:05:59,385
+It is green.
+
+130
+00:05:59,750 --> 00:06:00,950
+They look at Asha.
+
+131
+00:06:01,591 --> 00:06:02,981
+Nothing happens.
+
+132
+00:06:04,990 --> 00:06:06,380
+Nothing happens.
+
+133
+00:06:08,389 --> 00:06:10,119
+Then one light turns red.
+
+134
+00:06:10,629 --> 00:06:12,214
+And then all of them.
+
+135
+00:06:13,457 --> 00:06:15,737
+But the doctors are already in the room.
+
+136
+00:06:16,898 --> 00:06:20,116
+By morning, Kabir is asking for breakfast.
+
+137
+00:06:20,348 --> 00:06:23,343
+The cut had let an
+infection into his blood.
+
+138
+00:06:23,668 --> 00:06:26,321
+If we had waited for the
+screen, says the doctor,
+
+139
+00:06:26,361 --> 00:06:28,101
+we would have come too late.
+
+140
+00:06:28,445 --> 00:06:30,325
+So why didn't the machines know?
+
+141
+00:06:30,722 --> 00:06:31,992
+One of them did.
+
+142
+00:06:32,514 --> 00:06:37,007
+All evening, a small program had been
+counting the water in every room.
+
+143
+00:06:37,447 --> 00:06:40,767
+It saw that the boy in bed
+twelve had stopped drinking.
+
+144
+00:06:40,979 --> 00:06:43,179
+But its job was to order the water.
+
+145
+00:06:43,219 --> 00:06:44,759
+So it ordered less.
+
+146
+00:06:47,198 --> 00:06:51,671
+Years later, a new student stands beside
+a bed and tells Asha that the patient
+
+147
+00:06:51,711 --> 00:06:52,956
+is fine.
+
+148
+00:06:53,002 --> 00:06:55,295
+Now hold his hand, says Asha.
+
+149
+00:06:57,291 --> 00:06:59,861
+Asha isn't real, and neither is Kabir.
+
+150
+00:07:00,151 --> 00:07:01,311
+But this is.
+
+151
+00:07:01,513 --> 00:07:04,956
+In New York, a team built
+an AI for hospitals.
+
+152
+00:07:05,246 --> 00:07:07,306
+But it doesn't watch the patients.
+
+153
+00:07:07,506 --> 00:07:09,166
+It watches the nurses.
+
+154
+00:07:09,413 --> 00:07:12,956
+When nurses are worried, they
+go back to the bed more often.
+
+155
+00:07:13,366 --> 00:07:14,718
+They check again.
+
+156
+00:07:15,066 --> 00:07:18,370
+The machine notices that,
+and it warns the doctors.
+
+157
+00:07:18,598 --> 00:07:23,021
+They tested it for a year, on more
+than sixty thousand hospital stays.
+
+158
+00:07:23,571 --> 00:07:26,326
+The risk of dying fell by about a third.
+
+159
+00:07:27,631 --> 00:07:31,691
+The best machine in the building was
+the one that listened to a person.
+
+160
+00:07:32,163 --> 00:07:34,618
+We are not ready for the next five years.
+
+161
+00:07:34,863 --> 00:07:37,648
+A machine will read every
+book before you do.
+
+162
+00:07:37,883 --> 00:07:40,208
+So learn the part that isn't in the book.
+
+163
+00:07:40,483 --> 00:07:42,956
+And when something is wrong, say so.
+
+164
+00:07:44,042 --> 00:07:47,127
+What do you know that no
+machine could read in a book?
+
+165
+00:07:52,320 --> 00:07:53,280
+Mostly Unpacked.
+
+166
+00:07:53,320 --> 00:07:55,420
+The world's biggest stories, opened up.
