@@ -1,6 +1,6 @@
 # The Student: narration
 
-Voice: the owner's own (`scripts/own_voice.py`, free). Text = SCRIPT.txt in the explainer repo, script approved by the owner 2026-12-24.
+Voice: Heart, Voicebox (`scripts/voicebox_voice.py --voice af_heart`, free; owner approved 2026-12-24). Text = SCRIPT.txt in the explainer repo, script approved by the owner 2026-12-24.
 
 
 ## 1 THE BUTTON

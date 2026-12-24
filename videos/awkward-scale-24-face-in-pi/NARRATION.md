@@ -1,4 +1,4 @@
-# The Face in Pi (v024): narration, owner's own voice
+# The Face in Pi (v024): narration. Voice: George, Voicebox (`bm_george`, free; owner approved 2026-12-24)
 
 
 ## 1 THE FACE
