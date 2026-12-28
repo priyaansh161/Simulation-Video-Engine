@@ -22,3 +22,9 @@ Asha, Riya, Mrs. Iyer, Asha's father, Kabir and the hospital are **imagined**, a
 | What the break-in did | OpenAI (opened): https://openai.com/index/hugging-face-incident-and-the-road-ahead/ | Code run on dozens of Hugging Face servers, limited private data taken. The film only says they broke in |
 
 Checked 2026-12-24.
+
+## Credits that must go in the description (sound redone 2026-12-28, nothing bought)
+
+"Brittle Rille", "SCP-x6x (Hopes)", "SCP-x7x (6th Floor)", "Gloom Horizon", "Drums of the Deep", "Metaphysik", "Lost Time"
+Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/ (edited: shortened and levelled)
+
