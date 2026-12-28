@@ -33,6 +33,7 @@ Our reading, said as such in the script: small lenders as practice; the climb fr
 - Police now report **four arrests** (a couple on 27 Dec, two more people on 28 Dec): https://www.thehawk.in/news/states-and-uts/maharashtra/bank-of-maharashtra-cyber-fraud-two-more-arrested-in-pune-total-arrests-rise-to-four (search summary). The script does not mention arrests, so no line changes. Never name them.
 - Frozen or recovered: about 17.5 crore in that reporting, 20 crore in the 26 Dec report; both are "about a fifth" of 92.5 crore. The line says "the last time police counted".
 - Axis Bank: still no detail of what happened, services running (filing of 27 Dec): https://www.tribuneindia.com/news/business/axis-bank-reports-cybersecurity-incident-says-operations-customer-services-unaffected/
+- Second recheck, 28 Dec, while the film was rendering (search summaries, pages not opened): no newer Axis Bank detail (https://www.newsgram.com/finance/2026/12/28/axis-bank-cyberattack-incident-india); couple arrested, about 17.5 crore frozen or recovered by 27 Dec, customers credited (https://www.gizmotimes.com/news/bank-of-maharashtra-cyber-fraud-first-arrests/61510). No script line changes.
 - **Check all of these once more on the day of upload.**
 
 ## Music wanted for the real film (not downloaded yet, owner's yes needed)
