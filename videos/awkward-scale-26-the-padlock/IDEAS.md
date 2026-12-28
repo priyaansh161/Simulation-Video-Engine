@@ -1,5 +1,7 @@
 # v026: three ways to tell it (owner picks one)
 
+**Set aside 2026-12-28: the owner chose bank cyber attacks for v026 (`../awkward-scale-26-ninety-two-crore/`). Kept for a later video.**
+
 ## A. The man who opened the bank cards (recommended)
 - **Question:** he opened the lock on France's bank cards. Would the banks thank him, or put him on trial?
 - **First ten seconds:** "Paris, 1998. The morning rush. A man puts a bank card into a Metro ticket machine, and the machine says yes. But no bank made this card. He made it himself."
