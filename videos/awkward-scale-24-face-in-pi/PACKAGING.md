@@ -1,5 +1,5 @@
 # The Face in Pi (v024): title and thumbnail scores (vidIQ, 2026-12-24, 72 credits used)
-**Waiting for the owner's choice.** Nothing uploaded.
+Owner chose `thumb_v_vidiq.jpg` with "We Found a Face Hidden Inside Pi" (2026-12-28). Nothing uploaded.
 
 | Thumbnail (scored with "We Found a Face Hidden Inside Pi") | Score |
 |---|---|
