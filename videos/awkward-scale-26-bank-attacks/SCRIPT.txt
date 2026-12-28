@@ -53,13 +53,13 @@ That is the strange thing about this machine. It can open a bank from anywhere. 
 # 6 THE LIST GROWS
 By now, every bank is watching. It doesn't stop.
 The day before Christmas, Bank of India switches off online transfers. The same day, another bank reports payments its customers never made.
-Then Sunday, the twenty-seventh of December. Axis Bank, one of the biggest private banks in the country, tells the stock exchange it has found an incident too.
+Then Sunday, the twenty-seventh of December. Axis Bank, India's third largest private bank, tells the stock exchange it has found an incident too.
 It says its services are running normally. It doesn't say what happened.
 Is it all one gang? Nobody has shown that. But look at the direction. First, lenders you had never heard of. Then a government bank. Now, a name that may be on the card in your pocket.
 # 7 YOUR MONEY
 So, is your money next?
 At Bank of Maharashtra, the customers were paid back. The bank put the money in itself. But the last time police counted, only about a fifth of the stolen money had been frozen.
-And from this January, the rule is on your side. If the bank is at fault, you owe nothing. If it's nobody's fault but the thief's, tell your bank within five days.
+And from this January, the rule is on your side. If the bank's own system was broken into, you owe nothing. If the break-in was somewhere else, tell your bank within five days, and you still owe nothing.
 But you can only report what you have seen.
 Think about who stopped the ninety-two crore. The bank had computers, and passwords, and two keys on every payment.
 And it was caught in one office in Pune, because somebody read a message, and didn't ignore it.
