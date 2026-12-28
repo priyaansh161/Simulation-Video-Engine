@@ -28,3 +28,12 @@ Tier 1 = official or original, 2 = established reporting, 3-4 = weaker. "via Tec
 | S22 | RBI rule from 1 Jan 2027: nothing owed if the bank is at fault; for a third-party breach, report within five calendar days. Commercial banks | https://www.medianama.com/2026/06/223-rbi-final-amendment-directions-limiting-customer-liability-digital-transactions-effect-2027/ | 2 | report read in full: a security breach at the bank counts as the bank's fault, nothing owed whenever it is reported |
 
 Our reading, said as such in the script: small lenders as practice; the climb from small to big. Axis = third largest private bank by total assets, March 2026 (board report, via https://www.indiainfoline.com/company/axis-bank-ltd/reports/directors-report, search summary). S10's advisory was about payments run through technology providers, so the script says "this kind of trick".
+
+## Recheck before recording, 2026-12-28 evening
+- Police now report **four arrests** (a couple on 27 Dec, two more people on 28 Dec): https://www.thehawk.in/news/states-and-uts/maharashtra/bank-of-maharashtra-cyber-fraud-two-more-arrested-in-pune-total-arrests-rise-to-four (search summary). The script does not mention arrests, so no line changes. Never name them.
+- Frozen or recovered: about 17.5 crore in that reporting, 20 crore in the 26 Dec report; both are "about a fifth" of 92.5 crore. The line says "the last time police counted".
+- Axis Bank: still no detail of what happened, services running (filing of 27 Dec): https://www.tribuneindia.com/news/business/axis-bank-reports-cybersecurity-incident-says-operations-customer-services-unaffected/
+- **Check all of these once more on the day of upload.**
+
+## Music wanted for the real film (not downloaded yet, owner's yes needed)
+incompetech, Kevin MacLeod, CC BY 4.0, 67.7 MB: Stay the Course, Hidden Wonders, Crypto, Impending Boom, Lost Frontier, Mystery Bazaar, Evening of Chaos, Promises to Keep. The rough version uses stand-ins already in the library.

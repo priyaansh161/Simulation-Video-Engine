@@ -1,5 +1,5 @@
 # Bank attacks (v026): narration
-Voice: **to be chosen by the owner.** Text = SCRIPT.txt in the explainer repo, script approved by the owner 2026-12-28.
+Voice: George, Voicebox (`bm_george`, free; chosen by the owner 2026-12-28). Text = SCRIPT.txt in the explainer repo, script approved by the owner 2026-12-28.
 
 
 ## 1 SEVENTEEN MINUTES
