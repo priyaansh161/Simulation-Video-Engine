@@ -84,7 +84,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 ## Audio
 - Master: two-pass `loudnorm=I=-14:TP=-2.0:LRA=11` + `alimiter=level=disabled:limit=0.80:attack=5:release=50` at 48 kHz (`alimiter` auto-gains unless `level=disabled`) (v8, v10).
 - Keep a -36 dB ambience bridge under dramatic music drops so the silence check passes (v10).
-- SFX master gain ~0.44, ducked ~0.30 under the voice (v10). Lower the outro sting (0.4) in quiet videos (v6).
+- Lower the outro sting (0.4) in quiet videos (v6).
 - Check generated loops for hiss (`volumedetect` full band vs `highpass=3000`) (v2).
 - Line ends must wait for real silence; soft endings fade slowly (`tighten_voice.py` handles it) (v6).
 - Music beds that fade on their own can't loop: `MusicBed` restarts every 160 s with an 8 s crossfade (v6).
@@ -110,7 +110,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - vidIQ thumbnails (2026-12-12): seeding with a real frame + a clear concept beat our hand-made ones (Pi 39 -> 74 "FOUND IT.", AI 36 -> 90 doors "WHAT'S NEXT?"). Busy or 3D-heavy concepts scored low (42-51). YouTube rate-limits thumbnails.set after several changes in a day (429): space out swaps.
 - Audience (to 2026-12-12): India ~79% of views (mostly Shorts, ~21 s avg), US ~11% but watches 2x longer. Exact hours are only in Studio → Analytics → Audience → "When your viewers are on YouTube" (not in the API).
 - (v012) Owner: show icons and simplified logo marks wherever a scene names something with a known symbol (likes on posts, X/Grok/Tesla marks); text boxes are the fallback. Run the director's "icon test".
-- (v012) Owner: music is one unbroken bed. No dips or mutes at designed silences; several cues only with ~4 s equal-power crossfades, levels matched by measured LUFS.
+- Music and effects (owner, 2026-12-28): the unbroken-bed, house-track and fixed-level rules are scrapped; choose the audio for each video (`../Mostly-Unpacked-Explainer-Engine/src/film/ENGINE.md` "Sound").
 - (v012) An always-on DriftLight (two faint pools half a cycle apart, screen blend) passes check_motion for a whole graphic explainer; one pool leaves ~3 s gaps while it is off screen.
 - (v012) Remotion's mix lands near -24 LUFS; finish with a two-pass loudnorm (I=-14, TP=-2, linear; TP=-1.5 can land at -0.9 after AAC) and `-c:v copy` on the single full render.
 - (v012) math_srt.py: the `pauses` block spans lines, so its regex needs re.S (fixed in the explainer repo).
@@ -119,4 +119,3 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 ## Later: the 30-video audience review
 When the channel reaches 25-30 published videos, whoever publishes the 30th flags it to the owner. Then study retention drops, the funnel (impressions → CTR → first 30 s → average view duration → end-screen → subs) and compare lane, topic, length, hook, thumbnail, pacing and builder. Output: keep / stop / try lists applied to RULES.md. Until then, log each video's 48 h and 7 d numbers here. The `retention-audit` and `yt-retention` skills help.
 
-- Audio (owner, 2026-12-21): background music was too loud in v017 (BED_VOL 0.12). Halve it: default BED_VOL 0.06 for every video from now on; the -14 LUFS master then lifts the voice, not the music.

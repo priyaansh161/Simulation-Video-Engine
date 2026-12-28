@@ -1,4 +1,6 @@
-# House music (owner, 2026-12-13)
+# House music (retired as a rule, owner, 2026-12-28)
+
+**Nothing below is a rule any more.** These four beds are only four tracks we happen to own. Choose each video's music for its own story: `../Mostly-Unpacked-Explainer-Engine/src/film/ENGINE.md` "Sound". The rest of this page is kept as a record of how the beds were made.
 
 Music runs **from the first frame to the last with no empty gaps**. It should be felt when it stops and unnoticed while it plays, and it carries the pace. We switch beds by scene; the owner chooses which bed goes on which scene (see "Music map" below).
 

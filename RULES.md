@@ -76,8 +76,8 @@ If a story video and a simulation rule disagree, CRAFT.md wins for the story vid
 ### B6. Sound, voice and pacing
 - At every moment the voice, the picture or the sound is holding the viewer. Never all three idle.
 - Pauses on big beats: about 3-5 s; up to 6-12 s if the picture moves and the sound carries it. A truly empty stretch becomes a labelled fast-forward or gets cut.
-- Music: one unbroken, quiet bed from first frame to last, so the viewer never notices it (owner, 2026-12-12). Never mute or dip it for designed silences; the voice pauses, the music keeps going. Several cues are fine if each crossfades into the next (about 4 s, level-matched by LUFS) with no gap. Swells are fine where nobody speaks.
-- SFX: punchy, every one with a visible source, ducked under the voice.
+- Music: chosen for this video, as many or as few pieces as the story needs; it may swell, drop or stop (owner, 2026-12-28; the one-unbroken-bed rule and the house-track list are scrapped). Details: `../Mostly-Unpacked-Explainer-Engine/src/film/ENGINE.md` "Sound".
+- SFX: real recordings first, each one earns its place, never covering the voice.
 - Narration: ask the owner which voice, every video; suggest free Voicebox voices first, ElevenLabs only if the owner asks (owner, 2026-12-24). Every line mood-tagged with pauses written in, speed 1.0, listen to a 2-3 line sample before the full run.
 
 ### B6b. Channel mix and packaging (owner, 2026-12-12)
