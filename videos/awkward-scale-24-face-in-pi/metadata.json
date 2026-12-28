@@ -19,7 +19,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-28: owner chose title and thumbnail; NOT uploaded, waiting for the owner's word",
+    "status": "2026-12-28: planned for 2026-12-31 17:00 IST; NOT uploaded, waiting for the owner's yes to the new sound",
     "promise": "a real smiling face found in the digits of pi, and an honest answer to whether yours is in there too",
     "keywords": {
       "main": "pi",
@@ -49,5 +49,6 @@
       "Why You Will Never Find Yourself in Pi": 90
     },
     "vidiq_credits_used": 72
-  }
+  },
+  "publishAt": "2026-12-31T11:30:00Z"
 }
