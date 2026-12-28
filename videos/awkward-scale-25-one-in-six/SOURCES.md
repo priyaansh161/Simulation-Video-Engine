@@ -19,3 +19,9 @@
 
 Disclosure: this script was written with Claude, made by Anthropic, a company in the story. Said in the film and to repeat in the description.
 Pictures: the six-chamber drum is a giant machine. Never show a gun aimed at a person.
+
+## Sound credits (the music line must be in the YouTube description)
+
+Music by Kevin MacLeod (incompetech.com): "Satiate - only strings", "SCP-x5x (Outer Thoughts)", "Iron Horse - Distressed", "Magic Forest", "Dama-May", "Anguish", "Crusade - Heavy Industry", "Redletter", "Procession of the King", "Danse Morialta", "Enchanted Journey", "Dark Times", "Impact Lento". Licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/
+
+Effects: public domain (CC0) recordings and sounds made for this channel; no credit needed. List: `public/sfx/cc0/credits.json` in the Explainer Engine.

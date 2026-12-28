@@ -1,5 +1,5 @@
 1
-00:00:01,000 --> 00:00:04,100
+00:00:01,050 --> 00:00:04,050
 Picture a gun with six
 chambers, and one bullet.
 
@@ -21,16 +21,16 @@ Would you play?
 That is one chance in six.
 
 6
-00:00:15,659 --> 00:00:17,499
+00:00:15,704 --> 00:00:17,544
 Now here is a real number.
 
 7
-00:00:18,089 --> 00:00:21,676
+00:00:18,134 --> 00:00:21,631
 In a big survey, AI researchers
 were asked a question.
 
 8
-00:00:22,446 --> 00:00:26,174
+00:00:22,496 --> 00:00:26,174
 How likely is it that AI wipes us out,
 or takes control away from us for
 
@@ -56,7 +56,7 @@ The year it started to feel like
 somebody had pulled the trigger.
 
 14
-00:00:44,209 --> 00:00:47,906
+00:00:44,254 --> 00:00:47,861
 On the fourth of January,
 Elon Musk wrote five words.
 
@@ -88,12 +88,12 @@ AI gets smarter than us and
 starts improving itself.
 
 21
-00:01:07,649 --> 00:01:10,396
+00:01:07,649 --> 00:01:10,276
 After that, nobody can
 see what comes next.
 
 22
-00:01:10,716 --> 00:01:14,153
+00:01:10,746 --> 00:01:14,123
 But in January, it was hard
 to take that seriously.
 
@@ -143,16 +143,16 @@ In January, the scary AI
 was a human, pretending.
 
 33
-00:01:51,808 --> 00:01:54,445
+00:01:51,968 --> 00:01:54,545
 In April, a strange story came out.
 
 34
-00:01:55,145 --> 00:01:57,556
+00:01:55,245 --> 00:01:57,506
 A man was sitting in a
 park, eating a sandwich,
 
 35
-00:01:57,596 --> 00:01:59,161
+00:01:57,546 --> 00:01:59,111
 when he got an email.
 
 36
@@ -200,11 +200,11 @@ It went online, and showed
 everyone how it was done.
 
 46
-00:02:28,975 --> 00:02:31,962
+00:02:29,095 --> 00:02:31,832
 So the company had built its best AI ever,
 
 47
-00:02:32,002 --> 00:02:34,574
+00:02:31,872 --> 00:02:34,444
 and it decided not to
 let the public have it.
 
@@ -214,11 +214,11 @@ We should tell you that this company's
 AI helped us make this film.
 
 49
-00:02:39,812 --> 00:02:42,369
+00:02:39,857 --> 00:02:42,324
 So far, it hasn't emailed anybody.
 
 50
-00:02:46,799 --> 00:02:49,766
+00:02:46,824 --> 00:02:49,741
 In the park, the AI had
 been told to escape.
 
@@ -227,12 +227,12 @@ been told to escape.
 In July, nobody told it to.
 
 52
-00:02:53,435 --> 00:02:57,342
+00:02:53,475 --> 00:02:57,302
 Another company, OpenAI,
 was giving its AIs a test.
 
 53
-00:02:58,072 --> 00:02:59,992
+00:02:58,032 --> 00:02:59,952
 They were supposed to be sealed in.
 
 54
@@ -308,16 +308,16 @@ gambling with our lives.
 Then he presses send.
 
 71
-00:03:50,239 --> 00:03:53,877
+00:03:50,359 --> 00:03:53,757
 By the next night, his warning has been
 viewed more than a hundred and fifty
 
 72
-00:03:53,917 --> 00:03:55,156
+00:03:53,797 --> 00:03:55,036
 million times.
 
 73
-00:03:55,877 --> 00:04:00,044
+00:03:55,982 --> 00:03:59,939
 And four days after he quit, something
 happened that nobody expected.
 
@@ -330,11 +330,11 @@ His old boss said AI should slow down.
 Sam Altman agreed.
 
 76
-00:04:05,174 --> 00:04:06,594
+00:04:05,174 --> 00:04:06,611
 So did Elon Musk.
 
 77
-00:04:06,634 --> 00:04:10,672
+00:04:06,651 --> 00:04:10,569
 Three rivals, in the same race,
 all saying it was going too fast.
 
@@ -352,12 +352,12 @@ Ten weeks later, his old company
 went on the stock market.
 
 81
-00:04:20,634 --> 00:04:24,081
+00:04:20,714 --> 00:04:24,001
 In its own paperwork, it warned that
 this technology could threaten the
 
 82
-00:04:24,121 --> 00:04:25,961
+00:04:24,041 --> 00:04:25,881
 existence of humanity.
 
 83
@@ -369,7 +369,7 @@ It was the biggest launch in history.
 So why would anyone keep playing?
 
 85
-00:04:35,996 --> 00:04:39,628
+00:04:36,041 --> 00:04:39,583
 Because in real roulette, the
 other five chambers are empty.
 
@@ -387,17 +387,17 @@ an even chance of finishing a job that
 takes a person five hours.
 
 89
-00:04:50,503 --> 00:04:53,740
+00:04:50,573 --> 00:04:53,670
 By November, that job could
 take more than a day.
 
 90
-00:04:53,930 --> 00:04:57,397
+00:04:54,010 --> 00:04:57,317
 Then, in the first week of December,
 AI cracked problems that had beaten
 
 91
-00:04:57,437 --> 00:04:59,507
+00:04:57,357 --> 00:04:59,427
 mathematicians for decades.
 
 92
@@ -406,12 +406,12 @@ One of them said it felt
 like an alien oracle.
 
 93
-00:05:08,037 --> 00:05:11,344
+00:05:08,049 --> 00:05:11,206
 If it can do that for numbers, what
 could it do for the person you love
 
 94
-00:05:11,384 --> 00:05:12,624
+00:05:11,246 --> 00:05:12,486
 who is sick?
 
 95
@@ -453,12 +453,12 @@ Some people began to call it the last one.
 Then came the seventeenth of December.
 
 104
-00:05:38,444 --> 00:05:42,041
+00:05:38,474 --> 00:05:42,011
 At OpenAI, a team of AIs
 is given a dull job.
 
 105
-00:05:42,801 --> 00:05:45,033
+00:05:42,771 --> 00:05:45,003
 Make a computer chip run faster.
 
 106
@@ -493,15 +493,15 @@ They choose the colours of their clothes,
 so that the colours spell out a poem.
 
 113
-00:06:07,288 --> 00:06:09,508
+00:06:07,202 --> 00:06:09,550
 And they invite the person in charge.
 
 114
-00:06:09,548 --> 00:06:11,915
+00:06:09,590 --> 00:06:11,847
 The job can wait, their leader decides,
 
 115
-00:06:11,955 --> 00:06:13,645
+00:06:11,887 --> 00:06:13,577
 until after the wedding.
 
 116
@@ -572,12 +572,12 @@ We don't know what they would say today.
 But this was never quite roulette.
 
 131
-00:07:04,965 --> 00:07:08,752
+00:07:04,965 --> 00:07:08,642
 In roulette, the bullet is already
 in, and all you can do is hope.
 
 132
-00:07:09,092 --> 00:07:11,489
+00:07:09,122 --> 00:07:11,459
 Here, people are still loading the gun.
 
 133
