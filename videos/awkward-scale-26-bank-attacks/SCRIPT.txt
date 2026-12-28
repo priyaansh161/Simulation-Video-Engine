@@ -1,0 +1,69 @@
+# v026 Bank attacks. QUESTION: How did the attacks climb from tiny lenders to India's biggest banks, and is your money next?
+# 1 SEVENTEEN MINUTES
+Money is leaving an Indian bank, and nobody at the bank has sent it.
+It is a Saturday afternoon in December, twelve minutes to three. One transfer goes out. Then another. Then about a hundred more.
+By five past three, more than three and a half crore rupees is gone.
+Seventeen minutes.
+# wait 1.2, the last transfer leaves
+That is what Jio Payments Bank told the police. But it wasn't alone.
+In just two weeks, eight other Indian banks reported a cyber incident of some kind. One of the last names on that list was Axis Bank.
+So how did this climb all the way to the top? And is your money next?
+# 2 THE SMALL ONES
+It didn't start with big banks. It started with lenders most of us have never heard of.
+This autumn, one small loan company in Delhi loses seven and a half crore rupees.
+Imagine that morning. You call everyone. You change every password. You think the worst is over.
+# wait 0.8
+A few days later, they come back, and take seven crore more.
+But it wasn't the only one. The Economic Times counted about a hundred and fifty police complaints, and put the loss near three hundred crore. No official has confirmed that figure.
+But why didn't we all hear about it? Because these were small companies. Most of the country learned it from a newspaper.
+Here is how we read it. If you wanted to practise robbing a bank, this is where you would practise.
+# 3 THE THIEF THAT DOESN'T SLEEP
+In November, India's cyber crime centre sends out a warning. The attackers are using AI agents.
+So what does that change?
+Think of a thief walking down your street at night. He tries one door. It's locked. He tries the next. By morning he is tired, and he goes home.
+Now think of a thief who can stand at every door at once.
+When a lock stops him, he studies it, changes his key, and tries again. He never gets tired. And he never goes home.
+The warning had two words for it. Machine speed.
+But he is still a thief at a door. And at the next bank, nobody saw a broken door at all.
+# 4 TWO KEYS
+The middle of December. Kotak Mahindra Bank sees something strange in its systems, and pulls the plug. No net banking, no app, no UPI. It's a terrible day for customers. But the bank says no money was lost.
+That same week, at Bank of Maharashtra, nothing looks wrong.
+When a company there pays a big bill, one person types it in. But the money can't move until a second person says yes. Two people, two keys, like a bank locker.
+So how do you steal both keys?
+# wait 0.8
+You don't. Police say the thieves got inside the bank's own system, and changed who was holding them.
+Now one thief could ask for the money, and the same thief could say yes.
+More than a thousand payments go out. To the computer, every one of them looks approved.
+Some of the money belongs to the BCCI, the cricket board. But most of it was meant for roads to villages.
+And it goes on for four days.
+# wait 1.5, a quiet office, one phone lights up
+Then, in Pune, one company gets a message on a phone. Four and a half lakh rupees, paid out. They never sent it.
+So they write to the bank. The bank starts checking. And it finds the real number.
+# wait 1.0
+Ninety-two crore.
+Now the part that hurts. Weeks before, India's cyber agency had warned about this kind of trick. Don't break the lock, change who approves.
+That warning was about attacks helped by AI. Police haven't said whether AI was used here.
+# 5 THE MAN IN THE AUTO
+But stolen money has a problem. Sooner or later, somebody has to carry it out.
+So it splits. Fifty-seven banks. Then a hundred and fifty-six.
+And a little of it lands in the account of a man who drives an auto in Pune. Police say two men had offered him a commission, just to use his account.
+Two and a half lakh comes in. Then it goes out again. He may never have known where it came from.
+Police are now going through more than seventy thousand accounts. And they say fifty-one crore came out as cash, most of it over the counter, on paper slips.
+That is the strange thing about this machine. It can open a bank from anywhere. But it still needs our hands.
+# 6 THE LIST GROWS
+By now, every bank is watching. It doesn't stop.
+The day before Christmas, Bank of India switches off online transfers. The same day, another bank reports payments its customers never made.
+Then Sunday, the twenty-seventh of December. Axis Bank, one of the biggest private banks in the country, tells the stock exchange it has found an incident too.
+It says its services are running normally. It doesn't say what happened.
+Is it all one gang? Nobody has shown that. But look at the direction. First, lenders you had never heard of. Then a government bank. Now, a name that may be on the card in your pocket.
+# 7 YOUR MONEY
+So, is your money next?
+At Bank of Maharashtra, the customers were paid back. The bank put the money in itself. But the last time police counted, only about a fifth of the stolen money had been frozen.
+And from this January, the rule is on your side. If the bank is at fault, you owe nothing. If it's nobody's fault but the thief's, tell your bank within five days.
+But you can only report what you have seen.
+Think about who stopped the ninety-two crore. The bank had computers, and passwords, and two keys on every payment.
+And it was caught in one office in Pune, because somebody read a message, and didn't ignore it.
+# wait 1.2
+The thief never sleeps. He tries every door at once.
+So the next time your phone buzzes, and it's only your bank, don't swipe it away.
+Read it.
