@@ -72,7 +72,7 @@ Short, reusable gotchas from videos 1-11. One line each. The full per-video hist
 - Paper/desk explainers fail check_motion on held pages (v13: 35 stills): put kit `<DriftLight mode="multiply" />` in every composition from Act 1, not after the full render.
 
 ## Render
-- 3D story acts: one composition per act plus a `Full` composition with one continuous bed; render pictures per act muted and the soundtrack once, then join (`scripts/render_v017_final.sh` in the explainer repo). Draft 3D act ~50-60 min per 2 min; check stills at key beats before any video render (v017).
+- 3D story acts: one composition per act plus a `Full` composition with the film's whole soundtrack; render pictures per act muted and the soundtrack once, then join (`scripts/render_v017_final.sh` in the explainer repo). Draft 3D act ~50-60 min per 2 min; check stills at key beats before any video render (v017).
 - Programmatic `renderMedia()` ignores `remotion.config.ts`: pass `chromiumOptions: { gl: "angle" }`, `imageFormat: "jpeg"`, `concurrency: 3` (4 h → 22 min) (v4).
 - Re-encode the join if any part was re-encoded; never `-c:v copy` across mixed settings (frozen-video bug) (gravity-to-sun).
 - Single dark blink frames: drop and duplicate at assembly with `setpts=N/(30*TB)` before `select` (v9), but look first: deliberate sakuga impact frames get flagged too (v10).
