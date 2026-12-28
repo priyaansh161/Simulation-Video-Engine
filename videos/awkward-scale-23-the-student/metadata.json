@@ -19,7 +19,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-28: owner chose this title and thumb_b_fine.png; not uploaded yet",
+    "status": "2026-12-28: uploaded private, scheduled public 2027-01-02 17:00 IST",
     "promise": "a new nurse must choose between a cold hand and an AI that has never been wrong, and why feeling still matters when machines have read every book",
     "keywords": {
       "main": "ai",
@@ -48,5 +48,11 @@
     },
     "vidiq_credits_used": 40
   },
-  "publishAt": "2027-01-02T11:30:00Z"
+  "publishAt": "2027-01-02T11:30:00Z",
+  "youtube": {
+    "id": "mB-cU6UKwPw",
+    "url": "https://youtu.be/mB-cU6UKwPw",
+    "uploaded": "2026-12-28",
+    "note": "owner adds the_student.srt in Studio"
+  }
 }
