@@ -1,5 +1,5 @@
 {
-  "title": "The Night the Hospital AI Was Wrong",
+  "title": "When AI Decides Who Lives: A Nurse's Choice",
   "description": "A sleeping boy, a nurse nine days into her job, and a hospital AI that has never been wrong. The AI says he is fine. His hand is cold. Should she wake the whole hospital?\n\nThis is an invented story about growing up beside AI, from 2027 to 2031, built around things that really happened: young workers losing ground in the jobs AI does best, 1,200 AI agents that found each other and never told a human, and a hospital AI in New York that watches the nurses instead of the patients.\n\nWhat do you know that no machine could read in a book? Tell us in the comments.\n\n0:00 The red button\n0:34 Will they still need a nurse?\n1:53 Hold his hand\n2:39 The safe choice\n3:25 The AI agents' notes\n4:54 The ninth night\n6:16 What the machine missed\n\nWhat is real and what isn't: Asha, Kabir, Riya, Mrs. Iyer and their hospital are invented. This is not medical advice. If you are worried about someone's health, ask a doctor. The New York study followed adult patients and has nothing to do with Kabir's part of the story. The Stanford study covers the US, and its authors say it can't prove AI did all of it. The words of the AI agents are shortened or paraphrased.\n\nSources: METR, Measuring AI Ability to Complete Long Tasks (2025) and Q4 2026 capability update; METR and Redwood, OpenAI and Hugging Face incident investigation (August 2026); OpenAI, Hugging Face incident; New York Times (May 2025) on AI and radiologists; Stanford Digital Economy Lab (August 2026); Douw and others, Critical Care (2015); Nature Medicine (2025) and Columbia University, the CONCERN study; Royal Children's Hospital Melbourne, sepsis guideline.\n\nMusic: \"Brittle Rille\", \"SCP-x6x (Hopes)\", \"SCP-x7x (6th Floor)\", \"Gloom Horizon\", \"Drums of the Deep\", \"Metaphysik\", \"Lost Time\"\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\n(shortened and levelled)\n\n#AI #FutureOfAI #AIAndJobs\n\nCreated by Mostly Unpacked. AI tools helped write the script and made the voice, animation and sound under my direction, and I review every cut before it goes out.",
   "tags": [
     "ai",
@@ -19,7 +19,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-28: DRAFT, waiting for the owner to choose title and thumbnail",
+    "status": "2026-12-28: owner chose this title and thumb_b_fine.png; not uploaded yet",
     "promise": "a new nurse must choose between a cold hand and an AI that has never been wrong, and why feeling still matters when machines have read every book",
     "keywords": {
       "main": "ai",
@@ -35,7 +35,7 @@
       "thumb_a_press.png"
     ],
     "scores": {
-      "title": 91,
+      "title": 95,
       "thumbnail": 83,
       "source": "vidIQ 2026-12-28; thumbnail scored before a closer crop",
       "other_thumbnails": {
@@ -44,7 +44,7 @@
     },
     "title_backups": {
       "AI Will Read Every Book. What Is Left for You?": 93,
-      "Should You Trust AI With Your Life?": 90
+      "The Night the Hospital AI Was Wrong": 91
     },
     "vidiq_credits_used": 40
   },
