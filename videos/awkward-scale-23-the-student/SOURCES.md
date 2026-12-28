@@ -28,3 +28,4 @@ Checked 2026-12-24.
 "Brittle Rille", "SCP-x6x (Hopes)", "SCP-x7x (6th Floor)", "Gloom Horizon", "Drums of the Deep", "Metaphysik", "Lost Time"
 Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/ (edited: shortened and levelled)
 
+The other music and all the effects are our own, from earlier films.
