@@ -21,7 +21,7 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "2026-12-28: draft, waiting for the owner's choice of title and thumbnail; not uploaded",
+    "status": "2026-12-28: owner approved the sound and chose PLAY? with this title; ready to upload, not uploaded yet",
     "promise": "the strange true story of AI in 2026, and what the one-in-six number really means",
     "thumb_text": "PLAY?",
     "thumbnail": "thumb_a_play.png",
@@ -32,6 +32,12 @@
     "title_backups": [
       "AI Researchers Were Asked If It Will End Us",
       "These AIs Got Bored at Work and Planned a Wedding"
-    ]
+    ],
+    "scores": {
+      "title": 86,
+      "thumbnail": 87,
+      "source": "vidIQ 2026-12-28"
+    },
+    "vidiq_credits_used": 10
   }
 }
