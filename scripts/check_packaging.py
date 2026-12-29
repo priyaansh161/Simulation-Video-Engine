@@ -108,7 +108,9 @@ def main():
     if "#" not in meta.get("description", ""): warns.append("no hashtags; add 2 to 4 if they fit (RULES #14)")
     if not pk.get("promise"): warns.append("packaging.promise missing (one-sentence viewer promise)")
     sc = pk.get("scores", {})
-    if "title" not in sc or ("thumbnail" not in sc and not short):
+    if short and "title" not in sc and pk.get("score_waived"):  # the owner approved this Short's title without a score
+        warns.append(f"title not scored: waived by {pk['score_waived']}")
+    elif "title" not in sc or ("thumbnail" not in sc and not short):
         fails.append("packaging.scores missing: run vidIQ score_title + score_thumbnail on the pick")
     else:
         if sc["title"] < 70: fails.append(f"vidIQ title score {sc['title']} < 70")
