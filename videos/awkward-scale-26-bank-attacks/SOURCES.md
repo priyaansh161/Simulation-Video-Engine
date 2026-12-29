@@ -38,3 +38,6 @@ Our reading, said as such in the script: small lenders as practice; the climb fr
 
 ## Music wanted for the real film (not downloaded yet, owner's yes needed)
 incompetech, Kevin MacLeod, CC BY 4.0, 67.7 MB: Stay the Course, Hidden Wonders, Crypto, Impending Boom, Lost Frontier, Mystery Bazaar, Evening of Chaos, Promises to Keep. The rough version uses stand-ins already in the library.
+
+## Recheck, 29 December 2026 (from search summaries)
+Nothing changes in the script. Axis Bank has given no detail; frozen money is reported at ₹15 to 21 crore ("about a fifth" holds); four arrests; police have not mentioned AI. Outlets count the affected lenders differently (8 to 11); "eight other Indian banks" follows Business Today.
