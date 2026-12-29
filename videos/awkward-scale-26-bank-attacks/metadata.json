@@ -21,15 +21,16 @@
   "containsSyntheticMedia": true,
   "privacyStatus": "private",
   "packaging": {
-    "status": "APPROVED by the owner 2026-12-29: title and thumbnail A",
+    "status": "LIVE CHOICE 2026-12-29: owner approved the title and thumb_d_arms_full.jpg",
     "promise": "how the attacks on Indian banks climbed from tiny lenders to the biggest names, and whether your money is next",
     "thumb_text": "₹92 CRORE",
     "scores": {
       "title": 92,
-      "thumbnail": 58,
-      "source": "vidIQ 2026-12-29"
+      "thumbnail": 75,
+      "source": "vidIQ 2026-12-29",
+      "thumbnail_a_first": 58
     },
-    "vidiq_credits_used": 10,
+    "vidiq_credits_used": 15,
     "thumb_variants": [
       "thumb_b_next.png"
     ]
