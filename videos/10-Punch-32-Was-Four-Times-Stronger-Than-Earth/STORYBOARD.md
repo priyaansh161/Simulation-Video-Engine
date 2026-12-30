@@ -1,7 +1,7 @@
 # Awkward Scale 10: What If Every Punch Got 10× Stronger? (100 J to Planet Killer)
 ## Storyboard & Direction Plan (Engine v5.4 · DIRECTION_GITA Compliant)
 
-- **Repo folder:** `videos/awkward-scale-10-ten-x-punch/` | **Asset ID:** `v010`
+- **Repo folder:** `videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/` | **Asset ID:** `v010`
 - **Target runtime:** ~9:00 (`~16,200` frames at 30 fps) across **5 seamless Acts** (continuous world progression + intentional multi-angle `Director` cuts, pixel-locked Act seams, zero `"Act N"` overlays, NO burned-in subtitles — export `.srt` for YouTube CC).
 - **Narrator:** ElevenLabs **Brandon** (`TN1kP6pZcw9FN1fZzGwC`, `--final` Creator workspace, speed `1.0`, mood tags active, immersive 2nd-person `"you"` through Fred's body, ~85 wpm per `DIRECTION_GITA §6`).
 - **Physics source of truth:** `numbers.py` / `numbers.json` (`E(n) = 100 × 10^(n-1)` J for `n = 1..32`, `m_eff = 2.9 kg`, exact relativistic kinetic energy $E_k = (\gamma - 1) m c^2$, Hopkinson-Cranz 5 psi blast radii, ocean boil `3.64 RJ`, PREM Earth binding energy `2.49e32 J`).

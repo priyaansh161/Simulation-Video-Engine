@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 # Prevent sibling numbers.py from shadowing Python's stdlib numbers module (imported by PIL/fractions/decimal)
-if sys.path and sys.path[0].endswith("awkward-scale-02-infinite-tornado"):
+if sys.path and sys.path[0].endswith("02-We-Let-a-Tornado-Grow-Until-the-Sky-Left-Earth"):
     sys.path.pop(0)
 
 import subprocess

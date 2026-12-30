@@ -112,19 +112,19 @@ If a story video and a simulation rule disagree, CRAFT.md wins for the story vid
 ## Video numbers
 | # | YouTube | Title | Folder | By |
 |---|---|---|---|---|
-| 1 | HDqBh6Qvc5E | Jump Doubled | `videos/001-twice-as-high` | Claude |
-| 2 | Pc1fTA7UHKw | Ran Twice as Fast | `videos/awkward-scale-02-fred-doubling` | Claude |
-| 3 | zIY8pb5Q8V8 | Tornado | `videos/awkward-scale-02-infinite-tornado` | Antigravity |
-| 4 | EfHuNKSrvqA | Black Hole | `videos/awkward-scale-03-black-hole` | Antigravity |
+| 1 | HDqBh6Qvc5E | Jump Doubled | `videos/01-Jump-25-The-Moment-Earth-Lets-You-Go` | Claude |
+| 2 | Pc1fTA7UHKw | Ran Twice as Fast | `videos/02-Running-at-99.99-of-Light-Speed-Breaks-Time` | Claude |
+| 3 | zIY8pb5Q8V8 | Tornado | `videos/02-We-Let-a-Tornado-Grow-Until-the-Sky-Left-Earth` | Antigravity |
+| 4 | EfHuNKSrvqA | Black Hole | `videos/03-A-Lab-Accident-Made-a-Black-Hole` | Antigravity |
 | 5 | FLu7uJk6Tv4 | Gojo vs Minato | `videos/awkward-scale-04-gojo-vs-minato` | Antigravity |
-| 6 | 18RWqjPdCtI | Shrank by Half | `videos/awkward-scale-05-shrink-by-half` | Claude |
-| 7 (Private) | 4eyIuiAFwvQ | Phone Number Inside Pi | `videos/awkward-scale-06-pi` | Claude |
-| 8 (Private) | 2pJ8MAZDw-8 | Black Hole Remake | `videos/awkward-scale-07-black-hole` | Antigravity |
-| 9 (Private) | UL71OEShF20 | Tornado Remake | `videos/awkward-scale-08-tornado` | Antigravity |
-| 10 (Private) | 6FsAL-AwUZ4 | Gravity Off for 60 Seconds | `videos/awkward-scale-09-gravity-off-60s` | Antigravity |
-| 11 (Private) | CQgOVX_fjr8 | Every Punch 10× Stronger | `videos/awkward-scale-10-ten-x-punch` | Antigravity |
-| 12 (Private) | dndIIIJqc-4 | AI Learned to Lie | `videos/awkward-scale-11-ai-timeline` | Claude |
-| 13 (Scheduled 2026-12-12 17:00 IST) | rpfW9Ll6PGo | Elon Musk Is Losing the AI Race. Or Is He? | `videos/awkward-scale-12-musk-ai-stack` | Claude |
+| 6 | 18RWqjPdCtI | Shrank by Half | `videos/05-You-Shrank-Past-the-Atom` | Claude |
+| 7 (Private) | 4eyIuiAFwvQ | Phone Number Inside Pi | `videos/06-Somewhere-in-Pi-Is-Your-Phone-Number` | Claude |
+| 8 (Private) | 2pJ8MAZDw-8 | Black Hole Remake | `videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth` | Antigravity |
+| 9 (Private) | UL71OEShF20 | Tornado Remake | `videos/08-What-If-a-Tornado-Never-Stopped-Growing` | Antigravity |
+| 10 (Private) | 6FsAL-AwUZ4 | Gravity Off for 60 Seconds | `videos/09-Turn-Off-Gravity-for-60-Seconds` | Antigravity |
+| 11 (Private) | CQgOVX_fjr8 | Every Punch 10× Stronger | `videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth` | Antigravity |
+| 12 (Private) | dndIIIJqc-4 | AI Learned to Lie | `videos/11-AI-Learned-to-Lie` | Claude |
+| 13 (Scheduled 2026-12-12 17:00 IST) | rpfW9Ll6PGo | Elon Musk Is Losing the AI Race. Or Is He? | `videos/12-Elon-Musk-Is-Losing-the-AI-Race` | Claude |
 | – | unpublished | Gravity to the Sun | `videos/awkward-scale-03-gravity-to-sun` | Claude |
 
-In progress: 12 (`awkward-scale-12-musk-ai-stack`). **Next free folder number: 13.** Add a row when a video is published.
+In progress: 12 (`12-Elon-Musk-Is-Losing-the-AI-Race`). **Next free folder number: 13.** Add a row when a video is published.

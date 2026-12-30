@@ -82,7 +82,7 @@ Never ask the owner to approve an act until you have done this yourself on rende
 10. The ending just stops (no landing, no human-scale image).
 
 ## High-intensity escalation sims (doubling, "every X gets bigger")
-Studied 2026-12-11 against two benchmarks (see `videos/awkward-scale-02-fred-doubling/BENCHMARK_INTENSITY.md`): they cut every 6-8 s; our 02 cut once in 8.5 min. Defaults:
+Studied 2026-12-11 against two benchmarks (see `videos/02-Running-at-99.99-of-Light-Speed-Breaks-Time/BENCHMARK_INTENSITY.md`): they cut every 6-8 s; our 02 cut once in 8.5 min. Defaults:
 - **A rival at every rung.** Turn the ladder into a race against real named things (vehicles, animals, records). Each one passes, then gets caught, in one shared frame with a name/speed/year card. A ranking list in the HUD that moves the hero up.
 - **Stay in the world the viewer can read.** Bend the setup (a rule like "his shoes grip anything") so the action stays in a known place instead of drifting into abstract space.
 - **Damage ladder tied to the numbers:** small human effects first (coffee spilled, paper flying), then cars, windows, road, street. Say the force while the picture shows what it does.

@@ -1,5 +1,5 @@
 // ENGINE v5.5 RACE KIT: the maths for "escalation" videos (a hero who keeps getting faster / bigger).
-// Lesson from the 2026-12-11 benchmark study (videos/awkward-scale-02-fred-doubling/BENCHMARK_INTENSITY.md):
+// Lesson from the 2026-12-11 benchmark study (videos/02-Running-at-99.99-of-Light-Speed-Breaks-Time/BENCHMARK_INTENSITY.md):
 // a number that doubles is not a story; a RACE is. Every rung needs a named rival that passes the hero, then gets caught,
 // a yardstick that keeps shrinking, and a damage ladder the viewer can see. This file is pure maths (no React):
 //   - makeTrack(): hero speed curve -> story distance, screen distance (compressed), and "when did he pass here?"

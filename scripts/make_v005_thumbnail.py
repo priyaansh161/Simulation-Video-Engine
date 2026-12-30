@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "scripts" / "fonts" / "Inter_2.ttf"
-OUT = ROOT / "videos" / "awkward-scale-05-shrink-by-half" / "final" / "thumbnail.png"
+OUT = ROOT / "videos" / "05-You-Shrank-Past-the-Atom" / "final" / "thumbnail.png"
 
 
 def panel(path: str, box) -> Image.Image:

@@ -1,7 +1,7 @@
 # Awkward Scale 09: What If Gravity Turned Off for 60 Seconds?
 ## Storyboard & Visual Craft Plan
 
-- **Episode folder:** `videos/awkward-scale-09-gravity-off-60s/`
+- **Episode folder:** `videos/09-Turn-Off-Gravity-for-60-Seconds/`
 - **Final runtime:** 9:39 (579.5 s, incl. 5 s Outro)
 - **Voice:** ElevenLabs **Brandon — Warm, Calm American Narrator** (`TN1kP6pZcw9FN1fZzGwC`, Creator workspace)
 - **YouTube title:** `What If Gravity Turned Off for 60 Seconds? (0g to 9.81 m/s²)` *(zero `<` or `>` characters)*

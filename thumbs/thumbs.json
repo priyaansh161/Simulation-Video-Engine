@@ -33,7 +33,7 @@
  },
  {
   "id": "v02",
-  "src": "videos/awkward-scale-02-fred-doubling/awkward-scale-02-final.mp4",
+  "src": "videos/02-Running-at-99.99-of-Light-Speed-Breaks-Time/awkward-scale-02-final.mp4",
   "t": 343,
   "crop": [
    560,
@@ -53,7 +53,7 @@
  },
  {
   "id": "v05",
-  "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+  "src": "videos/05-You-Shrank-Past-the-Atom/final/awkward-scale-05.mp4",
   "t": 340,
   "crop": [
    400,
@@ -103,7 +103,7 @@
  },
  {
   "id": "v07",
-  "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+  "src": "videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.mp4",
   "t": 372,
   "crop": [
    380,
@@ -160,7 +160,7 @@
  },
  {
   "id": "v08",
-  "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+  "src": "videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.mp4",
   "t": 286,
   "crop": [
    730,
@@ -186,7 +186,7 @@
  },
  {
   "id": "v09",
-  "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+  "src": "videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.mp4",
   "t": 235,
   "crop": [
    560,
@@ -230,7 +230,7 @@
  },
  {
   "id": "v10",
-  "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+  "src": "videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/awkward-scale-10-v2-final.mp4",
   "t": 486,
   "crop": [
    200,
@@ -268,7 +268,7 @@
  },
  {
   "id": "v03old",
-  "src": "videos/awkward-scale-02-infinite-tornado/thumbnail.png",
+  "src": "videos/02-We-Let-a-Tornado-Grow-Until-the-Sky-Left-Earth/thumbnail.png",
   "crop": [
    700,
    110,
@@ -291,7 +291,7 @@
  },
  {
   "id": "v04old",
-  "src": "videos/awkward-scale-03-black-hole/thumbnail.png",
+  "src": "videos/03-A-Lab-Accident-Made-a-Black-Hole/thumbnail.png",
   "crop": [
    0,
    120,

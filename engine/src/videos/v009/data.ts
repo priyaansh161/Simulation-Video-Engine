@@ -143,7 +143,7 @@ export const ACT3_START = ACT2_START + ACT2_SEQ.duration;
 export const ACT4_START = ACT3_START + ACT3_SEQ.duration;
 export const ACT5_START = ACT4_START + ACT4_SEQ.duration;
 
-// ---- EXACT PHYSICS TABLES FROM videos/awkward-scale-09-gravity-off-60s/numbers.json ----
+// ---- EXACT PHYSICS TABLES FROM videos/09-Turn-Off-Gravity-for-60-Seconds/numbers.json ----
 // 1D Compressible Euler atmosphere samples [simT_s, value]
 const SEA_PRESSURE_KPA: [number, number][] = [
   [0, 101.3], [2, 93.5], [5, 83.4], [10, 69.6], [15, 58.7],

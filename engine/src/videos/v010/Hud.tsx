@@ -7,7 +7,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { FONT } from "../../theme";
-import numbersData from "../../../../videos/awkward-scale-10-ten-x-punch/numbers.json";
+import numbersData from "../../../../videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/numbers.json";
 
 export type PunchRecord = (typeof numbersData.punches)[number];
 

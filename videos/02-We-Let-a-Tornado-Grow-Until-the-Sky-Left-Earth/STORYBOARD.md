@@ -1,6 +1,6 @@
 # Awkward Scale 02: "What If a Tornado Never Stopped Growing?"
 
-**Slug:** `awkward-scale-02-infinite-tornado` · **Lane:** A ("What if" 3D physics simulation)
+**Slug:** `02-We-Let-a-Tornado-Grow-Until-the-Sky-Left-Earth` · **Lane:** A ("What if" 3D physics simulation)
 **Target runtime:** **8:15–8:30** (`~500 s`, ~1,300 spoken words at `1.05×` tightened narration, zero dead air)
 **Look:** Flat low-poly first-person POV on **Engine v4** (`SandboxCity` hollow wall-by-wall buildings, upgraded `FlatCity` skyline with flat windows & roofs, dense low-poly `TornadoFX` dust clouds, Rapier `vortexField` physics, zero textures, no mannequin).
 **Staging:** **5 modular Acts** built, previewed (contact sheet per Act), and rendered one Act at a time, then joined into one **continuous, seamless progression** with zero jarring biome cuts.

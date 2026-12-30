@@ -4,7 +4,7 @@
 - **Voice:** ElevenLabs **Brandon — Warm, Calm American Narrator** (`TN1kP6pZcw9FN1fZzGwC`, `--final`, Creator workspace, speed `1.0`, mood tags active)
 - **Target runtime:** ~9:30 (~900 words / ~5,650 chars + active 6–8 s NPC/visual/SFX stretches + 5 s Outro)
 - **Voice perspective:** Immersive 2nd-person `"you"` experienced through Fred's articulated 3rd-person body (`DIRECTION_GITA §6`), with living reactive NPCs acting alongside Fred in Acts 1–3 (`DIRECTION_GITA §3`).
-- **Single source of truth:** Every figure matches `videos/awkward-scale-10-ten-x-punch/numbers.json`.
+- **Single source of truth:** Every figure matches `videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/numbers.json`.
 - **Rule:** NO burned-in subtitles; export `.srt` from `.words.json`.
 
 ---

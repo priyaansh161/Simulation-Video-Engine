@@ -1,5 +1,5 @@
 // AWKWARD SCALE 05 · "What If You Shrank by Half Every 6 Seconds?" — shared timeline + physics.
-// All times are VIDEO seconds (0 = start of the hook). Numbers mirror videos/awkward-scale-05-shrink-by-half/numbers.py.
+// All times are VIDEO seconds (0 = start of the hook). Numbers mirror videos/05-You-Shrank-Past-the-Atom/numbers.py.
 import * as THREE from "three";
 import { handWorld, type PersonPose } from "../../three/BlockyPerson";
 

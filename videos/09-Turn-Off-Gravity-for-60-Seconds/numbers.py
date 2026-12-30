@@ -5,7 +5,7 @@ decompression, ocean elastic rebound, aircraft aerodynamics, waterfall zero-g dr
 orbital drift, locked-core caveat, and T=60s snap-back impacts.
 
 Run from repo root:
-    python -I videos/awkward-scale-09-gravity-off-60s/numbers.py
+    python -I videos/09-Turn-Off-Gravity-for-60-Seconds/numbers.py
 """
 import json
 import math
@@ -273,7 +273,7 @@ def snapback_impacts() -> dict:
 
 def main() -> None:
     data = {
-        "episode": "awkward-scale-09-gravity-off-60s",
+        "episode": "09-Turn-Off-Gravity-for-60-Seconds",
         "premise": "Earth's solid interior stays locked; surface, ocean, and atmospheric gravity switch to 0.00 m/s^2 for exactly 60.0 seconds, then snap back to 9.81 m/s^2.",
         "locations": {
             "equator": centrifugal_location("Equator", 0.0),

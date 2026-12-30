@@ -7,7 +7,7 @@ SRC = Path(
     r"C:\Users\priya\.gemini\antigravity\brain\aebbc09f-e771-4201-8f5b-6931ec17c458\coin_black_hole_thumbnail_1796198130090.jpg"
 )
 FONT_EXTRABOLD = ROOT / "scripts" / "fonts" / "Inter_2.ttf"
-OUT_MAIN = ROOT / "videos" / "awkward-scale-03-black-hole" / "thumbnail.png"
+OUT_MAIN = ROOT / "videos" / "03-A-Lab-Accident-Made-a-Black-Hole" / "thumbnail.png"
 OUT_ART = Path(
     r"C:\Users\priya\.gemini\antigravity\brain\aebbc09f-e771-4201-8f5b-6931ec17c458\v003_thumbnail_v2.png"
 )

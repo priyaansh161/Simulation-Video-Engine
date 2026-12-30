@@ -87,7 +87,7 @@
   },
   {
    "id": "reel-02a-speed-doubles",
-   "src": "videos/awkward-scale-02-fred-doubling/awkward-scale-02-final.mp4",
+   "src": "videos/02-Running-at-99.99-of-Light-Speed-Breaks-Time/awkward-scale-02-final.mp4",
    "cuts": [
     [
      62.0,
@@ -102,7 +102,7 @@
   },
   {
    "id": "reel-02b-outrunning-sound",
-   "src": "videos/awkward-scale-02-fred-doubling/awkward-scale-02-final.mp4",
+   "src": "videos/02-Running-at-99.99-of-Light-Speed-Breaks-Time/awkward-scale-02-final.mp4",
    "cuts": [
     [
      122.7,
@@ -117,7 +117,7 @@
   },
   {
    "id": "reel-05a-shrink-ant-strength",
-   "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+   "src": "videos/05-You-Shrank-Past-the-Atom/final/awkward-scale-05.mp4",
    "cuts": [
     [
      65.8,
@@ -128,11 +128,11 @@
     "You shrink by half",
     "every 6 seconds…"
    ],
-   "captions": "srt:videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.en.srt"
+   "captions": "srt:videos/05-You-Shrank-Past-the-Atom/final/awkward-scale-05.en.srt"
   },
   {
    "id": "reel-05b-inside-an-atom",
-   "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+   "src": "videos/05-You-Shrank-Past-the-Atom/final/awkward-scale-05.mp4",
    "cuts": [
     [
      254.9,
@@ -143,11 +143,11 @@
     "Falling into",
     "a single atom"
    ],
-   "captions": "srt:videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.en.srt"
+   "captions": "srt:videos/05-You-Shrank-Past-the-Atom/final/awkward-scale-05.en.srt"
   },
   {
    "id": "reel-05c-inside-a-proton",
-   "src": "videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.mp4",
+   "src": "videos/05-You-Shrank-Past-the-Atom/final/awkward-scale-05.mp4",
    "cuts": [
     [
      351.2,
@@ -158,11 +158,11 @@
     "What's inside",
     "a proton?"
    ],
-   "captions": "srt:videos/awkward-scale-05-shrink-by-half/final/awkward-scale-05.en.srt"
+   "captions": "srt:videos/05-You-Shrank-Past-the-Atom/final/awkward-scale-05.en.srt"
   },
   {
    "id": "reel-06a-phone-number-in-pi",
-   "src": "videos/awkward-scale-06-pi/final/awkward-scale-06.mp4",
+   "src": "videos/06-Somewhere-in-Pi-Is-Your-Phone-Number/final/awkward-scale-06.mp4",
    "cuts": [
     [
      0.5,
@@ -177,11 +177,11 @@
     "Your phone number",
     "is hiding in pi"
    ],
-   "captions": "srt:videos/awkward-scale-06-pi/final/awkward-scale-06.en.srt"
+   "captions": "srt:videos/06-Somewhere-in-Pi-Is-Your-Phone-Number/final/awkward-scale-06.en.srt"
   },
   {
    "id": "reel-06b-how-many-digits",
-   "src": "videos/awkward-scale-06-pi/final/awkward-scale-06.mp4",
+   "src": "videos/06-Somewhere-in-Pi-Is-Your-Phone-Number/final/awkward-scale-06.mp4",
    "cuts": [
     [
      152.4,
@@ -192,11 +192,11 @@
     "How many digits",
     "of pi do we need?"
    ],
-   "captions": "srt:videos/awkward-scale-06-pi/final/awkward-scale-06.en.srt"
+   "captions": "srt:videos/06-Somewhere-in-Pi-Is-Your-Phone-Number/final/awkward-scale-06.en.srt"
   },
   {
    "id": "reel-06c-what-if-pi-were-3",
-   "src": "videos/awkward-scale-06-pi/final/awkward-scale-06.mp4",
+   "src": "videos/06-Somewhere-in-Pi-Is-Your-Phone-Number/final/awkward-scale-06.mp4",
    "cuts": [
     [
      334.0,
@@ -207,11 +207,11 @@
     "What if pi",
     "were just 3?"
    ],
-   "captions": "srt:videos/awkward-scale-06-pi/final/awkward-scale-06.en.srt"
+   "captions": "srt:videos/06-Somewhere-in-Pi-Is-Your-Phone-Number/final/awkward-scale-06.en.srt"
   },
   {
    "id": "reel-07a-coin-black-hole-street",
-   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "src": "videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.mp4",
    "cuts": [
     [
      0.0,
@@ -226,14 +226,14 @@
     "A coin-sized black hole",
     "is eating Earth"
    ],
-   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "captions": "srt:videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.en.srt",
    "fixes": {
     "K�rm�n": "Kármán"
    }
   },
   {
    "id": "reel-07b-city-torn-apart",
-   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "src": "videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.mp4",
    "cuts": [
     [
      176.2,
@@ -244,14 +244,14 @@
     "Gravity doesn't crush a city.",
     "It stretches it."
    ],
-   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "captions": "srt:videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.en.srt",
    "fixes": {
     "K�rm�n": "Kármán"
    }
   },
   {
    "id": "reel-07c-oceans-boil",
-   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "src": "videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.mp4",
    "cuts": [
     [
      329.4,
@@ -266,14 +266,14 @@
     "The Arabian Sea",
     "boils into the sky"
    ],
-   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "captions": "srt:videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.en.srt",
    "fixes": {
     "K�rm�n": "Kármán"
    }
   },
   {
    "id": "reel-07d-earth-in-a-coin",
-   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "src": "videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.mp4",
    "cuts": [
     [
      406.2,
@@ -284,14 +284,14 @@
     "All of Earth,",
     "squeezed into a coin"
    ],
-   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "captions": "srt:videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.en.srt",
    "fixes": {
     "K�rm�n": "Kármán"
    }
   },
   {
    "id": "reel-07e-solar-system-gone",
-   "src": "videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.mp4",
+   "src": "videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.mp4",
    "cuts": [
     [
      493.5,
@@ -302,14 +302,14 @@
     "A black hole bigger",
     "than our Solar System"
    ],
-   "captions": "srt:videos/awkward-scale-07-black-hole/awkward-scale-07-black-hole.en.srt",
+   "captions": "srt:videos/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth/07-It-Started-the-Size-of-a-Coin-Then-It-Ate-Earth.en.srt",
    "fixes": {
     "K�rm�n": "Kármán"
    }
   },
   {
    "id": "reel-10a-punch-gets-10x-stronger",
-   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "src": "videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/awkward-scale-10-v2-final.mp4",
    "cuts": [
     [
      34.6,
@@ -324,7 +324,7 @@
   },
   {
    "id": "reel-10b-punch-7-orbital-speed",
-   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "src": "videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/awkward-scale-10-v2-final.mp4",
    "cuts": [
     [
      172.6,
@@ -339,7 +339,7 @@
   },
   {
    "id": "reel-10c-punch-16-fusion",
-   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "src": "videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/awkward-scale-10-v2-final.mp4",
    "cuts": [
     [
      331.0,
@@ -358,7 +358,7 @@
   },
   {
    "id": "reel-10d-32-punches-earth",
-   "src": "videos/awkward-scale-10-ten-x-punch/awkward-scale-10-v2-final.mp4",
+   "src": "videos/10-Punch-32-Was-Four-Times-Stronger-Than-Earth/awkward-scale-10-v2-final.mp4",
    "cuts": [
     [
      443.0,
@@ -373,7 +373,7 @@
   },
   {
    "id": "reel-11a-ai-lied-robot-test",
-   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "src": "videos/11-AI-Learned-to-Lie/awkward-scale-11-final.mp4",
    "cuts": [
     [
      298.8,
@@ -388,7 +388,7 @@
   },
   {
    "id": "reel-11b-ai-cheated-at-chess",
-   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "src": "videos/11-AI-Learned-to-Lie/awkward-scale-11-final.mp4",
    "cuts": [
     [
      339.8,
@@ -403,7 +403,7 @@
   },
   {
    "id": "reel-11c-alphago-move-37",
-   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "src": "videos/11-AI-Learned-to-Lie/awkward-scale-11-final.mp4",
    "cuts": [
     [
      143.5,
@@ -418,7 +418,7 @@
   },
   {
    "id": "reel-11d-eliza-leave-the-room",
-   "src": "videos/awkward-scale-11-ai-timeline/awkward-scale-11-final.mp4",
+   "src": "videos/11-AI-Learned-to-Lie/awkward-scale-11-final.mp4",
    "cuts": [
     [
      44.3,
@@ -437,7 +437,7 @@
   },
   {
    "id": "reel-08a-tornado-never-stops",
-   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "src": "videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.mp4",
    "cuts": [
     [
      0.0,
@@ -452,11 +452,11 @@
     "What if a tornado",
     "never stopped growing?"
    ],
-   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt"
+   "captions": "srt:videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.en.srt"
   },
   {
    "id": "reel-08b-tornado-vs-nuclear-dome",
-   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "src": "videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.mp4",
    "cuts": [
     [
      307.1,
@@ -467,11 +467,11 @@
     "A tornado vs. a",
     "nuclear reactor dome"
    ],
-   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt"
+   "captions": "srt:videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.en.srt"
   },
   {
    "id": "reel-08c-supersonic-tornado",
-   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "src": "videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.mp4",
    "cuts": [
     [
      342.8,
@@ -482,11 +482,11 @@
     "The tornado that broke",
     "the speed of sound"
    ],
-   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt"
+   "captions": "srt:videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.en.srt"
   },
   {
    "id": "reel-08d-tornado-wider-than-earth",
-   "src": "videos/awkward-scale-08-tornado/awkward-scale-08-tornado.mp4",
+   "src": "videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.mp4",
    "cuts": [
     [
      493.0,
@@ -497,12 +497,12 @@
     "A tornado wider",
     "than the Earth"
    ],
-   "captions": "srt:videos/awkward-scale-08-tornado/awkward-scale-08-tornado.en.srt",
+   "captions": "srt:videos/08-What-If-a-Tornado-Never-Stopped-Growing/08-What-If-a-Tornado-Never-Stopped-Growing.en.srt",
    "push": 0.35
   },
   {
    "id": "reel-09a-three-seconds-left",
-   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "src": "videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.mp4",
    "cuts": [
     [
      0.0,
@@ -513,11 +513,11 @@
     "Gravity has been off",
     "for 57 seconds"
    ],
-   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
+   "captions": "srt:videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.en.srt"
   },
   {
    "id": "reel-09b-floating-chai",
-   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "src": "videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.mp4",
    "cuts": [
     [
      65.4,
@@ -528,11 +528,11 @@
     "Chai with",
     "no gravity"
    ],
-   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
+   "captions": "srt:videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.en.srt"
   },
   {
    "id": "reel-09c-ocean-launches-ship",
-   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "src": "videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.mp4",
    "cuts": [
     [
      210.6,
@@ -543,11 +543,11 @@
     "Gravity turns off.",
     "The ocean jumps."
    ],
-   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
+   "captions": "srt:videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.en.srt"
   },
   {
    "id": "reel-09d-plane-no-gravity",
-   "src": "videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.mp4",
+   "src": "videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.mp4",
    "cuts": [
     [
      281.6,
@@ -558,7 +558,7 @@
     "What happens to a plane",
     "when gravity turns off?"
    ],
-   "captions": "srt:videos/awkward-scale-09-gravity-off-60s/awkward-scale-09-gravity-off-60s.en.srt"
+   "captions": "srt:videos/09-Turn-Off-Gravity-for-60-Seconds/09-Turn-Off-Gravity-for-60-Seconds.en.srt"
   }
  ]
 }

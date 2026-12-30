@@ -3,7 +3,7 @@
 
 - **Voice:** ElevenLabs **Brandon — Warm, Calm American Narrator** (`TN1kP6pZcw9FN1fZzGwC`, `--final`, Creator workspace, speed `1.0`, mood tags active)
 - **Target runtime:** ~9:00 (~1,180 words + 4 intentional silent spectacle pauses + breathing gaps + 5 s Outro)
-- **Single source of truth:** Every number and timestamp matches `videos/awkward-scale-09-gravity-off-60s/numbers.json`.
+- **Single source of truth:** Every number and timestamp matches `videos/09-Turn-Off-Gravity-for-60-Seconds/numbers.json`.
 - **Rule:** NO burned-in subtitles; export `.srt` from `.words.json`.
 
 ---

@@ -1,6 +1,6 @@
 # Awkward Scale 03: "What If a Coin-Sized Black Hole Appeared on Your Street? (1 Coin to the Solar System)"
 
-**Slug:** `awkward-scale-03-black-hole` · **Lane:** A ("What if" 3D physics simulation)
+**Slug:** `03-A-Lab-Accident-Made-a-Black-Hole` · **Lane:** A ("What if" 3D physics simulation)
 **Target runtime:** **~8:40–8:55** (`~525 s`, ~1,220 spoken words at `1.05×` tightened narration via `scripts/narrate.py --final` + `engine/src/lib/pacing.ts`, zero dead air)
 **Look:** **Fred's first-person POV** in flat low-poly on **Engine v4** (`SandboxCity` extended with Indian street props, upgraded windowed/roofed `FlatCity`, `attractorField` in `engine/src/physics/fields.ts`, `NearMissLayer`, zero textures). Reusable **Minecraft-style blocky flat low-poly Fred** (`engine/src/three/BlockyFred.tsx`) appears naturally in look-downs, hand reaches, bracing poses, and upward flight as gravity tugs on him.
 **Staging:** **5 modular Acts** built, previewed (`0.35×` contact sheets per Act for owner approval before full 1080p `--concurrency=2` render), and stitched via `scripts/assemble.py` (`-14 LUFS` + `-45 dB` silence check) into one **continuous, seamless progression** with zero hard cuts.
@@ -121,7 +121,7 @@ Using `MetricHud` (`min={6}`, top-left & top-right columns) + top-center **Black
 - **Reserve Bank of India (RBI) & Global Infrastructure:** ₹1 coin (`21.93 mm`) / ₹5 coin (`23.0 mm`, `6 g`); World Bank / McKinsey Global Institute (`~$110T` built physical infrastructure); Natural Earth India-view official boundaries (`world_ind.json`).
 
 ## Production & Upload Guardrails
-- Narrate via `python scripts/narrate.py videos/awkward-scale-03-black-hole/SCRIPT.md v003 --final` (tightened zero-dead-air pacing).
+- Narrate via `python scripts/narrate.py videos/03-A-Lab-Accident-Made-a-Black-Hole/SCRIPT.md v003 --final` (tightened zero-dead-air pacing).
 - Generate `0.35×` contact sheets per Act (`remotion render --scale=0.35 --every-nth-frame=45` -> ffmpeg `tile=4x3`) for owner approval before full 1080p render.
 - Render 1080p Acts with `--concurrency=2` (`5` separate Acts) -> assemble with `scripts/assemble.py` (`-14 LUFS`, `-45 dB` silence check, music/SFX headroom 15–20% softer under speech).
 - Build clean `1280×720` diagonal-split thumbnail -> upload **Private** via `scripts/youtube_upload.py` with `containsSyntheticMedia: true`.

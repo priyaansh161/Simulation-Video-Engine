@@ -246,7 +246,7 @@ def main() -> None:
 
     out = {
         "episode": 10,
-        "slug": "awkward-scale-10-ten-x-punch",
+        "slug": "10-Punch-32-Was-Four-Times-Stronger-Than-Earth",
         "title_working": "What If Every Punch Got 10x Stronger? (100 J to Planet Killer)",
         "rule": "E(n) = 100 * 10^(n - 1) J; Fred is invulnerable, cannot stop irregular involuntary punches, and from Punch #7 onward Newton's third law recoil launches him backward/upward across Mumbai and into space.",
         "constants": {

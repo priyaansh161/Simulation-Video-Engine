@@ -1,10 +1,10 @@
 # Brief for a fresh session: re-cut video 001 with engine v2
 
-Paste this as the first message of a NEW chat (Sonnet) opened in this project folder, or just say: "Read videos/001-twice-as-high/RECUT_BRIEF.md and do it."
+Paste this as the first message of a NEW chat (Sonnet) opened in this project folder, or just say: "Read videos/01-Jump-25-The-Moment-Earth-Lets-You-Go/RECUT_BRIEF.md and do it."
 
 **Task:** Re-cut video 001 "What If Every Jump Took You Twice as High?" with engine v2. Do NOT upload anything. Stop at a reviewed, silence-checked final MP4 and a short report, then ask the owner before any upload (private only; new video or replace https://youtu.be/d9LUIG6sFhY).
 
-**Read first, in order:** WORKFLOW.md, CLAUDE.md, engine/README.md (sections "Engine v2 additions" and "Flat look + metrics"), brand/STYLE_GUIDE.md ("Channel look"), videos/001-twice-as-high/FEEDBACK.md and BENCHMARK.md, engine/src/videos/V2Proof.tsx (worked example of every v2 part), and engine/src/videos/v001/ (Act1, Act2, ActSpace, timeline, seq).
+**Read first, in order:** WORKFLOW.md, CLAUDE.md, engine/README.md (sections "Engine v2 additions" and "Flat look + metrics"), brand/STYLE_GUIDE.md ("Channel look"), videos/01-Jump-25-The-Moment-Earth-Lets-You-Go/FEEDBACK.md and BENCHMARK.md, engine/src/videos/V2Proof.tsx (worked example of every v2 part), and engine/src/videos/v001/ (Act1, Act2, ActSpace, timeline, seq).
 
 **Keep:** the same script, narration (engine/public/voice/v001/*, already recorded with the Creator key; don't re-record unless a line changes) and story beats.
 

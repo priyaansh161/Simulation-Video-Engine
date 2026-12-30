@@ -215,7 +215,7 @@ Upgrades low-poly worlds to vibrant, poppy sunlit cinema while keeping published
 | Direction audit | `scripts/check_direction.py` | Checks script word density (target 70–90 wpm) and rendered MP4 shot-cut cadence alongside `check_motion.py` and `check_audio.py`. |
 
 ## Engine v5.5: Race kit for escalation videos (2026-12-11)
-From the benchmark study in `videos/awkward-scale-02-fred-doubling/BENCHMARK_INTENSITY.md`: a doubling number is not a story; a race is. Same flat low-poly look (FlatBuilding, GlossyCar, `surfaceMat`, ArticulatedFred, NpcActor), no new art style. Demo + regression comp: `V55-RaceKit` (24 s). Number check: `npx tsx scripts_racekit_check.ts`.
+From the benchmark study in `videos/02-Running-at-99.99-of-Light-Speed-Breaks-Time/BENCHMARK_INTENSITY.md`: a doubling number is not a story; a race is. Same flat low-poly look (FlatBuilding, GlossyCar, `surfaceMat`, ArticulatedFred, NpcActor), no new art style. Demo + regression comp: `V55-RaceKit` (24 s). Number check: `npx tsx scripts_racekit_check.ts`.
 | Part | File | What it does |
 |---|---|---|
 | Race maths | `lib/race.ts` | `makeTrack(speed(t), dur)` bakes story speed into story distance, **compressed screen distance** (`defaultScreenMap`: the camera can keep up at any speed) and `passTime(s)`. `doubling()`, `logRamp()`. `raceEvents()`: each rival pulls up level, pulls ahead while faster, is caught when the gap closes (enter defaults to 60% of its speed). `rivalGap`/`screenGap`, `leaderboard()`. Air physics: `dragForce`, `dragPower`, `stagnationTempK` (softened above 2,000 K), `stepsPerSecond`, `everydayPower()` (watts → kW → kg TNT/s → t TNT/s → Hiroshima/s). `YARDSTICKS` + `tripSeconds` + `formatDuration`. `RIVALS`: 17 sourced records (Bolt to Parker Solar Probe). |
