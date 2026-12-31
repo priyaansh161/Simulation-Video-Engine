@@ -16,7 +16,8 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v028-hidden-submarine/SCRIP
 | No First Use | PM India, 5 Nov 2018: cabinet committee decision of 4 Jan 2003 | Read. Declared policy after 1998, formal in 2003 |
 | Shown 26 July 2009; first official admission Feb 2009; name means destroyer of enemies | Wikipedia, Arihant and Arihant-class | Read |
 | Five decades, nearly 50,000 people | Sekhar Basu, Atomic Energy Commission chairman, gulfnews.com | Read |
-| Commissioned Aug 2016; hatch left open in 2017, ten months out of action; ministry refused to comment; doubts about it | Wikipedia INS Arihant, citing The Hindu, Jan 2018 | Read there; The Hindu's own page not opened |
+| Commissioned Aug 2016; hatch left open in 2017, ten months out of action; ministry refused to comment; doubts about it | Wikipedia INS Arihant, citing The Hindu, Jan 2018 | Read there; The Hindu's own page not found. The Quint (8 Jan 2018) and The War Zone carry the same report. "Would harm national security": the junior defence minister's reply in the Lok Sabha, March 2018 (PTI in Business Standard, Zee News; search result only) |
+| Minister's post, 3 April 2026: "शब्द नहीं शक्ति है, 'अरिदमन'!" | Aaj Tak, Navbharat Live | Read. English line corrected to "It is not a word" |
 | First deterrence patrol; crew met the PM 5 Nov 2018 | pmindia.gov.in | Read |
 | Twenty days | Wikipedia INS Arihant, citing the navy | Read |
 | Vanguard and Le Triomphant, 3-4 Feb 2009; "probably a container"; low speed, submerged, no injuries; only passive sonar on patrol | Wikipedia HMS Vanguard; aljazeera.com 16 Feb 2009 | Read |
