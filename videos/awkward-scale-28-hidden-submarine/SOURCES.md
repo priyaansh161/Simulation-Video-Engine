@@ -33,7 +33,7 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v028-hidden-submarine/SCRIP
 ## Left out
 Any claim that the Enterprise was sent to attack India; the Soviet commander's "surfaced in front of her" story (one second-hand source); how noisy the boats are in decibels.
 
-## One person: Vice Admiral Ravindra Nath Ganesh (draft SCRIPT_ONE_PERSON_DRAFT.txt)
+## One person: Vice Admiral Ravindra Nath Ganesh (the approved script)
 | Claim | Source | Note |
 |---|---|---|
 | Led Chakra's first crew in training; took command 5 Jan 1988; mostly submerged on the way home; met by PM Rajiv Gandhi on 3 Feb; later commanded the carrier Vikrant; ran the ATV project for four years after leaving the navy | Wikipedia, R. N. Ganesh; frontierindia.com (Bhasin article) also says he led the ATV project | Read. Start of that job is 2001 or 2004 depending on the source, so the script gives no year |
