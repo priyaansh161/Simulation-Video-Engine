@@ -32,3 +32,11 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v028-hidden-submarine/SCRIP
 
 ## Left out
 Any claim that the Enterprise was sent to attack India; the Soviet commander's "surfaced in front of her" story (one second-hand source); how noisy the boats are in decibels.
+
+## One person: Vice Admiral Ravindra Nath Ganesh (draft SCRIPT_ONE_PERSON_DRAFT.txt)
+| Claim | Source | Note |
+|---|---|---|
+| Led Chakra's first crew in training; took command 5 Jan 1988; mostly submerged on the way home; met by PM Rajiv Gandhi on 3 Feb; later commanded the carrier Vikrant; ran the ATV project for four years after leaving the navy | Wikipedia, R. N. Ganesh; frontierindia.com (Bhasin article) also says he led the ATV project | Read. Start of that job is 2001 or 2004 depending on the source, so the script gives no year |
+| The noise "like a fire of dry, resinous wood", Master Chief Attar, the single ping, sudden silence, the warships, snapping shrimp of 1.5 inches, 5,000 tons, 1988 | His own account, livefistdefence.com, 3 Jan 2012, first printed in the navy's Quarterdeck, 2011 | Read. He says it is a story "based on a real experience" |
+| The library, notes only, Russian and physics in Russian | Interviews with Chakra's crew, eurasiantimes.com | About the crew he led, not about him by name |
+| Crew together from 2006, tears on leaving harbour, red light at sunset, "When we say we've done a patrol, we've done a patrol" | Arihant's first captain, Sanjay Mahindru, livefistdefence.com, 17 Sep 2026 | Read. He strongly implies weapons were on board but does not say it outright |
