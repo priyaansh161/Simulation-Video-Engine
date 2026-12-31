@@ -1,5 +1,5 @@
 # Hidden submarine (v028): narration
-Voice: not chosen yet, ask the owner. Text = SCRIPT.txt in the explainer repo, approved by the owner 2026-12-31.
+Voice: George (bm_george), chosen by the owner 2026-12-31. Text = SCRIPT.txt in the explainer repo, approved by the owner 2026-12-31.
 
 ## 1 THE SHIP THAT CAME TO BE SEEN
 **VO (serious):** An American aircraft carrier is heading for India, in the middle of a war. What is she coming to do?
