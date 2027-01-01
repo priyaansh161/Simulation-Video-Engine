@@ -24,6 +24,6 @@ Script: `Mostly-Unpacked-Explainer-Engine/src/videos/v029-snow-tunnel/SCRIPT.txt
 | Jawahar Tunnel nets, fences, explosives | Defence Science Journal 56(5), 2006; ISSW 2002 | Search. Paper not opened; the script makes no claim about how well it worked |
 | 2019 avalanche hit the police post there | scroll.in; outlookindia.com | Search. Eight died |
 | Town used to close in winter | greaterkashmir.com; risingkashmir.com 30 Dec 2026 | Read |
-| Gurez, 31 Dec: at least 28 killed, 35 missing | kashmirobserver.net 31 Dec 2026 | Read. CHANGING: check again before recording and before upload |
+| Gurez (GG Sheikh village, Tulail): villagers say it hit on 27 Dec; the news came out on 31 Dec because phones were down; 31 dead, 25 missing, one child found alive | thekashmirimages.com and risingkashmir.com, 1 Jan 2027 | Read 1 Jan 2027. Replaces the 31 Dec reports (28 dead, hit that day) |
 
 Not found: anyone jump-starting a car. A digger freeing the driver's buried car is in the same vlog.

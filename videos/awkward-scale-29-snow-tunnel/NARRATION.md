@@ -94,7 +94,7 @@ Voice: George (bm_george), chosen by the owner 2026-12-31. Text = SCRIPT.txt in 
 **VO (serious):** It isn't perfect. In 2019, an avalanche still hit a police post at the mouth of that same tunnel.
 **VO (serious):** At Sonamarg, we couldn't find any public record of what protects the slopes above the two ends.
 **VO (serious):** And there is one more tool, the cheapest of all. For decades this town simply closed in winter. The tunnel opened it. So now somebody has to be ready to say, not today.
-**VO (serious):** Because this wasn't the worst of it. On the last day of the year, an avalanche hit a village in Gurez, further north. At least twenty-eight people were killed. As we record this, others are still missing.
+**VO (serious):** Because this wasn't the worst of it. On the last day of the year, word came from Gurez, further north. An avalanche had buried a village. At least thirty-one people were killed. As we record this, others are still missing.
 
 ## 12 THE ANSWER
 **VO (serious):** So, how long can you breathe in there? Longer than you think. If everyone turns the key.
